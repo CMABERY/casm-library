@@ -1,0 +1,1265 @@
+{
+  "library": "CASM Library v1.0 (45 Protocols)",
+  "architecture": "two-tier-on-demand",
+  "source_monolith": "/home/cmabery/casm-library-v1.0-45-preset.txt",
+  "source_monolith_sha256": "bf280826bd5c95a75e33049a7ca5642ba5fa3ae2c25831813b11592f939be300",
+  "protocol_count": 45,
+  "protocols": [
+    {
+      "code": "α1",
+      "ascii_code": "alpha1",
+      "family_greek": "α",
+      "family_ascii": "alpha",
+      "family_title": "Epistemic Validation",
+      "family_tagline": "Establish what the present conclusion warrants.",
+      "title": "Evidence Audit",
+      "when_to_use": "Check what is supported, inferred, or assumed",
+      "slots": [
+        {
+          "label": "TARGET",
+          "slot": "TARGET"
+        },
+        {
+          "label": "CRITERIA",
+          "slot": "CRITERIA"
+        }
+      ],
+      "filename": "alpha1-evidence-audit.md",
+      "bytes": 1412,
+      "lines": 30,
+      "sha256": "b4e1c5822b40ece7e7ff94d007f174ff1dba667c7db698228cfdfce7011c5bb5"
+    },
+    {
+      "code": "α2",
+      "ascii_code": "alpha2",
+      "family_greek": "α",
+      "family_ascii": "alpha",
+      "family_title": "Epistemic Validation",
+      "family_tagline": "Establish what the present conclusion warrants.",
+      "title": "Assumption Challenge",
+      "when_to_use": "Challenge the assumptions supporting a conclusion",
+      "slots": [
+        {
+          "label": "TARGET",
+          "slot": "TARGET"
+        },
+        {
+          "label": "CRITERIA",
+          "slot": "CRITERIA"
+        },
+        {
+          "label": "CONSTRAINTS",
+          "slot": "CONSTRAINTS"
+        }
+      ],
+      "filename": "alpha2-assumption-challenge.md",
+      "bytes": 1447,
+      "lines": 30,
+      "sha256": "3543f115b79693a28569c43ff321512e1f44a06a899a22cb719378e353628b5d"
+    },
+    {
+      "code": "α3",
+      "ascii_code": "alpha3",
+      "family_greek": "α",
+      "family_ascii": "alpha",
+      "family_title": "Epistemic Validation",
+      "family_tagline": "Establish what the present conclusion warrants.",
+      "title": "Verify, Repair, Resume",
+      "when_to_use": "Verify a suspected defect and repair it",
+      "slots": [
+        {
+          "label": "TARGET",
+          "slot": "TARGET"
+        },
+        {
+          "label": "ISSUE",
+          "slot": "ISSUE"
+        },
+        {
+          "label": "CRITERIA",
+          "slot": "CRITERIA"
+        }
+      ],
+      "filename": "alpha3-verify-repair-resume.md",
+      "bytes": 1561,
+      "lines": 31,
+      "sha256": "b8179d068b991cb7d00e836d2379df167372a66c172488dee512a6b3b237ea6c"
+    },
+    {
+      "code": "β1",
+      "ascii_code": "beta1",
+      "family_greek": "β",
+      "family_ascii": "beta",
+      "family_title": "State Realignment",
+      "family_tagline": "Restore direction, incorporate changes, or preserve continuity.",
+      "title": "Objective Reset",
+      "when_to_use": "Recover the active objective and constraints",
+      "slots": [
+        {
+          "label": "OBJECTIVE",
+          "slot": "OBJECTIVE"
+        },
+        {
+          "label": "TARGET",
+          "slot": "TARGET"
+        },
+        {
+          "label": "CRITERIA",
+          "slot": "CRITERIA"
+        }
+      ],
+      "filename": "beta1-objective-reset.md",
+      "bytes": 1329,
+      "lines": 32,
+      "sha256": "dfcf8cff8d3c0bc7885312cf30f0d64afd47624f89acbe68397f510a00e24e56"
+    },
+    {
+      "code": "β2",
+      "ascii_code": "beta2",
+      "family_greek": "β",
+      "family_ascii": "beta",
+      "family_title": "State Realignment",
+      "family_tagline": "Restore direction, incorporate changes, or preserve continuity.",
+      "title": "Change Reconciliation",
+      "when_to_use": "Incorporate a particular change",
+      "slots": [
+        {
+          "label": "CHANGE",
+          "slot": "CHANGE"
+        },
+        {
+          "label": "BASELINE",
+          "slot": "BASELINE"
+        },
+        {
+          "label": "CONSTRAINTS",
+          "slot": "CONSTRAINTS"
+        }
+      ],
+      "filename": "beta2-change-reconciliation.md",
+      "bytes": 1339,
+      "lines": 29,
+      "sha256": "d3da205a49f5045053cfdf3fb292b9cb26985e2fa33bdd1f7bb755d39a891669"
+    },
+    {
+      "code": "β3",
+      "ascii_code": "beta3",
+      "family_greek": "β",
+      "family_ascii": "beta",
+      "family_title": "State Realignment",
+      "family_tagline": "Restore direction, incorporate changes, or preserve continuity.",
+      "title": "Continuity Capsule",
+      "when_to_use": "Prepare another session or collaborator to continue",
+      "slots": [
+        {
+          "label": "TARGET",
+          "slot": "TARGET"
+        },
+        {
+          "label": "DESTINATION",
+          "slot": "DESTINATION"
+        },
+        {
+          "label": "LIMIT",
+          "slot": "LIMIT"
+        }
+      ],
+      "filename": "beta3-continuity-capsule.md",
+      "bytes": 1326,
+      "lines": 31,
+      "sha256": "4751dd56646f62ac0fc9b03465afa0ae4cf233ee9be1bf5dac41a9a2ab88ae9c"
+    },
+    {
+      "code": "γ1",
+      "ascii_code": "gamma1",
+      "family_greek": "γ",
+      "family_ascii": "gamma",
+      "family_title": "Counterfactual Stress Testing",
+      "family_tagline": "Examine robustness under challenging or changed conditions.",
+      "title": "Boundary Probe",
+      "when_to_use": "Test edge conditions and required rejection behavior",
+      "slots": [
+        {
+          "label": "TARGET",
+          "slot": "TARGET"
+        },
+        {
+          "label": "CRITERIA",
+          "slot": "CRITERIA"
+        },
+        {
+          "label": "BOUNDARIES",
+          "slot": "BOUNDARIES"
+        }
+      ],
+      "filename": "gamma1-boundary-probe.md",
+      "bytes": 1366,
+      "lines": 29,
+      "sha256": "1263e2397246b08ee78242962a158b09fb8c41546494c5560d548918a750bc9e"
+    },
+    {
+      "code": "γ2",
+      "ascii_code": "gamma2",
+      "family_greek": "γ",
+      "family_ascii": "gamma",
+      "family_title": "Counterfactual Stress Testing",
+      "family_tagline": "Examine robustness under challenging or changed conditions.",
+      "title": "Failure Premortem",
+      "when_to_use": "Understand how failure could develop over time",
+      "slots": [
+        {
+          "label": "TARGET",
+          "slot": "TARGET"
+        },
+        {
+          "label": "FAILURE CONDITION",
+          "slot": "FAILURE_CONDITION"
+        },
+        {
+          "label": "HORIZON",
+          "slot": "HORIZON"
+        }
+      ],
+      "filename": "gamma2-failure-premortem.md",
+      "bytes": 1370,
+      "lines": 31,
+      "sha256": "62ff470a515e0e3fafc88d464a92fb35b34a1cb83318256e87efb55dc7c48862"
+    },
+    {
+      "code": "γ3",
+      "ascii_code": "gamma3",
+      "family_greek": "γ",
+      "family_ascii": "gamma",
+      "family_title": "Counterfactual Stress Testing",
+      "family_tagline": "Examine robustness under challenging or changed conditions.",
+      "title": "Counterfactual Comparison",
+      "when_to_use": "Discover which changed conditions alter the preferred action",
+      "slots": [
+        {
+          "label": "TARGET",
+          "slot": "TARGET"
+        },
+        {
+          "label": "VARIABLES",
+          "slot": "VARIABLES"
+        },
+        {
+          "label": "CONSTRAINTS",
+          "slot": "CONSTRAINTS"
+        }
+      ],
+      "filename": "gamma3-counterfactual-comparison.md",
+      "bytes": 1412,
+      "lines": 31,
+      "sha256": "93a1fb57ac32622003fd10e3bae24310d2c33af630350a32a3f2d32ce353029b"
+    },
+    {
+      "code": "δ1",
+      "ascii_code": "delta1",
+      "family_greek": "δ",
+      "family_ascii": "delta",
+      "family_title": "Structural Refactoring",
+      "family_tagline": "Change form while preserving the properties that matter.",
+      "title": "Representation Transform",
+      "when_to_use": "Convert an artifact into another representation",
+      "slots": [
+        {
+          "label": "TARGET",
+          "slot": "TARGET"
+        },
+        {
+          "label": "FORMAT",
+          "slot": "FORMAT"
+        },
+        {
+          "label": "INVARIANTS",
+          "slot": "INVARIANTS"
+        }
+      ],
+      "filename": "delta1-representation-transform.md",
+      "bytes": 1390,
+      "lines": 32,
+      "sha256": "910103c7fa842fc5c1a3bea62b145d183a79d3cfe12c63487f676776a0106977"
+    },
+    {
+      "code": "δ2",
+      "ascii_code": "delta2",
+      "family_greek": "δ",
+      "family_ascii": "delta",
+      "family_title": "Structural Refactoring",
+      "family_tagline": "Change form while preserving the properties that matter.",
+      "title": "Compression Without Drift",
+      "when_to_use": "Shorten an artifact without losing required substance",
+      "slots": [
+        {
+          "label": "TARGET",
+          "slot": "TARGET"
+        },
+        {
+          "label": "LIMIT",
+          "slot": "LIMIT"
+        },
+        {
+          "label": "REQUIRED CONTENT",
+          "slot": "REQUIRED_CONTENT"
+        }
+      ],
+      "filename": "delta2-compression-without-drift.md",
+      "bytes": 1341,
+      "lines": 32,
+      "sha256": "9c3614c5af47ec6402e9142218eacf0fcd4fc0305da3330883a8f8a344b7005e"
+    },
+    {
+      "code": "δ3",
+      "ascii_code": "delta3",
+      "family_greek": "δ",
+      "family_ascii": "delta",
+      "family_title": "Structural Refactoring",
+      "family_tagline": "Change form while preserving the properties that matter.",
+      "title": "Dependency Restructure",
+      "when_to_use": "Improve organization, dependencies, or sequence",
+      "slots": [
+        {
+          "label": "TARGET",
+          "slot": "TARGET"
+        },
+        {
+          "label": "STRUCTURAL GOAL",
+          "slot": "STRUCTURAL_GOAL"
+        },
+        {
+          "label": "INVARIANTS",
+          "slot": "INVARIANTS"
+        }
+      ],
+      "filename": "delta3-dependency-restructure.md",
+      "bytes": 1345,
+      "lines": 30,
+      "sha256": "a3a199fe6e5ccec9295bf421dbdfcfd83e8f3debc46f38bb3b9e66bd24b62d94"
+    },
+    {
+      "code": "ε1",
+      "ascii_code": "epsilon1",
+      "family_greek": "ε",
+      "family_ascii": "epsilon",
+      "family_title": "Synthesis & Bounded Expansion",
+      "family_tagline": "Integrate, extend, or generate alternatives within a controlled scope.",
+      "title": "Convergent Synthesis",
+      "when_to_use": "Combine existing contributions into one deliverable",
+      "slots": [
+        {
+          "label": "INPUTS",
+          "slot": "INPUTS"
+        },
+        {
+          "label": "DELIVERABLE",
+          "slot": "DELIVERABLE"
+        },
+        {
+          "label": "CRITERIA",
+          "slot": "CRITERIA"
+        }
+      ],
+      "filename": "epsilon1-convergent-synthesis.md",
+      "bytes": 1363,
+      "lines": 31,
+      "sha256": "f667b9621451b5573269d65ccb1f2d5b5b1434b1d55463784e7578b3a6ef406d"
+    },
+    {
+      "code": "ε2",
+      "ascii_code": "epsilon2",
+      "family_greek": "ε",
+      "family_ascii": "epsilon",
+      "family_title": "Synthesis & Bounded Expansion",
+      "family_tagline": "Integrate, extend, or generate alternatives within a controlled scope.",
+      "title": "Bounded Expansion",
+      "when_to_use": "Add material along a specified dimension",
+      "slots": [
+        {
+          "label": "TARGET",
+          "slot": "TARGET"
+        },
+        {
+          "label": "AXIS",
+          "slot": "AXIS"
+        },
+        {
+          "label": "BOUNDARY",
+          "slot": "BOUNDARY"
+        }
+      ],
+      "filename": "epsilon2-bounded-expansion.md",
+      "bytes": 1257,
+      "lines": 29,
+      "sha256": "7527d94854b0eef39c53eaab25396ecb1c874fbe47e609d61c6ec103f1fab64a"
+    },
+    {
+      "code": "ε3",
+      "ascii_code": "epsilon3",
+      "family_greek": "ε",
+      "family_ascii": "epsilon",
+      "family_title": "Synthesis & Bounded Expansion",
+      "family_tagline": "Integrate, extend, or generate alternatives within a controlled scope.",
+      "title": "Constraint-Guided Options",
+      "when_to_use": "Generate and compare different approaches",
+      "slots": [
+        {
+          "label": "DECISION",
+          "slot": "DECISION"
+        },
+        {
+          "label": "CRITERIA",
+          "slot": "CRITERIA"
+        },
+        {
+          "label": "OPTION LIMIT",
+          "slot": "OPTION_LIMIT"
+        }
+      ],
+      "filename": "epsilon3-constraint-guided-options.md",
+      "bytes": 1416,
+      "lines": 31,
+      "sha256": "fd6cb4f6bbba06e19c5e607dff6b5ea041e378263c23c9769d1ecce2862ef577"
+    },
+    {
+      "code": "ζ1",
+      "ascii_code": "zeta1",
+      "family_greek": "ζ",
+      "family_ascii": "zeta",
+      "family_title": "Problem Framing & Scoping",
+      "family_tagline": "Turn an underspecified goal into a bounded, testable task before committing work.",
+      "title": "Ambiguity Triage",
+      "when_to_use": "Clarify an underspecified request and isolate blocking questions",
+      "slots": [
+        {
+          "label": "REQUEST",
+          "slot": "REQUEST"
+        },
+        {
+          "label": "CONTEXT",
+          "slot": "CONTEXT"
+        },
+        {
+          "label": "CONSTRAINTS",
+          "slot": "CONSTRAINTS"
+        }
+      ],
+      "filename": "zeta1-ambiguity-triage.md",
+      "bytes": 1714,
+      "lines": 37,
+      "sha256": "050cdf0091e8d78da6be543392f68fb2032c7f3805aeec9d6bbc610061e01e79"
+    },
+    {
+      "code": "ζ2",
+      "ascii_code": "zeta2",
+      "family_greek": "ζ",
+      "family_ascii": "zeta",
+      "family_title": "Problem Framing & Scoping",
+      "family_tagline": "Turn an underspecified goal into a bounded, testable task before committing work.",
+      "title": "Acceptance Contract",
+      "when_to_use": "Turn a vague goal into observable success criteria and non-goals",
+      "slots": [
+        {
+          "label": "OBJECTIVE",
+          "slot": "OBJECTIVE"
+        },
+        {
+          "label": "TARGET",
+          "slot": "TARGET"
+        },
+        {
+          "label": "CONSTRAINTS",
+          "slot": "CONSTRAINTS"
+        }
+      ],
+      "filename": "zeta2-acceptance-contract.md",
+      "bytes": 1597,
+      "lines": 34,
+      "sha256": "1055eed1baa907b8679bd7ade4897c75e1ee22751f8c529be5a0a6f62a9ccbdf"
+    },
+    {
+      "code": "ζ3",
+      "ascii_code": "zeta3",
+      "family_greek": "ζ",
+      "family_ascii": "zeta",
+      "family_title": "Problem Framing & Scoping",
+      "family_tagline": "Turn an underspecified goal into a bounded, testable task before committing work.",
+      "title": "Bounded Decomposition",
+      "when_to_use": "Break a complex goal into ordered, verifiable work units",
+      "slots": [
+        {
+          "label": "OBJECTIVE",
+          "slot": "OBJECTIVE"
+        },
+        {
+          "label": "CONSTRAINTS",
+          "slot": "CONSTRAINTS"
+        },
+        {
+          "label": "GRANULARITY",
+          "slot": "GRANULARITY"
+        }
+      ],
+      "filename": "zeta3-bounded-decomposition.md",
+      "bytes": 1389,
+      "lines": 31,
+      "sha256": "425ad8cbd5bad3f753cc5627a268ca6e225e0f138034c93e4fabbac23eb951c9"
+    },
+    {
+      "code": "η1",
+      "ascii_code": "eta1",
+      "family_greek": "η",
+      "family_ascii": "eta",
+      "family_title": "Diagnostic Inquiry",
+      "family_tagline": "Investigate observed anomalies, concrete differences, and actual failures.",
+      "title": "Differential Diagnosis",
+      "when_to_use": "Isolate the cause of an observed problem when the cause is unknown",
+      "slots": [
+        {
+          "label": "SYMPTOM",
+          "slot": "SYMPTOM"
+        },
+        {
+          "label": "CONTEXT",
+          "slot": "CONTEXT"
+        },
+        {
+          "label": "CONSTRAINTS",
+          "slot": "CONSTRAINTS"
+        }
+      ],
+      "filename": "eta1-differential-diagnosis.md",
+      "bytes": 1563,
+      "lines": 33,
+      "sha256": "374bf4e2872ee8b5a61f1c3264e96733db11c0cdd4d75210365640522b97c7f0"
+    },
+    {
+      "code": "η2",
+      "ascii_code": "eta2",
+      "family_greek": "η",
+      "family_ascii": "eta",
+      "family_title": "Diagnostic Inquiry",
+      "family_tagline": "Investigate observed anomalies, concrete differences, and actual failures.",
+      "title": "Differential Audit",
+      "when_to_use": "Isolate consequential differences or regressions between two versions",
+      "slots": [
+        {
+          "label": "BASELINE",
+          "slot": "BASELINE"
+        },
+        {
+          "label": "CANDIDATE",
+          "slot": "CANDIDATE"
+        },
+        {
+          "label": "CRITERIA",
+          "slot": "CRITERIA"
+        }
+      ],
+      "filename": "eta2-differential-audit.md",
+      "bytes": 1587,
+      "lines": 32,
+      "sha256": "37729ef3001736ff2981ba530db75b62a2336d3696ddb6f6c7f793bb997eec79"
+    },
+    {
+      "code": "η3",
+      "ascii_code": "eta3",
+      "family_greek": "η",
+      "family_ascii": "eta",
+      "family_title": "Diagnostic Inquiry",
+      "family_tagline": "Investigate observed anomalies, concrete differences, and actual failures.",
+      "title": "Failure Postmortem",
+      "when_to_use": "Reconstruct verified causes and prevention from an actual failure",
+      "slots": [
+        {
+          "label": "INCIDENT",
+          "slot": "INCIDENT"
+        },
+        {
+          "label": "RECORD",
+          "slot": "RECORD"
+        },
+        {
+          "label": "SCOPE",
+          "slot": "SCOPE"
+        }
+      ],
+      "filename": "eta3-failure-postmortem.md",
+      "bytes": 1635,
+      "lines": 33,
+      "sha256": "daa7053b24eb52f9ac55ecb4f7684057221494652063a6a08d547f6598e206c2"
+    },
+    {
+      "code": "θ1",
+      "ascii_code": "theta1",
+      "family_greek": "θ",
+      "family_ascii": "theta",
+      "family_title": "Decision & Commitment Control",
+      "family_tagline": "Resolve competing priorities, allocate scarce capacity, and gate irreversible actions.",
+      "title": "Tradeoff Arbitration",
+      "when_to_use": "Resolve competing objectives, constraints, or priorities",
+      "slots": [
+        {
+          "label": "CONFLICT",
+          "slot": "CONFLICT"
+        },
+        {
+          "label": "PRIORITIES",
+          "slot": "PRIORITIES"
+        },
+        {
+          "label": "CONSTRAINTS",
+          "slot": "CONSTRAINTS"
+        }
+      ],
+      "filename": "theta1-tradeoff-arbitration.md",
+      "bytes": 1551,
+      "lines": 33,
+      "sha256": "b0c74e3a8940c8cfde337292661502fd7d08e47e951b742ef2311d668190b44d"
+    },
+    {
+      "code": "θ2",
+      "ascii_code": "theta2",
+      "family_greek": "θ",
+      "family_ascii": "theta",
+      "family_title": "Decision & Commitment Control",
+      "family_tagline": "Resolve competing priorities, allocate scarce capacity, and gate irreversible actions.",
+      "title": "Scarcity Triage",
+      "when_to_use": "Prioritize and cut competing items under a fixed capacity limit",
+      "slots": [
+        {
+          "label": "ITEMS",
+          "slot": "ITEMS"
+        },
+        {
+          "label": "BUDGET",
+          "slot": "BUDGET"
+        },
+        {
+          "label": "CRITERIA",
+          "slot": "CRITERIA"
+        }
+      ],
+      "filename": "theta2-scarcity-triage.md",
+      "bytes": 1527,
+      "lines": 34,
+      "sha256": "f66efef9459d9768197540c3238301d449e0d35c1f63675754e44c778a84e2a3"
+    },
+    {
+      "code": "θ3",
+      "ascii_code": "theta3",
+      "family_greek": "θ",
+      "family_ascii": "theta",
+      "family_title": "Decision & Commitment Control",
+      "family_tagline": "Resolve competing priorities, allocate scarce capacity, and gate irreversible actions.",
+      "title": "Commitment Gate",
+      "when_to_use": "Assess operational readiness, preconditions, and rollback before acting",
+      "slots": [
+        {
+          "label": "ACTION",
+          "slot": "ACTION"
+        },
+        {
+          "label": "PRECONDITIONS",
+          "slot": "PRECONDITIONS"
+        },
+        {
+          "label": "ROLLBACK",
+          "slot": "ROLLBACK"
+        }
+      ],
+      "filename": "theta3-commitment-gate.md",
+      "bytes": 1610,
+      "lines": 34,
+      "sha256": "c0402d35c9345e47825d5ee033991de698192baa186638538bb5f9730e9def8b"
+    },
+    {
+      "code": "ι1",
+      "ascii_code": "iota1",
+      "family_greek": "ι",
+      "family_ascii": "iota",
+      "family_title": "Evaluation & Scrutiny",
+      "family_tagline": "Judge artifacts against external standards, competing candidates, or adversarial critique.",
+      "title": "Conformance Check",
+      "when_to_use": "Audit strict adherence to an explicit specification, policy, or standard",
+      "slots": [
+        {
+          "label": "TARGET",
+          "slot": "TARGET"
+        },
+        {
+          "label": "STANDARD",
+          "slot": "STANDARD"
+        },
+        {
+          "label": "SCOPE",
+          "slot": "SCOPE"
+        }
+      ],
+      "filename": "iota1-conformance-check.md",
+      "bytes": 1731,
+      "lines": 35,
+      "sha256": "18877af67798ba711b1b5c62331d421de4119a08cb641154d531a77772c381c5"
+    },
+    {
+      "code": "ι2",
+      "ascii_code": "iota2",
+      "family_greek": "ι",
+      "family_ascii": "iota",
+      "family_title": "Evaluation & Scrutiny",
+      "family_tagline": "Judge artifacts against external standards, competing candidates, or adversarial critique.",
+      "title": "Comparative Evaluation",
+      "when_to_use": "Judge existing competing candidates fairly against explicit criteria",
+      "slots": [
+        {
+          "label": "CANDIDATES",
+          "slot": "CANDIDATES"
+        },
+        {
+          "label": "CRITERIA",
+          "slot": "CRITERIA"
+        },
+        {
+          "label": "CONSTRAINTS",
+          "slot": "CONSTRAINTS"
+        }
+      ],
+      "filename": "iota2-comparative-evaluation.md",
+      "bytes": 1696,
+      "lines": 35,
+      "sha256": "4ab475ee03aca5086e8f32eda6bac6ffb85e014012fed1837db21fceae856593"
+    },
+    {
+      "code": "ι3",
+      "ascii_code": "iota3",
+      "family_greek": "ι",
+      "family_ascii": "iota",
+      "family_title": "Evaluation & Scrutiny",
+      "family_tagline": "Judge artifacts against external standards, competing candidates, or adversarial critique.",
+      "title": "Adversarial Review",
+      "when_to_use": "Stress-test a deliverable from a hostile critic or adversary’s viewpoint",
+      "slots": [
+        {
+          "label": "TARGET",
+          "slot": "TARGET"
+        },
+        {
+          "label": "ADVERSARY",
+          "slot": "ADVERSARY"
+        },
+        {
+          "label": "OBJECTIVE",
+          "slot": "OBJECTIVE"
+        }
+      ],
+      "filename": "iota3-adversarial-review.md",
+      "bytes": 1817,
+      "lines": 37,
+      "sha256": "7fa92afa930d97f65f54516bf22eeb382f1e0766aad143ac86e7f96ae84caff4"
+    },
+    {
+      "code": "κ1",
+      "ascii_code": "kappa1",
+      "family_greek": "κ",
+      "family_ascii": "kappa",
+      "family_title": "Transfer & Codification",
+      "family_tagline": "Make substance usable across audiences, mental models, and future reuse.",
+      "title": "Audience Calibration",
+      "when_to_use": "Adapt framing, depth, and vocabulary for a specific audience",
+      "slots": [
+        {
+          "label": "TARGET",
+          "slot": "TARGET"
+        },
+        {
+          "label": "AUDIENCE",
+          "slot": "AUDIENCE"
+        },
+        {
+          "label": "INVARIANTS",
+          "slot": "INVARIANTS"
+        }
+      ],
+      "filename": "kappa1-audience-calibration.md",
+      "bytes": 1748,
+      "lines": 36,
+      "sha256": "165e3b05c9e069bbe66ebf405f68ce6a0a3e6c409f161cb01caf4a3fb85e6205"
+    },
+    {
+      "code": "κ2",
+      "ascii_code": "kappa2",
+      "family_greek": "κ",
+      "family_ascii": "kappa",
+      "family_title": "Transfer & Codification",
+      "family_tagline": "Make substance usable across audiences, mental models, and future reuse.",
+      "title": "Mental-Model Transfer",
+      "when_to_use": "Explain a complex mechanism so a recipient builds an accurate working model",
+      "slots": [
+        {
+          "label": "SUBJECT",
+          "slot": "SUBJECT"
+        },
+        {
+          "label": "BASELINE",
+          "slot": "BASELINE"
+        },
+        {
+          "label": "GOAL",
+          "slot": "GOAL"
+        }
+      ],
+      "filename": "kappa2-mental-model-transfer.md",
+      "bytes": 1544,
+      "lines": 33,
+      "sha256": "6a82c6806b20aa87869053c61a70ac5360ff27b3d7cc4f5e72e677062862eb6a"
+    },
+    {
+      "code": "κ3",
+      "ascii_code": "kappa3",
+      "family_greek": "κ",
+      "family_ascii": "kappa",
+      "family_title": "Transfer & Codification",
+      "family_tagline": "Make substance usable across audiences, mental models, and future reuse.",
+      "title": "Pattern Codification",
+      "when_to_use": "Distill bounded, reusable rules or templates from concrete cases",
+      "slots": [
+        {
+          "label": "SOURCE",
+          "slot": "SOURCE"
+        },
+        {
+          "label": "FORM",
+          "slot": "FORM"
+        },
+        {
+          "label": "SCOPE",
+          "slot": "SCOPE"
+        }
+      ],
+      "filename": "kappa3-pattern-codification.md",
+      "bytes": 1699,
+      "lines": 34,
+      "sha256": "4c63fae7f95453c0bfc8d5778453ca171c1e3483e73fd9ad5991606508d3d560"
+    },
+    {
+      "code": "λ1",
+      "ascii_code": "lambda1",
+      "family_greek": "λ",
+      "family_ascii": "lambda",
+      "family_title": "Inquiry & Empirical Design",
+      "family_tagline": "Acquire decision-relevant evidence, verify source provenance, and design discriminating tests.",
+      "title": "Evidence Acquisition Plan",
+      "when_to_use": "Prioritize what missing information is worth gathering before deciding",
+      "slots": [
+        {
+          "label": "DECISION",
+          "slot": "DECISION"
+        },
+        {
+          "label": "UNKNOWNS",
+          "slot": "UNKNOWNS"
+        },
+        {
+          "label": "BUDGET",
+          "slot": "BUDGET"
+        }
+      ],
+      "filename": "lambda1-evidence-acquisition-plan.md",
+      "bytes": 1702,
+      "lines": 35,
+      "sha256": "790eda164f1f46e56ec8b8f8376021e3e8f1e8492f0e20a347aa231830c9d575"
+    },
+    {
+      "code": "λ2",
+      "ascii_code": "lambda2",
+      "family_greek": "λ",
+      "family_ascii": "lambda",
+      "family_title": "Inquiry & Empirical Design",
+      "family_tagline": "Acquire decision-relevant evidence, verify source provenance, and design discriminating tests.",
+      "title": "Provenance & Source Audit",
+      "when_to_use": "Verify source lineage, independence, freshness, and reliability",
+      "slots": [
+        {
+          "label": "CLAIMS",
+          "slot": "CLAIMS"
+        },
+        {
+          "label": "SOURCES",
+          "slot": "SOURCES"
+        },
+        {
+          "label": "USE",
+          "slot": "USE"
+        }
+      ],
+      "filename": "lambda2-provenance-and-source-audit.md",
+      "bytes": 1661,
+      "lines": 35,
+      "sha256": "a98ed9cdb763384df6ff55b1d91dbdf2f70f0bd6d318fb4e82fab6d8b0030ede"
+    },
+    {
+      "code": "λ3",
+      "ascii_code": "lambda3",
+      "family_greek": "λ",
+      "family_ascii": "lambda",
+      "family_title": "Inquiry & Empirical Design",
+      "family_tagline": "Acquire decision-relevant evidence, verify source provenance, and design discriminating tests.",
+      "title": "Discriminating Experiment Design",
+      "when_to_use": "Design a controlled test or pilot to falsify or validate a hypothesis",
+      "slots": [
+        {
+          "label": "HYPOTHESIS",
+          "slot": "HYPOTHESIS"
+        },
+        {
+          "label": "CONSTRAINTS",
+          "slot": "CONSTRAINTS"
+        },
+        {
+          "label": "SUCCESS METRIC",
+          "slot": "SUCCESS_METRIC"
+        }
+      ],
+      "filename": "lambda3-discriminating-experiment-design.md",
+      "bytes": 1787,
+      "lines": 35,
+      "sha256": "8c0b04485b429539a584e4cb35b0d5b47937cdbb7c7e74fad5a5002fa1cc0fc2"
+    },
+    {
+      "code": "μ1",
+      "ascii_code": "mu1",
+      "family_greek": "μ",
+      "family_ascii": "mu",
+      "family_title": "Operational Transition & Stabilization",
+      "family_tagline": "Migrate stateful systems safely, contain active incidents rapidly, and retire live dependencies without silent breakage.",
+      "title": "Staged Transition Plan",
+      "when_to_use": "Migrate a live stateful system or process safely in stages",
+      "slots": [
+        {
+          "label": "CURRENT STATE",
+          "slot": "CURRENT_STATE"
+        },
+        {
+          "label": "TARGET STATE",
+          "slot": "TARGET_STATE"
+        },
+        {
+          "label": "CONSTRAINTS",
+          "slot": "CONSTRAINTS"
+        }
+      ],
+      "filename": "mu1-staged-transition-plan.md",
+      "bytes": 1965,
+      "lines": 38,
+      "sha256": "19dd0e3859c26716f9fd002efd5b1664a09373ece03541e062b98182d63c22c6"
+    },
+    {
+      "code": "μ2",
+      "ascii_code": "mu2",
+      "family_greek": "μ",
+      "family_ascii": "mu",
+      "family_title": "Operational Transition & Stabilization",
+      "family_tagline": "Migrate stateful systems safely, contain active incidents rapidly, and retire live dependencies without silent breakage.",
+      "title": "Incident Containment",
+      "when_to_use": "Stabilize an active ongoing failure fast and reversibly",
+      "slots": [
+        {
+          "label": "INCIDENT",
+          "slot": "INCIDENT"
+        },
+        {
+          "label": "IMPACT",
+          "slot": "IMPACT"
+        },
+        {
+          "label": "AUTHORIZATION",
+          "slot": "AUTHORIZATION"
+        }
+      ],
+      "filename": "mu2-incident-containment.md",
+      "bytes": 1933,
+      "lines": 39,
+      "sha256": "8f5d2d51e1f70251738ca7202315f711dfc23f707f2fb6c507a6ac9adb1665d6"
+    },
+    {
+      "code": "μ3",
+      "ascii_code": "mu3",
+      "family_greek": "μ",
+      "family_ascii": "mu",
+      "family_title": "Operational Transition & Stabilization",
+      "family_tagline": "Migrate stateful systems safely, contain active incidents rapidly, and retire live dependencies without silent breakage.",
+      "title": "Controlled Decommissioning",
+      "when_to_use": "Retire a live component, interface, or policy without breaking dependents",
+      "slots": [
+        {
+          "label": "COMPONENT",
+          "slot": "COMPONENT"
+        },
+        {
+          "label": "CONTEXT",
+          "slot": "CONTEXT"
+        },
+        {
+          "label": "CONSTRAINTS",
+          "slot": "CONSTRAINTS"
+        }
+      ],
+      "filename": "mu3-controlled-decommissioning.md",
+      "bytes": 1912,
+      "lines": 37,
+      "sha256": "0a43d74eea0f319825dc9bc55ca43a03e64433176beb489e91695a3f3e9311c2"
+    },
+    {
+      "code": "ν1",
+      "ascii_code": "nu1",
+      "family_greek": "ν",
+      "family_ascii": "nu",
+      "family_title": "Coordination & Interface Governance",
+      "family_tagline": "Define bounded delegations, map multi-party authority and incentives, and specify durable cross-boundary contracts.",
+      "title": "Delegation Brief",
+      "when_to_use": "Package a bounded, verifiable assignment with clear authority limits",
+      "slots": [
+        {
+          "label": "TASK",
+          "slot": "TASK"
+        },
+        {
+          "label": "DELEGATE",
+          "slot": "DELEGATE"
+        },
+        {
+          "label": "BOUNDARIES",
+          "slot": "BOUNDARIES"
+        }
+      ],
+      "filename": "nu1-delegation-brief.md",
+      "bytes": 1785,
+      "lines": 34,
+      "sha256": "aef5c31b142d93751ed13ea5de1808eaa3f5e2f3d4fc5f0163bc5a346aebcdb6"
+    },
+    {
+      "code": "ν2",
+      "ascii_code": "nu2",
+      "family_greek": "ν",
+      "family_ascii": "nu",
+      "family_title": "Coordination & Interface Governance",
+      "family_tagline": "Define bounded delegations, map multi-party authority and incentives, and specify durable cross-boundary contracts.",
+      "title": "Stakeholder Alignment Map",
+      "when_to_use": "Map multi-party authority, vetoes, incentives, and alignment paths",
+      "slots": [
+        {
+          "label": "PROPOSAL",
+          "slot": "PROPOSAL"
+        },
+        {
+          "label": "STAKEHOLDERS",
+          "slot": "STAKEHOLDERS"
+        },
+        {
+          "label": "CONSTRAINTS",
+          "slot": "CONSTRAINTS"
+        }
+      ],
+      "filename": "nu2-stakeholder-alignment-map.md",
+      "bytes": 1840,
+      "lines": 37,
+      "sha256": "f1755d7f340485978fd08dc2f9a848d0ad1084211d98a7a8fa0c5b6625419492"
+    },
+    {
+      "code": "ν3",
+      "ascii_code": "nu3",
+      "family_greek": "ν",
+      "family_ascii": "nu",
+      "family_title": "Coordination & Interface Governance",
+      "family_tagline": "Define bounded delegations, map multi-party authority and incentives, and specify durable cross-boundary contracts.",
+      "title": "Interface Contract",
+      "when_to_use": "Specify an explicit contract across a shared system or team boundary",
+      "slots": [
+        {
+          "label": "BOUNDARY",
+          "slot": "BOUNDARY"
+        },
+        {
+          "label": "PARTIES",
+          "slot": "PARTIES"
+        },
+        {
+          "label": "INVARIANTS",
+          "slot": "INVARIANTS"
+        }
+      ],
+      "filename": "nu3-interface-contract.md",
+      "bytes": 1814,
+      "lines": 37,
+      "sha256": "5cf69a856a395188b18a6d7ac58e6c666dd68df9e289b220bc07bf1f8caeb39d"
+    },
+    {
+      "code": "ξ1",
+      "ascii_code": "xi1",
+      "family_greek": "ξ",
+      "family_ascii": "xi",
+      "family_title": "Systems & Dynamics Analysis",
+      "family_tagline": "Trace second-order adaptations, isolate binding system constraints, and expose hidden coupling before scaling or changing.",
+      "title": "Second-Order Impact Trace",
+      "when_to_use": "Trace behavioral adaptations and feedback loops after a change succeeds",
+      "slots": [
+        {
+          "label": "INTERVENTION",
+          "slot": "INTERVENTION"
+        },
+        {
+          "label": "SYSTEM",
+          "slot": "SYSTEM"
+        },
+        {
+          "label": "HORIZON",
+          "slot": "HORIZON"
+        }
+      ],
+      "filename": "xi1-second-order-impact-trace.md",
+      "bytes": 2043,
+      "lines": 40,
+      "sha256": "9ab73a2eea0d422668f9aecde9646e22bd4cfc963e222ce0a621fa4d8b521fef"
+    },
+    {
+      "code": "ξ2",
+      "ascii_code": "xi2",
+      "family_greek": "ξ",
+      "family_ascii": "xi",
+      "family_title": "Systems & Dynamics Analysis",
+      "family_tagline": "Trace second-order adaptations, isolate binding system constraints, and expose hidden coupling before scaling or changing.",
+      "title": "Bottleneck Isolation",
+      "when_to_use": "Identify the single binding constraint governing end-to-end performance",
+      "slots": [
+        {
+          "label": "SYSTEM",
+          "slot": "SYSTEM"
+        },
+        {
+          "label": "GOAL METRIC",
+          "slot": "GOAL_METRIC"
+        },
+        {
+          "label": "EVIDENCE",
+          "slot": "EVIDENCE"
+        }
+      ],
+      "filename": "xi2-bottleneck-isolation.md",
+      "bytes": 1786,
+      "lines": 35,
+      "sha256": "41c8762a77fbdad952ba7dac07e39eca6348e9f5aa2da5a3ce6fbc03cfffa7f4"
+    },
+    {
+      "code": "ξ3",
+      "ascii_code": "xi3",
+      "family_greek": "ξ",
+      "family_ascii": "xi",
+      "family_title": "Systems & Dynamics Analysis",
+      "family_tagline": "Trace second-order adaptations, isolate binding system constraints, and expose hidden coupling before scaling or changing.",
+      "title": "Coupling & Fragility Audit",
+      "when_to_use": "Expose hidden coupling, shared state, and correlated failure modes",
+      "slots": [
+        {
+          "label": "SYSTEM",
+          "slot": "SYSTEM"
+        },
+        {
+          "label": "CHANGE OR STRESS",
+          "slot": "CHANGE_OR_STRESS"
+        },
+        {
+          "label": "SCOPE",
+          "slot": "SCOPE"
+        }
+      ],
+      "filename": "xi3-coupling-and-fragility-audit.md",
+      "bytes": 1973,
+      "lines": 39,
+      "sha256": "e92de4942bd9d61ea50127a174fa5f802e498b6a01e99d31ec0cb971d0d172bf"
+    },
+    {
+      "code": "ο1",
+      "ascii_code": "omicron1",
+      "family_greek": "ο",
+      "family_ascii": "omicron",
+      "family_title": "Sizing, Calibration & Continuation",
+      "family_tagline": "Ground estimates, forecasts, and ongoing investments in explicit bounds, base rates, and forward value.",
+      "title": "Bounded Feasibility Sizing",
+      "when_to_use": "Produce an assumption-explicit range estimate without fake point precision",
+      "slots": [
+        {
+          "label": "TARGET",
+          "slot": "TARGET"
+        },
+        {
+          "label": "INPUTS",
+          "slot": "INPUTS"
+        },
+        {
+          "label": "DECISION THRESHOLD",
+          "slot": "DECISION_THRESHOLD"
+        }
+      ],
+      "filename": "omicron1-bounded-feasibility-sizing.md",
+      "bytes": 1658,
+      "lines": 34,
+      "sha256": "d1b102d33bb63580043cd7cc0febf949f95f0097ddb0c14b2b1e992fcc4fb291"
+    },
+    {
+      "code": "ο2",
+      "ascii_code": "omicron2",
+      "family_greek": "ο",
+      "family_ascii": "omicron",
+      "family_title": "Sizing, Calibration & Continuation",
+      "family_tagline": "Ground estimates, forecasts, and ongoing investments in explicit bounds, base rates, and forward value.",
+      "title": "Forecast & Confidence Calibration",
+      "when_to_use": "Audit forecasts, timelines, and confidence claims against base rates",
+      "slots": [
+        {
+          "label": "FORECAST",
+          "slot": "FORECAST"
+        },
+        {
+          "label": "EVIDENCE",
+          "slot": "EVIDENCE"
+        },
+        {
+          "label": "HORIZON",
+          "slot": "HORIZON"
+        }
+      ],
+      "filename": "omicron2-forecast-and-confidence-calibration.md",
+      "bytes": 1813,
+      "lines": 37,
+      "sha256": "554288ac1cbf42d5787f5a6369183a0ae79350249e5df5b0ba854bc80a2cf52f"
+    },
+    {
+      "code": "ο3",
+      "ascii_code": "omicron3",
+      "family_greek": "ο",
+      "family_ascii": "omicron",
+      "family_title": "Sizing, Calibration & Continuation",
+      "family_tagline": "Ground estimates, forecasts, and ongoing investments in explicit bounds, base rates, and forward value.",
+      "title": "Continuation & Pivot Audit",
+      "when_to_use": "Decide whether an ongoing effort should continue, narrow, pivot, or stop",
+      "slots": [
+        {
+          "label": "INITIATIVE",
+          "slot": "INITIATIVE"
+        },
+        {
+          "label": "STATE",
+          "slot": "STATE"
+        },
+        {
+          "label": "ALTERNATIVES",
+          "slot": "ALTERNATIVES"
+        }
+      ],
+      "filename": "omicron3-continuation-and-pivot-audit.md",
+      "bytes": 2064,
+      "lines": 39,
+      "sha256": "62415c61fa28d5e5241c4918138f1c5c19e0d81a60bdb919c259b560202d4f3b"
+    }
+  ]
+}

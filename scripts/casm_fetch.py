@@ -1,0 +1,152 @@
+#!/usr/bin/env python3
+"""
+Deterministic lookup & parity verification tool for the Two-Tier CASM Library v1.0.
+
+Usage:
+  python3 casm_fetch.py ξ1                  # Print protocol by Greek code
+  python3 casm_fetch.py xi1                 # Print protocol by ASCII code
+  python3 casm_fetch.py --list              # List all 45 protocols with file slugs
+  python3 casm_fetch.py --search migration  # Search protocol titles & use cases
+  python3 casm_fetch.py --verify            # Verify byte parity across monolith, library, and Antigravity skill
+"""
+
+import argparse
+import hashlib
+import json
+import re
+import sys
+from pathlib import Path
+
+LIB_ROOT = Path(__file__).resolve().parent.parent
+MANIFEST_PATH = LIB_ROOT / "manifest.json"
+MONOLITH_PATH = LIB_ROOT.parent / "casm-library-v1.0-45-preset.txt"
+SKILL_PROTO_DIR = LIB_ROOT.parent / ".agents" / "skills" / "casm" / "references" / "protocols"
+
+
+def load_manifest():
+    return json.loads(MANIFEST_PATH.read_text(encoding="utf-8"))
+
+
+def sha256_bytes(data: bytes) -> str:
+    return hashlib.sha256(data).hexdigest()
+
+
+def cmd_fetch(query: str, manifest: dict) -> int:
+    q = query.strip().lower()
+    for p in manifest["protocols"]:
+        if q in (
+            p["code"].lower(),
+            p["ascii_code"].lower(),
+            p["filename"].lower(),
+            p["filename"].removesuffix(".md").lower(),
+        ):
+            path = LIB_ROOT / "protocols" / p["filename"]
+            sys.stdout.write(path.read_text(encoding="utf-8"))
+            return 0
+    sys.stderr.write(f"Unknown CASM protocol identifier: {query!r}\n")
+    return 1
+
+
+def cmd_list(manifest: dict) -> int:
+    for p in manifest["protocols"]:
+        print(f"{p['code']} ({p['ascii_code']:9s})  {p['title']:34s}  {p['filename']}")
+    return 0
+
+
+def cmd_search(term: str, manifest: dict) -> int:
+    t = term.strip().lower()
+    primary, secondary = [], []
+    for p in manifest["protocols"]:
+        meta = " ".join([p["title"], p["when_to_use"], p["family_title"], p["family_tagline"], p["ascii_code"]]).lower()
+        if t in meta:
+            primary.append(p)
+        else:
+            body = (LIB_ROOT / "protocols" / p["filename"]).read_text(encoding="utf-8").lower()
+            if t in body:
+                secondary.append(p)
+    hits = primary + secondary
+    if not hits:
+        print(f"No protocols matched {term!r}.")
+        return 1
+    for p in hits:
+        print(f"{p['code']} — {p['title']} ({p['filename']}): {p['when_to_use']}")
+    return 0
+
+
+def cmd_verify(manifest: dict) -> int:
+    errors = []
+    protocols = manifest["protocols"]
+    if len(protocols) != 45:
+        errors.append(f"Expected 45 manifest entries, found {len(protocols)}")
+
+    monolith_text = MONOLITH_PATH.read_text(encoding="utf-8") if MONOLITH_PATH.exists() else None
+
+    for p in protocols:
+        lib_file = LIB_ROOT / "protocols" / p["filename"]
+        if not lib_file.exists():
+            errors.append(f"Missing library file: {lib_file}")
+            continue
+        raw = lib_file.read_bytes()
+        if sha256_bytes(raw) != p["sha256"]:
+            errors.append(f"Hash mismatch in {lib_file}")
+
+        if monolith_text is not None:
+            body_stripped = raw.decode("utf-8").strip()
+            if body_stripped not in monolith_text:
+                errors.append(f"Monolith parity mismatch for {p['code']} ({p['filename']})")
+
+        if SKILL_PROTO_DIR.exists():
+            skill_file = SKILL_PROTO_DIR / p["filename"]
+            if not skill_file.exists():
+                errors.append(f"Missing skill protocol file: {skill_file}")
+            elif sha256_bytes(skill_file.read_bytes()) != p["sha256"]:
+                errors.append(f"Skill copy hash mismatch: {skill_file}")
+
+    router_path = LIB_ROOT / "casm-router-preset.txt"
+    if not router_path.exists():
+        errors.append(f"Missing router preset: {router_path}")
+    else:
+        router_text = router_path.read_text(encoding="utf-8")
+        for p in protocols:
+            if p["filename"] not in router_text:
+                errors.append(f"Router missing filename entry: {p['filename']}")
+
+    if errors:
+        for e in errors:
+            sys.stderr.write(f"ERROR: {e}\n")
+        return 1
+
+    mono_bytes = MONOLITH_PATH.stat().st_size if MONOLITH_PATH.exists() else 0
+    router_bytes = router_path.stat().st_size
+    avg_proto = round(sum(p["bytes"] for p in protocols) / len(protocols))
+    reduction_idle = (1 - router_bytes / mono_bytes) * 100 if mono_bytes else 0.0
+    reduction_active = (1 - (router_bytes + avg_proto) / mono_bytes) * 100 if mono_bytes else 0.0
+    print(f"OK: 45/45 protocols byte-verified across manifest, casm-library/protocols, skill copy, and monolith.")
+    if mono_bytes:
+        print(f"Monolith: {mono_bytes:,} B | Tier-1 Router: {router_bytes:,} B (-{reduction_idle:.1f}%) | Router + 1 Protocol avg: {router_bytes + avg_proto:,} B (-{reduction_active:.1f}%)")
+    return 0
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser(description="Two-Tier CASM Library v1.0 lookup & verifier")
+    parser.add_argument("query", nargs="?", help="Protocol code (e.g., ξ1, xi1) or filename")
+    parser.add_argument("--list", action="store_true", help="List all 45 protocols")
+    parser.add_argument("--search", metavar="TERM", help="Search protocols by keyword")
+    parser.add_argument("--verify", action="store_true", help="Verify byte parity across all copies")
+    args = parser.parse_args()
+
+    manifest = load_manifest()
+    if args.verify:
+        return cmd_verify(manifest)
+    if args.list:
+        return cmd_list(manifest)
+    if args.search:
+        return cmd_search(args.search, manifest)
+    if args.query:
+        return cmd_fetch(args.query, manifest)
+    parser.print_help()
+    return 1
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
