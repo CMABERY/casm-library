@@ -3,17 +3,16 @@
 Deterministic lookup & parity verification tool for the Two-Tier CASM Library v1.0.
 
 Usage:
-  python3 casm_fetch.py ξ1                  # Print protocol by Greek code
-  python3 casm_fetch.py xi1                 # Print protocol by ASCII code
-  python3 casm_fetch.py --list              # List all 45 protocols with file slugs
-  python3 casm_fetch.py --search migration  # Search protocol titles & use cases
-  python3 casm_fetch.py --verify            # Verify byte parity across monolith, library, and Antigravity skill
+  python3 scripts/casm_fetch.py ξ1                  # Print protocol by Greek code
+  python3 scripts/casm_fetch.py xi1                 # Print protocol by ASCII code
+  python3 scripts/casm_fetch.py --list              # List all 45 protocols with file slugs
+  python3 scripts/casm_fetch.py --search migration  # Search protocol titles & use cases
+  python3 scripts/casm_fetch.py --verify            # Verify byte parity across monolith, library, and Antigravity skill
 """
 
 import argparse
 import hashlib
 import json
-import re
 import sys
 from pathlib import Path
 
@@ -78,6 +77,17 @@ def cmd_verify(manifest: dict) -> int:
     protocols = manifest["protocols"]
     if len(protocols) != 45:
         errors.append(f"Expected 45 manifest entries, found {len(protocols)}")
+    if manifest.get("protocol_count") != len(protocols):
+        errors.append(
+            f"Manifest protocol_count ({manifest.get('protocol_count')}) does not match entries ({len(protocols)})"
+        )
+
+    expected_files = {p["filename"] for p in protocols}
+    if len(expected_files) != len(protocols):
+        errors.append("Duplicate filename entries in manifest")
+    actual_files = {f.name for f in (LIB_ROOT / "protocols").glob("*.md")}
+    for extra in sorted(actual_files - expected_files):
+        errors.append(f"Unindexed protocol file in protocols/: {extra}")
 
     monolith_text = MONOLITH_PATH.read_text(encoding="utf-8") if MONOLITH_PATH.exists() else None
     check_skill_copy = SKILL_PROTO_DIR.exists()
@@ -90,6 +100,11 @@ def cmd_verify(manifest: dict) -> int:
         raw = lib_file.read_bytes()
         if sha256_bytes(raw) != p["sha256"]:
             errors.append(f"Hash mismatch in {lib_file}")
+        if len(raw) != p["bytes"]:
+            errors.append(f"Byte count mismatch in {lib_file}: {len(raw)} != {p['bytes']}")
+        line_count = len(raw.decode("utf-8").splitlines())
+        if line_count != p["lines"]:
+            errors.append(f"Line count mismatch in {lib_file}: {line_count} != {p['lines']}")
 
         if monolith_text is not None:
             body_stripped = raw.decode("utf-8").strip()

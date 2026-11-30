@@ -60,4 +60,8 @@ In a standalone clone, this checks each protocol’s SHA-256 against the [manife
 
 For installations that also use the monolithic preset or Antigravity skill, the verifier looks in the checkout’s parent directory. It checks for each protocol body in `casm-library-v1.0-45-preset.txt` when that file is present. If it finds `.agents/skills/casm/references/protocols/`, it compares the skill copies with the manifest hashes.
 
-For an example of how a protocol change was tested, see the [ι1 change ledger](casm-iota1-change.md). It includes the prompts, observed replies, and checks used to adopt the brief response for a fully compliant result.
+For an example of how a protocol change was tested, see the [ι1 change ledger](docs/changes/iota1-conformance-check.md). It includes the prompts, observed replies, and checks used to adopt the brief response for a fully compliant result.
+
+## License
+
+MIT. See [LICENSE](LICENSE).

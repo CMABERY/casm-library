@@ -1,7 +1,7 @@
 {
   "library": "CASM Library v1.0 (45 Protocols)",
   "architecture": "two-tier-on-demand",
-  "source_monolith": "/home/cmabery/casm-library-v1.0-45-preset.txt",
+  "source_monolith": "casm-library-v1.0-45-preset.txt",
   "source_monolith_sha256": "bbeff21fbd3fa3a0328e138de41094e2732c6c37a0dd088a198fce5692c07b1b",
   "protocol_count": 45,
   "protocols": [

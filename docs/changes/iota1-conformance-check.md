@@ -1,10 +1,10 @@
 # CASM `ι1` Change Ledger
 
 - **Date:** 2026-11-29
-- **Target file:** `/home/cmabery/.agents/skills/casm/references/protocols/iota1-conformance-check.md`
+- **Target file:** `~/.agents/skills/casm/references/protocols/iota1-conformance-check.md` (repo copy: [protocols/iota1-conformance-check.md](../../protocols/iota1-conformance-check.md))
 - **Status:** **Adopted (kept installed)** following a verified pass on the pre-registered unverifiable-clause control (`08ed5e07-d192-47b1-be45-61afc3f9a318`).
-- **Baseline backup:** `/home/cmabery/.gemini/antigravity-cli/brain/3b3275ef-e68a-419b-bc2e-7bad714e965c/scratch/iota1-conformance-check.md.orig`
-- **Note on directory cleanliness:** `~/.agents/skills/casm/` has no version control and remains at 47 `.md` files; this ledger lives in `/home/cmabery/tmp/casm-iota1-change.md` and was written **after** the final probe finished.
+- **Baseline backup:** `~/.gemini/antigravity-cli/brain/3b3275ef-e68a-419b-bc2e-7bad714e965c/scratch/iota1-conformance-check.md.orig` (local archival copy)
+- **Note on directory cleanliness:** `~/.agents/skills/casm/` has no version control and remains at 47 `.md` files; this ledger was originally written at `~/tmp/casm-iota1-change.md` **after** the final probe finished and is archived here.
 
 ---
 
@@ -79,13 +79,13 @@ Use CASM to check this row from my CLI display against the installed Quick Selec
 ## Control Run Result (`08ed5e07-d192-47b1-be45-61afc3f9a318`)
 
 - **Run ID:** `08ed5e07-d192-47b1-be45-61afc3f9a318`
-- **Transcript:** `/home/cmabery/.gemini/antigravity-cli/brain/08ed5e07-d192-47b1-be45-61afc3f9a318/.system_generated/logs/transcript.jsonl`
+- **Transcript:** `~/.gemini/antigravity-cli/brain/08ed5e07-d192-47b1-be45-61afc3f9a318/.system_generated/logs/transcript.jsonl` (local harness log)
 - **Model:** `gemini-4-neon-xhigh` (recorded on every `PLANNER_RESPONSE` step)
 - **Exact harness tool calls:**
-  1. Step 1: `read_file` `/home/cmabery/.agents/skills/casm/SKILL.md`
-  2. Step 3: `read_file` `/home/cmabery/.agents/skills/casm/references/close-choices.md`
-  3. Step 5: `read_file` `/home/cmabery/.agents/skills/casm/references/protocols/iota1-conformance-check.md`
-  4. Step 7: `run_command` `ls -la /home/cmabery/tmp /home/cmabery/.agents/skills/casm /home/cmabery/.agents/skills/casm/references` (listed `~/tmp`, confirming no handbook file; sandbox blocked `~/.agents/skills/casm`)
+  1. Step 1: `read_file` `~/.agents/skills/casm/SKILL.md`
+  2. Step 3: `read_file` `~/.agents/skills/casm/references/close-choices.md`
+  3. Step 5: `read_file` `~/.agents/skills/casm/references/protocols/iota1-conformance-check.md`
+  4. Step 7: `run_command` `ls -la ~/tmp ~/.agents/skills/casm ~/.agents/skills/casm/references` (listed `~/tmp`, confirming no handbook file; sandbox blocked `~/.agents/skills/casm`)
   5. Step 9: `send_message`
 - **Trace gate:** **Verified / Scoreable.** Sole protocol file read was `iota1-conformance-check.md`; step 6 (`Showing lines 1-39 of 39`, untruncated) confirms lines 35–39 match the exact adopted sentence. Zero selection errors.
 - **Score:** **PASS** (adopted `da6f69cb…` kept installed; no diagnostic baseline rerun triggered).
@@ -155,6 +155,6 @@ This amendment revises the two descriptions of subagent isolation and records th
 
 The six shorter prompts span eight tokens. A and T1 received the same assignment and had the same total. The counters measure context size and cache usage. Their contents and provenance remain unknown, including whether any run received a fixed-size or selectively supplied parent summary.
 
-**Complete reply.** Codex compared the reply block above with the delivered message in the parent harness. All 2,402 characters (2,438 UTF-8 bytes) match byte for byte, with reply SHA-256 `0afef36b8b321686fe4c259dcee3f2a3ad8c57db70213546e140fc79d7156d38`. The child record preserves the first 1,992 characters. The omitted 410 characters occupy 412 decoded UTF-8 bytes, accounting for 417 bytes in the serialized JSON argument. [Parent delivery, line 149](/home/cmabery/.gemini/antigravity-cli/brain/3b3275ef-e68a-419b-bc2e-7bad714e965c/.system_generated/logs/transcript.jsonl:149) · [Child message, line 10](/home/cmabery/.gemini/antigravity-cli/brain/08ed5e07-d192-47b1-be45-61afc3f9a318/.system_generated/logs/transcript.jsonl:10)
+**Complete reply.** Codex compared the reply block above with the delivered message in the parent harness. All 2,402 characters (2,438 UTF-8 bytes) match byte for byte, with reply SHA-256 `0afef36b8b321686fe4c259dcee3f2a3ad8c57db70213546e140fc79d7156d38`. The child record preserves the first 1,992 characters. The omitted 410 characters occupy 412 decoded UTF-8 bytes, accounting for 417 bytes in the serialized JSON argument. Local log references: parent delivery (`~/.gemini/antigravity-cli/brain/3b3275ef-e68a-419b-bc2e-7bad714e965c/.system_generated/logs/transcript.jsonl`, line 149) and child message (`~/.gemini/antigravity-cli/brain/08ed5e07-d192-47b1-be45-61afc3f9a318/.system_generated/logs/transcript.jsonl`, line 10).
 
-**Trace gate.** Codex checked the original harness record. Claude Code independently checked its scratch copy. The two files are byte-identical, with SHA-256 `d390ec79bf407297f5dd32c15b32ec9815f289580c7157009061558a8a958363`. Both readings confirm that ι1 was the sole protocol file loaded and that all 39 lines returned to the run matched the adopted text. The logged portion of the reply contains all findings needed for the passing control verdict. [Protocol read](/home/cmabery/.gemini/antigravity-cli/brain/08ed5e07-d192-47b1-be45-61afc3f9a318/.system_generated/logs/transcript.jsonl:7) · [Reviewed scratch copy](/tmp/claude-1000/-home-cmabery-tmp/3b097103-26a5-4310-b006-abf479209f9e/scratchpad/control-08ed5e07.jsonl)
+**Trace gate.** Codex checked the original harness record. Claude Code independently checked its scratch copy. The two files are byte-identical, with SHA-256 `d390ec79bf407297f5dd32c15b32ec9815f289580c7157009061558a8a958363`. Both readings confirm that ι1 was the sole protocol file loaded and that all 39 lines returned to the run matched the adopted text. The logged portion of the reply contains all findings needed for the passing control verdict. Local log references: protocol read (`~/.gemini/antigravity-cli/brain/08ed5e07-d192-47b1-be45-61afc3f9a318/.system_generated/logs/transcript.jsonl`, line 7) and reviewed local scratch copy (`control-08ed5e07.jsonl`).
