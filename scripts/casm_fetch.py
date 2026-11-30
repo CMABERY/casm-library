@@ -80,6 +80,7 @@ def cmd_verify(manifest: dict) -> int:
         errors.append(f"Expected 45 manifest entries, found {len(protocols)}")
 
     monolith_text = MONOLITH_PATH.read_text(encoding="utf-8") if MONOLITH_PATH.exists() else None
+    check_skill_copy = SKILL_PROTO_DIR.exists()
 
     for p in protocols:
         lib_file = LIB_ROOT / "protocols" / p["filename"]
@@ -95,7 +96,7 @@ def cmd_verify(manifest: dict) -> int:
             if body_stripped not in monolith_text:
                 errors.append(f"Monolith parity mismatch for {p['code']} ({p['filename']})")
 
-        if SKILL_PROTO_DIR.exists():
+        if check_skill_copy:
             skill_file = SKILL_PROTO_DIR / p["filename"]
             if not skill_file.exists():
                 errors.append(f"Missing skill protocol file: {skill_file}")
@@ -121,7 +122,16 @@ def cmd_verify(manifest: dict) -> int:
     avg_proto = round(sum(p["bytes"] for p in protocols) / len(protocols))
     reduction_idle = (1 - router_bytes / mono_bytes) * 100 if mono_bytes else 0.0
     reduction_active = (1 - (router_bytes + avg_proto) / mono_bytes) * 100 if mono_bytes else 0.0
-    print(f"OK: 45/45 protocols byte-verified across manifest, casm-library/protocols, skill copy, and monolith.")
+    sources = ["manifest", "casm-library/protocols"]
+    if check_skill_copy:
+        sources.append("skill copy")
+    if monolith_text is not None:
+        sources.append("monolith")
+    if len(sources) == 2:
+        scope = " and ".join(sources)
+    else:
+        scope = f"{', '.join(sources[:-1])}, and {sources[-1]}"
+    print(f"OK: 45/45 protocols byte-verified across {scope}.")
     if mono_bytes:
         print(f"Monolith: {mono_bytes:,} B | Tier-1 Router: {router_bytes:,} B (-{reduction_idle:.1f}%) | Router + 1 Protocol avg: {router_bytes + avg_proto:,} B (-{reduction_active:.1f}%)")
     return 0

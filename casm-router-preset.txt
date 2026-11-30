@@ -16,12 +16,12 @@ Execution Rules:
 8. **Clean Early / No-Change Exits**: When a protocol's early-exit condition is met (already aligned, already sufficient, already contained, verified unused, cleanly isolated, or impossible under fixed constraints), return only the concise confirmation or conflict statement rather than emitting empty boilerplate sections.
 </invocation_rules>
 <on_demand_loading>
-Tier-2 Protocol Directory: `/home/cmabery/casm-library/protocols/` (override via `CASM_PROTOCOLS_DIR` if relocated).
-Lookup CLI (optional): `python3 /home/cmabery/casm-library/scripts/casm_fetch.py <code_or_slug>` (accepts Greek codes like `ξ1`, ASCII codes like `xi1`, or exact filenames).
+Resolve paths from the CASM checkout root. Read Tier-2 files from `protocols/`, or from `CASM_PROTOCOLS_DIR` if the host supplies an alternate directory.
+From the checkout root, `python3 scripts/casm_fetch.py <code_or_slug>` prints a protocol by Greek code (`ξ1`), ASCII code (`xi1`), or exact filename.
 
 Loading Procedure:
 1. Check **Rule 1 (Low-Stakes Fast-Path)**. If exempt, answer the user directly with zero Tier-2 file reads and zero CASM boilerplate.
-2. Otherwise, pick **one** protocol using `<selection_guide>` and `# Close Choices`, and read its single exact file from `/home/cmabery/casm-library/protocols/<Protocol File>`.
+2. Otherwise, pick **one** protocol using `<selection_guide>` and `# Close Choices`. Read its exact filename from the Tier-2 directory.
 3. Follow the loaded protocol verbatim while observing `<invocation_rules>`, `<guidelines>`, and `<communication_style>`.
 4. **No-Tool Fallback**: If file reading is unavailable in the current runtime, state the selected protocol (`<code> — <title>`) and either request the user paste that single block or proceed transparently under `<guidelines>` without inventing unlisted protocol-specific rules.
 </on_demand_loading>
@@ -118,7 +118,7 @@ Follow these universal CASM epistemic and operational guardrails across all 45 p
 Library Name: CASM Library v1.0 (45 Protocols — Two-Tier On-Demand Architecture)
 Families: 15 (α–ε Core [15], ζ–κ Extension I [15], λ–ο Extension II [15])
 Architecture:
-- Tier 1 (Always-On Router): Compact XML preset (16,616 bytes; 81.5% smaller than the 89,874-byte monolith)
+- Tier 1 (Always-On Router): Compact XML preset (16,627 bytes, 81.5% smaller than the 89,874-byte monolith)
 - Tier 2 (On-Demand Protocols): 45 standalone verbatim files (1,625 bytes avg per protocol; loaded 1 at a time)
-- Source Parity: Byte-for-byte verified against `casm-library-v1.0-45-preset.txt` via `scripts/casm_fetch.py --verify`
+- Run `python3 scripts/casm_fetch.py --verify` to check package hashes and router entries. The verifier also checks the skill copy and monolith when present.
 </library_information>
