@@ -1,14 +1,14 @@
 # CASM Library v1.0 — Two-Tier On-Demand Architecture (45 Protocols)
 
-Splits the monolithic 45-protocol preset (`casm-library-v1.0-45-preset.txt`, **89,576 bytes**) into a compact Tier-1 router + 45 verbatim Tier-2 protocol files loaded strictly on demand, eliminating context crowding and premature compaction while preserving full 45-way routing precision.
+Splits the monolithic 45-protocol preset (`casm-library-v1.0-45-preset.txt`, **89,874 bytes**) into a compact Tier-1 router + 45 verbatim Tier-2 protocol files loaded strictly on demand, eliminating context crowding and premature compaction while preserving full 45-way routing precision.
 
 ## Context Footprint Comparison
 
 | Packaging Mode | Standing (Idle) Footprint | Active Footprint (+1 Protocol) | Reduction vs. Monolith |
 |---|---:|---:|---:|
-| **Monolithic Preset** (`casm-library-v1.0-45-preset.txt`) | 89,576 B | 89,576 B | baseline |
-| **Two-Tier XML Provider Preset** (`casm-router-preset.txt`) | 16,616 B | ~18,234 B | **-81.5% idle / -79.6% active** |
-| **Antigravity Skill** (`.agents/skills/casm/`) | ~450 B *(frontmatter only)* | ~11,221 B *(+4,109 B if Close Choices needed)* | **-99.5% idle / -87.5% active** |
+| **Monolithic Preset** (`casm-library-v1.0-45-preset.txt`) | 89,874 B | 89,874 B | baseline |
+| **Two-Tier XML Provider Preset** (`casm-router-preset.txt`) | 16,616 B | ~18,241 B | **-81.5% idle / -79.7% active** |
+| **Antigravity Skill** (`.agents/skills/casm/`) | ~450 B *(frontmatter only)* | ~11,228 B *(+4,109 B if Close Choices needed)* | **-99.5% idle / -87.5% active** |
 
 ## Layout
 
@@ -16,7 +16,7 @@ Splits the monolithic 45-protocol preset (`casm-library-v1.0-45-preset.txt`, **8
 /home/cmabery/casm-library/
 ├── casm-router-preset.txt     # Tier-1 always-on XML router preset (for any LLM provider / harness)
 ├── manifest.json              # Canonical 45-protocol index with slots, filenames, and SHA-256 hashes
-├── protocols/                 # Tier-2: 45 verbatim standalone protocol files (~1,618 B avg)
+├── protocols/                 # Tier-2: 45 verbatim standalone protocol files (~1,625 B avg)
 └── scripts/
     └── casm_fetch.py          # Lookup by Greek/ASCII code, keyword search, and byte-parity verifier
 

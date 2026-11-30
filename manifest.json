@@ -2,7 +2,7 @@
   "library": "CASM Library v1.0 (45 Protocols)",
   "architecture": "two-tier-on-demand",
   "source_monolith": "/home/cmabery/casm-library-v1.0-45-preset.txt",
-  "source_monolith_sha256": "bf280826bd5c95a75e33049a7ca5642ba5fa3ae2c25831813b11592f939be300",
+  "source_monolith_sha256": "bbeff21fbd3fa3a0328e138de41094e2732c6c37a0dd088a198fce5692c07b1b",
   "protocol_count": 45,
   "protocols": [
     {
@@ -697,9 +697,9 @@
         }
       ],
       "filename": "iota1-conformance-check.md",
-      "bytes": 1731,
-      "lines": 35,
-      "sha256": "18877af67798ba711b1b5c62331d421de4119a08cb641154d531a77772c381c5"
+      "bytes": 2029,
+      "lines": 39,
+      "sha256": "da6f69cb924f6eb3339194cbb38e77b30bd889f2c93c4efd2fc645fab8188194"
     },
     {
       "code": "ι2",

@@ -32,4 +32,8 @@ and examined scope. List passing clauses only when requested or essential.
 
 Do not modify TARGET unless repair is separately requested. Passing within the
 examined scope does not establish compliance with unlisted standards or
-uninspected artifacts.
+uninspected artifacts. If every mandatory clause in the examined scope is
+compliant, with no advisory deviations and nothing ambiguous or unverifiable,
+return only a brief conformance confirmation naming the examined scope rather
+than emitting empty deviation sections or listing passing clauses that were not
+requested.
