@@ -1,0 +1,43 @@
+name: Verify CASM Library
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+        python-version: ["3.9", "3.12"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - name: Verify manifest, hashes, and router coverage
+        run: python scripts/casm_fetch.py --verify
+      - name: Smoke-test lookup, list, and search
+        shell: python
+        run: |
+          import subprocess, sys
+
+          def run(*args):
+              r = subprocess.run(
+                  [sys.executable, "scripts/casm_fetch.py", *args],
+                  check=True,
+                  capture_output=True,
+                  text=True,
+                  encoding="utf-8",
+              )
+              return r.stdout
+
+          assert len(run("--list").splitlines()) == 45
+          assert "mu1-staged-transition-plan.md" in run("--search", "migration")
+          assert run("iota1") == run("\u03b91") == run("iota1-conformance-check.md")
