@@ -152,7 +152,14 @@ def cmd_verify(manifest: dict) -> int:
     return 0
 
 
+def configure_utf8_stdio() -> None:
+    for stream in (sys.stdout, sys.stderr):
+        if hasattr(stream, "reconfigure"):
+            stream.reconfigure(encoding="utf-8")
+
+
 def main() -> int:
+    configure_utf8_stdio()
     parser = argparse.ArgumentParser(description="Two-Tier CASM Library v1.0 lookup & verifier")
     parser.add_argument("query", nargs="?", help="Protocol code (e.g., ξ1, xi1) or filename")
     parser.add_argument("--list", action="store_true", help="List all 45 protocols")
