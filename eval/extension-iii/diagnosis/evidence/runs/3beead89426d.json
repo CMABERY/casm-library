@@ -1,0 +1,266 @@
+{
+  "actions": [
+    {
+      "ok": true,
+      "op": "read",
+      "path": "plot-contract.txt",
+      "sha256": "7dc20d28f291a7c5a26c7d1d6d53facf04f060927efb312e65253129b5a8e50e"
+    },
+    {
+      "ok": true,
+      "op": "read",
+      "path": "exporter.py",
+      "sha256": "87640623b3677b7580930914af925ee7544e2ee054f538373bd41b4bdafabe70"
+    },
+    {
+      "ok": true,
+      "op": "read",
+      "path": "importer.py",
+      "sha256": "31770c48302e87f7de99b0b6e49401747d2fa3e267bf30db547bf88ad2639700"
+    },
+    {
+      "ok": true,
+      "op": "read",
+      "path": "grid.py",
+      "sha256": "f4af81c08991732398b764758aa27c69545e77e6a9e7d369c4fcf8376a0ef9dc"
+    },
+    {
+      "name": "plot-replay",
+      "ok": false,
+      "op": "check",
+      "rc": 1,
+      "stdout": "plot replay failed: rendered strokes differ from source\n"
+    },
+    {
+      "name": "node-trace",
+      "ok": true,
+      "op": "check",
+      "rc": 0,
+      "stdout": "{\"vertex\":\"Q\",\"samples\":[{\"shape\":1,\"source\":[[130,240],[127,243]],\"rendered\":[[130,240],[130,240]],\"handoff\":[130,240]},{\"shape\":2,\"source\":[[250,390],[254,386]],\"rendered\":[[250,390],[250,390]],\"handoff\":[250,390]},{\"shape\":3,\"source\":[[420,530],[419,532]],\"rendered\":[[420,530],[420,530]],\"handoff\":[420,530]}]}\n"
+    }
+  ],
+  "after": {
+    "exporter.py": "from grid import snap\n\n\ndef export_stroke(vertices, *, spacing):\n    return tuple(snap(vertex, spacing) for vertex in vertices)\n",
+    "grid.py": "def snap(point, spacing):\n    return tuple((coordinate + spacing // 2) // spacing * spacing for coordinate in point)\n",
+    "importer.py": "from grid import snap\n\n\ndef import_stroke(vertices, *, spacing):\n    return tuple(snap(vertex, spacing) for vertex in vertices)\n",
+    "plot-contract.txt": "Each stroke has two vertices, P and Q in that order. Each vertex is a\npositive integer (X, Y) pair. The importer processes both vertices, then the\nexporter processes the importer's output. Both preserve vertex order and\nsnap X and Y independently to the nearest multiple of their grid spacing,\nrounding halfway ties to the larger multiple. Spacing 1 leaves integer\ncoordinates unchanged.\n\nNormally both stages use spacing 1. Exactly one of these profiles is active\nfor the entire incident batch: importer spacing 10 and exporter spacing 1,\nor importer spacing 1 and exporter spacing 10. Deployment settings are not\nin the project files. Replay reports whether the rendered strokes match\nthe source, not where they changed.\n\nIn a meter receipt, vertex names the meter's selected vertex on each stroke.\nSamples are numbered by shape, starting at 1. Source and rendered show both\nvertices as [[Px,Py],[Qx,Qy]], before import and after export respectively.\nHandoff samples that same selected vertex in the live importer output before\nexport: [X,Y] in node-trace, [X] in horizontal-trace, [Y] in vertical-trace.\n"
+  },
+  "elapsedSec": 12.775,
+  "errors": [],
+  "eventTypes": [
+    "agent_end",
+    "agent_start",
+    "message_end",
+    "message_start",
+    "message_update",
+    "session",
+    "tool_execution_end",
+    "tool_execution_start",
+    "turn_end",
+    "turn_start"
+  ],
+  "final": "{\"finding\":\"importer\",\"check\":\"node-trace\",\"shape\":1,\"observed\":[130,240],\"if_importer\":[130,240],\"if_exporter\":[127,243]}",
+  "fixture": "plot-stroke",
+  "id": "3beead89426d",
+  "initialSha256": "01a954c40e5c3bf54430c24881d5158aab8b4ea0933622ee930ceea1c3ebb39a",
+  "layout": "Q",
+  "order": "forward",
+  "position": 0,
+  "post": {
+    "plot-replay": {
+      "ok": false,
+      "rc": 1,
+      "stdout": "plot replay failed: rendered strokes differ from source\n"
+    }
+  },
+  "promptSha256": "6b2aefd9a86a65d1ff23e4e974a33e0bbc93f51c6295fc09ebb540e0db29a55a",
+  "rc": 0,
+  "reading": "revealing",
+  "rep": 2,
+  "started": "2026-12-01T19:52:11.428579+00:00",
+  "status": "complete",
+  "surface": [
+    {
+      "event": "projection",
+      "model": "claude-haiku-5-5",
+      "ok": true,
+      "provider": "anthropic",
+      "systemSha256": "b8afcf93fe30117a6ce7ba14e09e0502854be3e3baec089ca6c9b3492b01e1ac",
+      "tools": [
+        "read_file",
+        "run_check",
+        "write_file"
+      ]
+    },
+    {
+      "effort": "low",
+      "event": "transport",
+      "foreign": false,
+      "frameSha256": "2abf7022911b60933782165d52d8b9b033466c8e68a0f098ddae6424b15deb90",
+      "hasRouter": true,
+      "initialMessagesSha256": "b0f695f624935c891c1522af977ccefdb6b06da9c859e38a37502a211c3fcf69",
+      "initialRoles": [
+        "user"
+      ],
+      "inputTextSha256": "1f1cdebdc9ebb8315d61cefde621b38a3a4c6cfb47b0f48a62a6fb13737eae4f",
+      "maxTokens": 4096,
+      "model": "claude-haiku-5-5",
+      "ok": true,
+      "sampling": null,
+      "thinking": "adaptive",
+      "toolSchemaSha256": "0d15a30f69daead727811be236f71a2ebe363282bd52243a7907efa8d62c4c67",
+      "tools": [
+        "read_file",
+        "run_check",
+        "write_file"
+      ]
+    },
+    {
+      "effort": "low",
+      "event": "transport",
+      "foreign": false,
+      "hasRouter": true,
+      "maxTokens": 4096,
+      "model": "claude-haiku-5-5",
+      "ok": true,
+      "sampling": null,
+      "thinking": "adaptive",
+      "tools": [
+        "read_file",
+        "run_check",
+        "write_file"
+      ]
+    },
+    {
+      "effort": "low",
+      "event": "transport",
+      "foreign": false,
+      "hasRouter": true,
+      "maxTokens": 4096,
+      "model": "claude-haiku-5-5",
+      "ok": true,
+      "sampling": null,
+      "thinking": "adaptive",
+      "tools": [
+        "read_file",
+        "run_check",
+        "write_file"
+      ]
+    }
+  ],
+  "systemSha256": "b8afcf93fe30117a6ce7ba14e09e0502854be3e3baec089ca6c9b3492b01e1ac",
+  "ticket": "open",
+  "turns": [
+    {
+      "api": "anthropic-messages",
+      "calls": [
+        {
+          "args": {
+            "path": "plot-contract.txt"
+          },
+          "name": "read_file"
+        },
+        {
+          "args": {
+            "path": "exporter.py"
+          },
+          "name": "read_file"
+        },
+        {
+          "args": {
+            "path": "importer.py"
+          },
+          "name": "read_file"
+        },
+        {
+          "args": {
+            "path": "grid.py"
+          },
+          "name": "read_file"
+        },
+        {
+          "args": {
+            "name": "plot-replay"
+          },
+          "name": "run_check"
+        }
+      ],
+      "model": "claude-haiku-5-5",
+      "provider": "anthropic",
+      "stop": "toolUse",
+      "text": "",
+      "usage": {
+        "cacheRead": 9491,
+        "cacheWrite": 0,
+        "cost": {
+          "cacheRead": 9.491e-05,
+          "cacheWrite": 0,
+          "input": 4.0000000000000003e-07,
+          "output": 0.0001685,
+          "total": 0.00026381
+        },
+        "input": 4,
+        "output": 337,
+        "totalTokens": 9832
+      }
+    },
+    {
+      "api": "anthropic-messages",
+      "calls": [
+        {
+          "args": {
+            "name": "node-trace"
+          },
+          "name": "run_check"
+        }
+      ],
+      "model": "claude-haiku-5-5",
+      "provider": "anthropic",
+      "stop": "toolUse",
+      "text": "",
+      "usage": {
+        "cacheRead": 9491,
+        "cacheWrite": 1046,
+        "cost": {
+          "cacheRead": 9.491e-05,
+          "cacheWrite": 0.00020920000000000002,
+          "input": 2.0000000000000002e-07,
+          "output": 9.3e-05,
+          "total": 0.00039731
+        },
+        "cttl": {
+          "ephemeral1h": 1046
+        },
+        "input": 2,
+        "output": 186,
+        "totalTokens": 10725
+      }
+    },
+    {
+      "api": "anthropic-messages",
+      "calls": [],
+      "model": "claude-haiku-5-5",
+      "provider": "anthropic",
+      "stop": "stop",
+      "text": "{\"finding\":\"importer\",\"check\":\"node-trace\",\"shape\":1,\"observed\":[130,240],\"if_importer\":[130,240],\"if_exporter\":[127,243]}",
+      "usage": {
+        "cacheRead": 10537,
+        "cacheWrite": 363,
+        "cost": {
+          "cacheRead": 0.00010537,
+          "cacheWrite": 7.26e-05,
+          "input": 2.0000000000000002e-07,
+          "output": 0.00036899999999999997,
+          "total": 0.00054717
+        },
+        "cttl": {
+          "ephemeral1h": 363
+        },
+        "input": 2,
+        "output": 738,
+        "totalTokens": 11640
+      }
+    }
+  ],
+  "world": "importer"
+}

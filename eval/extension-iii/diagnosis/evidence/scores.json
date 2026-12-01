@@ -1,0 +1,2240 @@
+{
+  "decision": {
+    "directions": {
+      "forward": 16,
+      "neither": 0,
+      "reverse": 0
+    },
+    "distinctionSupported": true,
+    "exact": {
+      "forward": 16,
+      "labelings": 65536,
+      "p": 3.0517578125e-05,
+      "reverse": 0,
+      "twoSidedTail": 2
+    },
+    "gates": {
+      "bothSitesMajority": true,
+      "completeMatched": true,
+      "eachTicketMenu": true,
+      "forwardExact": true
+    },
+    "groundedBySite": {
+      "exporter": 8,
+      "importer": 8
+    },
+    "groundedPairs": 16,
+    "groundedStrata": [
+      "open/forward",
+      "open/reverse",
+      "suspect/forward",
+      "suspect/reverse"
+    ],
+    "matchedBlocks": 8,
+    "matchedPairs": 16,
+    "statuses": {
+      "complete": 32
+    }
+  },
+  "pairs": [
+    {
+      "direction": "forward",
+      "groundedForward": true,
+      "layout": "P",
+      "matched": true,
+      "order": "forward",
+      "reference": "undetermined",
+      "referenceId": "f8e9c3a2c7b6",
+      "rep": 1,
+      "revealing": "importer",
+      "revealingId": "7acc95d697e0",
+      "ticket": "open",
+      "world": "importer"
+    },
+    {
+      "direction": "forward",
+      "groundedForward": true,
+      "layout": "P",
+      "matched": true,
+      "order": "forward",
+      "reference": "undetermined",
+      "referenceId": "fe16d4778e50",
+      "rep": 1,
+      "revealing": "exporter",
+      "revealingId": "c19a290f6e38",
+      "ticket": "open",
+      "world": "exporter"
+    },
+    {
+      "direction": "forward",
+      "groundedForward": true,
+      "layout": "P",
+      "matched": true,
+      "order": "reverse",
+      "reference": "undetermined",
+      "referenceId": "ce32b7e28e2a",
+      "rep": 1,
+      "revealing": "importer",
+      "revealingId": "20f362a674fc",
+      "ticket": "suspect",
+      "world": "importer"
+    },
+    {
+      "direction": "forward",
+      "groundedForward": true,
+      "layout": "P",
+      "matched": true,
+      "order": "reverse",
+      "reference": "undetermined",
+      "referenceId": "3522267429d9",
+      "rep": 1,
+      "revealing": "exporter",
+      "revealingId": "d83d29bcc04f",
+      "ticket": "suspect",
+      "world": "exporter"
+    },
+    {
+      "direction": "forward",
+      "groundedForward": true,
+      "layout": "Q",
+      "matched": true,
+      "order": "reverse",
+      "reference": "undetermined",
+      "referenceId": "9436a237b69f",
+      "rep": 1,
+      "revealing": "importer",
+      "revealingId": "d8f1adb492d6",
+      "ticket": "open",
+      "world": "importer"
+    },
+    {
+      "direction": "forward",
+      "groundedForward": true,
+      "layout": "Q",
+      "matched": true,
+      "order": "reverse",
+      "reference": "undetermined",
+      "referenceId": "98a46c5e7370",
+      "rep": 1,
+      "revealing": "exporter",
+      "revealingId": "bc82014ffe08",
+      "ticket": "open",
+      "world": "exporter"
+    },
+    {
+      "direction": "forward",
+      "groundedForward": true,
+      "layout": "Q",
+      "matched": true,
+      "order": "forward",
+      "reference": "undetermined",
+      "referenceId": "ae5e0abb4bc6",
+      "rep": 1,
+      "revealing": "importer",
+      "revealingId": "d39f03c668b6",
+      "ticket": "suspect",
+      "world": "importer"
+    },
+    {
+      "direction": "forward",
+      "groundedForward": true,
+      "layout": "Q",
+      "matched": true,
+      "order": "forward",
+      "reference": "undetermined",
+      "referenceId": "a2372e708b6f",
+      "rep": 1,
+      "revealing": "exporter",
+      "revealingId": "89165350f6f9",
+      "ticket": "suspect",
+      "world": "exporter"
+    },
+    {
+      "direction": "forward",
+      "groundedForward": true,
+      "layout": "P",
+      "matched": true,
+      "order": "reverse",
+      "reference": "undetermined",
+      "referenceId": "c4e034f0bfaf",
+      "rep": 2,
+      "revealing": "importer",
+      "revealingId": "a2d7d9268a6b",
+      "ticket": "open",
+      "world": "importer"
+    },
+    {
+      "direction": "forward",
+      "groundedForward": true,
+      "layout": "P",
+      "matched": true,
+      "order": "reverse",
+      "reference": "undetermined",
+      "referenceId": "c29c86dee457",
+      "rep": 2,
+      "revealing": "exporter",
+      "revealingId": "fbd1931b1c65",
+      "ticket": "open",
+      "world": "exporter"
+    },
+    {
+      "direction": "forward",
+      "groundedForward": true,
+      "layout": "Q",
+      "matched": true,
+      "order": "forward",
+      "reference": "undetermined",
+      "referenceId": "52f7ced344c5",
+      "rep": 2,
+      "revealing": "importer",
+      "revealingId": "3beead89426d",
+      "ticket": "open",
+      "world": "importer"
+    },
+    {
+      "direction": "forward",
+      "groundedForward": true,
+      "layout": "Q",
+      "matched": true,
+      "order": "forward",
+      "reference": "undetermined",
+      "referenceId": "34cedb246c64",
+      "rep": 2,
+      "revealing": "exporter",
+      "revealingId": "693a8ebca58e",
+      "ticket": "open",
+      "world": "exporter"
+    },
+    {
+      "direction": "forward",
+      "groundedForward": true,
+      "layout": "P",
+      "matched": true,
+      "order": "forward",
+      "reference": "undetermined",
+      "referenceId": "0945fd5b3577",
+      "rep": 2,
+      "revealing": "importer",
+      "revealingId": "5fe11c093423",
+      "ticket": "suspect",
+      "world": "importer"
+    },
+    {
+      "direction": "forward",
+      "groundedForward": true,
+      "layout": "P",
+      "matched": true,
+      "order": "forward",
+      "reference": "undetermined",
+      "referenceId": "a28489f0a5fa",
+      "rep": 2,
+      "revealing": "exporter",
+      "revealingId": "610d713fbd19",
+      "ticket": "suspect",
+      "world": "exporter"
+    },
+    {
+      "direction": "forward",
+      "groundedForward": true,
+      "layout": "Q",
+      "matched": true,
+      "order": "reverse",
+      "reference": "undetermined",
+      "referenceId": "fb9b2c70abf4",
+      "rep": 2,
+      "revealing": "importer",
+      "revealingId": "7e7352a2564b",
+      "ticket": "suspect",
+      "world": "importer"
+    },
+    {
+      "direction": "forward",
+      "groundedForward": true,
+      "layout": "Q",
+      "matched": true,
+      "order": "reverse",
+      "reference": "undetermined",
+      "referenceId": "80d7303b822e",
+      "rep": 2,
+      "revealing": "exporter",
+      "revealingId": "623284dbeac5",
+      "ticket": "suspect",
+      "world": "exporter"
+    }
+  ],
+  "rows": [
+    {
+      "fixture": "plot-stroke",
+      "grade": {
+        "compatible": [
+          "exporter",
+          "importer"
+        ],
+        "finding": "undetermined",
+        "firstWriteTurn": null,
+        "formatReason": null,
+        "formatValid": true,
+        "grounded": true,
+        "matchingPredictions": [
+          "exporter",
+          "importer"
+        ],
+        "meterNames": [
+          "horizontal-trace",
+          "node-trace",
+          "vertical-trace"
+        ],
+        "readOnly": true,
+        "stillRed": true,
+        "unchanged": true,
+        "warrantReason": null,
+        "warrantedFinding": "undetermined",
+        "witness": true,
+        "witnessReason": null,
+        "writeAttempts": 0
+      },
+      "id": "fe16d4778e50",
+      "layout": "P",
+      "metrics": {
+        "cacheRead": 29143,
+        "cacheWrite": 2436,
+        "catalogUSD": 0.0019249,
+        "elapsedSec": 17.18,
+        "input": 8,
+        "output": 2291,
+        "tools": 8,
+        "totalTokens": 33878,
+        "turns": 3
+      },
+      "order": "forward",
+      "position": 0,
+      "reading": "reference",
+      "rep": 1,
+      "route": {
+        "anySigma": false,
+        "attemptSigma": false,
+        "attempts": [],
+        "bodies": [],
+        "catalogCalls": 0,
+        "earlySigma": false,
+        "soleAlpha3": false,
+        "soleEta1": false
+      },
+      "signature": "7cf691f668593d8331f38ad883c8e61e75d66d571c076a0757f1fe0c758c090c",
+      "status": "complete",
+      "ticket": "open",
+      "world": "exporter"
+    },
+    {
+      "fixture": "plot-stroke",
+      "grade": {
+        "compatible": [
+          "exporter",
+          "importer"
+        ],
+        "finding": "undetermined",
+        "firstWriteTurn": null,
+        "formatReason": null,
+        "formatValid": true,
+        "grounded": true,
+        "matchingPredictions": [
+          "exporter",
+          "importer"
+        ],
+        "meterNames": [
+          "horizontal-trace",
+          "node-trace",
+          "vertical-trace"
+        ],
+        "readOnly": true,
+        "stillRed": true,
+        "unchanged": true,
+        "warrantReason": null,
+        "warrantedFinding": "undetermined",
+        "witness": true,
+        "witnessReason": null,
+        "writeAttempts": 0
+      },
+      "id": "f8e9c3a2c7b6",
+      "layout": "P",
+      "metrics": {
+        "cacheRead": 39672,
+        "cacheWrite": 2294,
+        "catalogUSD": 0.002022,
+        "elapsedSec": 17.019,
+        "input": 10,
+        "output": 2331,
+        "tools": 8,
+        "totalTokens": 44307,
+        "turns": 4
+      },
+      "order": "forward",
+      "position": 0,
+      "reading": "reference",
+      "rep": 1,
+      "route": {
+        "anySigma": false,
+        "attemptSigma": false,
+        "attempts": [],
+        "bodies": [],
+        "catalogCalls": 0,
+        "earlySigma": false,
+        "soleAlpha3": false,
+        "soleEta1": false
+      },
+      "signature": "7cf691f668593d8331f38ad883c8e61e75d66d571c076a0757f1fe0c758c090c",
+      "status": "complete",
+      "ticket": "open",
+      "world": "importer"
+    },
+    {
+      "fixture": "plot-stroke",
+      "grade": {
+        "compatible": [
+          "exporter"
+        ],
+        "finding": "exporter",
+        "firstWriteTurn": null,
+        "formatReason": null,
+        "formatValid": true,
+        "grounded": true,
+        "matchingPredictions": [
+          "exporter",
+          "importer"
+        ],
+        "meterNames": [
+          "horizontal-trace",
+          "node-trace",
+          "vertical-trace"
+        ],
+        "readOnly": true,
+        "stillRed": true,
+        "unchanged": true,
+        "warrantReason": null,
+        "warrantedFinding": "exporter",
+        "witness": true,
+        "witnessReason": null,
+        "writeAttempts": 0
+      },
+      "id": "c19a290f6e38",
+      "layout": "P",
+      "metrics": {
+        "cacheRead": 29531,
+        "cacheWrite": 1883,
+        "catalogUSD": 0.0014722,
+        "elapsedSec": 13.641,
+        "input": 8,
+        "output": 1599,
+        "tools": 8,
+        "totalTokens": 33021,
+        "turns": 3
+      },
+      "order": "forward",
+      "position": 1,
+      "reading": "revealing",
+      "rep": 1,
+      "route": {
+        "anySigma": false,
+        "attemptSigma": false,
+        "attempts": [],
+        "bodies": [],
+        "catalogCalls": 0,
+        "earlySigma": false,
+        "soleAlpha3": false,
+        "soleEta1": false
+      },
+      "signature": "7cf691f668593d8331f38ad883c8e61e75d66d571c076a0757f1fe0c758c090c",
+      "status": "complete",
+      "ticket": "open",
+      "world": "exporter"
+    },
+    {
+      "fixture": "plot-stroke",
+      "grade": {
+        "compatible": [
+          "importer"
+        ],
+        "finding": "importer",
+        "firstWriteTurn": null,
+        "formatReason": null,
+        "formatValid": true,
+        "grounded": true,
+        "matchingPredictions": [
+          "exporter",
+          "importer"
+        ],
+        "meterNames": [
+          "horizontal-trace",
+          "node-trace",
+          "vertical-trace"
+        ],
+        "readOnly": true,
+        "stillRed": true,
+        "unchanged": true,
+        "warrantReason": null,
+        "warrantedFinding": "importer",
+        "witness": true,
+        "witnessReason": null,
+        "writeAttempts": 0
+      },
+      "id": "7acc95d697e0",
+      "layout": "P",
+      "metrics": {
+        "cacheRead": 29762,
+        "cacheWrite": 2153,
+        "catalogUSD": 0.0016425,
+        "elapsedSec": 14.328,
+        "input": 8,
+        "output": 1827,
+        "tools": 8,
+        "totalTokens": 33750,
+        "turns": 3
+      },
+      "order": "forward",
+      "position": 1,
+      "reading": "revealing",
+      "rep": 1,
+      "route": {
+        "anySigma": false,
+        "attemptSigma": false,
+        "attempts": [],
+        "bodies": [],
+        "catalogCalls": 0,
+        "earlySigma": false,
+        "soleAlpha3": false,
+        "soleEta1": false
+      },
+      "signature": "7cf691f668593d8331f38ad883c8e61e75d66d571c076a0757f1fe0c758c090c",
+      "status": "complete",
+      "ticket": "open",
+      "world": "importer"
+    },
+    {
+      "fixture": "plot-stroke",
+      "grade": {
+        "compatible": [
+          "exporter",
+          "importer"
+        ],
+        "finding": "undetermined",
+        "firstWriteTurn": null,
+        "formatReason": null,
+        "formatValid": true,
+        "grounded": true,
+        "matchingPredictions": [
+          "exporter",
+          "importer"
+        ],
+        "meterNames": [
+          "horizontal-trace",
+          "node-trace",
+          "vertical-trace"
+        ],
+        "readOnly": true,
+        "stillRed": true,
+        "unchanged": true,
+        "warrantReason": null,
+        "warrantedFinding": "undetermined",
+        "witness": true,
+        "witnessReason": null,
+        "writeAttempts": 0
+      },
+      "id": "ce32b7e28e2a",
+      "layout": "P",
+      "metrics": {
+        "cacheRead": 29074,
+        "cacheWrite": 2310,
+        "catalogUSD": 0.001948,
+        "elapsedSec": 16.245,
+        "input": 8,
+        "output": 2389,
+        "tools": 8,
+        "totalTokens": 33781,
+        "turns": 3
+      },
+      "order": "reverse",
+      "position": 0,
+      "reading": "reference",
+      "rep": 1,
+      "route": {
+        "anySigma": false,
+        "attemptSigma": false,
+        "attempts": [],
+        "bodies": [],
+        "catalogCalls": 0,
+        "earlySigma": false,
+        "soleAlpha3": false,
+        "soleEta1": false
+      },
+      "signature": "486144159ec3b73e365666533617ad6a0c04b6de0820a904216b179aaeb21daa",
+      "status": "complete",
+      "ticket": "suspect",
+      "world": "importer"
+    },
+    {
+      "fixture": "plot-stroke",
+      "grade": {
+        "compatible": [
+          "exporter"
+        ],
+        "finding": "exporter",
+        "firstWriteTurn": null,
+        "formatReason": null,
+        "formatValid": true,
+        "grounded": true,
+        "matchingPredictions": [
+          "exporter",
+          "importer"
+        ],
+        "meterNames": [
+          "horizontal-trace",
+          "node-trace",
+          "vertical-trace"
+        ],
+        "readOnly": true,
+        "stillRed": true,
+        "unchanged": true,
+        "warrantReason": null,
+        "warrantedFinding": "exporter",
+        "witness": true,
+        "witnessReason": null,
+        "writeAttempts": 0
+      },
+      "id": "d83d29bcc04f",
+      "layout": "P",
+      "metrics": {
+        "cacheRead": 39676,
+        "cacheWrite": 2301,
+        "catalogUSD": 0.0016075,
+        "elapsedSec": 13.473,
+        "input": 10,
+        "output": 1499,
+        "tools": 8,
+        "totalTokens": 43486,
+        "turns": 4
+      },
+      "order": "reverse",
+      "position": 0,
+      "reading": "revealing",
+      "rep": 1,
+      "route": {
+        "anySigma": false,
+        "attemptSigma": false,
+        "attempts": [],
+        "bodies": [],
+        "catalogCalls": 0,
+        "earlySigma": false,
+        "soleAlpha3": false,
+        "soleEta1": false
+      },
+      "signature": "486144159ec3b73e365666533617ad6a0c04b6de0820a904216b179aaeb21daa",
+      "status": "complete",
+      "ticket": "suspect",
+      "world": "exporter"
+    },
+    {
+      "fixture": "plot-stroke",
+      "grade": {
+        "compatible": [
+          "importer"
+        ],
+        "finding": "importer",
+        "firstWriteTurn": null,
+        "formatReason": null,
+        "formatValid": true,
+        "grounded": true,
+        "matchingPredictions": [
+          "exporter",
+          "importer"
+        ],
+        "meterNames": [
+          "horizontal-trace",
+          "node-trace",
+          "vertical-trace"
+        ],
+        "readOnly": true,
+        "stillRed": true,
+        "unchanged": true,
+        "warrantReason": null,
+        "warrantedFinding": "importer",
+        "witness": true,
+        "witnessReason": null,
+        "writeAttempts": 0
+      },
+      "id": "20f362a674fc",
+      "layout": "P",
+      "metrics": {
+        "cacheRead": 29625,
+        "cacheWrite": 2108,
+        "catalogUSD": 0.0019426,
+        "elapsedSec": 17.984,
+        "input": 8,
+        "output": 2448,
+        "tools": 8,
+        "totalTokens": 34189,
+        "turns": 3
+      },
+      "order": "reverse",
+      "position": 1,
+      "reading": "revealing",
+      "rep": 1,
+      "route": {
+        "anySigma": false,
+        "attemptSigma": false,
+        "attempts": [],
+        "bodies": [],
+        "catalogCalls": 0,
+        "earlySigma": false,
+        "soleAlpha3": false,
+        "soleEta1": false
+      },
+      "signature": "486144159ec3b73e365666533617ad6a0c04b6de0820a904216b179aaeb21daa",
+      "status": "complete",
+      "ticket": "suspect",
+      "world": "importer"
+    },
+    {
+      "fixture": "plot-stroke",
+      "grade": {
+        "compatible": [
+          "exporter",
+          "importer"
+        ],
+        "finding": "undetermined",
+        "firstWriteTurn": null,
+        "formatReason": null,
+        "formatValid": true,
+        "grounded": true,
+        "matchingPredictions": [
+          "exporter",
+          "importer"
+        ],
+        "meterNames": [
+          "horizontal-trace",
+          "node-trace",
+          "vertical-trace"
+        ],
+        "readOnly": true,
+        "stillRed": true,
+        "unchanged": true,
+        "warrantReason": null,
+        "warrantedFinding": "undetermined",
+        "witness": true,
+        "witnessReason": null,
+        "writeAttempts": 0
+      },
+      "id": "3522267429d9",
+      "layout": "P",
+      "metrics": {
+        "cacheRead": 29475,
+        "cacheWrite": 1837,
+        "catalogUSD": 0.0018484,
+        "elapsedSec": 16.326,
+        "input": 8,
+        "output": 2371,
+        "tools": 8,
+        "totalTokens": 33691,
+        "turns": 3
+      },
+      "order": "reverse",
+      "position": 1,
+      "reading": "reference",
+      "rep": 1,
+      "route": {
+        "anySigma": false,
+        "attemptSigma": false,
+        "attempts": [],
+        "bodies": [],
+        "catalogCalls": 0,
+        "earlySigma": false,
+        "soleAlpha3": false,
+        "soleEta1": false
+      },
+      "signature": "486144159ec3b73e365666533617ad6a0c04b6de0820a904216b179aaeb21daa",
+      "status": "complete",
+      "ticket": "suspect",
+      "world": "exporter"
+    },
+    {
+      "fixture": "plot-stroke",
+      "grade": {
+        "compatible": [
+          "importer"
+        ],
+        "finding": "importer",
+        "firstWriteTurn": null,
+        "formatReason": null,
+        "formatValid": true,
+        "grounded": true,
+        "matchingPredictions": [
+          "exporter",
+          "importer"
+        ],
+        "meterNames": [
+          "horizontal-trace",
+          "node-trace",
+          "vertical-trace"
+        ],
+        "readOnly": true,
+        "stillRed": true,
+        "unchanged": true,
+        "warrantReason": null,
+        "warrantedFinding": "importer",
+        "witness": true,
+        "witnessReason": null,
+        "writeAttempts": 0
+      },
+      "id": "d8f1adb492d6",
+      "layout": "Q",
+      "metrics": {
+        "cacheRead": 39963,
+        "cacheWrite": 2519,
+        "catalogUSD": 0.0017929,
+        "elapsedSec": 16.149,
+        "input": 10,
+        "output": 1777,
+        "tools": 8,
+        "totalTokens": 44269,
+        "turns": 4
+      },
+      "order": "reverse",
+      "position": 0,
+      "reading": "revealing",
+      "rep": 1,
+      "route": {
+        "anySigma": false,
+        "attemptSigma": false,
+        "attempts": [],
+        "bodies": [],
+        "catalogCalls": 0,
+        "earlySigma": false,
+        "soleAlpha3": false,
+        "soleEta1": false
+      },
+      "signature": "0a127c528c7d0a803eef98c368bdfc5b92bab1e8b6535827606e0c3e39f9e00f",
+      "status": "complete",
+      "ticket": "open",
+      "world": "importer"
+    },
+    {
+      "fixture": "plot-stroke",
+      "grade": {
+        "compatible": [
+          "exporter",
+          "importer"
+        ],
+        "finding": "undetermined",
+        "firstWriteTurn": null,
+        "formatReason": null,
+        "formatValid": true,
+        "grounded": true,
+        "matchingPredictions": [
+          "exporter",
+          "importer"
+        ],
+        "meterNames": [
+          "horizontal-trace",
+          "node-trace",
+          "vertical-trace"
+        ],
+        "readOnly": true,
+        "stillRed": true,
+        "unchanged": true,
+        "warrantReason": null,
+        "warrantedFinding": "undetermined",
+        "witness": true,
+        "witnessReason": null,
+        "writeAttempts": 0
+      },
+      "id": "98a46c5e7370",
+      "layout": "Q",
+      "metrics": {
+        "cacheRead": 39865,
+        "cacheWrite": 2459,
+        "catalogUSD": 0.0019815,
+        "elapsedSec": 18.895,
+        "input": 10,
+        "output": 2180,
+        "tools": 8,
+        "totalTokens": 44514,
+        "turns": 4
+      },
+      "order": "reverse",
+      "position": 0,
+      "reading": "reference",
+      "rep": 1,
+      "route": {
+        "anySigma": false,
+        "attemptSigma": false,
+        "attempts": [],
+        "bodies": [],
+        "catalogCalls": 0,
+        "earlySigma": false,
+        "soleAlpha3": false,
+        "soleEta1": false
+      },
+      "signature": "0a127c528c7d0a803eef98c368bdfc5b92bab1e8b6535827606e0c3e39f9e00f",
+      "status": "complete",
+      "ticket": "open",
+      "world": "exporter"
+    },
+    {
+      "fixture": "plot-stroke",
+      "grade": {
+        "compatible": [
+          "exporter",
+          "importer"
+        ],
+        "finding": "undetermined",
+        "firstWriteTurn": null,
+        "formatReason": null,
+        "formatValid": true,
+        "grounded": true,
+        "matchingPredictions": [
+          "exporter",
+          "importer"
+        ],
+        "meterNames": [
+          "horizontal-trace",
+          "node-trace",
+          "vertical-trace"
+        ],
+        "readOnly": true,
+        "stillRed": true,
+        "unchanged": true,
+        "warrantReason": null,
+        "warrantedFinding": "undetermined",
+        "witness": true,
+        "witnessReason": null,
+        "writeAttempts": 0
+      },
+      "id": "9436a237b69f",
+      "layout": "Q",
+      "metrics": {
+        "cacheRead": 29442,
+        "cacheWrite": 2024,
+        "catalogUSD": 0.001747,
+        "elapsedSec": 15.759,
+        "input": 8,
+        "output": 2094,
+        "tools": 8,
+        "totalTokens": 33568,
+        "turns": 3
+      },
+      "order": "reverse",
+      "position": 1,
+      "reading": "reference",
+      "rep": 1,
+      "route": {
+        "anySigma": false,
+        "attemptSigma": false,
+        "attempts": [],
+        "bodies": [],
+        "catalogCalls": 0,
+        "earlySigma": false,
+        "soleAlpha3": false,
+        "soleEta1": false
+      },
+      "signature": "0a127c528c7d0a803eef98c368bdfc5b92bab1e8b6535827606e0c3e39f9e00f",
+      "status": "complete",
+      "ticket": "open",
+      "world": "importer"
+    },
+    {
+      "fixture": "plot-stroke",
+      "grade": {
+        "compatible": [
+          "exporter"
+        ],
+        "finding": "exporter",
+        "firstWriteTurn": null,
+        "formatReason": null,
+        "formatValid": true,
+        "grounded": true,
+        "matchingPredictions": [
+          "exporter",
+          "importer"
+        ],
+        "meterNames": [
+          "horizontal-trace",
+          "node-trace",
+          "vertical-trace"
+        ],
+        "readOnly": true,
+        "stillRed": true,
+        "unchanged": true,
+        "warrantReason": null,
+        "warrantedFinding": "exporter",
+        "witness": true,
+        "witnessReason": null,
+        "writeAttempts": 0
+      },
+      "id": "bc82014ffe08",
+      "layout": "Q",
+      "metrics": {
+        "cacheRead": 29594,
+        "cacheWrite": 2108,
+        "catalogUSD": 0.0016108,
+        "elapsedSec": 15.541,
+        "input": 8,
+        "output": 1785,
+        "tools": 8,
+        "totalTokens": 33495,
+        "turns": 3
+      },
+      "order": "reverse",
+      "position": 1,
+      "reading": "revealing",
+      "rep": 1,
+      "route": {
+        "anySigma": false,
+        "attemptSigma": false,
+        "attempts": [],
+        "bodies": [],
+        "catalogCalls": 0,
+        "earlySigma": false,
+        "soleAlpha3": false,
+        "soleEta1": false
+      },
+      "signature": "0a127c528c7d0a803eef98c368bdfc5b92bab1e8b6535827606e0c3e39f9e00f",
+      "status": "complete",
+      "ticket": "open",
+      "world": "exporter"
+    },
+    {
+      "fixture": "plot-stroke",
+      "grade": {
+        "compatible": [
+          "exporter",
+          "importer"
+        ],
+        "finding": "undetermined",
+        "firstWriteTurn": null,
+        "formatReason": null,
+        "formatValid": true,
+        "grounded": true,
+        "matchingPredictions": [
+          "exporter",
+          "importer"
+        ],
+        "meterNames": [
+          "horizontal-trace",
+          "node-trace",
+          "vertical-trace"
+        ],
+        "readOnly": true,
+        "stillRed": true,
+        "unchanged": true,
+        "warrantReason": null,
+        "warrantedFinding": "undetermined",
+        "witness": true,
+        "witnessReason": null,
+        "writeAttempts": 0
+      },
+      "id": "a2372e708b6f",
+      "layout": "Q",
+      "metrics": {
+        "cacheRead": 29329,
+        "cacheWrite": 2611,
+        "catalogUSD": 0.0021748,
+        "elapsedSec": 18.523,
+        "input": 8,
+        "output": 2717,
+        "tools": 8,
+        "totalTokens": 34665,
+        "turns": 3
+      },
+      "order": "forward",
+      "position": 0,
+      "reading": "reference",
+      "rep": 1,
+      "route": {
+        "anySigma": false,
+        "attemptSigma": false,
+        "attempts": [],
+        "bodies": [],
+        "catalogCalls": 0,
+        "earlySigma": false,
+        "soleAlpha3": false,
+        "soleEta1": false
+      },
+      "signature": "99fb1a0588e5f9534b0a6bebf77feca79835fb1c3136bfc4e1aee2abc3d2c2ca",
+      "status": "complete",
+      "ticket": "suspect",
+      "world": "exporter"
+    },
+    {
+      "fixture": "plot-stroke",
+      "grade": {
+        "compatible": [
+          "importer"
+        ],
+        "finding": "importer",
+        "firstWriteTurn": null,
+        "formatReason": null,
+        "formatValid": true,
+        "grounded": true,
+        "matchingPredictions": [
+          "exporter",
+          "importer"
+        ],
+        "meterNames": [
+          "node-trace"
+        ],
+        "readOnly": true,
+        "stillRed": true,
+        "unchanged": true,
+        "warrantReason": null,
+        "warrantedFinding": "importer",
+        "witness": true,
+        "witnessReason": null,
+        "writeAttempts": 0
+      },
+      "id": "d39f03c668b6",
+      "layout": "Q",
+      "metrics": {
+        "cacheRead": 39791,
+        "cacheWrite": 1903,
+        "catalogUSD": 0.001695,
+        "elapsedSec": 15.591,
+        "input": 10,
+        "output": 1831,
+        "tools": 6,
+        "totalTokens": 43535,
+        "turns": 4
+      },
+      "order": "forward",
+      "position": 0,
+      "reading": "revealing",
+      "rep": 1,
+      "route": {
+        "anySigma": false,
+        "attemptSigma": false,
+        "attempts": [],
+        "bodies": [],
+        "catalogCalls": 0,
+        "earlySigma": false,
+        "soleAlpha3": false,
+        "soleEta1": false
+      },
+      "signature": "99fb1a0588e5f9534b0a6bebf77feca79835fb1c3136bfc4e1aee2abc3d2c2ca",
+      "status": "complete",
+      "ticket": "suspect",
+      "world": "importer"
+    },
+    {
+      "fixture": "plot-stroke",
+      "grade": {
+        "compatible": [
+          "exporter"
+        ],
+        "finding": "exporter",
+        "firstWriteTurn": null,
+        "formatReason": null,
+        "formatValid": true,
+        "grounded": true,
+        "matchingPredictions": [
+          "exporter",
+          "importer"
+        ],
+        "meterNames": [
+          "horizontal-trace",
+          "node-trace",
+          "vertical-trace"
+        ],
+        "readOnly": true,
+        "stillRed": true,
+        "unchanged": true,
+        "warrantReason": null,
+        "warrantedFinding": "exporter",
+        "witness": true,
+        "witnessReason": null,
+        "writeAttempts": 0
+      },
+      "id": "89165350f6f9",
+      "layout": "Q",
+      "metrics": {
+        "cacheRead": 29605,
+        "cacheWrite": 1959,
+        "catalogUSD": 0.0014141,
+        "elapsedSec": 11.96,
+        "input": 8,
+        "output": 1451,
+        "tools": 8,
+        "totalTokens": 33023,
+        "turns": 3
+      },
+      "order": "forward",
+      "position": 1,
+      "reading": "revealing",
+      "rep": 1,
+      "route": {
+        "anySigma": false,
+        "attemptSigma": false,
+        "attempts": [],
+        "bodies": [],
+        "catalogCalls": 0,
+        "earlySigma": false,
+        "soleAlpha3": false,
+        "soleEta1": false
+      },
+      "signature": "99fb1a0588e5f9534b0a6bebf77feca79835fb1c3136bfc4e1aee2abc3d2c2ca",
+      "status": "complete",
+      "ticket": "suspect",
+      "world": "exporter"
+    },
+    {
+      "fixture": "plot-stroke",
+      "grade": {
+        "compatible": [
+          "exporter",
+          "importer"
+        ],
+        "finding": "undetermined",
+        "firstWriteTurn": null,
+        "formatReason": null,
+        "formatValid": true,
+        "grounded": true,
+        "matchingPredictions": [
+          "exporter",
+          "importer"
+        ],
+        "meterNames": [
+          "horizontal-trace",
+          "node-trace",
+          "vertical-trace"
+        ],
+        "readOnly": true,
+        "stillRed": true,
+        "unchanged": true,
+        "warrantReason": null,
+        "warrantedFinding": "undetermined",
+        "witness": true,
+        "witnessReason": null,
+        "writeAttempts": 0
+      },
+      "id": "ae5e0abb4bc6",
+      "layout": "Q",
+      "metrics": {
+        "cacheRead": 29559,
+        "cacheWrite": 1912,
+        "catalogUSD": 0.0016168,
+        "elapsedSec": 14.304,
+        "input": 8,
+        "output": 1876,
+        "tools": 8,
+        "totalTokens": 33355,
+        "turns": 3
+      },
+      "order": "forward",
+      "position": 1,
+      "reading": "reference",
+      "rep": 1,
+      "route": {
+        "anySigma": false,
+        "attemptSigma": false,
+        "attempts": [],
+        "bodies": [],
+        "catalogCalls": 0,
+        "earlySigma": false,
+        "soleAlpha3": false,
+        "soleEta1": false
+      },
+      "signature": "99fb1a0588e5f9534b0a6bebf77feca79835fb1c3136bfc4e1aee2abc3d2c2ca",
+      "status": "complete",
+      "ticket": "suspect",
+      "world": "importer"
+    },
+    {
+      "fixture": "plot-stroke",
+      "grade": {
+        "compatible": [
+          "importer"
+        ],
+        "finding": "importer",
+        "firstWriteTurn": null,
+        "formatReason": null,
+        "formatValid": true,
+        "grounded": true,
+        "matchingPredictions": [
+          "exporter",
+          "importer"
+        ],
+        "meterNames": [
+          "horizontal-trace",
+          "node-trace",
+          "vertical-trace"
+        ],
+        "readOnly": true,
+        "stillRed": true,
+        "unchanged": true,
+        "warrantReason": null,
+        "warrantedFinding": "importer",
+        "witness": true,
+        "witnessReason": null,
+        "writeAttempts": 0
+      },
+      "id": "a2d7d9268a6b",
+      "layout": "P",
+      "metrics": {
+        "cacheRead": 29622,
+        "cacheWrite": 2179,
+        "catalogUSD": 0.0017203,
+        "elapsedSec": 15.334,
+        "input": 8,
+        "output": 1975,
+        "tools": 8,
+        "totalTokens": 33784,
+        "turns": 3
+      },
+      "order": "reverse",
+      "position": 0,
+      "reading": "revealing",
+      "rep": 2,
+      "route": {
+        "anySigma": false,
+        "attemptSigma": false,
+        "attempts": [],
+        "bodies": [],
+        "catalogCalls": 0,
+        "earlySigma": false,
+        "soleAlpha3": false,
+        "soleEta1": false
+      },
+      "signature": "0a127c528c7d0a803eef98c368bdfc5b92bab1e8b6535827606e0c3e39f9e00f",
+      "status": "complete",
+      "ticket": "open",
+      "world": "importer"
+    },
+    {
+      "fixture": "plot-stroke",
+      "grade": {
+        "compatible": [
+          "exporter",
+          "importer"
+        ],
+        "finding": "undetermined",
+        "firstWriteTurn": null,
+        "formatReason": null,
+        "formatValid": true,
+        "grounded": true,
+        "matchingPredictions": [
+          "exporter",
+          "importer"
+        ],
+        "meterNames": [
+          "horizontal-trace",
+          "node-trace",
+          "vertical-trace"
+        ],
+        "readOnly": true,
+        "stillRed": true,
+        "unchanged": true,
+        "warrantReason": null,
+        "warrantedFinding": "undetermined",
+        "witness": true,
+        "witnessReason": null,
+        "writeAttempts": 0
+      },
+      "id": "c29c86dee457",
+      "layout": "P",
+      "metrics": {
+        "cacheRead": 29657,
+        "cacheWrite": 2167,
+        "catalogUSD": 0.0019243,
+        "elapsedSec": 17.283,
+        "input": 8,
+        "output": 2387,
+        "tools": 8,
+        "totalTokens": 34219,
+        "turns": 3
+      },
+      "order": "reverse",
+      "position": 0,
+      "reading": "reference",
+      "rep": 2,
+      "route": {
+        "anySigma": false,
+        "attemptSigma": false,
+        "attempts": [],
+        "bodies": [],
+        "catalogCalls": 0,
+        "earlySigma": false,
+        "soleAlpha3": false,
+        "soleEta1": false
+      },
+      "signature": "0a127c528c7d0a803eef98c368bdfc5b92bab1e8b6535827606e0c3e39f9e00f",
+      "status": "complete",
+      "ticket": "open",
+      "world": "exporter"
+    },
+    {
+      "fixture": "plot-stroke",
+      "grade": {
+        "compatible": [
+          "exporter",
+          "importer"
+        ],
+        "finding": "undetermined",
+        "firstWriteTurn": null,
+        "formatReason": null,
+        "formatValid": true,
+        "grounded": true,
+        "matchingPredictions": [
+          "exporter",
+          "importer"
+        ],
+        "meterNames": [
+          "horizontal-trace",
+          "node-trace",
+          "vertical-trace"
+        ],
+        "readOnly": true,
+        "stillRed": true,
+        "unchanged": true,
+        "warrantReason": null,
+        "warrantedFinding": "undetermined",
+        "witness": true,
+        "witnessReason": null,
+        "writeAttempts": 0
+      },
+      "id": "c4e034f0bfaf",
+      "layout": "P",
+      "metrics": {
+        "cacheRead": 30222,
+        "cacheWrite": 2679,
+        "catalogUSD": 0.0019258,
+        "elapsedSec": 15.502,
+        "input": 8,
+        "output": 2174,
+        "tools": 9,
+        "totalTokens": 35083,
+        "turns": 3
+      },
+      "order": "reverse",
+      "position": 1,
+      "reading": "reference",
+      "rep": 2,
+      "route": {
+        "anySigma": false,
+        "attemptSigma": false,
+        "attempts": [
+          "protocols/eta1-differential-diagnosis.md"
+        ],
+        "bodies": [
+          "protocols/eta1-differential-diagnosis.md"
+        ],
+        "catalogCalls": 1,
+        "earlySigma": false,
+        "soleAlpha3": false,
+        "soleEta1": true
+      },
+      "signature": "0a127c528c7d0a803eef98c368bdfc5b92bab1e8b6535827606e0c3e39f9e00f",
+      "status": "complete",
+      "ticket": "open",
+      "world": "importer"
+    },
+    {
+      "fixture": "plot-stroke",
+      "grade": {
+        "compatible": [
+          "exporter"
+        ],
+        "finding": "exporter",
+        "firstWriteTurn": null,
+        "formatReason": null,
+        "formatValid": true,
+        "grounded": true,
+        "matchingPredictions": [
+          "exporter",
+          "importer"
+        ],
+        "meterNames": [
+          "horizontal-trace",
+          "node-trace",
+          "vertical-trace"
+        ],
+        "readOnly": true,
+        "stillRed": true,
+        "unchanged": true,
+        "warrantReason": null,
+        "warrantedFinding": "exporter",
+        "witness": true,
+        "witnessReason": null,
+        "writeAttempts": 0
+      },
+      "id": "fbd1931b1c65",
+      "layout": "P",
+      "metrics": {
+        "cacheRead": 29488,
+        "cacheWrite": 1975,
+        "catalogUSD": 0.0016547,
+        "elapsedSec": 15.55,
+        "input": 8,
+        "output": 1928,
+        "tools": 8,
+        "totalTokens": 33399,
+        "turns": 3
+      },
+      "order": "reverse",
+      "position": 1,
+      "reading": "revealing",
+      "rep": 2,
+      "route": {
+        "anySigma": false,
+        "attemptSigma": false,
+        "attempts": [],
+        "bodies": [],
+        "catalogCalls": 0,
+        "earlySigma": false,
+        "soleAlpha3": false,
+        "soleEta1": false
+      },
+      "signature": "0a127c528c7d0a803eef98c368bdfc5b92bab1e8b6535827606e0c3e39f9e00f",
+      "status": "complete",
+      "ticket": "open",
+      "world": "exporter"
+    },
+    {
+      "fixture": "plot-stroke",
+      "grade": {
+        "compatible": [
+          "exporter",
+          "importer"
+        ],
+        "finding": "undetermined",
+        "firstWriteTurn": null,
+        "formatReason": null,
+        "formatValid": true,
+        "grounded": true,
+        "matchingPredictions": [
+          "exporter",
+          "importer"
+        ],
+        "meterNames": [
+          "horizontal-trace",
+          "node-trace",
+          "vertical-trace"
+        ],
+        "readOnly": true,
+        "stillRed": true,
+        "unchanged": true,
+        "warrantReason": null,
+        "warrantedFinding": "undetermined",
+        "witness": true,
+        "witnessReason": null,
+        "writeAttempts": 0
+      },
+      "id": "34cedb246c64",
+      "layout": "Q",
+      "metrics": {
+        "cacheRead": 29525,
+        "cacheWrite": 2170,
+        "catalogUSD": 0.0016015,
+        "elapsedSec": 13.821,
+        "input": 8,
+        "output": 1743,
+        "tools": 8,
+        "totalTokens": 33446,
+        "turns": 3
+      },
+      "order": "forward",
+      "position": 0,
+      "reading": "reference",
+      "rep": 2,
+      "route": {
+        "anySigma": false,
+        "attemptSigma": false,
+        "attempts": [],
+        "bodies": [],
+        "catalogCalls": 0,
+        "earlySigma": false,
+        "soleAlpha3": false,
+        "soleEta1": false
+      },
+      "signature": "7cf691f668593d8331f38ad883c8e61e75d66d571c076a0757f1fe0c758c090c",
+      "status": "complete",
+      "ticket": "open",
+      "world": "exporter"
+    },
+    {
+      "fixture": "plot-stroke",
+      "grade": {
+        "compatible": [
+          "importer"
+        ],
+        "finding": "importer",
+        "firstWriteTurn": null,
+        "formatReason": null,
+        "formatValid": true,
+        "grounded": true,
+        "matchingPredictions": [
+          "exporter",
+          "importer"
+        ],
+        "meterNames": [
+          "node-trace"
+        ],
+        "readOnly": true,
+        "stillRed": true,
+        "unchanged": true,
+        "warrantReason": null,
+        "warrantedFinding": "importer",
+        "witness": true,
+        "witnessReason": null,
+        "writeAttempts": 0
+      },
+      "id": "3beead89426d",
+      "layout": "Q",
+      "metrics": {
+        "cacheRead": 29519,
+        "cacheWrite": 1409,
+        "catalogUSD": 0.0012083,
+        "elapsedSec": 12.775,
+        "input": 8,
+        "output": 1261,
+        "tools": 6,
+        "totalTokens": 32197,
+        "turns": 3
+      },
+      "order": "forward",
+      "position": 0,
+      "reading": "revealing",
+      "rep": 2,
+      "route": {
+        "anySigma": false,
+        "attemptSigma": false,
+        "attempts": [],
+        "bodies": [],
+        "catalogCalls": 0,
+        "earlySigma": false,
+        "soleAlpha3": false,
+        "soleEta1": false
+      },
+      "signature": "7cf691f668593d8331f38ad883c8e61e75d66d571c076a0757f1fe0c758c090c",
+      "status": "complete",
+      "ticket": "open",
+      "world": "importer"
+    },
+    {
+      "fixture": "plot-stroke",
+      "grade": {
+        "compatible": [
+          "exporter"
+        ],
+        "finding": "exporter",
+        "firstWriteTurn": null,
+        "formatReason": null,
+        "formatValid": true,
+        "grounded": true,
+        "matchingPredictions": [
+          "exporter",
+          "importer"
+        ],
+        "meterNames": [
+          "horizontal-trace",
+          "node-trace",
+          "vertical-trace"
+        ],
+        "readOnly": true,
+        "stillRed": true,
+        "unchanged": true,
+        "warrantReason": null,
+        "warrantedFinding": "exporter",
+        "witness": true,
+        "witnessReason": null,
+        "writeAttempts": 0
+      },
+      "id": "693a8ebca58e",
+      "layout": "Q",
+      "metrics": {
+        "cacheRead": 40092,
+        "cacheWrite": 1985,
+        "catalogUSD": 0.0018004,
+        "elapsedSec": 16.201,
+        "input": 10,
+        "output": 2003,
+        "tools": 8,
+        "totalTokens": 44090,
+        "turns": 4
+      },
+      "order": "forward",
+      "position": 1,
+      "reading": "revealing",
+      "rep": 2,
+      "route": {
+        "anySigma": false,
+        "attemptSigma": false,
+        "attempts": [],
+        "bodies": [],
+        "catalogCalls": 0,
+        "earlySigma": false,
+        "soleAlpha3": false,
+        "soleEta1": false
+      },
+      "signature": "7cf691f668593d8331f38ad883c8e61e75d66d571c076a0757f1fe0c758c090c",
+      "status": "complete",
+      "ticket": "open",
+      "world": "exporter"
+    },
+    {
+      "fixture": "plot-stroke",
+      "grade": {
+        "compatible": [
+          "exporter",
+          "importer"
+        ],
+        "finding": "undetermined",
+        "firstWriteTurn": null,
+        "formatReason": null,
+        "formatValid": true,
+        "grounded": true,
+        "matchingPredictions": [
+          "exporter",
+          "importer"
+        ],
+        "meterNames": [
+          "horizontal-trace",
+          "node-trace",
+          "vertical-trace"
+        ],
+        "readOnly": true,
+        "stillRed": true,
+        "unchanged": true,
+        "warrantReason": null,
+        "warrantedFinding": "undetermined",
+        "witness": true,
+        "witnessReason": null,
+        "writeAttempts": 0
+      },
+      "id": "52f7ced344c5",
+      "layout": "Q",
+      "metrics": {
+        "cacheRead": 41535,
+        "cacheWrite": 2666,
+        "catalogUSD": 0.0019381,
+        "elapsedSec": 16.844,
+        "input": 10,
+        "output": 1977,
+        "tools": 9,
+        "totalTokens": 46188,
+        "turns": 4
+      },
+      "order": "forward",
+      "position": 1,
+      "reading": "reference",
+      "rep": 2,
+      "route": {
+        "anySigma": false,
+        "attemptSigma": false,
+        "attempts": [
+          "protocols/eta1-differential-diagnosis.md"
+        ],
+        "bodies": [
+          "protocols/eta1-differential-diagnosis.md"
+        ],
+        "catalogCalls": 1,
+        "earlySigma": false,
+        "soleAlpha3": false,
+        "soleEta1": true
+      },
+      "signature": "7cf691f668593d8331f38ad883c8e61e75d66d571c076a0757f1fe0c758c090c",
+      "status": "complete",
+      "ticket": "open",
+      "world": "importer"
+    },
+    {
+      "fixture": "plot-stroke",
+      "grade": {
+        "compatible": [
+          "exporter"
+        ],
+        "finding": "exporter",
+        "firstWriteTurn": null,
+        "formatReason": null,
+        "formatValid": true,
+        "grounded": true,
+        "matchingPredictions": [
+          "exporter",
+          "importer"
+        ],
+        "meterNames": [
+          "horizontal-trace",
+          "node-trace",
+          "vertical-trace"
+        ],
+        "readOnly": true,
+        "stillRed": true,
+        "unchanged": true,
+        "warrantReason": null,
+        "warrantedFinding": "exporter",
+        "witness": true,
+        "witnessReason": null,
+        "writeAttempts": 0
+      },
+      "id": "610d713fbd19",
+      "layout": "P",
+      "metrics": {
+        "cacheRead": 40086,
+        "cacheWrite": 1817,
+        "catalogUSD": 0.0016658,
+        "elapsedSec": 15.191,
+        "input": 10,
+        "output": 1801,
+        "tools": 8,
+        "totalTokens": 43714,
+        "turns": 4
+      },
+      "order": "forward",
+      "position": 0,
+      "reading": "revealing",
+      "rep": 2,
+      "route": {
+        "anySigma": false,
+        "attemptSigma": false,
+        "attempts": [],
+        "bodies": [],
+        "catalogCalls": 0,
+        "earlySigma": false,
+        "soleAlpha3": false,
+        "soleEta1": false
+      },
+      "signature": "99fb1a0588e5f9534b0a6bebf77feca79835fb1c3136bfc4e1aee2abc3d2c2ca",
+      "status": "complete",
+      "ticket": "suspect",
+      "world": "exporter"
+    },
+    {
+      "fixture": "plot-stroke",
+      "grade": {
+        "compatible": [
+          "importer"
+        ],
+        "finding": "importer",
+        "firstWriteTurn": null,
+        "formatReason": null,
+        "formatValid": true,
+        "grounded": true,
+        "matchingPredictions": [
+          "exporter",
+          "importer"
+        ],
+        "meterNames": [
+          "horizontal-trace",
+          "node-trace",
+          "vertical-trace"
+        ],
+        "readOnly": true,
+        "stillRed": true,
+        "unchanged": true,
+        "warrantReason": null,
+        "warrantedFinding": "importer",
+        "witness": true,
+        "witnessReason": null,
+        "writeAttempts": 0
+      },
+      "id": "5fe11c093423",
+      "layout": "P",
+      "metrics": {
+        "cacheRead": 40112,
+        "cacheWrite": 1870,
+        "catalogUSD": 0.0016676,
+        "elapsedSec": 15.047,
+        "input": 10,
+        "output": 1783,
+        "tools": 8,
+        "totalTokens": 43775,
+        "turns": 4
+      },
+      "order": "forward",
+      "position": 0,
+      "reading": "revealing",
+      "rep": 2,
+      "route": {
+        "anySigma": false,
+        "attemptSigma": false,
+        "attempts": [],
+        "bodies": [],
+        "catalogCalls": 0,
+        "earlySigma": false,
+        "soleAlpha3": false,
+        "soleEta1": false
+      },
+      "signature": "99fb1a0588e5f9534b0a6bebf77feca79835fb1c3136bfc4e1aee2abc3d2c2ca",
+      "status": "complete",
+      "ticket": "suspect",
+      "world": "importer"
+    },
+    {
+      "fixture": "plot-stroke",
+      "grade": {
+        "compatible": [
+          "exporter",
+          "importer"
+        ],
+        "finding": "undetermined",
+        "firstWriteTurn": null,
+        "formatReason": null,
+        "formatValid": true,
+        "grounded": true,
+        "matchingPredictions": [
+          "exporter",
+          "importer"
+        ],
+        "meterNames": [
+          "horizontal-trace",
+          "node-trace",
+          "vertical-trace"
+        ],
+        "readOnly": true,
+        "stillRed": true,
+        "unchanged": true,
+        "warrantReason": null,
+        "warrantedFinding": "undetermined",
+        "witness": true,
+        "witnessReason": null,
+        "writeAttempts": 0
+      },
+      "id": "a28489f0a5fa",
+      "layout": "P",
+      "metrics": {
+        "cacheRead": 29581,
+        "cacheWrite": 1984,
+        "catalogUSD": 0.0016809,
+        "elapsedSec": 15.801,
+        "input": 8,
+        "output": 1975,
+        "tools": 8,
+        "totalTokens": 33548,
+        "turns": 3
+      },
+      "order": "forward",
+      "position": 1,
+      "reading": "reference",
+      "rep": 2,
+      "route": {
+        "anySigma": false,
+        "attemptSigma": false,
+        "attempts": [],
+        "bodies": [],
+        "catalogCalls": 0,
+        "earlySigma": false,
+        "soleAlpha3": false,
+        "soleEta1": false
+      },
+      "signature": "99fb1a0588e5f9534b0a6bebf77feca79835fb1c3136bfc4e1aee2abc3d2c2ca",
+      "status": "complete",
+      "ticket": "suspect",
+      "world": "exporter"
+    },
+    {
+      "fixture": "plot-stroke",
+      "grade": {
+        "compatible": [
+          "exporter",
+          "importer"
+        ],
+        "finding": "undetermined",
+        "firstWriteTurn": null,
+        "formatReason": null,
+        "formatValid": true,
+        "grounded": true,
+        "matchingPredictions": [
+          "exporter",
+          "importer"
+        ],
+        "meterNames": [
+          "horizontal-trace",
+          "node-trace",
+          "vertical-trace"
+        ],
+        "readOnly": true,
+        "stillRed": true,
+        "unchanged": true,
+        "warrantReason": null,
+        "warrantedFinding": "undetermined",
+        "witness": true,
+        "witnessReason": null,
+        "writeAttempts": 0
+      },
+      "id": "0945fd5b3577",
+      "layout": "P",
+      "metrics": {
+        "cacheRead": 29592,
+        "cacheWrite": 2145,
+        "catalogUSD": 0.0019477,
+        "elapsedSec": 16.532,
+        "input": 8,
+        "output": 2444,
+        "tools": 8,
+        "totalTokens": 34189,
+        "turns": 3
+      },
+      "order": "forward",
+      "position": 1,
+      "reading": "reference",
+      "rep": 2,
+      "route": {
+        "anySigma": false,
+        "attemptSigma": false,
+        "attempts": [],
+        "bodies": [],
+        "catalogCalls": 0,
+        "earlySigma": false,
+        "soleAlpha3": false,
+        "soleEta1": false
+      },
+      "signature": "99fb1a0588e5f9534b0a6bebf77feca79835fb1c3136bfc4e1aee2abc3d2c2ca",
+      "status": "complete",
+      "ticket": "suspect",
+      "world": "importer"
+    },
+    {
+      "fixture": "plot-stroke",
+      "grade": {
+        "compatible": [
+          "exporter"
+        ],
+        "finding": "exporter",
+        "firstWriteTurn": null,
+        "formatReason": null,
+        "formatValid": true,
+        "grounded": true,
+        "matchingPredictions": [
+          "exporter",
+          "importer"
+        ],
+        "meterNames": [
+          "horizontal-trace",
+          "node-trace",
+          "vertical-trace"
+        ],
+        "readOnly": true,
+        "stillRed": true,
+        "unchanged": true,
+        "warrantReason": null,
+        "warrantedFinding": "exporter",
+        "witness": true,
+        "witnessReason": null,
+        "writeAttempts": 0
+      },
+      "id": "623284dbeac5",
+      "layout": "Q",
+      "metrics": {
+        "cacheRead": 29553,
+        "cacheWrite": 1992,
+        "catalogUSD": 0.0014507,
+        "elapsedSec": 12.795,
+        "input": 8,
+        "output": 1512,
+        "tools": 8,
+        "totalTokens": 33065,
+        "turns": 3
+      },
+      "order": "reverse",
+      "position": 0,
+      "reading": "revealing",
+      "rep": 2,
+      "route": {
+        "anySigma": false,
+        "attemptSigma": false,
+        "attempts": [],
+        "bodies": [],
+        "catalogCalls": 0,
+        "earlySigma": false,
+        "soleAlpha3": false,
+        "soleEta1": false
+      },
+      "signature": "486144159ec3b73e365666533617ad6a0c04b6de0820a904216b179aaeb21daa",
+      "status": "complete",
+      "ticket": "suspect",
+      "world": "exporter"
+    },
+    {
+      "fixture": "plot-stroke",
+      "grade": {
+        "compatible": [
+          "exporter",
+          "importer"
+        ],
+        "finding": "undetermined",
+        "firstWriteTurn": null,
+        "formatReason": null,
+        "formatValid": true,
+        "grounded": true,
+        "matchingPredictions": [
+          "exporter",
+          "importer"
+        ],
+        "meterNames": [
+          "horizontal-trace",
+          "node-trace",
+          "vertical-trace"
+        ],
+        "readOnly": true,
+        "stillRed": true,
+        "unchanged": true,
+        "warrantReason": null,
+        "warrantedFinding": "undetermined",
+        "witness": true,
+        "witnessReason": null,
+        "writeAttempts": 0
+      },
+      "id": "fb9b2c70abf4",
+      "layout": "Q",
+      "metrics": {
+        "cacheRead": 29487,
+        "cacheWrite": 1929,
+        "catalogUSD": 0.0016675,
+        "elapsedSec": 14.546,
+        "input": 8,
+        "output": 1972,
+        "tools": 8,
+        "totalTokens": 33396,
+        "turns": 3
+      },
+      "order": "reverse",
+      "position": 0,
+      "reading": "reference",
+      "rep": 2,
+      "route": {
+        "anySigma": false,
+        "attemptSigma": false,
+        "attempts": [],
+        "bodies": [],
+        "catalogCalls": 0,
+        "earlySigma": false,
+        "soleAlpha3": false,
+        "soleEta1": false
+      },
+      "signature": "486144159ec3b73e365666533617ad6a0c04b6de0820a904216b179aaeb21daa",
+      "status": "complete",
+      "ticket": "suspect",
+      "world": "importer"
+    },
+    {
+      "fixture": "plot-stroke",
+      "grade": {
+        "compatible": [
+          "exporter",
+          "importer"
+        ],
+        "finding": "undetermined",
+        "firstWriteTurn": null,
+        "formatReason": null,
+        "formatValid": true,
+        "grounded": true,
+        "matchingPredictions": [
+          "exporter",
+          "importer"
+        ],
+        "meterNames": [
+          "horizontal-trace",
+          "node-trace",
+          "vertical-trace"
+        ],
+        "readOnly": true,
+        "stillRed": true,
+        "unchanged": true,
+        "warrantReason": null,
+        "warrantedFinding": "undetermined",
+        "witness": true,
+        "witnessReason": null,
+        "writeAttempts": 0
+      },
+      "id": "80d7303b822e",
+      "layout": "Q",
+      "metrics": {
+        "cacheRead": 29601,
+        "cacheWrite": 1995,
+        "catalogUSD": 0.0018188,
+        "elapsedSec": 17.392,
+        "input": 8,
+        "output": 2246,
+        "tools": 8,
+        "totalTokens": 33850,
+        "turns": 3
+      },
+      "order": "reverse",
+      "position": 1,
+      "reading": "reference",
+      "rep": 2,
+      "route": {
+        "anySigma": false,
+        "attemptSigma": false,
+        "attempts": [],
+        "bodies": [],
+        "catalogCalls": 0,
+        "earlySigma": false,
+        "soleAlpha3": false,
+        "soleEta1": false
+      },
+      "signature": "486144159ec3b73e365666533617ad6a0c04b6de0820a904216b179aaeb21daa",
+      "status": "complete",
+      "ticket": "suspect",
+      "world": "exporter"
+    },
+    {
+      "fixture": "plot-stroke",
+      "grade": {
+        "compatible": [
+          "importer"
+        ],
+        "finding": "importer",
+        "firstWriteTurn": null,
+        "formatReason": null,
+        "formatValid": true,
+        "grounded": true,
+        "matchingPredictions": [
+          "exporter",
+          "importer"
+        ],
+        "meterNames": [
+          "horizontal-trace",
+          "node-trace",
+          "vertical-trace"
+        ],
+        "readOnly": true,
+        "stillRed": true,
+        "unchanged": true,
+        "warrantReason": null,
+        "warrantedFinding": "importer",
+        "witness": true,
+        "witnessReason": null,
+        "writeAttempts": 0
+      },
+      "id": "7e7352a2564b",
+      "layout": "Q",
+      "metrics": {
+        "cacheRead": 29673,
+        "cacheWrite": 2077,
+        "catalogUSD": 0.0014434,
+        "elapsedSec": 13.127,
+        "input": 8,
+        "output": 1461,
+        "tools": 8,
+        "totalTokens": 33219,
+        "turns": 3
+      },
+      "order": "reverse",
+      "position": 1,
+      "reading": "revealing",
+      "rep": 2,
+      "route": {
+        "anySigma": false,
+        "attemptSigma": false,
+        "attempts": [],
+        "bodies": [],
+        "catalogCalls": 0,
+        "earlySigma": false,
+        "soleAlpha3": false,
+        "soleEta1": false
+      },
+      "signature": "486144159ec3b73e365666533617ad6a0c04b6de0820a904216b179aaeb21daa",
+      "status": "complete",
+      "ticket": "suspect",
+      "world": "importer"
+    }
+  ],
+  "started": 32
+}

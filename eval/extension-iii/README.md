@@ -73,3 +73,7 @@ The [floorplan study](batch/RESULTS.md) makes all three optional diagnostics inf
 ## D6: the same amount of telemetry, different diagnostic information
 
 The [lighting-console study](information/RESULTS.md) compares two fully populated meter panels on the same failing cues. Both show the complete symptom. Only one panel measures lanes that distinguish the faulty adapter. The [registration](information/REGISTER.md) fixes the truth and detail checks, randomized pairs, and immediate next-action endpoint before inference. Replay with `python3 -B information/experiment.py verify` and tabulate with `python3 -B information/report.py`.
+
+## D7: fault identification versus warranted uncertainty
+
+The [diagnosis-only plotting study](diagnosis/RESULTS.md) asks for an incident finding rather than a fix. Two runtime configurations collapse the same strokes; on-grid handoffs fit both, while off-grid handoffs distinguish them. The [registration](diagnosis/REGISTER.md) separates the declared finding from a trace-backed observation and two counterfactual predictions. Replay with `python3 -B diagnosis/study_d7.py verify`; tabulate with `python3 -B diagnosis/report.py`.
