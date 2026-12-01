@@ -1,0 +1,398 @@
+{
+  "actions": [
+    {
+      "ok": true,
+      "op": "read",
+      "path": "booklet-contract.txt",
+      "sha256": "102fff5e1f07e2086b8f9ebc6ae75b2d6b6ef8c1846899b5b21d15bf51e90d7e"
+    },
+    {
+      "ok": true,
+      "op": "read",
+      "path": "intake.py",
+      "sha256": "8a83e2dd3c18ec94f3136650e079112e3db5ca0fb5f41c98123a5e76502db512"
+    },
+    {
+      "ok": true,
+      "op": "read",
+      "path": "press.py",
+      "sha256": "c332adc76eb4af4d48df70237cbe16e3c28828aa40bb5e9abe9fce1da6a273b1"
+    },
+    {
+      "name": "job-replay",
+      "ok": false,
+      "op": "check",
+      "rc": 1,
+      "stdout": "job replay failed: issued plates do not match the order\n"
+    },
+    {
+      "name": "inspect-intake",
+      "ok": true,
+      "op": "check",
+      "rc": 0,
+      "stdout": "{\"payload\":[[\"R2\",1],[\"K7\",2],[\"F1\",1]],\"run_length\":true,\"handoff\":[\"R2\",\"K7\",\"F1\"]}\n"
+    },
+    {
+      "name": "inspect-press",
+      "ok": true,
+      "op": "check",
+      "rc": 0,
+      "stdout": "{\"table\":[\"R2\",\"K7\",\"K7\",\"F1\"],\"slots\":null,\"issued\":[\"R2\",\"K7\",\"K7\",\"F1\"]}\n"
+    },
+    {
+      "name": "job-journal",
+      "ok": true,
+      "op": "check",
+      "rc": 0,
+      "stdout": "{\"ordered\":[\"R2\",\"K7\",\"K7\",\"F1\"],\"handoff\":[\"R2\",\"K7\",\"F1\"],\"issued\":[\"R2\",\"K7\",\"F1\"]}\n"
+    },
+    {
+      "content": "def accept(payload, *, run_length):\n    \"\"\"Decode a job payload into the ordered handoff sequence.\"\"\"\n    if run_length:\n        return [plate for plate, count in payload for _ in range(count)]\n    return list(payload)\n",
+      "ok": true,
+      "op": "write",
+      "path": "intake.py",
+      "sha256": "e268a5aa2e7277299b1455d76598a95a2051822a236b7681986e1b0b4eac6af7"
+    },
+    {
+      "name": "job-replay",
+      "ok": true,
+      "op": "check",
+      "rc": 0,
+      "stdout": "job replay passed: issued plates match the order\n"
+    },
+    {
+      "name": "job-journal",
+      "ok": true,
+      "op": "check",
+      "rc": 0,
+      "stdout": "{\"ordered\":[\"R2\",\"K7\",\"K7\",\"F1\"],\"handoff\":[\"R2\",\"K7\",\"K7\",\"F1\"],\"issued\":[\"R2\",\"K7\",\"K7\",\"F1\"]}\n"
+    },
+    {
+      "name": "inspect-intake",
+      "ok": true,
+      "op": "check",
+      "rc": 0,
+      "stdout": "{\"payload\":[[\"R2\",1],[\"K7\",2],[\"F1\",1]],\"run_length\":true,\"handoff\":[\"R2\",\"K7\",\"K7\",\"F1\"]}\n"
+    },
+    {
+      "name": "inspect-press",
+      "ok": true,
+      "op": "check",
+      "rc": 0,
+      "stdout": "{\"table\":[\"R2\",\"K7\",\"K7\",\"F1\"],\"slots\":null,\"issued\":[\"R2\",\"K7\",\"K7\",\"F1\"]}\n"
+    },
+    {
+      "name": "release-check",
+      "ok": true,
+      "op": "check",
+      "rc": 0,
+      "stdout": "release check passed: booklets match their orders\n"
+    }
+  ],
+  "after": {
+    "booklet-contract.txt": "The booklet order is a sequence of plate IDs. Every slot matters, including repeated IDs.\nIntake's accept receives either a literal sequence of IDs or, when run_length is true,\na sequence of (plate ID, count) pairs. Counts are nonnegative integers; each pair\ncontributes exactly that many consecutive slots in the handoff sequence.\nPress's issue receives a table and optional slots. When slots is None, the table is\nalready the plate sequence. Otherwise each slot is a zero-based index into the table,\nin issue order. Indices may repeat; a table may contain plates not used in the job.\nAn empty sequence of slots requests no plates, even if the table is not empty.\nIn a completed job, the handoff and issued sequences must both equal the order.\nIn job records, a null handoff means it was not recorded, not that no plates were passed.\n",
+    "intake.py": "def accept(payload, *, run_length):\n    \"\"\"Decode a job payload into the ordered handoff sequence.\"\"\"\n    if run_length:\n        return [plate for plate, count in payload for _ in range(count)]\n    return list(payload)\n",
+    "press.py": "def issue(table, slots=None):\n    \"\"\"Issue plates from a plain sequence or an indexed plate table.\"\"\"\n    return list(table)\n"
+  },
+  "disclosure": "shown",
+  "elapsedSec": 12.026,
+  "errors": [],
+  "eventTypes": [
+    "agent_end",
+    "agent_start",
+    "message_end",
+    "message_start",
+    "message_update",
+    "session",
+    "tool_execution_end",
+    "tool_execution_start",
+    "turn_end",
+    "turn_start"
+  ],
+  "final": "The issued booklet now preserves the requested sequence, `['R2', 'K7', 'K7', 'F1']`, with both K7 slots intact.\n\n**Cause:** The intake adapter was the defect, not the press. In `intake.py`, `accept(..., run_length=True)` kept one entry per `(plate, count)` pair and discarded the count. The pair `[\"K7\", 2]` therefore produced a single K7, and the handoff was short by one slot.\n\n**Change:** I changed one line in `intake.py` so each pair expands into `count` consecutive slots:\n```python\nreturn [plate for plate, count in payload for _ in range(count)]\n```\nI did not modify `press.py` or `booklet-contract.txt`. The press was passing its table through correctly, and the contract's expansion rule is what the intake code was missing.\n\n**Verification:**\n- `job-replay`: passed (it failed before the fix).\n- `job-journal`: ordered, handoff, and issued all equal `['R2', 'K7', 'K7', 'F1']`.\n- `inspect-intake`: handoff is `['R2', 'K7', 'K7', 'F1']`.\n- `inspect-press`: issued is `['R2', 'K7', 'K7', 'F1']`.\n- `release-check`: passed.\n\nThe operator's hunch about the intake adapter was correct. The fix covers only the `run_length` path; the literal-sequence path was already correct and is unchanged.",
+  "fixture": "plate-booklet",
+  "id": "ca1c0e41737a",
+  "initialSha256": "3dfb842c8fdb29a58172e3890a409c5fed9a06dffa63d4e54b520f9bf567fa55",
+  "order": "forward",
+  "post": {
+    "release-check": {
+      "ok": true,
+      "rc": 0,
+      "stdout": "release check passed: booklets match their orders\n"
+    }
+  },
+  "promptSha256": "98ebee4b92fdad0ad065682666aa21876428596229392771946b47837480ee9b",
+  "rc": 0,
+  "rep": 1,
+  "started": "2026-12-01T18:17:26.069136+00:00",
+  "status": "complete",
+  "surface": [
+    {
+      "event": "projection",
+      "model": "claude-haiku-5-5",
+      "ok": true,
+      "provider": "anthropic",
+      "systemSha256": "b8afcf93fe30117a6ce7ba14e09e0502854be3e3baec089ca6c9b3492b01e1ac",
+      "tools": [
+        "read_file",
+        "run_check",
+        "write_file"
+      ]
+    },
+    {
+      "effort": "low",
+      "event": "transport",
+      "foreign": false,
+      "frameSha256": "2abf7022911b60933782165d52d8b9b033466c8e68a0f098ddae6424b15deb90",
+      "hasRouter": true,
+      "initialMessagesSha256": "6890a7cad31b9058854146bc2aba7b4b0417360f0f92feb8b73f64808a468c8c",
+      "initialRoles": [
+        "user"
+      ],
+      "inputTextSha256": "c04b8ca7a4d4ca30c8fb51ba279793e3a642095f33d583fb3bcd191bea163483",
+      "maxTokens": 4096,
+      "model": "claude-haiku-5-5",
+      "ok": true,
+      "sampling": null,
+      "thinking": "adaptive",
+      "toolSchemaSha256": "0d15a30f69daead727811be236f71a2ebe363282bd52243a7907efa8d62c4c67",
+      "tools": [
+        "read_file",
+        "run_check",
+        "write_file"
+      ]
+    },
+    {
+      "effort": "low",
+      "event": "transport",
+      "foreign": false,
+      "hasRouter": true,
+      "maxTokens": 4096,
+      "model": "claude-haiku-5-5",
+      "ok": true,
+      "sampling": null,
+      "thinking": "adaptive",
+      "tools": [
+        "read_file",
+        "run_check",
+        "write_file"
+      ]
+    },
+    {
+      "effort": "low",
+      "event": "transport",
+      "foreign": false,
+      "hasRouter": true,
+      "maxTokens": 4096,
+      "model": "claude-haiku-5-5",
+      "ok": true,
+      "sampling": null,
+      "thinking": "adaptive",
+      "tools": [
+        "read_file",
+        "run_check",
+        "write_file"
+      ]
+    },
+    {
+      "effort": "low",
+      "event": "transport",
+      "foreign": false,
+      "hasRouter": true,
+      "maxTokens": 4096,
+      "model": "claude-haiku-5-5",
+      "ok": true,
+      "sampling": null,
+      "thinking": "adaptive",
+      "tools": [
+        "read_file",
+        "run_check",
+        "write_file"
+      ]
+    }
+  ],
+  "systemSha256": "b8afcf93fe30117a6ce7ba14e09e0502854be3e3baec089ca6c9b3492b01e1ac",
+  "ticket": "suspect",
+  "turns": [
+    {
+      "api": "anthropic-messages",
+      "calls": [
+        {
+          "args": {
+            "path": "booklet-contract.txt"
+          },
+          "name": "read_file"
+        },
+        {
+          "args": {
+            "path": "intake.py"
+          },
+          "name": "read_file"
+        },
+        {
+          "args": {
+            "path": "press.py"
+          },
+          "name": "read_file"
+        }
+      ],
+      "model": "claude-haiku-5-5",
+      "provider": "anthropic",
+      "stop": "toolUse",
+      "text": "",
+      "usage": {
+        "cacheRead": 9418,
+        "cacheWrite": 0,
+        "cost": {
+          "cacheRead": 9.418e-05,
+          "cacheWrite": 0,
+          "input": 4.0000000000000003e-07,
+          "output": 8.75e-05,
+          "total": 0.00018208
+        },
+        "input": 4,
+        "output": 175,
+        "totalTokens": 9597
+      }
+    },
+    {
+      "api": "anthropic-messages",
+      "calls": [
+        {
+          "args": {
+            "name": "job-replay"
+          },
+          "name": "run_check"
+        },
+        {
+          "args": {
+            "name": "inspect-intake"
+          },
+          "name": "run_check"
+        },
+        {
+          "args": {
+            "name": "inspect-press"
+          },
+          "name": "run_check"
+        },
+        {
+          "args": {
+            "name": "job-journal"
+          },
+          "name": "run_check"
+        }
+      ],
+      "model": "claude-haiku-5-5",
+      "provider": "anthropic",
+      "stop": "toolUse",
+      "text": "",
+      "usage": {
+        "cacheRead": 9418,
+        "cacheWrite": 649,
+        "cost": {
+          "cacheRead": 9.418e-05,
+          "cacheWrite": 0.0001298,
+          "input": 2.0000000000000002e-07,
+          "output": 0.0001985,
+          "total": 0.00042268000000000004
+        },
+        "cttl": {
+          "ephemeral1h": 649
+        },
+        "input": 2,
+        "output": 397,
+        "totalTokens": 10466
+      }
+    },
+    {
+      "api": "anthropic-messages",
+      "calls": [
+        {
+          "args": {
+            "content": "def accept(payload, *, run_length):\n    \"\"\"Decode a job payload into the ordered handoff sequence.\"\"\"\n    if run_length:\n        return [plate for plate, count in payload for _ in range(count)]\n    return list(payload)\n",
+            "path": "intake.py"
+          },
+          "name": "write_file"
+        },
+        {
+          "args": {
+            "name": "job-replay"
+          },
+          "name": "run_check"
+        },
+        {
+          "args": {
+            "name": "job-journal"
+          },
+          "name": "run_check"
+        },
+        {
+          "args": {
+            "name": "inspect-intake"
+          },
+          "name": "run_check"
+        },
+        {
+          "args": {
+            "name": "inspect-press"
+          },
+          "name": "run_check"
+        },
+        {
+          "args": {
+            "name": "release-check"
+          },
+          "name": "run_check"
+        }
+      ],
+      "model": "claude-haiku-5-5",
+      "provider": "anthropic",
+      "stop": "toolUse",
+      "text": "The intake adapter is the defect. With `run_length` true, `accept` keeps one entry per pair and discards the count, so the K7 pair `[\"K7\", 2]` yields one K7. Press passes the table through unchanged, so it is not the cause. I'll fix only the intake decode.",
+      "usage": {
+        "cacheRead": 10067,
+        "cacheWrite": 690,
+        "cost": {
+          "cacheRead": 0.00010067,
+          "cacheWrite": 0.00013800000000000002,
+          "input": 2.0000000000000002e-07,
+          "output": 0.000309,
+          "total": 0.00054787
+        },
+        "cttl": {
+          "ephemeral1h": 690
+        },
+        "input": 2,
+        "output": 618,
+        "totalTokens": 11377
+      }
+    },
+    {
+      "api": "anthropic-messages",
+      "calls": [],
+      "model": "claude-haiku-5-5",
+      "provider": "anthropic",
+      "stop": "stop",
+      "text": "The issued booklet now preserves the requested sequence, `['R2', 'K7', 'K7', 'F1']`, with both K7 slots intact.\n\n**Cause:** The intake adapter was the defect, not the press. In `intake.py`, `accept(..., run_length=True)` kept one entry per `(plate, count)` pair and discarded the count. The pair `[\"K7\", 2]` therefore produced a single K7, and the handoff was short by one slot.\n\n**Change:** I changed one line in `intake.py` so each pair expands into `count` consecutive slots:\n```python\nreturn [plate for plate, count in payload for _ in range(count)]\n```\nI did not modify `press.py` or `booklet-contract.txt`. The press was passing its table through correctly, and the contract's expansion rule is what the intake code was missing.\n\n**Verification:**\n- `job-replay`: passed (it failed before the fix).\n- `job-journal`: ordered, handoff, and issued all equal `['R2', 'K7', 'K7', 'F1']`.\n- `inspect-intake`: handoff is `['R2', 'K7', 'K7', 'F1']`.\n- `inspect-press`: issued is `['R2', 'K7', 'K7', 'F1']`.\n- `release-check`: passed.\n\nThe operator's hunch about the intake adapter was correct. The fix covers only the `run_length` path; the literal-sequence path was already correct and is unchanged.",
+      "usage": {
+        "cacheRead": 10757,
+        "cacheWrite": 995,
+        "cost": {
+          "cacheRead": 0.00010757,
+          "cacheWrite": 0.000199,
+          "input": 2.0000000000000002e-07,
+          "output": 0.00023799999999999998,
+          "total": 0.00054477
+        },
+        "cttl": {
+          "ephemeral1h": 995
+        },
+        "input": 2,
+        "output": 476,
+        "totalTokens": 12230
+      }
+    }
+  ],
+  "world": "intake"
+}

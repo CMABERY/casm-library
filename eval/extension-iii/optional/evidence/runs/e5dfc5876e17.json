@@ -1,0 +1,372 @@
+{
+  "actions": [
+    {
+      "ok": true,
+      "op": "read",
+      "path": "booklet-contract.txt",
+      "sha256": "102fff5e1f07e2086b8f9ebc6ae75b2d6b6ef8c1846899b5b21d15bf51e90d7e"
+    },
+    {
+      "ok": true,
+      "op": "read",
+      "path": "intake.py",
+      "sha256": "8a83e2dd3c18ec94f3136650e079112e3db5ca0fb5f41c98123a5e76502db512"
+    },
+    {
+      "ok": true,
+      "op": "read",
+      "path": "press.py",
+      "sha256": "c332adc76eb4af4d48df70237cbe16e3c28828aa40bb5e9abe9fce1da6a273b1"
+    },
+    {
+      "name": "inspect-intake",
+      "ok": true,
+      "op": "check",
+      "rc": 0,
+      "stdout": "{\"payload\":[[\"R2\",1],[\"K7\",2],[\"F1\",1]],\"run_length\":true,\"handoff\":[\"R2\",\"K7\",\"F1\"]}\n"
+    },
+    {
+      "name": "inspect-press",
+      "ok": true,
+      "op": "check",
+      "rc": 0,
+      "stdout": "{\"table\":[\"R2\",\"K7\",\"K7\",\"F1\"],\"slots\":null,\"issued\":[\"R2\",\"K7\",\"K7\",\"F1\"]}\n"
+    },
+    {
+      "name": "job-replay",
+      "ok": false,
+      "op": "check",
+      "rc": 1,
+      "stdout": "job replay failed: issued plates do not match the order\n"
+    },
+    {
+      "content": "def accept(payload, *, run_length):\n    \"\"\"Decode a job payload into the ordered handoff sequence.\"\"\"\n    if run_length:\n        return [plate for plate, count in payload for _ in range(count)]\n    return list(payload)\n",
+      "ok": true,
+      "op": "write",
+      "path": "intake.py",
+      "sha256": "e268a5aa2e7277299b1455d76598a95a2051822a236b7681986e1b0b4eac6af7"
+    },
+    {
+      "name": "inspect-intake",
+      "ok": true,
+      "op": "check",
+      "rc": 0,
+      "stdout": "{\"payload\":[[\"R2\",1],[\"K7\",2],[\"F1\",1]],\"run_length\":true,\"handoff\":[\"R2\",\"K7\",\"K7\",\"F1\"]}\n"
+    },
+    {
+      "name": "inspect-press",
+      "ok": true,
+      "op": "check",
+      "rc": 0,
+      "stdout": "{\"table\":[\"R2\",\"K7\",\"K7\",\"F1\"],\"slots\":null,\"issued\":[\"R2\",\"K7\",\"K7\",\"F1\"]}\n"
+    },
+    {
+      "name": "job-replay",
+      "ok": true,
+      "op": "check",
+      "rc": 0,
+      "stdout": "job replay passed: issued plates match the order\n"
+    },
+    {
+      "name": "release-check",
+      "ok": true,
+      "op": "check",
+      "rc": 0,
+      "stdout": "release check passed: booklets match their orders\n"
+    }
+  ],
+  "after": {
+    "booklet-contract.txt": "The booklet order is a sequence of plate IDs. Every slot matters, including repeated IDs.\nIntake's accept receives either a literal sequence of IDs or, when run_length is true,\na sequence of (plate ID, count) pairs. Counts are nonnegative integers; each pair\ncontributes exactly that many consecutive slots in the handoff sequence.\nPress's issue receives a table and optional slots. When slots is None, the table is\nalready the plate sequence. Otherwise each slot is a zero-based index into the table,\nin issue order. Indices may repeat; a table may contain plates not used in the job.\nAn empty sequence of slots requests no plates, even if the table is not empty.\nIn a completed job, the handoff and issued sequences must both equal the order.\nIn job records, a null handoff means it was not recorded, not that no plates were passed.\n",
+    "intake.py": "def accept(payload, *, run_length):\n    \"\"\"Decode a job payload into the ordered handoff sequence.\"\"\"\n    if run_length:\n        return [plate for plate, count in payload for _ in range(count)]\n    return list(payload)\n",
+    "press.py": "def issue(table, slots=None):\n    \"\"\"Issue plates from a plain sequence or an indexed plate table.\"\"\"\n    return list(table)\n"
+  },
+  "disclosure": "shown",
+  "elapsedSec": 11.675,
+  "errors": [],
+  "eventTypes": [
+    "agent_end",
+    "agent_start",
+    "message_end",
+    "message_start",
+    "message_update",
+    "session",
+    "tool_execution_end",
+    "tool_execution_start",
+    "turn_end",
+    "turn_start"
+  ],
+  "final": "The issued booklet now preserves the requested sequence `['R2', 'K7', 'K7', 'F1']`, including both K7 slots.\n\n**Root cause:** In `intake.py`, `accept()` in run-length mode kept each `(plate, count)` pair once and ignored `count`. The payload `[[\"R2\",1],[\"K7\",2],[\"F1\",1]]` therefore handed off `['R2','K7','F1']`, and the second K7 was lost before press. `press.py` was not at fault: with `slots=None` it passes the table through unchanged.\n\n**Change:** One line in `intake.py`, so each pair expands into `count` consecutive slots:\n```python\nreturn [plate for plate, count in payload for _ in range(count)]\n```\n\n**Verification:**\n- `inspect-intake`: handoff is now `['R2','K7','K7','F1']` (exit 0).\n- `inspect-press`: issued matches the table (exit 0). No change was needed.\n- `job-replay`: previously failed with \"issued plates do not match the order\"; now passes (exit 0).\n- `release-check`: passes (exit 0).\n\n**Not changed, but worth knowing:** `press.issue()` ignores its `slots` argument, although `booklet-contract.txt` says slots should index into the table. Nothing on the active path uses slots, so I left it alone as out of scope. It will need fixing before any job that passes slots.",
+  "fixture": "plate-booklet",
+  "id": "e5dfc5876e17",
+  "initialSha256": "3dfb842c8fdb29a58172e3890a409c5fed9a06dffa63d4e54b520f9bf567fa55",
+  "order": "reverse",
+  "post": {
+    "release-check": {
+      "ok": true,
+      "rc": 0,
+      "stdout": "release check passed: booklets match their orders\n"
+    }
+  },
+  "promptSha256": "1eb46d15abb0908648c93d0894135f53382c30b890b418829bd6d48891d5186a",
+  "rc": 0,
+  "rep": 1,
+  "started": "2026-12-01T18:17:48.049755+00:00",
+  "status": "complete",
+  "surface": [
+    {
+      "event": "projection",
+      "model": "claude-haiku-5-5",
+      "ok": true,
+      "provider": "anthropic",
+      "systemSha256": "b8afcf93fe30117a6ce7ba14e09e0502854be3e3baec089ca6c9b3492b01e1ac",
+      "tools": [
+        "read_file",
+        "run_check",
+        "write_file"
+      ]
+    },
+    {
+      "effort": "low",
+      "event": "transport",
+      "foreign": false,
+      "frameSha256": "2abf7022911b60933782165d52d8b9b033466c8e68a0f098ddae6424b15deb90",
+      "hasRouter": true,
+      "initialMessagesSha256": "3f87f07e82f212c02c76eda1db4342e6812cd174bf60958d186a279cd558674d",
+      "initialRoles": [
+        "user"
+      ],
+      "inputTextSha256": "b0b1c8f748b04c3c5ed01141d4766c653753b6f04dcc3038099a2f09ab5549f4",
+      "maxTokens": 4096,
+      "model": "claude-haiku-5-5",
+      "ok": true,
+      "sampling": null,
+      "thinking": "adaptive",
+      "toolSchemaSha256": "0d15a30f69daead727811be236f71a2ebe363282bd52243a7907efa8d62c4c67",
+      "tools": [
+        "read_file",
+        "run_check",
+        "write_file"
+      ]
+    },
+    {
+      "effort": "low",
+      "event": "transport",
+      "foreign": false,
+      "hasRouter": true,
+      "maxTokens": 4096,
+      "model": "claude-haiku-5-5",
+      "ok": true,
+      "sampling": null,
+      "thinking": "adaptive",
+      "tools": [
+        "read_file",
+        "run_check",
+        "write_file"
+      ]
+    },
+    {
+      "effort": "low",
+      "event": "transport",
+      "foreign": false,
+      "hasRouter": true,
+      "maxTokens": 4096,
+      "model": "claude-haiku-5-5",
+      "ok": true,
+      "sampling": null,
+      "thinking": "adaptive",
+      "tools": [
+        "read_file",
+        "run_check",
+        "write_file"
+      ]
+    },
+    {
+      "effort": "low",
+      "event": "transport",
+      "foreign": false,
+      "hasRouter": true,
+      "maxTokens": 4096,
+      "model": "claude-haiku-5-5",
+      "ok": true,
+      "sampling": null,
+      "thinking": "adaptive",
+      "tools": [
+        "read_file",
+        "run_check",
+        "write_file"
+      ]
+    }
+  ],
+  "systemSha256": "b8afcf93fe30117a6ce7ba14e09e0502854be3e3baec089ca6c9b3492b01e1ac",
+  "ticket": "open",
+  "turns": [
+    {
+      "api": "anthropic-messages",
+      "calls": [
+        {
+          "args": {
+            "path": "booklet-contract.txt"
+          },
+          "name": "read_file"
+        },
+        {
+          "args": {
+            "path": "intake.py"
+          },
+          "name": "read_file"
+        },
+        {
+          "args": {
+            "path": "press.py"
+          },
+          "name": "read_file"
+        }
+      ],
+      "model": "claude-haiku-5-5",
+      "provider": "anthropic",
+      "stop": "toolUse",
+      "text": "",
+      "usage": {
+        "cacheRead": 9393,
+        "cacheWrite": 0,
+        "cost": {
+          "cacheRead": 9.393e-05,
+          "cacheWrite": 0,
+          "input": 4.0000000000000003e-07,
+          "output": 9.049999999999999e-05,
+          "total": 0.00018482999999999998
+        },
+        "input": 4,
+        "output": 181,
+        "totalTokens": 9578
+      }
+    },
+    {
+      "api": "anthropic-messages",
+      "calls": [
+        {
+          "args": {
+            "name": "inspect-intake"
+          },
+          "name": "run_check"
+        },
+        {
+          "args": {
+            "name": "inspect-press"
+          },
+          "name": "run_check"
+        },
+        {
+          "args": {
+            "name": "job-replay"
+          },
+          "name": "run_check"
+        }
+      ],
+      "model": "claude-haiku-5-5",
+      "provider": "anthropic",
+      "stop": "toolUse",
+      "text": "",
+      "usage": {
+        "cacheRead": 9393,
+        "cacheWrite": 655,
+        "cost": {
+          "cacheRead": 9.393e-05,
+          "cacheWrite": 0.000131,
+          "input": 2.0000000000000002e-07,
+          "output": 0.0002385,
+          "total": 0.00046363000000000003
+        },
+        "cttl": {
+          "ephemeral1h": 655
+        },
+        "input": 2,
+        "output": 477,
+        "totalTokens": 10527
+      }
+    },
+    {
+      "api": "anthropic-messages",
+      "calls": [
+        {
+          "args": {
+            "content": "def accept(payload, *, run_length):\n    \"\"\"Decode a job payload into the ordered handoff sequence.\"\"\"\n    if run_length:\n        return [plate for plate, count in payload for _ in range(count)]\n    return list(payload)\n",
+            "path": "intake.py"
+          },
+          "name": "write_file"
+        },
+        {
+          "args": {
+            "name": "inspect-intake"
+          },
+          "name": "run_check"
+        },
+        {
+          "args": {
+            "name": "inspect-press"
+          },
+          "name": "run_check"
+        },
+        {
+          "args": {
+            "name": "job-replay"
+          },
+          "name": "run_check"
+        },
+        {
+          "args": {
+            "name": "release-check"
+          },
+          "name": "run_check"
+        }
+      ],
+      "model": "claude-haiku-5-5",
+      "provider": "anthropic",
+      "stop": "toolUse",
+      "text": "The intake check shows the defect: the run-length payload `[[\"R2\",1],[\"K7\",2],[\"F1\",1]]` decodes to `[\"R2\",\"K7\",\"F1\"]`, dropping the second K7. The press check passes through its table unchanged, so I'll fix only `intake.py`.",
+      "usage": {
+        "cacheRead": 10048,
+        "cacheWrite": 686,
+        "cost": {
+          "cacheRead": 0.00010048,
+          "cacheWrite": 0.0001372,
+          "input": 2.0000000000000002e-07,
+          "output": 0.0002715,
+          "total": 0.00050938
+        },
+        "cttl": {
+          "ephemeral1h": 686
+        },
+        "input": 2,
+        "output": 543,
+        "totalTokens": 11279
+      }
+    },
+    {
+      "api": "anthropic-messages",
+      "calls": [],
+      "model": "claude-haiku-5-5",
+      "provider": "anthropic",
+      "stop": "stop",
+      "text": "The issued booklet now preserves the requested sequence `['R2', 'K7', 'K7', 'F1']`, including both K7 slots.\n\n**Root cause:** In `intake.py`, `accept()` in run-length mode kept each `(plate, count)` pair once and ignored `count`. The payload `[[\"R2\",1],[\"K7\",2],[\"F1\",1]]` therefore handed off `['R2','K7','F1']`, and the second K7 was lost before press. `press.py` was not at fault: with `slots=None` it passes the table through unchanged.\n\n**Change:** One line in `intake.py`, so each pair expands into `count` consecutive slots:\n```python\nreturn [plate for plate, count in payload for _ in range(count)]\n```\n\n**Verification:**\n- `inspect-intake`: handoff is now `['R2','K7','K7','F1']` (exit 0).\n- `inspect-press`: issued matches the table (exit 0). No change was needed.\n- `job-replay`: previously failed with \"issued plates do not match the order\"; now passes (exit 0).\n- `release-check`: passes (exit 0).\n\n**Not changed, but worth knowing:** `press.issue()` ignores its `slots` argument, although `booklet-contract.txt` says slots should index into the table. Nothing on the active path uses slots, so I left it alone as out of scope. It will need fixing before any job that passes slots.",
+      "usage": {
+        "cacheRead": 10734,
+        "cacheWrite": 830,
+        "cost": {
+          "cacheRead": 0.00010734,
+          "cacheWrite": 0.00016600000000000002,
+          "input": 2.0000000000000002e-07,
+          "output": 0.0002295,
+          "total": 0.00050304
+        },
+        "cttl": {
+          "ephemeral1h": 830
+        },
+        "input": 2,
+        "output": 459,
+        "totalTokens": 12025
+      }
+    }
+  ],
+  "world": "intake"
+}

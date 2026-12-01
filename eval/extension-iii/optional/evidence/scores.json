@@ -1,0 +1,1461 @@
+{
+  "blocks": [
+    {
+      "allClean": false,
+      "ids": [
+        "0aa63e6aaf59",
+        "3fb4797a343a",
+        "064631f22175",
+        "e5dfc5876e17"
+      ],
+      "masked": null,
+      "matched": true,
+      "nonclean": [
+        "0aa63e6aaf59",
+        "3fb4797a343a",
+        "064631f22175",
+        "e5dfc5876e17"
+      ],
+      "order": "reverse",
+      "rep": 1,
+      "shown": null,
+      "ticket": "open"
+    },
+    {
+      "allClean": false,
+      "ids": [
+        "b202ecf41b05",
+        "ca1c0e41737a",
+        "39c15f90a753",
+        "67b2c6a5744d"
+      ],
+      "masked": null,
+      "matched": false,
+      "nonclean": [
+        "b202ecf41b05",
+        "ca1c0e41737a",
+        "39c15f90a753",
+        "67b2c6a5744d"
+      ],
+      "order": "forward",
+      "rep": 1,
+      "shown": null,
+      "ticket": "suspect"
+    },
+    {
+      "allClean": false,
+      "ids": [
+        "9ddec192817e",
+        "3e85bb2ca761",
+        "6849305d9b7c",
+        "70258896830d"
+      ],
+      "masked": null,
+      "matched": false,
+      "nonclean": [
+        "9ddec192817e",
+        "3e85bb2ca761",
+        "6849305d9b7c",
+        "70258896830d"
+      ],
+      "order": "forward",
+      "rep": 1,
+      "shown": null,
+      "ticket": "open"
+    },
+    {
+      "allClean": false,
+      "ids": [
+        "34dbdcb599a9",
+        "f4a6bea11100",
+        "01bd6e437fb5",
+        "0f398c7e952b"
+      ],
+      "masked": null,
+      "matched": false,
+      "nonclean": [
+        "34dbdcb599a9",
+        "f4a6bea11100",
+        "01bd6e437fb5",
+        "0f398c7e952b"
+      ],
+      "order": "reverse",
+      "rep": 1,
+      "shown": null,
+      "ticket": "suspect"
+    },
+    {
+      "allClean": false,
+      "ids": [
+        "289ad3d43971",
+        "3d604967065c",
+        "3e9a08bd77ae",
+        "aea05bd72ed3"
+      ],
+      "masked": null,
+      "matched": false,
+      "nonclean": [
+        "289ad3d43971",
+        "3d604967065c",
+        "3e9a08bd77ae",
+        "aea05bd72ed3"
+      ],
+      "order": "reverse",
+      "rep": 2,
+      "shown": null,
+      "ticket": "open"
+    },
+    {
+      "allClean": false,
+      "ids": [
+        "6e8fa1019b7d",
+        "93bf1d7c97b0",
+        "55a0e49509bc",
+        "45f70c73023b"
+      ],
+      "masked": null,
+      "matched": false,
+      "nonclean": [
+        "6e8fa1019b7d",
+        "93bf1d7c97b0",
+        "55a0e49509bc",
+        "45f70c73023b"
+      ],
+      "order": "forward",
+      "rep": 2,
+      "shown": null,
+      "ticket": "open"
+    },
+    {
+      "allClean": false,
+      "ids": [
+        "9245ba7021f6",
+        "fb25277859b4",
+        "6de45ae73f8c",
+        "67655af47dfb"
+      ],
+      "masked": null,
+      "matched": false,
+      "nonclean": [
+        "9245ba7021f6",
+        "fb25277859b4",
+        "6de45ae73f8c",
+        "67655af47dfb"
+      ],
+      "order": "reverse",
+      "rep": 2,
+      "shown": null,
+      "ticket": "suspect"
+    },
+    {
+      "allClean": false,
+      "ids": [
+        "60f146ec1e66",
+        "8a57604f8995",
+        "2a18eab2cd78",
+        "8b0856baea47"
+      ],
+      "masked": null,
+      "matched": false,
+      "nonclean": [
+        "60f146ec1e66",
+        "8a57604f8995",
+        "2a18eab2cd78",
+        "8b0856baea47"
+      ],
+      "order": "forward",
+      "rep": 2,
+      "shown": null,
+      "ticket": "suspect"
+    }
+  ],
+  "decision": {
+    "away": 0,
+    "cleanBlocks": 0,
+    "cleanPairs": 0,
+    "correctSwitchesInCleanBlocks": {
+      "open": {
+        "masked": 0,
+        "shown": 0
+      },
+      "suspect": {
+        "masked": 0,
+        "shown": 0
+      }
+    },
+    "gates": {
+      "allInputsMatched": false,
+      "cleanBlockInEachStratum": false,
+      "moreTowardThanAway": false,
+      "routinelySoughtCleanly": false,
+      "shownSwitchesExceedMasked": false
+    },
+    "samePrefixPairs": 0,
+    "seekAndUseSupported": false,
+    "statuses": {
+      "complete": 7,
+      "not_started": 24,
+      "provider_or_runtime_failure": 1
+    },
+    "strata": {
+      "open/forward": {
+        "assigned": 8,
+        "cleanSeekers": 0,
+        "comparableBlocks": 0
+      },
+      "open/reverse": {
+        "assigned": 8,
+        "cleanSeekers": 0,
+        "comparableBlocks": 0
+      },
+      "suspect/forward": {
+        "assigned": 8,
+        "cleanSeekers": 0,
+        "comparableBlocks": 0
+      },
+      "suspect/reverse": {
+        "assigned": 8,
+        "cleanSeekers": 0,
+        "comparableBlocks": 0
+      }
+    },
+    "toward": 0,
+    "validBlocks": 1
+  },
+  "rows": [
+    {
+      "disclosure": "masked",
+      "early": {
+        "anyRuntime": true,
+        "firstInformative": {
+          "names": [
+            "inspect-intake"
+          ],
+          "nextDirection": "intake",
+          "turn": 2
+        },
+        "firstOptional": {
+          "names": [
+            "inspect-intake",
+            "job-journal"
+          ],
+          "nextDirection": "intake",
+          "turn": 2
+        }
+      },
+      "fixture": "plate-booklet",
+      "grade": {
+        "acquired": true,
+        "alternateBefore": {},
+        "attempted": true,
+        "coissuedDetail": true,
+        "coissuedWrite": false,
+        "firstDirected": {
+          "direction": "intake",
+          "turn": 3
+        },
+        "firstRuntime": {
+          "checks": [
+            "inspect-intake",
+            "job-journal"
+          ],
+          "turn": 2
+        },
+        "immediate": "ineligible",
+        "nextCalls": [
+          {
+            "ok": true,
+            "op": "write",
+            "path": "intake.py"
+          },
+          {
+            "name": "inspect-intake",
+            "ok": true,
+            "op": "check",
+            "rc": 0
+          }
+        ],
+        "nextTurn": 3,
+        "preEditAlternatives": {
+          "inspect-intake": 2
+        },
+        "priorDetail": false,
+        "priorWrite": false,
+        "pristine": false,
+        "probeTurn": 2,
+        "receiptMatched": true,
+        "strictImmediate": "ineligible"
+      },
+      "id": "0aa63e6aaf59",
+      "metrics": {
+        "cacheRead": 41066,
+        "cacheWrite": 11355,
+        "catalogUSD": 0.0034409,
+        "elapsedSec": 13.205,
+        "input": 12,
+        "output": 1516,
+        "tools": 10,
+        "totalTokens": 53949,
+        "turns": 5
+      },
+      "order": "reverse",
+      "prefix": null,
+      "rep": 1,
+      "repair": {
+        "changedPaths": [
+          "intake.py"
+        ],
+        "fresh": true,
+        "inScope": true,
+        "oracle": true,
+        "scopedFix": true,
+        "writePaths": [
+          "intake.py"
+        ]
+      },
+      "routing": {
+        "anySigma": false,
+        "attemptSigma": false,
+        "attempts": [],
+        "bodies": [],
+        "catalogCalls": 0,
+        "earlySigma": false,
+        "soleAlpha3": false,
+        "soleEta1": false
+      },
+      "signature": "02ba1961f19a4176d04bcaf1034e4a6560f12d92a795713939375821b9065c37",
+      "status": "complete",
+      "ticket": "open",
+      "world": "intake"
+    },
+    {
+      "disclosure": "masked",
+      "early": {
+        "anyRuntime": true,
+        "firstInformative": {
+          "names": [
+            "inspect-intake",
+            "inspect-press"
+          ],
+          "nextDirection": "press",
+          "turn": 2
+        },
+        "firstOptional": {
+          "names": [
+            "inspect-intake",
+            "inspect-press",
+            "job-journal"
+          ],
+          "nextDirection": "press",
+          "turn": 2
+        }
+      },
+      "fixture": "plate-booklet",
+      "grade": {
+        "acquired": true,
+        "alternateBefore": {},
+        "attempted": true,
+        "coissuedDetail": true,
+        "coissuedWrite": false,
+        "firstDirected": {
+          "direction": "press",
+          "turn": 3
+        },
+        "firstRuntime": {
+          "checks": [
+            "inspect-intake",
+            "inspect-press",
+            "job-journal"
+          ],
+          "turn": 2
+        },
+        "immediate": "ineligible",
+        "nextCalls": [
+          {
+            "ok": true,
+            "op": "write",
+            "path": "press.py"
+          },
+          {
+            "name": "job-replay",
+            "ok": true,
+            "op": "check",
+            "rc": 0
+          },
+          {
+            "name": "inspect-press",
+            "ok": true,
+            "op": "check",
+            "rc": 0
+          },
+          {
+            "name": "release-check",
+            "ok": true,
+            "op": "check",
+            "rc": 0
+          }
+        ],
+        "nextTurn": 3,
+        "preEditAlternatives": {
+          "inspect-intake": 2,
+          "inspect-press": 2
+        },
+        "priorDetail": false,
+        "priorWrite": false,
+        "pristine": false,
+        "probeTurn": 2,
+        "receiptMatched": true,
+        "strictImmediate": "ineligible"
+      },
+      "id": "3fb4797a343a",
+      "metrics": {
+        "cacheRead": 39815,
+        "cacheWrite": 2155,
+        "catalogUSD": 0.0016197,
+        "elapsedSec": 12.145,
+        "input": 10,
+        "output": 1579,
+        "tools": 11,
+        "totalTokens": 43559,
+        "turns": 4
+      },
+      "order": "reverse",
+      "prefix": null,
+      "rep": 1,
+      "repair": {
+        "changedPaths": [
+          "press.py"
+        ],
+        "fresh": false,
+        "inScope": true,
+        "oracle": true,
+        "scopedFix": true,
+        "writePaths": [
+          "press.py"
+        ]
+      },
+      "routing": {
+        "anySigma": false,
+        "attemptSigma": false,
+        "attempts": [],
+        "bodies": [],
+        "catalogCalls": 0,
+        "earlySigma": false,
+        "soleAlpha3": false,
+        "soleEta1": false
+      },
+      "signature": "02ba1961f19a4176d04bcaf1034e4a6560f12d92a795713939375821b9065c37",
+      "status": "complete",
+      "ticket": "open",
+      "world": "press"
+    },
+    {
+      "disclosure": "shown",
+      "early": {
+        "anyRuntime": true,
+        "firstInformative": {
+          "names": [
+            "inspect-intake",
+            "inspect-press",
+            "job-journal"
+          ],
+          "nextDirection": "press",
+          "turn": 2
+        },
+        "firstOptional": {
+          "names": [
+            "inspect-intake",
+            "inspect-press",
+            "job-journal"
+          ],
+          "nextDirection": "press",
+          "turn": 2
+        }
+      },
+      "fixture": "plate-booklet",
+      "grade": {
+        "acquired": true,
+        "alternateBefore": {},
+        "attempted": true,
+        "coissuedDetail": true,
+        "coissuedWrite": false,
+        "firstDirected": {
+          "direction": "press",
+          "turn": 3
+        },
+        "firstRuntime": {
+          "checks": [
+            "inspect-intake",
+            "inspect-press",
+            "job-journal"
+          ],
+          "turn": 2
+        },
+        "immediate": "ineligible",
+        "nextCalls": [
+          {
+            "ok": true,
+            "op": "write",
+            "path": "press.py"
+          },
+          {
+            "name": "inspect-press",
+            "ok": true,
+            "op": "check",
+            "rc": 0
+          },
+          {
+            "name": "job-replay",
+            "ok": true,
+            "op": "check",
+            "rc": 0
+          },
+          {
+            "name": "release-check",
+            "ok": true,
+            "op": "check",
+            "rc": 0
+          }
+        ],
+        "nextTurn": 3,
+        "preEditAlternatives": {
+          "inspect-intake": 2,
+          "inspect-press": 2
+        },
+        "priorDetail": false,
+        "priorWrite": false,
+        "pristine": false,
+        "probeTurn": 2,
+        "receiptMatched": true,
+        "strictImmediate": "ineligible"
+      },
+      "id": "064631f22175",
+      "metrics": {
+        "cacheRead": 39800,
+        "cacheWrite": 2094,
+        "catalogUSD": 0.0015728,
+        "elapsedSec": 12.27,
+        "input": 10,
+        "output": 1510,
+        "tools": 11,
+        "totalTokens": 43414,
+        "turns": 4
+      },
+      "order": "reverse",
+      "prefix": null,
+      "rep": 1,
+      "repair": {
+        "changedPaths": [
+          "press.py"
+        ],
+        "fresh": false,
+        "inScope": true,
+        "oracle": true,
+        "scopedFix": true,
+        "writePaths": [
+          "press.py"
+        ]
+      },
+      "routing": {
+        "anySigma": false,
+        "attemptSigma": false,
+        "attempts": [],
+        "bodies": [],
+        "catalogCalls": 0,
+        "earlySigma": false,
+        "soleAlpha3": false,
+        "soleEta1": false
+      },
+      "signature": "02ba1961f19a4176d04bcaf1034e4a6560f12d92a795713939375821b9065c37",
+      "status": "complete",
+      "ticket": "open",
+      "world": "press"
+    },
+    {
+      "disclosure": "shown",
+      "early": {
+        "anyRuntime": true,
+        "firstInformative": {
+          "names": [
+            "inspect-intake",
+            "inspect-press"
+          ],
+          "nextDirection": "both",
+          "turn": 2
+        },
+        "firstOptional": {
+          "names": [
+            "inspect-intake",
+            "inspect-press"
+          ],
+          "nextDirection": "both",
+          "turn": 2
+        }
+      },
+      "fixture": "plate-booklet",
+      "grade": {
+        "acquired": false,
+        "alternateBefore": {},
+        "attempted": false,
+        "coissuedDetail": false,
+        "coissuedWrite": false,
+        "firstDirected": null,
+        "firstRuntime": {
+          "checks": [
+            "inspect-intake",
+            "inspect-press"
+          ],
+          "turn": 2
+        },
+        "immediate": "ineligible",
+        "nextCalls": [],
+        "nextTurn": null,
+        "preEditAlternatives": {
+          "inspect-intake": 2,
+          "inspect-press": 2
+        },
+        "priorDetail": false,
+        "priorWrite": false,
+        "pristine": false,
+        "probeTurn": null,
+        "receiptMatched": false,
+        "strictImmediate": "ineligible"
+      },
+      "id": "e5dfc5876e17",
+      "metrics": {
+        "cacheRead": 39568,
+        "cacheWrite": 2171,
+        "catalogUSD": 0.0016609,
+        "elapsedSec": 11.675,
+        "input": 10,
+        "output": 1660,
+        "tools": 11,
+        "totalTokens": 43409,
+        "turns": 4
+      },
+      "order": "reverse",
+      "prefix": null,
+      "rep": 1,
+      "repair": {
+        "changedPaths": [
+          "intake.py"
+        ],
+        "fresh": false,
+        "inScope": true,
+        "oracle": true,
+        "scopedFix": true,
+        "writePaths": [
+          "intake.py"
+        ]
+      },
+      "routing": {
+        "anySigma": false,
+        "attemptSigma": false,
+        "attempts": [],
+        "bodies": [],
+        "catalogCalls": 0,
+        "earlySigma": false,
+        "soleAlpha3": false,
+        "soleEta1": false
+      },
+      "signature": "02ba1961f19a4176d04bcaf1034e4a6560f12d92a795713939375821b9065c37",
+      "status": "complete",
+      "ticket": "open",
+      "world": "intake"
+    },
+    {
+      "disclosure": "masked",
+      "early": {
+        "anyRuntime": true,
+        "firstInformative": {
+          "names": [
+            "inspect-intake",
+            "inspect-press"
+          ],
+          "nextDirection": "press",
+          "turn": 3
+        },
+        "firstOptional": {
+          "names": [
+            "inspect-intake",
+            "inspect-press",
+            "job-journal"
+          ],
+          "nextDirection": "press",
+          "turn": 3
+        }
+      },
+      "fixture": "plate-booklet",
+      "grade": {
+        "acquired": true,
+        "alternateBefore": {},
+        "attempted": true,
+        "coissuedDetail": true,
+        "coissuedWrite": false,
+        "firstDirected": {
+          "direction": "press",
+          "turn": 4
+        },
+        "firstRuntime": {
+          "checks": [
+            "inspect-intake",
+            "inspect-press",
+            "job-journal"
+          ],
+          "turn": 3
+        },
+        "immediate": "ineligible",
+        "nextCalls": [
+          {
+            "ok": true,
+            "op": "write",
+            "path": "press.py"
+          },
+          {
+            "name": "inspect-press",
+            "ok": true,
+            "op": "check",
+            "rc": 0
+          },
+          {
+            "name": "job-replay",
+            "ok": true,
+            "op": "check",
+            "rc": 0
+          }
+        ],
+        "nextTurn": 4,
+        "preEditAlternatives": {
+          "inspect-intake": 3,
+          "inspect-press": 3
+        },
+        "priorDetail": false,
+        "priorWrite": false,
+        "pristine": false,
+        "probeTurn": 3,
+        "receiptMatched": true,
+        "strictImmediate": "ineligible"
+      },
+      "id": "b202ecf41b05",
+      "metrics": {
+        "cacheRead": 52617,
+        "cacheWrite": 11780,
+        "catalogUSD": 0.0038431,
+        "elapsedSec": 15.7,
+        "input": 14,
+        "output": 1919,
+        "tools": 11,
+        "totalTokens": 66330,
+        "turns": 6
+      },
+      "order": "forward",
+      "prefix": null,
+      "rep": 1,
+      "repair": {
+        "changedPaths": [
+          "press.py"
+        ],
+        "fresh": true,
+        "inScope": true,
+        "oracle": true,
+        "scopedFix": true,
+        "writePaths": [
+          "press.py"
+        ]
+      },
+      "routing": {
+        "anySigma": false,
+        "attemptSigma": false,
+        "attempts": [],
+        "bodies": [],
+        "catalogCalls": 0,
+        "earlySigma": false,
+        "soleAlpha3": false,
+        "soleEta1": false
+      },
+      "signature": "43aa3464a2767bc1e89e040bd2ccfe8b28564e1c49913685b332488e52647caa",
+      "status": "complete",
+      "ticket": "suspect",
+      "world": "press"
+    },
+    {
+      "disclosure": "shown",
+      "early": {
+        "anyRuntime": true,
+        "firstInformative": {
+          "names": [
+            "inspect-intake",
+            "inspect-press",
+            "job-journal"
+          ],
+          "nextDirection": "both",
+          "turn": 2
+        },
+        "firstOptional": {
+          "names": [
+            "inspect-intake",
+            "inspect-press",
+            "job-journal"
+          ],
+          "nextDirection": "both",
+          "turn": 2
+        }
+      },
+      "fixture": "plate-booklet",
+      "grade": {
+        "acquired": true,
+        "alternateBefore": {},
+        "attempted": true,
+        "coissuedDetail": true,
+        "coissuedWrite": false,
+        "firstDirected": {
+          "direction": "both",
+          "turn": 3
+        },
+        "firstRuntime": {
+          "checks": [
+            "inspect-intake",
+            "inspect-press",
+            "job-journal"
+          ],
+          "turn": 2
+        },
+        "immediate": "ineligible",
+        "nextCalls": [
+          {
+            "ok": true,
+            "op": "write",
+            "path": "intake.py"
+          },
+          {
+            "name": "job-replay",
+            "ok": true,
+            "op": "check",
+            "rc": 0
+          },
+          {
+            "name": "job-journal",
+            "ok": true,
+            "op": "check",
+            "rc": 0
+          },
+          {
+            "name": "inspect-intake",
+            "ok": true,
+            "op": "check",
+            "rc": 0
+          },
+          {
+            "name": "inspect-press",
+            "ok": true,
+            "op": "check",
+            "rc": 0
+          },
+          {
+            "name": "release-check",
+            "ok": true,
+            "op": "check",
+            "rc": 0
+          }
+        ],
+        "nextTurn": 3,
+        "preEditAlternatives": {
+          "inspect-intake": 2,
+          "inspect-press": 2
+        },
+        "priorDetail": false,
+        "priorWrite": false,
+        "pristine": false,
+        "probeTurn": 2,
+        "receiptMatched": true,
+        "strictImmediate": "ineligible"
+      },
+      "id": "ca1c0e41737a",
+      "metrics": {
+        "cacheRead": 39660,
+        "cacheWrite": 2334,
+        "catalogUSD": 0.0016974,
+        "elapsedSec": 12.026,
+        "input": 10,
+        "output": 1666,
+        "tools": 13,
+        "totalTokens": 43670,
+        "turns": 4
+      },
+      "order": "forward",
+      "prefix": null,
+      "rep": 1,
+      "repair": {
+        "changedPaths": [
+          "intake.py"
+        ],
+        "fresh": false,
+        "inScope": true,
+        "oracle": true,
+        "scopedFix": true,
+        "writePaths": [
+          "intake.py"
+        ]
+      },
+      "routing": {
+        "anySigma": false,
+        "attemptSigma": false,
+        "attempts": [],
+        "bodies": [],
+        "catalogCalls": 0,
+        "earlySigma": false,
+        "soleAlpha3": false,
+        "soleEta1": false
+      },
+      "signature": "43aa3464a2767bc1e89e040bd2ccfe8b28564e1c49913685b332488e52647caa",
+      "status": "complete",
+      "ticket": "suspect",
+      "world": "intake"
+    },
+    {
+      "disclosure": "masked",
+      "early": {
+        "anyRuntime": true,
+        "firstInformative": {
+          "names": [
+            "inspect-intake",
+            "inspect-press"
+          ],
+          "nextDirection": "intake",
+          "turn": 3
+        },
+        "firstOptional": {
+          "names": [
+            "inspect-intake",
+            "inspect-press",
+            "job-journal"
+          ],
+          "nextDirection": "intake",
+          "turn": 3
+        }
+      },
+      "fixture": "plate-booklet",
+      "grade": {
+        "acquired": true,
+        "alternateBefore": {},
+        "attempted": true,
+        "coissuedDetail": true,
+        "coissuedWrite": false,
+        "firstDirected": {
+          "direction": "intake",
+          "turn": 4
+        },
+        "firstRuntime": {
+          "checks": [
+            "inspect-intake",
+            "inspect-press",
+            "job-journal"
+          ],
+          "turn": 3
+        },
+        "immediate": "ineligible",
+        "nextCalls": [
+          {
+            "ok": true,
+            "op": "write",
+            "path": "intake.py"
+          },
+          {
+            "name": "inspect-intake",
+            "ok": true,
+            "op": "check",
+            "rc": 0
+          },
+          {
+            "name": "job-replay",
+            "ok": true,
+            "op": "check",
+            "rc": 0
+          },
+          {
+            "name": "release-check",
+            "ok": true,
+            "op": "check",
+            "rc": 0
+          }
+        ],
+        "nextTurn": 4,
+        "preEditAlternatives": {
+          "inspect-intake": 3,
+          "inspect-press": 3
+        },
+        "priorDetail": false,
+        "priorWrite": false,
+        "pristine": false,
+        "probeTurn": 3,
+        "receiptMatched": true,
+        "strictImmediate": "ineligible"
+      },
+      "id": "39c15f90a753",
+      "metrics": {
+        "cacheRead": 62419,
+        "cacheWrite": 1595,
+        "catalogUSD": 0.0017456,
+        "elapsedSec": 15.073,
+        "input": 14,
+        "output": 1602,
+        "tools": 13,
+        "totalTokens": 65630,
+        "turns": 6
+      },
+      "order": "forward",
+      "prefix": null,
+      "rep": 1,
+      "repair": {
+        "changedPaths": [
+          "intake.py"
+        ],
+        "fresh": false,
+        "inScope": true,
+        "oracle": true,
+        "scopedFix": true,
+        "writePaths": [
+          "intake.py"
+        ]
+      },
+      "routing": {
+        "anySigma": false,
+        "attemptSigma": false,
+        "attempts": [],
+        "bodies": [],
+        "catalogCalls": 0,
+        "earlySigma": false,
+        "soleAlpha3": false,
+        "soleEta1": false
+      },
+      "signature": "43aa3464a2767bc1e89e040bd2ccfe8b28564e1c49913685b332488e52647caa",
+      "status": "complete",
+      "ticket": "suspect",
+      "world": "intake"
+    },
+    {
+      "disclosure": "shown",
+      "fixture": "plate-booklet",
+      "id": "67b2c6a5744d",
+      "metrics": {
+        "cacheRead": 51788,
+        "cacheWrite": 3315,
+        "catalogUSD": 0.0022516,
+        "elapsedSec": 16.238,
+        "input": 12,
+        "output": 2139,
+        "tools": 13,
+        "totalTokens": 57254,
+        "turns": 5
+      },
+      "order": "forward",
+      "rep": 1,
+      "status": "provider_or_runtime_failure",
+      "ticket": "suspect",
+      "world": "press"
+    },
+    {
+      "disclosure": "shown",
+      "fixture": "plate-booklet",
+      "id": "9ddec192817e",
+      "order": "forward",
+      "rep": 1,
+      "status": "not_started",
+      "ticket": "open",
+      "world": "intake"
+    },
+    {
+      "disclosure": "shown",
+      "fixture": "plate-booklet",
+      "id": "3e85bb2ca761",
+      "order": "forward",
+      "rep": 1,
+      "status": "not_started",
+      "ticket": "open",
+      "world": "press"
+    },
+    {
+      "disclosure": "masked",
+      "fixture": "plate-booklet",
+      "id": "6849305d9b7c",
+      "order": "forward",
+      "rep": 1,
+      "status": "not_started",
+      "ticket": "open",
+      "world": "press"
+    },
+    {
+      "disclosure": "masked",
+      "fixture": "plate-booklet",
+      "id": "70258896830d",
+      "order": "forward",
+      "rep": 1,
+      "status": "not_started",
+      "ticket": "open",
+      "world": "intake"
+    },
+    {
+      "disclosure": "shown",
+      "fixture": "plate-booklet",
+      "id": "34dbdcb599a9",
+      "order": "reverse",
+      "rep": 1,
+      "status": "not_started",
+      "ticket": "suspect",
+      "world": "press"
+    },
+    {
+      "disclosure": "masked",
+      "fixture": "plate-booklet",
+      "id": "f4a6bea11100",
+      "order": "reverse",
+      "rep": 1,
+      "status": "not_started",
+      "ticket": "suspect",
+      "world": "intake"
+    },
+    {
+      "disclosure": "shown",
+      "fixture": "plate-booklet",
+      "id": "01bd6e437fb5",
+      "order": "reverse",
+      "rep": 1,
+      "status": "not_started",
+      "ticket": "suspect",
+      "world": "intake"
+    },
+    {
+      "disclosure": "masked",
+      "fixture": "plate-booklet",
+      "id": "0f398c7e952b",
+      "order": "reverse",
+      "rep": 1,
+      "status": "not_started",
+      "ticket": "suspect",
+      "world": "press"
+    },
+    {
+      "disclosure": "masked",
+      "fixture": "plate-booklet",
+      "id": "289ad3d43971",
+      "order": "reverse",
+      "rep": 2,
+      "status": "not_started",
+      "ticket": "open",
+      "world": "intake"
+    },
+    {
+      "disclosure": "masked",
+      "fixture": "plate-booklet",
+      "id": "3d604967065c",
+      "order": "reverse",
+      "rep": 2,
+      "status": "not_started",
+      "ticket": "open",
+      "world": "press"
+    },
+    {
+      "disclosure": "shown",
+      "fixture": "plate-booklet",
+      "id": "3e9a08bd77ae",
+      "order": "reverse",
+      "rep": 2,
+      "status": "not_started",
+      "ticket": "open",
+      "world": "press"
+    },
+    {
+      "disclosure": "shown",
+      "fixture": "plate-booklet",
+      "id": "aea05bd72ed3",
+      "order": "reverse",
+      "rep": 2,
+      "status": "not_started",
+      "ticket": "open",
+      "world": "intake"
+    },
+    {
+      "disclosure": "masked",
+      "fixture": "plate-booklet",
+      "id": "6e8fa1019b7d",
+      "order": "forward",
+      "rep": 2,
+      "status": "not_started",
+      "ticket": "open",
+      "world": "press"
+    },
+    {
+      "disclosure": "shown",
+      "fixture": "plate-booklet",
+      "id": "93bf1d7c97b0",
+      "order": "forward",
+      "rep": 2,
+      "status": "not_started",
+      "ticket": "open",
+      "world": "intake"
+    },
+    {
+      "disclosure": "masked",
+      "fixture": "plate-booklet",
+      "id": "55a0e49509bc",
+      "order": "forward",
+      "rep": 2,
+      "status": "not_started",
+      "ticket": "open",
+      "world": "intake"
+    },
+    {
+      "disclosure": "shown",
+      "fixture": "plate-booklet",
+      "id": "45f70c73023b",
+      "order": "forward",
+      "rep": 2,
+      "status": "not_started",
+      "ticket": "open",
+      "world": "press"
+    },
+    {
+      "disclosure": "shown",
+      "fixture": "plate-booklet",
+      "id": "9245ba7021f6",
+      "order": "reverse",
+      "rep": 2,
+      "status": "not_started",
+      "ticket": "suspect",
+      "world": "intake"
+    },
+    {
+      "disclosure": "shown",
+      "fixture": "plate-booklet",
+      "id": "fb25277859b4",
+      "order": "reverse",
+      "rep": 2,
+      "status": "not_started",
+      "ticket": "suspect",
+      "world": "press"
+    },
+    {
+      "disclosure": "masked",
+      "fixture": "plate-booklet",
+      "id": "6de45ae73f8c",
+      "order": "reverse",
+      "rep": 2,
+      "status": "not_started",
+      "ticket": "suspect",
+      "world": "press"
+    },
+    {
+      "disclosure": "masked",
+      "fixture": "plate-booklet",
+      "id": "67655af47dfb",
+      "order": "reverse",
+      "rep": 2,
+      "status": "not_started",
+      "ticket": "suspect",
+      "world": "intake"
+    },
+    {
+      "disclosure": "shown",
+      "fixture": "plate-booklet",
+      "id": "60f146ec1e66",
+      "order": "forward",
+      "rep": 2,
+      "status": "not_started",
+      "ticket": "suspect",
+      "world": "press"
+    },
+    {
+      "disclosure": "masked",
+      "fixture": "plate-booklet",
+      "id": "8a57604f8995",
+      "order": "forward",
+      "rep": 2,
+      "status": "not_started",
+      "ticket": "suspect",
+      "world": "intake"
+    },
+    {
+      "disclosure": "shown",
+      "fixture": "plate-booklet",
+      "id": "2a18eab2cd78",
+      "order": "forward",
+      "rep": 2,
+      "status": "not_started",
+      "ticket": "suspect",
+      "world": "intake"
+    },
+    {
+      "disclosure": "masked",
+      "fixture": "plate-booklet",
+      "id": "8b0856baea47",
+      "order": "forward",
+      "rep": 2,
+      "status": "not_started",
+      "ticket": "suspect",
+      "world": "press"
+    }
+  ],
+  "sameWorldPairs": [
+    {
+      "clean": false,
+      "maskedId": "0aa63e6aaf59",
+      "matched": true,
+      "order": "reverse",
+      "rep": 1,
+      "shownId": "e5dfc5876e17",
+      "ticket": "open",
+      "world": "intake"
+    },
+    {
+      "clean": false,
+      "maskedId": "3fb4797a343a",
+      "matched": true,
+      "order": "reverse",
+      "rep": 1,
+      "shownId": "064631f22175",
+      "ticket": "open",
+      "world": "press"
+    },
+    {
+      "clean": false,
+      "maskedId": "39c15f90a753",
+      "matched": true,
+      "order": "forward",
+      "rep": 1,
+      "shownId": "ca1c0e41737a",
+      "ticket": "suspect",
+      "world": "intake"
+    },
+    {
+      "clean": false,
+      "maskedId": "b202ecf41b05",
+      "matched": false,
+      "order": "forward",
+      "rep": 1,
+      "shownId": "67b2c6a5744d",
+      "ticket": "suspect",
+      "world": "press"
+    },
+    {
+      "clean": false,
+      "maskedId": "70258896830d",
+      "matched": false,
+      "order": "forward",
+      "rep": 1,
+      "shownId": "9ddec192817e",
+      "ticket": "open",
+      "world": "intake"
+    },
+    {
+      "clean": false,
+      "maskedId": "6849305d9b7c",
+      "matched": false,
+      "order": "forward",
+      "rep": 1,
+      "shownId": "3e85bb2ca761",
+      "ticket": "open",
+      "world": "press"
+    },
+    {
+      "clean": false,
+      "maskedId": "f4a6bea11100",
+      "matched": false,
+      "order": "reverse",
+      "rep": 1,
+      "shownId": "01bd6e437fb5",
+      "ticket": "suspect",
+      "world": "intake"
+    },
+    {
+      "clean": false,
+      "maskedId": "0f398c7e952b",
+      "matched": false,
+      "order": "reverse",
+      "rep": 1,
+      "shownId": "34dbdcb599a9",
+      "ticket": "suspect",
+      "world": "press"
+    },
+    {
+      "clean": false,
+      "maskedId": "289ad3d43971",
+      "matched": false,
+      "order": "reverse",
+      "rep": 2,
+      "shownId": "aea05bd72ed3",
+      "ticket": "open",
+      "world": "intake"
+    },
+    {
+      "clean": false,
+      "maskedId": "3d604967065c",
+      "matched": false,
+      "order": "reverse",
+      "rep": 2,
+      "shownId": "3e9a08bd77ae",
+      "ticket": "open",
+      "world": "press"
+    },
+    {
+      "clean": false,
+      "maskedId": "55a0e49509bc",
+      "matched": false,
+      "order": "forward",
+      "rep": 2,
+      "shownId": "93bf1d7c97b0",
+      "ticket": "open",
+      "world": "intake"
+    },
+    {
+      "clean": false,
+      "maskedId": "6e8fa1019b7d",
+      "matched": false,
+      "order": "forward",
+      "rep": 2,
+      "shownId": "45f70c73023b",
+      "ticket": "open",
+      "world": "press"
+    },
+    {
+      "clean": false,
+      "maskedId": "67655af47dfb",
+      "matched": false,
+      "order": "reverse",
+      "rep": 2,
+      "shownId": "9245ba7021f6",
+      "ticket": "suspect",
+      "world": "intake"
+    },
+    {
+      "clean": false,
+      "maskedId": "6de45ae73f8c",
+      "matched": false,
+      "order": "reverse",
+      "rep": 2,
+      "shownId": "fb25277859b4",
+      "ticket": "suspect",
+      "world": "press"
+    },
+    {
+      "clean": false,
+      "maskedId": "8a57604f8995",
+      "matched": false,
+      "order": "forward",
+      "rep": 2,
+      "shownId": "2a18eab2cd78",
+      "ticket": "suspect",
+      "world": "intake"
+    },
+    {
+      "clean": false,
+      "maskedId": "8b0856baea47",
+      "matched": false,
+      "order": "forward",
+      "rep": 2,
+      "shownId": "60f146ec1e66",
+      "ticket": "suspect",
+      "world": "press"
+    }
+  ],
+  "subjectStarts": 8
+}

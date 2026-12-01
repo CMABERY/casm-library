@@ -61,3 +61,7 @@ The [follow-up study](specificity/RESULTS.md) compares the **same D1 cue** with 
 ## D3: runtime observation and the next action
 
 The [audio-clock study](observation/RESULTS.md) holds the shipped router fixed. Identical source and symptoms admit two runtime causes. Subjects receive either a discriminating midpoint reading or the same reading with that cell masked. The [registered endpoint](observation/REGISTER.md) is the immediately following tool action, not the eventual patch or a statement of intent. Replay with `python3 -B observation/experiment.py verify`; tabulate the results with `python3 -B observation/report.py`.
+
+## D4: optional evidence seeking on a fresh defect
+
+The [booklet study](optional/RESULTS.md) asks for a repair without prescribing an investigation. The journal and two alternative inspections are visible in the normal check list. Its [registration](optional/REGISTER.md) separates voluntary acquisition, use of the returned reading on the next action, and a verified repair. Replay with `python3 -B optional/optional_study.py verify`; tabulate with `python3 -B optional/report.py`.

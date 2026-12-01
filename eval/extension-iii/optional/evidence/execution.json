@@ -1,0 +1,31 @@
+{
+  "catalogUSD": 0.017832,
+  "ended": true,
+  "lastReserve": [
+    0.96,
+    0.92
+  ],
+  "reserves": [
+    {
+      "remaining": [
+        0.96,
+        0.9299999999999999
+      ],
+      "utc": "2026-12-01T18:17:10.328512+00:00",
+      "wave": 1
+    }
+  ],
+  "started": [
+    "0aa63e6aaf59",
+    "b202ecf41b05",
+    "3fb4797a343a",
+    "ca1c0e41737a",
+    "064631f22175",
+    "39c15f90a753",
+    "e5dfc5876e17",
+    "67b2c6a5744d"
+  ],
+  "stopReasons": [
+    "67b2c6a5744d: provider_or_runtime_failure"
+  ]
+}
