@@ -1,6 +1,11 @@
 # CASM Library
 
-CASM (Cognitive & Analytical State Modifiers) is a library of 45 plain-text protocols for AI assistants. Each gives the assistant a method for one task, such as checking a release against a standard, investigating an incident, or planning a migration. You can use one protocol in a chat or give an agent the router to choose one for you.
+CASM (Cognitive & Analytical State Modifiers) is a two-tier library of 60 plain-text protocols for AI assistants across 20 orthogonal families:
+
+- **Analytical & Epistemic Modifiers (`α`–`ο`, 45 protocols — Core + Extensions I–II):** structured methods for evidence auditing, framing, diagnosis, gating, evaluation, migration, coordination, systems analysis, and sizing. Non-mutating by default unless execution is separately authorized.
+- **Agentic Engineering Workflows (`π`–`υ`, 15 protocols — Extension III):** structured workflows for design scoping, implementation planning, workspace isolation, inline/subagent/parallel execution, test-first implementation, root-cause debugging, completion verification, code review, branch closeout, session diagnostics, protocol authoring, and control-layer allocation. Designed to be consistent and non-combative toward `α`–`ο` and host harness rules.
+
+You can use one protocol in a chat or give an agent the router to select one on demand.
 
 ## Try a conformance check
 
@@ -20,35 +25,39 @@ The note establishes who owns rollback. The drill result is unverifiable until s
 
 ## Choose a protocol
 
-Three questions about the same rollout call for different evidence.
+Different questions about the same work call for different evidence and boundaries.
 
-| Question | Protocol |
+| Question / task | Protocol |
 | --- | --- |
 | Before rollout, how could the plan fail, and what early signs would we see? | [γ2 · Failure Premortem](protocols/gamma2-failure-premortem.md) |
 | The rollout failed. Which causes can we support from the incident record? | [η3 · Failure Postmortem](protocols/eta3-failure-postmortem.md) |
 | The rollout meets its goal. How might people change their behavior in response? | [ξ1 · Second-Order Impact Trace](protocols/xi1-second-order-impact-trace.md) |
+| Before claiming a code fix is complete, does fresh post-edit evidence back every claim? | [σ3 · Completion Verification Gate](protocols/sigma3-completion-verification-gate.md) |
+| Should this requirement live in a prompt, tool interface, runtime gate, or eval? | [υ3 · Control-Layer Allocation](protocols/upsilon3-control-layer-allocation.md) |
 
-List all 45 protocols or search for a task in the 15-family catalog. Lookup accepts Greek IDs (`μ1`), ASCII IDs (`mu1`), and filenames.
+List all 60 protocols (or filter by track) and search across the 20-family catalog. Lookup accepts Greek IDs (`μ1`, `σ3`), ASCII IDs (`mu1`, `sigma3`), and filenames.
 
 ```sh
 python3 scripts/casm_fetch.py --list
+python3 scripts/casm_fetch.py --list --track analytical
+python3 scripts/casm_fetch.py --list --track workflow
 python3 scripts/casm_fetch.py --search migration
-python3 scripts/casm_fetch.py mu1
+python3 scripts/casm_fetch.py sigma3
 ```
 
 ## Use the router with an agent
 
 Give the agent the [router preset](casm-router-preset.txt) as instructions and read access to this checkout. Tell it where the checkout root is so it can resolve filenames in [protocols/](protocols/). The router selects one primary protocol and reads its file when a task calls for it. Routine requests with no explicit CASM invocation, material risk, or ambiguity take the direct-answer path.
 
-The router with one average protocol uses **79.7% less source text** than the v1.0 monolithic preset. The figures below are UTF-8 file sizes. Token use depends on the model and host.
+The figures below are measured UTF-8 file sizes. Token use depends on the model and host.
 
-| v1.0 packaging | Files used for one task | Bytes |
+| Packaging | Files used for one task | Bytes |
 | --- | --- | ---: |
-| Monolithic preset | Complete preset | 89,874 |
-| Router in this repository | Router (16,627) + one average protocol (1,625) | 18,252 |
-| Antigravity skill | Selection guide (9,603) + one average protocol (1,625) | 11,228 |
+| v1.0 Monolithic preset (45 protocols, `α`–`ο`) | Complete v1.0 preset | 89,874 |
+| v1.1 Router in this repository (60 protocols, `α`–`υ`) | Router (21,616) + one average protocol (1,718) | 23,334 |
+| v1.1 Antigravity skill (60 protocols, `α`–`υ`) | Selection guide (12,196) + one average protocol (1,718) | 13,914 |
 
-The Antigravity skill can also read a 4,109-byte reference when two protocols are close matches.
+The Antigravity skill can also read a 6,454-byte disambiguation reference (`close-choices.md`) when two protocols are close matches.
 
 ## Verify a checkout
 
@@ -56,11 +65,14 @@ The Antigravity skill can also read a 4,109-byte reference when two protocols ar
 python3 scripts/casm_fetch.py --verify
 ```
 
-In a standalone clone, this checks each protocol’s SHA-256 against the [manifest](manifest.json) and confirms the router lists every protocol filename. The manifest also records each protocol’s family, purpose, input slots, and size.
+In a standalone clone, this checks all 60 protocols' SHA-256 hashes, byte counts, and line counts against [manifest.json](manifest.json) and confirms [casm-router-preset.txt](casm-router-preset.txt) lists every protocol filename.
 
-For installations that also use the monolithic preset or Antigravity skill, the verifier looks in the checkout’s parent directory. It checks for each protocol body in `casm-library-v1.0-45-preset.txt` when that file is present. If it finds `.agents/skills/casm/references/protocols/`, it compares the skill copies with the manifest hashes.
+For installations that also use the historical v1.0 monolith or Antigravity skill, the verifier looks in the checkout's parent directory. It checks all 45 `α`–`ο` baseline protocols against `casm-library-v1.0-45-preset.txt` when that file is present (leaving the historical monolith untouched). If it finds `.agents/skills/casm/references/protocols/`, it compares all 60 skill copies with the manifest hashes.
 
-For an example of how a protocol change was tested, see the [ι1 change ledger](docs/changes/iota1-conformance-check.md). It includes the prompts, observed replies, and checks used to adopt the brief response for a fully compliant result.
+## Change ledgers
+
+- [ι1 change ledger](docs/changes/iota1-conformance-check.md) — empirical A/B runs and pre-registered unverifiable-clause control used to adopt the brief clean-pass exit in `ι1`.
+- [Extension III change ledger](docs/changes/extension-iii-engineering-workflows.md) — provenance, non-combative adaptation mapping (`π1`–`υ3`), hashes, structural verification results, and open empirical evaluation scope for the 15 engineering workflow protocols.
 
 ## License
 

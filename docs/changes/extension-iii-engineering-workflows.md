@@ -1,0 +1,67 @@
+# CASM Extension III Change Ledger — Agentic Engineering Workflows (`π`–`υ`)
+
+- **Date:** 2026-11-30
+- **Library version:** `CASM Library v1.0 (45 Protocols)` → `CASM Library v1.1 (60 Protocols)`
+- **Scope:** Adds 5 orthogonal families (`π`, `ρ`, `σ`, `τ`, `υ`; 15 protocols) to `protocols/`, `manifest.json`, `casm-router-preset.txt`, `scripts/casm_fetch.py`, `.github/workflows/verify.yml`, `README.md`, and the synchronized local Antigravity skill (`~/.agents/skills/casm/`).
+- **Status:** **Structurally verified (`casm_fetch.py --verify` passes 60/60 + 45/45 v1.0 monolith baseline); live behavioral A/B evaluation across `π`–`υ` remains open.** Do not treat structural parity verification as empirical proof of behavioral lift.
+
+---
+
+## Provenance (Untouched Source Inputs)
+
+All source archives and reference files remained read-only and unmodified on disk:
+
+| Source Input | Role in Adaptation | Observed SHA-256 |
+| --- | --- | --- |
+| `Superpowers-6.4.2-v2.zip` | Source workflow methodology (14 substantive skills mapped to `π1`–`υ2`; coercive `using-superpowers` omitted) | `5f205f3abc9cc72a50e34ebdb26bb663f1f737ed13db8663e51d76f24c918e38` |
+| `agentic-ai-prompting-guide.md` | Control-system framing (prompt vs. state vs. tool vs. runtime vs. eval; revision freshness; honest unresolved outcomes) | `8f4a1bcccd7fd8e11861dc46b8694a1d94f80918af3edc980244dd1581074712` |
+| `prompter.zip` (v2.2 `system-prompt.txt`) | Prompting-as-intent discipline, layer assignment, non-fabricated tests/domains | `d0fb530f7d7ed31825f4901c3e99835beb04f4b1e0cd07d0997a77158e3798ca` |
+
+---
+
+## Non-Combative Integration Principles ("Our Spin")
+
+To keep Extension III consistent and non-combative toward CASM's existing internals (`α`–`ο`, router rules, verifier, and host harnesses):
+
+1. **Zero mutation to `α`–`ο` baseline:** All 45 existing protocol files (`alpha1` through `omicron3`) and the parent v1.0 monolith (`casm-library-v1.0-45-preset.txt`) remain byte-for-byte untouched.
+2. **Coercive meta-triggers dropped:** Superpowers' `using-superpowers` ("1% chance → MUST invoke before any response"), "Iron Law" / "violating the letter" slogans, mandatory skill announcements ("I'm using the X skill"), and forced multi-skill chaining are removed. CASM's existing **Rule 1 (Low-Stakes Fast-Path First)** and **Rule 2 (Single Primary Modifier)** continue to govern invocation.
+3. **Explicit authorization separation:** `manifest.json` distinguishes `"track": "analytical"` (`α`–`ο`) from `"track": "workflow"` (`π`–`υ`). Planning, review-dispatch, diagnostic, and meta-engineering workflows (`π1`, `π2`, `τ1`, `υ1`, `υ2`, `υ3`) remain non-mutating unless execution is separately authorized; execution workflows (`π3`, `ρ1`–`ρ3`, `σ1`–`σ2`, `τ2`–`τ3`) operate strictly within explicit workspace authorization and host boundaries.
+4. **Explicit ledgers, zero ambient memory:** Rulings, baselines, and evidence belong in reviewable workspace files, ledgers, or commit trails—never ambient cross-session memory.
+5. **Close-choice boundaries:** Nine new disambiguation rows in `casm-router-preset.txt` and `close-choices.md` draw clean boundaries between overlapping `π`–`υ` workflows and existing `α`–`ο` analytical modifiers (`π1` vs. `ζ1`/`ζ2`/`ε3`, `π2` vs. `ζ3`, `ρ1`–`ρ3` vs. `ν1`, `σ1` vs. `λ3`/`γ1`, `σ2` vs. `α3`/`η1`/`μ2`, `σ3` vs. `α1`/`ι1`/`θ3`, `τ1`/`τ2` vs. `ι3`, `υ1` vs. `η3`/`λ2`, `υ2`/`υ3` vs. `κ3`).
+6. **Two-tier token discipline:** Each `π`–`υ` protocol distills multi-kilobyte source prose into ~1,860–2,330 bytes (1,997 B average across `π`–`υ`; 1,718 B average across all 60 protocols), preserving low-overhead on-demand loading.
+
+---
+
+## Source-to-Protocol Mapping & Hashes
+
+| Code | ASCII | Title | Source Skill / Synthesis Basis | Bytes | Lines | SHA-256 |
+| --- | --- | --- | --- | ---: | ---: | --- |
+| `π1` | `pi1` | Design Scoping | `brainstorming` | 2,031 | 40 | `c22820c93298...` *(see `manifest.json`)* |
+| `π2` | `pi2` | Implementation Plan | `writing-plans` | 1,903 | 38 | `0d84072714ff...` |
+| `π3` | `pi3` | Workspace Isolation | `using-git-worktrees` | 1,862 | 37 | `f28f9f838ba5...` |
+| `ρ1` | `rho1` | Inline Plan Execution | `executing-plans` | 1,983 | 38 | `e32e1f49a6ab...` |
+| `ρ2` | `rho2` | Subagent-Driven Execution | `subagent-driven-development` | 2,033 | 39 | `0541b27171f6...` |
+| `ρ3` | `rho3` | Parallel Domain Dispatch | `dispatching-parallel-agents` | 1,914 | 38 | `2b85d4399500...` |
+| `σ1` | `sigma1` | Test-First Implementation | `test-driven-development` + prompting guide | 1,918 | 38 | `ebaf0a0c33e9...` |
+| `σ2` | `sigma2` | Systematic Root-Cause Debugging | `systematic-debugging` | 1,894 | 37 | `527697c891d7...` |
+| `σ3` | `sigma3` | Completion Verification Gate | `verification-before-completion` + prompting guide | 1,932 | 39 | `1bfc298f810f...` |
+| `τ1` | `tau1` | Independent Review Dispatch | `requesting-code-review` | 1,930 | 39 | `d9be6092ee87...` |
+| `τ2` | `tau2` | Evidence-Based Review Intake | `receiving-code-review` | 2,068 | 40 | `0ff616068886...` |
+| `τ3` | `tau3` | Branch Integration & Closeout | `finishing-a-development-branch` | 2,042 | 40 | `754a6da56d9f...` |
+| `υ1` | `upsilon1` | Session & Trajectory Diagnostics | `diagnosing-superpowers` (harness-neutral) | 1,950 | 40 | `8cd20ebec5bc...` |
+| `υ2` | `upsilon2` | Protocol & Skill Authoring | `writing-skills` + `prompter` v2.2 + CASM `ι1` ledger | 2,158 | 41 | `c08e294936c3...` |
+| `υ3` | `upsilon3` | Control-Layer Allocation | `agentic-ai-prompting-guide.md` + `prompter` v2.2 (replaces coercive `using-superpowers`) | 2,333 | 44 | `881a7f6900f5...` |
+
+Full 64-character SHA-256 digests are authoritative in [manifest.json](../../manifest.json).
+
+---
+
+## Verification & Open Work
+
+### Verified on 2026-11-30
+- `python3 scripts/casm_fetch.py --verify` → `OK: 60/60 protocols byte-verified across manifest, casm-library/protocols, router, skill copy, and v1.0 monolith (45/45 baseline).`
+- Lookup, `--list` (60), `--list --track analytical` (45), `--list --track workflow` (15), `--search`, and Greek/ASCII/filename identity checks passed for both `α`–`ο` and `π`–`υ`.
+- All 45 `α`–`ο` protocol hashes match the pre-change baseline identically.
+
+### Explicitly Open (Not Yet Verified)
+- **Empirical behavioral A/B testing** (like the `ι1` control runs) has not yet been executed on `π1`–`υ3`. Selection accuracy across overlapping `α`–`ο` vs. `π`–`υ` pairs (e.g., `σ2` vs. `η1`/`α3`, `σ3` vs. `ι1`/`θ3`, `π1` vs. `ζ1`) and clean fast-path restraint on trivial coding edits should be measured with pre-registered controls before asserting behavioral gains.

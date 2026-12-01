@@ -1,13 +1,14 @@
 #!/usr/bin/env python3
 """
-Deterministic lookup & parity verification tool for the Two-Tier CASM Library v1.0.
+Deterministic lookup & parity verification tool for the Two-Tier CASM Library v1.1.
 
 Usage:
   python3 scripts/casm_fetch.py ξ1                  # Print protocol by Greek code
   python3 scripts/casm_fetch.py xi1                 # Print protocol by ASCII code
-  python3 scripts/casm_fetch.py --list              # List all 45 protocols with file slugs
+  python3 scripts/casm_fetch.py --list              # List all 60 protocols with file slugs
+  python3 scripts/casm_fetch.py --list --track workflow  # List engineering workflow protocols (π–υ)
   python3 scripts/casm_fetch.py --search migration  # Search protocol titles & use cases
-  python3 scripts/casm_fetch.py --verify            # Verify byte parity across monolith, library, and Antigravity skill
+  python3 scripts/casm_fetch.py --verify            # Verify byte parity across library, skill copy, and v1.0 monolith baseline
 """
 
 import argparse
@@ -46,8 +47,10 @@ def cmd_fetch(query: str, manifest: dict) -> int:
     return 1
 
 
-def cmd_list(manifest: dict) -> int:
+def cmd_list(manifest: dict, track: str = None) -> int:
     for p in manifest["protocols"]:
+        if track and p.get("track") != track:
+            continue
         print(f"{p['code']} ({p['ascii_code']:9s})  {p['title']:34s}  {p['filename']}")
     return 0
 
@@ -75,11 +78,10 @@ def cmd_search(term: str, manifest: dict) -> int:
 def cmd_verify(manifest: dict) -> int:
     errors = []
     protocols = manifest["protocols"]
-    if len(protocols) != 45:
-        errors.append(f"Expected 45 manifest entries, found {len(protocols)}")
-    if manifest.get("protocol_count") != len(protocols):
+    expected_count = manifest.get("protocol_count")
+    if expected_count != len(protocols) or len(protocols) != 60:
         errors.append(
-            f"Manifest protocol_count ({manifest.get('protocol_count')}) does not match entries ({len(protocols)})"
+            f"Expected 60 manifest entries matching protocol_count ({expected_count}), found {len(protocols)}"
         )
 
     expected_files = {p["filename"] for p in protocols}
@@ -91,6 +93,7 @@ def cmd_verify(manifest: dict) -> int:
 
     monolith_text = MONOLITH_PATH.read_text(encoding="utf-8") if MONOLITH_PATH.exists() else None
     check_skill_copy = SKILL_PROTO_DIR.exists()
+    monolith_checked = 0
 
     for p in protocols:
         lib_file = LIB_ROOT / "protocols" / p["filename"]
@@ -106,10 +109,12 @@ def cmd_verify(manifest: dict) -> int:
         if line_count != p["lines"]:
             errors.append(f"Line count mismatch in {lib_file}: {line_count} != {p['lines']}")
 
-        if monolith_text is not None:
+        if monolith_text is not None and p.get("in_v1_0_monolith", True):
             body_stripped = raw.decode("utf-8").strip()
             if body_stripped not in monolith_text:
                 errors.append(f"Monolith parity mismatch for {p['code']} ({p['filename']})")
+            else:
+                monolith_checked += 1
 
         if check_skill_copy:
             skill_file = SKILL_PROTO_DIR / p["filename"]
@@ -135,20 +140,17 @@ def cmd_verify(manifest: dict) -> int:
     mono_bytes = MONOLITH_PATH.stat().st_size if MONOLITH_PATH.exists() else 0
     router_bytes = router_path.stat().st_size
     avg_proto = round(sum(p["bytes"] for p in protocols) / len(protocols))
-    reduction_idle = (1 - router_bytes / mono_bytes) * 100 if mono_bytes else 0.0
-    reduction_active = (1 - (router_bytes + avg_proto) / mono_bytes) * 100 if mono_bytes else 0.0
-    sources = ["manifest", "casm-library/protocols"]
+    sources = ["manifest", "casm-library/protocols", "router"]
     if check_skill_copy:
         sources.append("skill copy")
     if monolith_text is not None:
-        sources.append("monolith")
-    if len(sources) == 2:
-        scope = " and ".join(sources)
-    else:
-        scope = f"{', '.join(sources[:-1])}, and {sources[-1]}"
-    print(f"OK: 45/45 protocols byte-verified across {scope}.")
+        sources.append(f"v1.0 monolith ({monolith_checked}/45 baseline)")
+    scope = f"{', '.join(sources[:-1])}, and {sources[-1]}"
+    print(f"OK: {len(protocols)}/{len(protocols)} protocols byte-verified across {scope}.")
     if mono_bytes:
-        print(f"Monolith: {mono_bytes:,} B | Tier-1 Router: {router_bytes:,} B (-{reduction_idle:.1f}%) | Router + 1 Protocol avg: {router_bytes + avg_proto:,} B (-{reduction_active:.1f}%)")
+        print(f"v1.0 45-Protocol Monolith: {mono_bytes:,} B | v1.1 Tier-1 Router (60): {router_bytes:,} B | Router + 1 Protocol avg: {router_bytes + avg_proto:,} B (avg protocol: {avg_proto:,} B)")
+    else:
+        print(f"v1.1 Tier-1 Router (60): {router_bytes:,} B | Router + 1 Protocol avg: {router_bytes + avg_proto:,} B (avg protocol: {avg_proto:,} B)")
     return 0
 
 
@@ -160,9 +162,10 @@ def configure_utf8_stdio() -> None:
 
 def main() -> int:
     configure_utf8_stdio()
-    parser = argparse.ArgumentParser(description="Two-Tier CASM Library v1.0 lookup & verifier")
-    parser.add_argument("query", nargs="?", help="Protocol code (e.g., ξ1, xi1) or filename")
-    parser.add_argument("--list", action="store_true", help="List all 45 protocols")
+    parser = argparse.ArgumentParser(description="Two-Tier CASM Library v1.1 lookup & verifier")
+    parser.add_argument("query", nargs="?", help="Protocol code (e.g., ξ1, xi1, σ3, sigma3) or filename")
+    parser.add_argument("--list", action="store_true", help="List all 60 protocols")
+    parser.add_argument("--track", choices=["analytical", "workflow"], help="Filter --list by track (analytical α–ο or workflow π–υ)")
     parser.add_argument("--search", metavar="TERM", help="Search protocols by keyword")
     parser.add_argument("--verify", action="store_true", help="Verify byte parity across all copies")
     args = parser.parse_args()
@@ -171,7 +174,7 @@ def main() -> int:
     if args.verify:
         return cmd_verify(manifest)
     if args.list:
-        return cmd_list(manifest)
+        return cmd_list(manifest, track=args.track)
     if args.search:
         return cmd_search(args.search, manifest)
     if args.query:

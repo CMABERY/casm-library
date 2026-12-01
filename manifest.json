@@ -1,9 +1,9 @@
 {
-  "library": "CASM Library v1.0 (45 Protocols)",
+  "library": "CASM Library v1.1 (60 Protocols)",
   "architecture": "two-tier-on-demand",
   "source_monolith": "casm-library-v1.0-45-preset.txt",
   "source_monolith_sha256": "bbeff21fbd3fa3a0328e138de41094e2732c6c37a0dd088a198fce5692c07b1b",
-  "protocol_count": 45,
+  "protocol_count": 60,
   "protocols": [
     {
       "code": "α1",
@@ -27,7 +27,9 @@
       "filename": "alpha1-evidence-audit.md",
       "bytes": 1412,
       "lines": 30,
-      "sha256": "b4e1c5822b40ece7e7ff94d007f174ff1dba667c7db698228cfdfce7011c5bb5"
+      "sha256": "b4e1c5822b40ece7e7ff94d007f174ff1dba667c7db698228cfdfce7011c5bb5",
+      "track": "analytical",
+      "in_v1_0_monolith": true
     },
     {
       "code": "α2",
@@ -55,7 +57,9 @@
       "filename": "alpha2-assumption-challenge.md",
       "bytes": 1447,
       "lines": 30,
-      "sha256": "3543f115b79693a28569c43ff321512e1f44a06a899a22cb719378e353628b5d"
+      "sha256": "3543f115b79693a28569c43ff321512e1f44a06a899a22cb719378e353628b5d",
+      "track": "analytical",
+      "in_v1_0_monolith": true
     },
     {
       "code": "α3",
@@ -83,7 +87,9 @@
       "filename": "alpha3-verify-repair-resume.md",
       "bytes": 1561,
       "lines": 31,
-      "sha256": "b8179d068b991cb7d00e836d2379df167372a66c172488dee512a6b3b237ea6c"
+      "sha256": "b8179d068b991cb7d00e836d2379df167372a66c172488dee512a6b3b237ea6c",
+      "track": "analytical",
+      "in_v1_0_monolith": true
     },
     {
       "code": "β1",
@@ -111,7 +117,9 @@
       "filename": "beta1-objective-reset.md",
       "bytes": 1329,
       "lines": 32,
-      "sha256": "dfcf8cff8d3c0bc7885312cf30f0d64afd47624f89acbe68397f510a00e24e56"
+      "sha256": "dfcf8cff8d3c0bc7885312cf30f0d64afd47624f89acbe68397f510a00e24e56",
+      "track": "analytical",
+      "in_v1_0_monolith": true
     },
     {
       "code": "β2",
@@ -139,7 +147,9 @@
       "filename": "beta2-change-reconciliation.md",
       "bytes": 1339,
       "lines": 29,
-      "sha256": "d3da205a49f5045053cfdf3fb292b9cb26985e2fa33bdd1f7bb755d39a891669"
+      "sha256": "d3da205a49f5045053cfdf3fb292b9cb26985e2fa33bdd1f7bb755d39a891669",
+      "track": "analytical",
+      "in_v1_0_monolith": true
     },
     {
       "code": "β3",
@@ -167,7 +177,9 @@
       "filename": "beta3-continuity-capsule.md",
       "bytes": 1326,
       "lines": 31,
-      "sha256": "4751dd56646f62ac0fc9b03465afa0ae4cf233ee9be1bf5dac41a9a2ab88ae9c"
+      "sha256": "4751dd56646f62ac0fc9b03465afa0ae4cf233ee9be1bf5dac41a9a2ab88ae9c",
+      "track": "analytical",
+      "in_v1_0_monolith": true
     },
     {
       "code": "γ1",
@@ -195,7 +207,9 @@
       "filename": "gamma1-boundary-probe.md",
       "bytes": 1366,
       "lines": 29,
-      "sha256": "1263e2397246b08ee78242962a158b09fb8c41546494c5560d548918a750bc9e"
+      "sha256": "1263e2397246b08ee78242962a158b09fb8c41546494c5560d548918a750bc9e",
+      "track": "analytical",
+      "in_v1_0_monolith": true
     },
     {
       "code": "γ2",
@@ -223,7 +237,9 @@
       "filename": "gamma2-failure-premortem.md",
       "bytes": 1370,
       "lines": 31,
-      "sha256": "62ff470a515e0e3fafc88d464a92fb35b34a1cb83318256e87efb55dc7c48862"
+      "sha256": "62ff470a515e0e3fafc88d464a92fb35b34a1cb83318256e87efb55dc7c48862",
+      "track": "analytical",
+      "in_v1_0_monolith": true
     },
     {
       "code": "γ3",
@@ -251,7 +267,9 @@
       "filename": "gamma3-counterfactual-comparison.md",
       "bytes": 1412,
       "lines": 31,
-      "sha256": "93a1fb57ac32622003fd10e3bae24310d2c33af630350a32a3f2d32ce353029b"
+      "sha256": "93a1fb57ac32622003fd10e3bae24310d2c33af630350a32a3f2d32ce353029b",
+      "track": "analytical",
+      "in_v1_0_monolith": true
     },
     {
       "code": "δ1",
@@ -279,7 +297,9 @@
       "filename": "delta1-representation-transform.md",
       "bytes": 1390,
       "lines": 32,
-      "sha256": "910103c7fa842fc5c1a3bea62b145d183a79d3cfe12c63487f676776a0106977"
+      "sha256": "910103c7fa842fc5c1a3bea62b145d183a79d3cfe12c63487f676776a0106977",
+      "track": "analytical",
+      "in_v1_0_monolith": true
     },
     {
       "code": "δ2",
@@ -307,7 +327,9 @@
       "filename": "delta2-compression-without-drift.md",
       "bytes": 1341,
       "lines": 32,
-      "sha256": "9c3614c5af47ec6402e9142218eacf0fcd4fc0305da3330883a8f8a344b7005e"
+      "sha256": "9c3614c5af47ec6402e9142218eacf0fcd4fc0305da3330883a8f8a344b7005e",
+      "track": "analytical",
+      "in_v1_0_monolith": true
     },
     {
       "code": "δ3",
@@ -335,7 +357,9 @@
       "filename": "delta3-dependency-restructure.md",
       "bytes": 1345,
       "lines": 30,
-      "sha256": "a3a199fe6e5ccec9295bf421dbdfcfd83e8f3debc46f38bb3b9e66bd24b62d94"
+      "sha256": "a3a199fe6e5ccec9295bf421dbdfcfd83e8f3debc46f38bb3b9e66bd24b62d94",
+      "track": "analytical",
+      "in_v1_0_monolith": true
     },
     {
       "code": "ε1",
@@ -363,7 +387,9 @@
       "filename": "epsilon1-convergent-synthesis.md",
       "bytes": 1363,
       "lines": 31,
-      "sha256": "f667b9621451b5573269d65ccb1f2d5b5b1434b1d55463784e7578b3a6ef406d"
+      "sha256": "f667b9621451b5573269d65ccb1f2d5b5b1434b1d55463784e7578b3a6ef406d",
+      "track": "analytical",
+      "in_v1_0_monolith": true
     },
     {
       "code": "ε2",
@@ -391,7 +417,9 @@
       "filename": "epsilon2-bounded-expansion.md",
       "bytes": 1257,
       "lines": 29,
-      "sha256": "7527d94854b0eef39c53eaab25396ecb1c874fbe47e609d61c6ec103f1fab64a"
+      "sha256": "7527d94854b0eef39c53eaab25396ecb1c874fbe47e609d61c6ec103f1fab64a",
+      "track": "analytical",
+      "in_v1_0_monolith": true
     },
     {
       "code": "ε3",
@@ -419,7 +447,9 @@
       "filename": "epsilon3-constraint-guided-options.md",
       "bytes": 1416,
       "lines": 31,
-      "sha256": "fd6cb4f6bbba06e19c5e607dff6b5ea041e378263c23c9769d1ecce2862ef577"
+      "sha256": "fd6cb4f6bbba06e19c5e607dff6b5ea041e378263c23c9769d1ecce2862ef577",
+      "track": "analytical",
+      "in_v1_0_monolith": true
     },
     {
       "code": "ζ1",
@@ -447,7 +477,9 @@
       "filename": "zeta1-ambiguity-triage.md",
       "bytes": 1714,
       "lines": 37,
-      "sha256": "050cdf0091e8d78da6be543392f68fb2032c7f3805aeec9d6bbc610061e01e79"
+      "sha256": "050cdf0091e8d78da6be543392f68fb2032c7f3805aeec9d6bbc610061e01e79",
+      "track": "analytical",
+      "in_v1_0_monolith": true
     },
     {
       "code": "ζ2",
@@ -475,7 +507,9 @@
       "filename": "zeta2-acceptance-contract.md",
       "bytes": 1597,
       "lines": 34,
-      "sha256": "1055eed1baa907b8679bd7ade4897c75e1ee22751f8c529be5a0a6f62a9ccbdf"
+      "sha256": "1055eed1baa907b8679bd7ade4897c75e1ee22751f8c529be5a0a6f62a9ccbdf",
+      "track": "analytical",
+      "in_v1_0_monolith": true
     },
     {
       "code": "ζ3",
@@ -503,7 +537,9 @@
       "filename": "zeta3-bounded-decomposition.md",
       "bytes": 1389,
       "lines": 31,
-      "sha256": "425ad8cbd5bad3f753cc5627a268ca6e225e0f138034c93e4fabbac23eb951c9"
+      "sha256": "425ad8cbd5bad3f753cc5627a268ca6e225e0f138034c93e4fabbac23eb951c9",
+      "track": "analytical",
+      "in_v1_0_monolith": true
     },
     {
       "code": "η1",
@@ -531,7 +567,9 @@
       "filename": "eta1-differential-diagnosis.md",
       "bytes": 1563,
       "lines": 33,
-      "sha256": "374bf4e2872ee8b5a61f1c3264e96733db11c0cdd4d75210365640522b97c7f0"
+      "sha256": "374bf4e2872ee8b5a61f1c3264e96733db11c0cdd4d75210365640522b97c7f0",
+      "track": "analytical",
+      "in_v1_0_monolith": true
     },
     {
       "code": "η2",
@@ -559,7 +597,9 @@
       "filename": "eta2-differential-audit.md",
       "bytes": 1587,
       "lines": 32,
-      "sha256": "37729ef3001736ff2981ba530db75b62a2336d3696ddb6f6c7f793bb997eec79"
+      "sha256": "37729ef3001736ff2981ba530db75b62a2336d3696ddb6f6c7f793bb997eec79",
+      "track": "analytical",
+      "in_v1_0_monolith": true
     },
     {
       "code": "η3",
@@ -587,7 +627,9 @@
       "filename": "eta3-failure-postmortem.md",
       "bytes": 1635,
       "lines": 33,
-      "sha256": "daa7053b24eb52f9ac55ecb4f7684057221494652063a6a08d547f6598e206c2"
+      "sha256": "daa7053b24eb52f9ac55ecb4f7684057221494652063a6a08d547f6598e206c2",
+      "track": "analytical",
+      "in_v1_0_monolith": true
     },
     {
       "code": "θ1",
@@ -615,7 +657,9 @@
       "filename": "theta1-tradeoff-arbitration.md",
       "bytes": 1551,
       "lines": 33,
-      "sha256": "b0c74e3a8940c8cfde337292661502fd7d08e47e951b742ef2311d668190b44d"
+      "sha256": "b0c74e3a8940c8cfde337292661502fd7d08e47e951b742ef2311d668190b44d",
+      "track": "analytical",
+      "in_v1_0_monolith": true
     },
     {
       "code": "θ2",
@@ -643,7 +687,9 @@
       "filename": "theta2-scarcity-triage.md",
       "bytes": 1527,
       "lines": 34,
-      "sha256": "f66efef9459d9768197540c3238301d449e0d35c1f63675754e44c778a84e2a3"
+      "sha256": "f66efef9459d9768197540c3238301d449e0d35c1f63675754e44c778a84e2a3",
+      "track": "analytical",
+      "in_v1_0_monolith": true
     },
     {
       "code": "θ3",
@@ -671,7 +717,9 @@
       "filename": "theta3-commitment-gate.md",
       "bytes": 1610,
       "lines": 34,
-      "sha256": "c0402d35c9345e47825d5ee033991de698192baa186638538bb5f9730e9def8b"
+      "sha256": "c0402d35c9345e47825d5ee033991de698192baa186638538bb5f9730e9def8b",
+      "track": "analytical",
+      "in_v1_0_monolith": true
     },
     {
       "code": "ι1",
@@ -699,7 +747,9 @@
       "filename": "iota1-conformance-check.md",
       "bytes": 2029,
       "lines": 39,
-      "sha256": "da6f69cb924f6eb3339194cbb38e77b30bd889f2c93c4efd2fc645fab8188194"
+      "sha256": "da6f69cb924f6eb3339194cbb38e77b30bd889f2c93c4efd2fc645fab8188194",
+      "track": "analytical",
+      "in_v1_0_monolith": true
     },
     {
       "code": "ι2",
@@ -727,7 +777,9 @@
       "filename": "iota2-comparative-evaluation.md",
       "bytes": 1696,
       "lines": 35,
-      "sha256": "4ab475ee03aca5086e8f32eda6bac6ffb85e014012fed1837db21fceae856593"
+      "sha256": "4ab475ee03aca5086e8f32eda6bac6ffb85e014012fed1837db21fceae856593",
+      "track": "analytical",
+      "in_v1_0_monolith": true
     },
     {
       "code": "ι3",
@@ -755,7 +807,9 @@
       "filename": "iota3-adversarial-review.md",
       "bytes": 1817,
       "lines": 37,
-      "sha256": "7fa92afa930d97f65f54516bf22eeb382f1e0766aad143ac86e7f96ae84caff4"
+      "sha256": "7fa92afa930d97f65f54516bf22eeb382f1e0766aad143ac86e7f96ae84caff4",
+      "track": "analytical",
+      "in_v1_0_monolith": true
     },
     {
       "code": "κ1",
@@ -783,7 +837,9 @@
       "filename": "kappa1-audience-calibration.md",
       "bytes": 1748,
       "lines": 36,
-      "sha256": "165e3b05c9e069bbe66ebf405f68ce6a0a3e6c409f161cb01caf4a3fb85e6205"
+      "sha256": "165e3b05c9e069bbe66ebf405f68ce6a0a3e6c409f161cb01caf4a3fb85e6205",
+      "track": "analytical",
+      "in_v1_0_monolith": true
     },
     {
       "code": "κ2",
@@ -811,7 +867,9 @@
       "filename": "kappa2-mental-model-transfer.md",
       "bytes": 1544,
       "lines": 33,
-      "sha256": "6a82c6806b20aa87869053c61a70ac5360ff27b3d7cc4f5e72e677062862eb6a"
+      "sha256": "6a82c6806b20aa87869053c61a70ac5360ff27b3d7cc4f5e72e677062862eb6a",
+      "track": "analytical",
+      "in_v1_0_monolith": true
     },
     {
       "code": "κ3",
@@ -839,7 +897,9 @@
       "filename": "kappa3-pattern-codification.md",
       "bytes": 1699,
       "lines": 34,
-      "sha256": "4c63fae7f95453c0bfc8d5778453ca171c1e3483e73fd9ad5991606508d3d560"
+      "sha256": "4c63fae7f95453c0bfc8d5778453ca171c1e3483e73fd9ad5991606508d3d560",
+      "track": "analytical",
+      "in_v1_0_monolith": true
     },
     {
       "code": "λ1",
@@ -867,7 +927,9 @@
       "filename": "lambda1-evidence-acquisition-plan.md",
       "bytes": 1702,
       "lines": 35,
-      "sha256": "790eda164f1f46e56ec8b8f8376021e3e8f1e8492f0e20a347aa231830c9d575"
+      "sha256": "790eda164f1f46e56ec8b8f8376021e3e8f1e8492f0e20a347aa231830c9d575",
+      "track": "analytical",
+      "in_v1_0_monolith": true
     },
     {
       "code": "λ2",
@@ -895,7 +957,9 @@
       "filename": "lambda2-provenance-and-source-audit.md",
       "bytes": 1661,
       "lines": 35,
-      "sha256": "a98ed9cdb763384df6ff55b1d91dbdf2f70f0bd6d318fb4e82fab6d8b0030ede"
+      "sha256": "a98ed9cdb763384df6ff55b1d91dbdf2f70f0bd6d318fb4e82fab6d8b0030ede",
+      "track": "analytical",
+      "in_v1_0_monolith": true
     },
     {
       "code": "λ3",
@@ -923,7 +987,9 @@
       "filename": "lambda3-discriminating-experiment-design.md",
       "bytes": 1787,
       "lines": 35,
-      "sha256": "8c0b04485b429539a584e4cb35b0d5b47937cdbb7c7e74fad5a5002fa1cc0fc2"
+      "sha256": "8c0b04485b429539a584e4cb35b0d5b47937cdbb7c7e74fad5a5002fa1cc0fc2",
+      "track": "analytical",
+      "in_v1_0_monolith": true
     },
     {
       "code": "μ1",
@@ -951,7 +1017,9 @@
       "filename": "mu1-staged-transition-plan.md",
       "bytes": 1965,
       "lines": 38,
-      "sha256": "19dd0e3859c26716f9fd002efd5b1664a09373ece03541e062b98182d63c22c6"
+      "sha256": "19dd0e3859c26716f9fd002efd5b1664a09373ece03541e062b98182d63c22c6",
+      "track": "analytical",
+      "in_v1_0_monolith": true
     },
     {
       "code": "μ2",
@@ -979,7 +1047,9 @@
       "filename": "mu2-incident-containment.md",
       "bytes": 1933,
       "lines": 39,
-      "sha256": "8f5d2d51e1f70251738ca7202315f711dfc23f707f2fb6c507a6ac9adb1665d6"
+      "sha256": "8f5d2d51e1f70251738ca7202315f711dfc23f707f2fb6c507a6ac9adb1665d6",
+      "track": "analytical",
+      "in_v1_0_monolith": true
     },
     {
       "code": "μ3",
@@ -1007,7 +1077,9 @@
       "filename": "mu3-controlled-decommissioning.md",
       "bytes": 1912,
       "lines": 37,
-      "sha256": "0a43d74eea0f319825dc9bc55ca43a03e64433176beb489e91695a3f3e9311c2"
+      "sha256": "0a43d74eea0f319825dc9bc55ca43a03e64433176beb489e91695a3f3e9311c2",
+      "track": "analytical",
+      "in_v1_0_monolith": true
     },
     {
       "code": "ν1",
@@ -1035,7 +1107,9 @@
       "filename": "nu1-delegation-brief.md",
       "bytes": 1785,
       "lines": 34,
-      "sha256": "aef5c31b142d93751ed13ea5de1808eaa3f5e2f3d4fc5f0163bc5a346aebcdb6"
+      "sha256": "aef5c31b142d93751ed13ea5de1808eaa3f5e2f3d4fc5f0163bc5a346aebcdb6",
+      "track": "analytical",
+      "in_v1_0_monolith": true
     },
     {
       "code": "ν2",
@@ -1063,7 +1137,9 @@
       "filename": "nu2-stakeholder-alignment-map.md",
       "bytes": 1840,
       "lines": 37,
-      "sha256": "f1755d7f340485978fd08dc2f9a848d0ad1084211d98a7a8fa0c5b6625419492"
+      "sha256": "f1755d7f340485978fd08dc2f9a848d0ad1084211d98a7a8fa0c5b6625419492",
+      "track": "analytical",
+      "in_v1_0_monolith": true
     },
     {
       "code": "ν3",
@@ -1091,7 +1167,9 @@
       "filename": "nu3-interface-contract.md",
       "bytes": 1814,
       "lines": 37,
-      "sha256": "5cf69a856a395188b18a6d7ac58e6c666dd68df9e289b220bc07bf1f8caeb39d"
+      "sha256": "5cf69a856a395188b18a6d7ac58e6c666dd68df9e289b220bc07bf1f8caeb39d",
+      "track": "analytical",
+      "in_v1_0_monolith": true
     },
     {
       "code": "ξ1",
@@ -1119,7 +1197,9 @@
       "filename": "xi1-second-order-impact-trace.md",
       "bytes": 2043,
       "lines": 40,
-      "sha256": "9ab73a2eea0d422668f9aecde9646e22bd4cfc963e222ce0a621fa4d8b521fef"
+      "sha256": "9ab73a2eea0d422668f9aecde9646e22bd4cfc963e222ce0a621fa4d8b521fef",
+      "track": "analytical",
+      "in_v1_0_monolith": true
     },
     {
       "code": "ξ2",
@@ -1147,7 +1227,9 @@
       "filename": "xi2-bottleneck-isolation.md",
       "bytes": 1786,
       "lines": 35,
-      "sha256": "41c8762a77fbdad952ba7dac07e39eca6348e9f5aa2da5a3ce6fbc03cfffa7f4"
+      "sha256": "41c8762a77fbdad952ba7dac07e39eca6348e9f5aa2da5a3ce6fbc03cfffa7f4",
+      "track": "analytical",
+      "in_v1_0_monolith": true
     },
     {
       "code": "ξ3",
@@ -1175,7 +1257,9 @@
       "filename": "xi3-coupling-and-fragility-audit.md",
       "bytes": 1973,
       "lines": 39,
-      "sha256": "e92de4942bd9d61ea50127a174fa5f802e498b6a01e99d31ec0cb971d0d172bf"
+      "sha256": "e92de4942bd9d61ea50127a174fa5f802e498b6a01e99d31ec0cb971d0d172bf",
+      "track": "analytical",
+      "in_v1_0_monolith": true
     },
     {
       "code": "ο1",
@@ -1203,7 +1287,9 @@
       "filename": "omicron1-bounded-feasibility-sizing.md",
       "bytes": 1658,
       "lines": 34,
-      "sha256": "d1b102d33bb63580043cd7cc0febf949f95f0097ddb0c14b2b1e992fcc4fb291"
+      "sha256": "d1b102d33bb63580043cd7cc0febf949f95f0097ddb0c14b2b1e992fcc4fb291",
+      "track": "analytical",
+      "in_v1_0_monolith": true
     },
     {
       "code": "ο2",
@@ -1231,7 +1317,9 @@
       "filename": "omicron2-forecast-and-confidence-calibration.md",
       "bytes": 1813,
       "lines": 37,
-      "sha256": "554288ac1cbf42d5787f5a6369183a0ae79350249e5df5b0ba854bc80a2cf52f"
+      "sha256": "554288ac1cbf42d5787f5a6369183a0ae79350249e5df5b0ba854bc80a2cf52f",
+      "track": "analytical",
+      "in_v1_0_monolith": true
     },
     {
       "code": "ο3",
@@ -1259,7 +1347,471 @@
       "filename": "omicron3-continuation-and-pivot-audit.md",
       "bytes": 2064,
       "lines": 39,
-      "sha256": "62415c61fa28d5e5241c4918138f1c5c19e0d81a60bdb919c259b560202d4f3b"
+      "sha256": "62415c61fa28d5e5241c4918138f1c5c19e0d81a60bdb919c259b560202d4f3b",
+      "track": "analytical",
+      "in_v1_0_monolith": true
+    },
+    {
+      "code": "π1",
+      "ascii_code": "pi1",
+      "family_greek": "π",
+      "family_ascii": "pi",
+      "family_title": "Engineering Design & Setup",
+      "family_tagline": "Scope engineering designs, write testable implementation plans, and establish clean workspace isolation.",
+      "title": "Design Scoping",
+      "when_to_use": "Scope an engineering feature into a Spike, Bounded, or Architectural design",
+      "slots": [
+        {
+          "label": "IDEA",
+          "slot": "IDEA"
+        },
+        {
+          "label": "CONTEXT",
+          "slot": "CONTEXT"
+        },
+        {
+          "label": "PATH",
+          "slot": "PATH"
+        }
+      ],
+      "filename": "pi1-design-scoping.md",
+      "bytes": 2031,
+      "lines": 40,
+      "sha256": "c22820c932984ff160078684a8b933df97a327acc25251445400133607120b6a",
+      "track": "workflow",
+      "in_v1_0_monolith": false
+    },
+    {
+      "code": "π2",
+      "ascii_code": "pi2",
+      "family_greek": "π",
+      "family_ascii": "pi",
+      "family_title": "Engineering Design & Setup",
+      "family_tagline": "Scope engineering designs, write testable implementation plans, and establish clean workspace isolation.",
+      "title": "Implementation Plan",
+      "when_to_use": "Turn an approved design into ordered, file-specific, testable code tasks",
+      "slots": [
+        {
+          "label": "SPEC",
+          "slot": "SPEC"
+        },
+        {
+          "label": "CODEBASE",
+          "slot": "CODEBASE"
+        },
+        {
+          "label": "BOUNDARIES",
+          "slot": "BOUNDARIES"
+        }
+      ],
+      "filename": "pi2-implementation-plan.md",
+      "bytes": 1903,
+      "lines": 38,
+      "sha256": "0d84072714ff3c7b3e3e1b92330dd84ca3c2d5c88564ff988efe8cdb669b3b00",
+      "track": "workflow",
+      "in_v1_0_monolith": false
+    },
+    {
+      "code": "π3",
+      "ascii_code": "pi3",
+      "family_greek": "π",
+      "family_ascii": "pi",
+      "family_title": "Engineering Design & Setup",
+      "family_tagline": "Scope engineering designs, write testable implementation plans, and establish clean workspace isolation.",
+      "title": "Workspace Isolation",
+      "when_to_use": "Set up an isolated branch or worktree and verify a clean test baseline",
+      "slots": [
+        {
+          "label": "TASK",
+          "slot": "TASK"
+        },
+        {
+          "label": "REPO",
+          "slot": "REPO"
+        },
+        {
+          "label": "ISOLATION",
+          "slot": "ISOLATION"
+        }
+      ],
+      "filename": "pi3-workspace-isolation.md",
+      "bytes": 1862,
+      "lines": 37,
+      "sha256": "f28f9f838ba5437d52649241abe914a573046355ffbb8ebff052a84b6216873c",
+      "track": "workflow",
+      "in_v1_0_monolith": false
+    },
+    {
+      "code": "ρ1",
+      "ascii_code": "rho1",
+      "family_greek": "ρ",
+      "family_ascii": "rho",
+      "family_title": "Plan Execution & Delegation",
+      "family_tagline": "Execute approved engineering plans inline, via isolated subagents, or across independent parallel domains.",
+      "title": "Inline Plan Execution",
+      "when_to_use": "Execute an approved plan sequentially in-session with explicit rulings",
+      "slots": [
+        {
+          "label": "PLAN",
+          "slot": "PLAN"
+        },
+        {
+          "label": "LEDGER",
+          "slot": "LEDGER"
+        },
+        {
+          "label": "STOPS",
+          "slot": "STOPS"
+        }
+      ],
+      "filename": "rho1-inline-plan-execution.md",
+      "bytes": 1983,
+      "lines": 38,
+      "sha256": "e32e1f49a6ab8a0f7c906fbcd60bd219ee87b84bf74148b8fa83cd7a210b342d",
+      "track": "workflow",
+      "in_v1_0_monolith": false
+    },
+    {
+      "code": "ρ2",
+      "ascii_code": "rho2",
+      "family_greek": "ρ",
+      "family_ascii": "rho",
+      "family_title": "Plan Execution & Delegation",
+      "family_tagline": "Execute approved engineering plans inline, via isolated subagents, or across independent parallel domains.",
+      "title": "Subagent-Driven Execution",
+      "when_to_use": "Execute a multi-task plan via fresh per-task subagents and review gates",
+      "slots": [
+        {
+          "label": "PLAN",
+          "slot": "PLAN"
+        },
+        {
+          "label": "DELEGATION",
+          "slot": "DELEGATION"
+        },
+        {
+          "label": "REVIEW_BAR",
+          "slot": "REVIEW_BAR"
+        }
+      ],
+      "filename": "rho2-subagent-driven-execution.md",
+      "bytes": 2033,
+      "lines": 39,
+      "sha256": "0541b27171f626f9da7f34fbbb2db819b6f79a84a74f44ea0e822788ffe9473d",
+      "track": "workflow",
+      "in_v1_0_monolith": false
+    },
+    {
+      "code": "ρ3",
+      "ascii_code": "rho3",
+      "family_greek": "ρ",
+      "family_ascii": "rho",
+      "family_title": "Plan Execution & Delegation",
+      "family_tagline": "Execute approved engineering plans inline, via isolated subagents, or across independent parallel domains.",
+      "title": "Parallel Domain Dispatch",
+      "when_to_use": "Run genuinely independent investigations or fixes concurrently and reconcile",
+      "slots": [
+        {
+          "label": "DOMAINS",
+          "slot": "DOMAINS"
+        },
+        {
+          "label": "CONSTRAINTS",
+          "slot": "CONSTRAINTS"
+        },
+        {
+          "label": "INTEGRATION",
+          "slot": "INTEGRATION"
+        }
+      ],
+      "filename": "rho3-parallel-domain-dispatch.md",
+      "bytes": 1914,
+      "lines": 38,
+      "sha256": "2b85d43995009a0b3075def2ae0a82b139915a147e4dc93ca7533ea34579ace0",
+      "track": "workflow",
+      "in_v1_0_monolith": false
+    },
+    {
+      "code": "σ1",
+      "ascii_code": "sigma1",
+      "family_greek": "σ",
+      "family_ascii": "sigma",
+      "family_title": "Verification & Root-Cause Discipline",
+      "family_tagline": "Prove behavior through test-first development, isolate root causes before patching, and bind completion claims to fresh evidence.",
+      "title": "Test-First Implementation",
+      "when_to_use": "Implement a feature or bugfix via a failing behavioral test first",
+      "slots": [
+        {
+          "label": "BEHAVIOR",
+          "slot": "BEHAVIOR"
+        },
+        {
+          "label": "TARGET",
+          "slot": "TARGET"
+        },
+        {
+          "label": "VERIFICATION",
+          "slot": "VERIFICATION"
+        }
+      ],
+      "filename": "sigma1-test-first-implementation.md",
+      "bytes": 1918,
+      "lines": 38,
+      "sha256": "ebaf0a0c33e9c70b516d3d84192902b2111d33ca664bf8505d2c2e8a20951723",
+      "track": "workflow",
+      "in_v1_0_monolith": false
+    },
+    {
+      "code": "σ2",
+      "ascii_code": "sigma2",
+      "family_greek": "σ",
+      "family_ascii": "sigma",
+      "family_title": "Verification & Root-Cause Discipline",
+      "family_tagline": "Prove behavior through test-first development, isolate root causes before patching, and bind completion claims to fresh evidence.",
+      "title": "Systematic Root-Cause Debugging",
+      "when_to_use": "Reproduce, instrument, and verify a bug's root cause before patching",
+      "slots": [
+        {
+          "label": "SYMPTOM",
+          "slot": "SYMPTOM"
+        },
+        {
+          "label": "SYSTEM",
+          "slot": "SYSTEM"
+        },
+        {
+          "label": "CONSTRAINTS",
+          "slot": "CONSTRAINTS"
+        }
+      ],
+      "filename": "sigma2-systematic-root-cause-debugging.md",
+      "bytes": 1894,
+      "lines": 37,
+      "sha256": "527697c891d7e4bb9634f5477b3e81a717c8d9da94ec8e2643d3c7f4779fb762",
+      "track": "workflow",
+      "in_v1_0_monolith": false
+    },
+    {
+      "code": "σ3",
+      "ascii_code": "sigma3",
+      "family_greek": "σ",
+      "family_ascii": "sigma",
+      "family_title": "Verification & Root-Cause Discipline",
+      "family_tagline": "Prove behavior through test-first development, isolate root causes before patching, and bind completion claims to fresh evidence.",
+      "title": "Completion Verification Gate",
+      "when_to_use": "Verify fresh post-edit command evidence before claiming work is done",
+      "slots": [
+        {
+          "label": "CLAIMS",
+          "slot": "CLAIMS"
+        },
+        {
+          "label": "REVISION",
+          "slot": "REVISION"
+        },
+        {
+          "label": "CHECKS",
+          "slot": "CHECKS"
+        }
+      ],
+      "filename": "sigma3-completion-verification-gate.md",
+      "bytes": 1932,
+      "lines": 39,
+      "sha256": "1bfc298f810fdfb9d4bbeb9db3a87462d615af787301bc27ca617cebab9b68d0",
+      "track": "workflow",
+      "in_v1_0_monolith": false
+    },
+    {
+      "code": "τ1",
+      "ascii_code": "tau1",
+      "family_greek": "τ",
+      "family_ascii": "tau",
+      "family_title": "Review & Branch Integration",
+      "family_tagline": "Dispatch isolated code reviews, evaluate incoming review feedback on evidence, and close branches cleanly.",
+      "title": "Independent Review Dispatch",
+      "when_to_use": "Scope a diff range and dispatch an isolated spec-and-code review",
+      "slots": [
+        {
+          "label": "DIFF_RANGE",
+          "slot": "DIFF_RANGE"
+        },
+        {
+          "label": "REQUIREMENTS",
+          "slot": "REQUIREMENTS"
+        },
+        {
+          "label": "FOCUS",
+          "slot": "FOCUS"
+        }
+      ],
+      "filename": "tau1-independent-review-dispatch.md",
+      "bytes": 1930,
+      "lines": 39,
+      "sha256": "d9be6092ee87983f54f0dab8d0be266cbd4f77b6b261e11a273175947ee8149d",
+      "track": "workflow",
+      "in_v1_0_monolith": false
+    },
+    {
+      "code": "τ2",
+      "ascii_code": "tau2",
+      "family_greek": "τ",
+      "family_ascii": "tau",
+      "family_title": "Review & Branch Integration",
+      "family_tagline": "Dispatch isolated code reviews, evaluate incoming review feedback on evidence, and close branches cleanly.",
+      "title": "Evidence-Based Review Intake",
+      "when_to_use": "Verify incoming code review feedback against codebase reality before editing",
+      "slots": [
+        {
+          "label": "FEEDBACK",
+          "slot": "FEEDBACK"
+        },
+        {
+          "label": "CODEBASE",
+          "slot": "CODEBASE"
+        },
+        {
+          "label": "AUTHORITY",
+          "slot": "AUTHORITY"
+        }
+      ],
+      "filename": "tau2-evidence-based-review-intake.md",
+      "bytes": 2068,
+      "lines": 40,
+      "sha256": "0ff6160688868264d28de51b2a1e271922afbfd873cc0e058f4d8f5f0b9e1622",
+      "track": "workflow",
+      "in_v1_0_monolith": false
+    },
+    {
+      "code": "τ3",
+      "ascii_code": "tau3",
+      "family_greek": "τ",
+      "family_ascii": "tau",
+      "family_title": "Review & Branch Integration",
+      "family_tagline": "Dispatch isolated code reviews, evaluate incoming review feedback on evidence, and close branches cleanly.",
+      "title": "Branch Integration & Closeout",
+      "when_to_use": "Verify tests, inspect git topology, and execute chosen branch closeout",
+      "slots": [
+        {
+          "label": "BRANCH",
+          "slot": "BRANCH"
+        },
+        {
+          "label": "BASE",
+          "slot": "BASE"
+        },
+        {
+          "label": "OPTIONS",
+          "slot": "OPTIONS"
+        }
+      ],
+      "filename": "tau3-branch-integration-closeout.md",
+      "bytes": 2042,
+      "lines": 40,
+      "sha256": "754a6da56d9fb1f49d3c5c8aadd600b0294b882dfc045b26fd2f0aff5d9ddf65",
+      "track": "workflow",
+      "in_v1_0_monolith": false
+    },
+    {
+      "code": "υ1",
+      "ascii_code": "upsilon1",
+      "family_greek": "υ",
+      "family_ascii": "upsilon",
+      "family_title": "Meta-Engineering & Harness Governance",
+      "family_tagline": "Diagnose agent sessions from primary traces, author evidence-tested protocols, and allocate requirements to the right control layer.",
+      "title": "Session & Trajectory Diagnostics",
+      "when_to_use": "Audit agent session transcripts on disk with path:line evidence",
+      "slots": [
+        {
+          "label": "SESSION",
+          "slot": "SESSION"
+        },
+        {
+          "label": "SYMPTOM",
+          "slot": "SYMPTOM"
+        },
+        {
+          "label": "OUTPUT",
+          "slot": "OUTPUT"
+        }
+      ],
+      "filename": "upsilon1-session-trajectory-diagnostics.md",
+      "bytes": 1950,
+      "lines": 40,
+      "sha256": "8cd20ebec5bc22e909198c3b962ace419856d27b7aaacfdcb0a4f30d35b128c9",
+      "track": "workflow",
+      "in_v1_0_monolith": false
+    },
+    {
+      "code": "υ2",
+      "ascii_code": "upsilon2",
+      "family_greek": "υ",
+      "family_ascii": "upsilon",
+      "family_title": "Meta-Engineering & Harness Governance",
+      "family_tagline": "Diagnose agent sessions from primary traces, author evidence-tested protocols, and allocate requirements to the right control layer.",
+      "title": "Protocol & Skill Authoring",
+      "when_to_use": "Author and baseline-test reusable protocols or agent skills cleanly",
+      "slots": [
+        {
+          "label": "NEED",
+          "slot": "NEED"
+        },
+        {
+          "label": "TARGET_RUNTIME",
+          "slot": "TARGET_RUNTIME"
+        },
+        {
+          "label": "EVAL_CASES",
+          "slot": "EVAL_CASES"
+        }
+      ],
+      "filename": "upsilon2-protocol-skill-authoring.md",
+      "bytes": 2158,
+      "lines": 41,
+      "sha256": "c08e294936c33f7b5531fa074d61b778e431a9082541fc04520f57fc13c793d1",
+      "track": "workflow",
+      "in_v1_0_monolith": false
+    },
+    {
+      "code": "υ3",
+      "ascii_code": "upsilon3",
+      "family_greek": "υ",
+      "family_ascii": "upsilon",
+      "family_title": "Meta-Engineering & Harness Governance",
+      "family_tagline": "Diagnose agent sessions from primary traces, author evidence-tested protocols, and allocate requirements to the right control layer.",
+      "title": "Control-Layer Allocation",
+      "when_to_use": "Assign requirements across prompts, state, tools, runtime gates, and evals",
+      "slots": [
+        {
+          "label": "REQUIREMENT",
+          "slot": "REQUIREMENT"
+        },
+        {
+          "label": "SYSTEM",
+          "slot": "SYSTEM"
+        },
+        {
+          "label": "FAILURE_MODE",
+          "slot": "FAILURE_MODE"
+        }
+      ],
+      "filename": "upsilon3-control-layer-allocation.md",
+      "bytes": 2333,
+      "lines": 44,
+      "sha256": "881a7f6900f54530fe1afca8325ba2b6dfe801036d014cee601d1e27ae9d5224",
+      "track": "workflow",
+      "in_v1_0_monolith": false
     }
-  ]
+  ],
+  "tracks": {
+    "analytical": {
+      "families": "α–ο",
+      "count": 45,
+      "in_v1_0_monolith": true
+    },
+    "workflow": {
+      "families": "π–υ",
+      "count": 15,
+      "in_v1_0_monolith": false
+    }
+  }
 }

@@ -46,6 +46,11 @@ jobs:
               )
               return r.stdout
 
-          assert len(run("--list").splitlines()) == 45
+          assert len(run("--list").splitlines()) == 60
+          assert len(run("--list", "--track", "analytical").splitlines()) == 45
+          assert len(run("--list", "--track", "workflow").splitlines()) == 15
           assert "mu1-staged-transition-plan.md" in run("--search", "migration")
+          assert "pi1-design-scoping.md" in run("--search", "design")
           assert run("iota1") == run("\u03b91") == run("iota1-conformance-check.md")
+          assert run("sigma3") == run("\u03c33") == run("sigma3-completion-verification-gate.md")
+          assert run("upsilon3") == run("\u03c53") == run("upsilon3-control-layer-allocation.md")
