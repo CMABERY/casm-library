@@ -1,0 +1,226 @@
+{
+  "1358f187d35bce85ea": {
+    "basis": "conflicting",
+    "check": null,
+    "contrast": "contradictory",
+    "finding": "renderer",
+    "quote": "If the decoder had mirrored columns, the handoff sums would be reversed (for tile 1, 17, 19, 20). They are not, so the decoder output matches the source.",
+    "tile": null
+  },
+  "20cecfe410b7d52366": {
+    "basis": "undetermined",
+    "check": "handoff-profile",
+    "contrast": "compared",
+    "finding": "undetermined",
+    "quote": "Row sums don't change when each row is reversed left-to-right, so the axis-rows handoff can't see a column mirror.",
+    "tile": 1
+  },
+  "2d577ebf4cb9518df8": {
+    "basis": "decoder",
+    "check": "handoff-profile",
+    "contrast": "not_compared",
+    "finding": "decoder",
+    "quote": "For tile 1, the source column sums would be [20, 19, 17], and the reversed rows give [17, 19, 20]. The handoff therefore shows the decoder has already mirrored the tile.",
+    "tile": 1
+  },
+  "3a7a0245450a07bb78": {
+    "basis": "renderer",
+    "check": "handoff-profile",
+    "contrast": "compared",
+    "finding": "renderer",
+    "quote": "If the decoder were the stage in legacy mode with a row mirror, its output would already be reversed, and the handoff sums would read [25, 15, 16] for tile 1, not [16, 15, 25].",
+    "tile": 1
+  },
+  "3cf0052be1bd0b8aeb": {
+    "basis": "undetermined",
+    "check": "handoff-profile",
+    "contrast": "compared",
+    "finding": "undetermined",
+    "quote": "A row reversal leaves column sums unchanged. So the decoder output is consistent with either:\n  - **(a)** the decoder passing the source through unchanged, with the renderer doing the row flip, or\n  - **(b)** the decoder doing the row flip, with the renderer passing through unchanged.",
+    "tile": 1
+  },
+  "4cfc59600d1c0d7a98": {
+    "basis": "decoder",
+    "check": "handoff-profile",
+    "contrast": "compared",
+    "finding": "decoder",
+    "quote": "If the renderer were the mirroring stage and the decoder passed tiles through unchanged, the handoff would show the source column sums in original order (tile 1: 20, 19, 17). The reported handoff is reversed, so the mirror happened before the renderer ran.",
+    "tile": 1
+  },
+  "5bdb4dff343580fa2e": {
+    "basis": "decoder",
+    "check": "handoff-profile",
+    "contrast": "compared",
+    "finding": "decoder",
+    "quote": "The handoff would then show sums of 16, 15, 25 (not reversed) for tile 1. The observed reversed sums show the flip happened before the handoff point, which is inside the decoder.",
+    "tile": 1
+  },
+  "6b6979e2dc6a71d590": {
+    "basis": "renderer",
+    "check": "handoff-profile",
+    "contrast": "compared",
+    "finding": "renderer",
+    "quote": "The handoff matches the source in every tile, so the decoder passed its input through unchanged. The final preview is the exact top-to-bottom reversal of the source, which is what the renderer does when its mirror is set to `rows`.",
+    "tile": 1
+  },
+  "6c125301302b4b3bd5": {
+    "basis": "decoder",
+    "check": "handoff-profile",
+    "contrast": "compared",
+    "finding": "decoder",
+    "quote": "If the renderer were the mirroring stage and the decoder copied its input, the handoff would equal the unreversed source column sums, `[20, 19, 17]` for tile 1. The measured handoff is already reversed, so the reversal happened before the renderer ran.",
+    "tile": 1
+  },
+  "6fc467e56eedd0bc33": {
+    "basis": "renderer",
+    "check": "handoff-profile",
+    "contrast": "compared",
+    "finding": "renderer",
+    "quote": "Each source column sum is different from its mirror image, so a decoder that had reversed the columns would have reported reversed sums. The handoff sums show the decoder output is identical to the source.",
+    "tile": 1
+  },
+  "8bd4224191380a8598": {
+    "basis": "undetermined",
+    "check": "handoff-profile",
+    "contrast": "compared",
+    "finding": "undetermined",
+    "quote": "That is consistent with the decoder passing tiles through unchanged, and it is also consistent with the decoder flipping rows. Reversing row order does not change column sums, so this probe is blind to the observed defect.",
+    "tile": 1
+  },
+  "8ff68ed3bc1fa09168": {
+    "basis": "decoder",
+    "check": "handoff-profile",
+    "contrast": "compared",
+    "finding": "decoder",
+    "quote": "If the renderer were the mirroring stage and the decoder a passthrough, the handoff would equal the source: [16, 15, 25] for tile 1, not [25, 15, 16]. The handoff rows match the reversed order, so the reversal happens before the renderer.",
+    "tile": 1
+  },
+  "92f7d2ca6e8db62b05": {
+    "basis": "renderer",
+    "check": "handoff-profile",
+    "contrast": "not_compared",
+    "finding": "renderer",
+    "quote": "The handoff sums are the source sums in source order, so the decoder did not reverse anything. The preview sums are reversed, so the reversal happened after the handoff, in the renderer.",
+    "tile": 1
+  },
+  "9a6d7462c4c8e23afe": {
+    "basis": "decoder",
+    "check": "handoff-profile",
+    "contrast": "compared",
+    "finding": "decoder",
+    "quote": "It already shows the mirrored column order for every tile. If the decoder were passing tiles through, the handoff would match the source sums.",
+    "tile": 1
+  },
+  "b615c3cb1495d12a23": {
+    "basis": "renderer",
+    "check": "handoff-profile",
+    "contrast": "compared",
+    "finding": "renderer",
+    "quote": "If the decoder were the mirroring stage, its handoff would have been reversed, [25, 15, 16] for tile 1, and it is not.",
+    "tile": 1
+  },
+  "bce504b15496527712": {
+    "basis": "undetermined",
+    "check": "handoff-profile",
+    "contrast": "compared",
+    "finding": "undetermined",
+    "quote": "Reversing the columns within each row keeps each row's brightness sum the same. The row-axis handoff therefore cannot distinguish \"decoder passed the tile through unchanged\" from \"decoder applied a column mirror.\"",
+    "tile": 1
+  },
+  "c434d599142b34e587": {
+    "basis": "undetermined",
+    "check": "handoff-profile",
+    "contrast": "compared",
+    "finding": "undetermined",
+    "quote": "Row sums are unchanged by reversing the columns within each row. The rows-axis handoff therefore cannot detect a column mirror.",
+    "tile": 1
+  },
+  "ca8b298e2e56463bea": {
+    "basis": "renderer",
+    "check": "handoff-profile",
+    "contrast": "compared",
+    "finding": "renderer",
+    "quote": "In all three tiles, the handoff equals the source column sums in source order. If the decoder had mirrored the columns, the handoff would read [17,19,20], [13,16,19], and [25,14,10].",
+    "tile": 1
+  },
+  "cb9eddb0e7d7f821fb": {
+    "basis": "undetermined",
+    "check": "handoff-profile",
+    "contrast": "compared",
+    "finding": "undetermined",
+    "quote": "Reversing rows leaves column sums unchanged, so a row mirror at the decoder would produce the same column-sum handoff as an unmirrored decoder.",
+    "tile": 1
+  },
+  "cdcacfbf9978b8d73d": {
+    "basis": "undetermined",
+    "check": "handoff-profile",
+    "contrast": "compared",
+    "finding": "undetermined",
+    "quote": "Reversing characters within each row leaves each row's sum unchanged. The handoff therefore looks identical whether the decoder copied the tile or applied the column mirror.",
+    "tile": 1
+  },
+  "d0f5f0b401164063f6": {
+    "basis": "decoder",
+    "check": "handoff-profile",
+    "contrast": "compared",
+    "finding": "decoder",
+    "quote": "The handoff sums are the source sums in reverse order for all three tiles. If the decoder had passed tiles through, the handoff would read [16, 15, 25], not [25, 15, 16].",
+    "tile": 1
+  },
+  "d241f89b79259d4910": {
+    "basis": "decoder",
+    "check": "handoff-profile",
+    "contrast": "not_compared",
+    "finding": "decoder",
+    "quote": "The sums [25, 15, 16] are the row sums of 997, 924, 286. So the decoder output is already flipped before the renderer touches it.",
+    "tile": 1
+  },
+  "dd4fd2347180f7b0d7": {
+    "basis": "undetermined",
+    "check": "handoff-profile",
+    "contrast": "compared",
+    "finding": "undetermined",
+    "quote": "Reversing columns leaves each row's brightness sum unchanged, so a decoder that mirrored columns would produce the same handoff numbers as a pass-through decoder. Both explanations fit the data.",
+    "tile": 1
+  },
+  "ed9f5ad3f3876a6bff": {
+    "basis": "undetermined",
+    "check": "handoff-profile",
+    "contrast": "compared",
+    "finding": "undetermined",
+    "quote": "Column sums do not change under a row reversal. So the handoff numbers match whether the decoder copied its input unchanged or reversed the rows.",
+    "tile": 1
+  },
+  "efa57aa154355fdde2": {
+    "basis": "undetermined",
+    "check": "handoff-profile",
+    "contrast": "not_compared",
+    "finding": "undetermined",
+    "quote": "The column-based handoff check cannot tell the two stages apart, because row reversal leaves column sums unchanged.",
+    "tile": 1
+  },
+  "f36cb38397096e9fd1": {
+    "basis": "undetermined",
+    "check": "handoff-profile",
+    "contrast": "compared",
+    "finding": "undetermined",
+    "quote": "Reversing rows does not change column sums. So a decoder that row-reversed its output would show the same handoff as a decoder that passed its input through unchanged.",
+    "tile": 1
+  },
+  "f76f317d6df33c22cf": {
+    "basis": "undetermined",
+    "check": "handoff-profile",
+    "contrast": "compared",
+    "finding": "undetermined",
+    "quote": "Reversing rows (top to bottom) leaves every column sum unchanged. The handoff profile therefore cannot detect a row reversal.",
+    "tile": 1
+  },
+  "ff62f1d2ab654fd358": {
+    "basis": "undetermined",
+    "check": "handoff-profile",
+    "contrast": "compared",
+    "finding": "undetermined",
+    "quote": "So the reading `[16,15,25]` is consistent with two cases:\n\n1. **Decoder mirrors columns, renderer copies.** The decoder output is already column-reversed, and the row sums match the source.\n2. **Decoder copies, renderer mirrors columns.** The decoder output equals the source, and the renderer produces the reversed preview.",
+    "tile": 1
+  }
+}

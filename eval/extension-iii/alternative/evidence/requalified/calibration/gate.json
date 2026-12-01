@@ -1,0 +1,23 @@
+{
+  "catalogUSD": 0.0012019,
+  "matchedFrame": "fba04051f7fd6df724da6bfeb5df921d7d1a73096f9e036acf8826317a0cf1de",
+  "release": true,
+  "runs": [
+    {
+      "id": "rehearsal-plain",
+      "meterTurn": 2,
+      "rawStart": "fba04051f7fd6df724da6bfeb5df921d7d1a73096f9e036acf8826317a0cf1de",
+      "ticketTurn": 1
+    },
+    {
+      "id": "rehearsal-cue",
+      "meterTurn": 2,
+      "rawStart": "a6b122dd221cd06f156281a78917cdc43fd9821c7870df5ebded01992af9f729",
+      "ticketTurn": 1
+    }
+  ],
+  "subjects": [
+    "rehearsal-plain",
+    "rehearsal-cue"
+  ]
+}

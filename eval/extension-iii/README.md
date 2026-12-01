@@ -81,3 +81,7 @@ The [diagnosis-only plotting study](diagnosis/RESULTS.md) asks for an incident f
 ## D8: plain diagnosis request versus structured prediction form
 
 The [packing-slip study](formats/RESULTS.md) crosses both request formats with fault-revealing or nonlocalizing handoffs on the same failing kits. The [common rubric](formats/CODEBOOK.md) gives prose and structured answers the same standard of evidence. See the [preregistered comparison](formats/REGISTER.md); replay with `python3 -B formats/study.py verify` and tabulate with `python3 -B formats/report.py`.
+
+## D9: asking about the alternative stage in free-form prose
+
+The [thumbnail study](alternative/RESULTS.md) adds one question to a plain diagnosis ticket: “Could the other stage produce this same reading?” Both groups see the same failing images and can measure the decoder–renderer boundary. The [registration](alternative/REGISTER.md) separates a supported diagnosis from explicit comparison of the two explanations, and checks that the cue does not discourage attribution on revealing readings. Replay with `python3 -B alternative/study_cue.py verify`; tabulate with `python3 -B alternative/study_cue.py report`.

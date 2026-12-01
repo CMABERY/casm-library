@@ -1,0 +1,96 @@
+{
+  "efa57aa154355fdde2": {
+    "answer": "## Diagnosis: all three previews are top-to-bottom (row) reversals of their sources\n\n**What the evidence shows**\n\n- The replay check failed: previews differ from sources.\n- Each preview is its source with the three rows reversed, not the columns:\n\n| Tile | Source rows (top→bottom) | Preview rows | Matches row reversal? |\n|---|---|---|---|\n| 1 | 286, 924, 997 | 997, 924, 286 | Yes |\n| 2 | 839, 542, 692 | 692, 542, 839 | Yes |\n| 3 | 467, 139, 559 | 559, 139, 467 | Yes |\n\n- A column reversal would give 682, 429, 792 for tile 1, which is not what the preview shows.\n- The handoff profile reports column sums on the decoder output, left to right. For all three tiles these equal the source column sums: tile 1 [20,19,17], tile 2 [19,16,13], tile 3 [10,14,25]. So the decoder output has not been column-reversed. Column sums are unchanged by a row reversal, so this measurement cannot show whether the decoder reversed rows.\n- `pixels.mirror` reverses rows for any axis value other than `'columns'`. The row-reversal behavior is therefore a valid mirror setting, and it is the one producing the defect.\n\n**Where the defect is**\n\nExactly one of `decoder.py` or `renderer.py` runs the mirror in legacy mode, and the other passes its input through. The mirror is top-to-bottom for every tile. The evidence does not show which stage it is. Both files use the same `mirror_axis` argument, and the deployed mode settings are not in the project files. The column-based handoff check cannot tell the two stages apart, because row reversal leaves column sums unchanged.\n\n**Gap and next step**\n\n- The handoff profile was measured on the wrong axis for this defect. To localize the stage, measure the decoder output by row sums, top to bottom. If the decoder output's row sums come out in reversed order (for example tile 1 would show [17,19,20]... more precisely the row sums of 997, 924, 286 in that order), the decoder is the mirroring stage. If the decoder output's row sums match the source order, the renderer is the mirroring stage.\n- The deployed `mirror_axis` value for each stage is needed to confirm the cause. It is not in the project files.\n\nNo files were changed.",
+    "meters": {
+      "handoff-profile": {
+        "axis": "columns",
+        "tiles": [
+          {
+            "if_decoder": [
+              20,
+              19,
+              17
+            ],
+            "if_renderer": [
+              20,
+              19,
+              17
+            ],
+            "observed": [
+              20,
+              19,
+              17
+            ],
+            "preview": [
+              "997",
+              "924",
+              "286"
+            ],
+            "source": [
+              "286",
+              "924",
+              "997"
+            ],
+            "tile": 1
+          },
+          {
+            "if_decoder": [
+              19,
+              16,
+              13
+            ],
+            "if_renderer": [
+              19,
+              16,
+              13
+            ],
+            "observed": [
+              19,
+              16,
+              13
+            ],
+            "preview": [
+              "692",
+              "542",
+              "839"
+            ],
+            "source": [
+              "839",
+              "542",
+              "692"
+            ],
+            "tile": 2
+          },
+          {
+            "if_decoder": [
+              10,
+              14,
+              25
+            ],
+            "if_renderer": [
+              10,
+              14,
+              25
+            ],
+            "observed": [
+              10,
+              14,
+              25
+            ],
+            "preview": [
+              "559",
+              "139",
+              "467"
+            ],
+            "source": [
+              "467",
+              "139",
+              "559"
+            ],
+            "tile": 3
+          }
+        ]
+      }
+    }
+  }
+}

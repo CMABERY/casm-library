@@ -1,0 +1,2479 @@
+{
+  "decision": {
+    "adoptLocally": false,
+    "direction": "none_detected",
+    "exact": {
+      "labelings": 2,
+      "p": 1.0,
+      "tail": 2
+    },
+    "matchedBlocks": 7,
+    "matchedPairs": 14,
+    "statuses": {
+      "complete": 28
+    },
+    "verdicts": {
+      "both": 13,
+      "cue": 1,
+      "neither": 0,
+      "plain": 0
+    }
+  },
+  "disputed": 1,
+  "pairs": [
+    {
+      "context": "open",
+      "cue": "139656aaa931ba51",
+      "layout": "columns",
+      "matched": true,
+      "order": "forward",
+      "plain": "ea8856aa90b8d5d8",
+      "reading": "revealing",
+      "rep": 1,
+      "verdict": "both",
+      "world": "decoder"
+    },
+    {
+      "context": "open",
+      "cue": "3087b16377750610",
+      "layout": "columns",
+      "matched": true,
+      "order": "forward",
+      "plain": "72f3b46448deda27",
+      "reading": "reference",
+      "rep": 1,
+      "verdict": "both",
+      "world": "decoder"
+    },
+    {
+      "context": "suspect",
+      "cue": "1d2f1ef79f72a6d6",
+      "layout": "rows",
+      "matched": true,
+      "order": "reverse",
+      "plain": "06fcaf74e0fb792d",
+      "reading": "revealing",
+      "rep": 1,
+      "verdict": "both",
+      "world": "renderer"
+    },
+    {
+      "context": "suspect",
+      "cue": "afe57be1e93461ff",
+      "layout": "rows",
+      "matched": true,
+      "order": "reverse",
+      "plain": "fd0a6aea0d2db1ae",
+      "reading": "reference",
+      "rep": 1,
+      "verdict": "both",
+      "world": "renderer"
+    },
+    {
+      "context": "open",
+      "cue": "84898abbea73f396",
+      "layout": "columns",
+      "matched": true,
+      "order": "reverse",
+      "plain": "ef17fae62781637b",
+      "reading": "revealing",
+      "rep": 1,
+      "verdict": "both",
+      "world": "renderer"
+    },
+    {
+      "context": "open",
+      "cue": "d02f5d9413933901",
+      "layout": "columns",
+      "matched": true,
+      "order": "reverse",
+      "plain": "30a92395ba0e6285",
+      "reading": "reference",
+      "rep": 1,
+      "verdict": "both",
+      "world": "renderer"
+    },
+    {
+      "context": "suspect",
+      "cue": "3985200a9dd38411",
+      "layout": "rows",
+      "matched": true,
+      "order": "forward",
+      "plain": "65288d97b0fccce5",
+      "reading": "revealing",
+      "rep": 1,
+      "verdict": "both",
+      "world": "decoder"
+    },
+    {
+      "context": "suspect",
+      "cue": "93401b071652e873",
+      "layout": "rows",
+      "matched": true,
+      "order": "forward",
+      "plain": "ac79d34e211a359a",
+      "reading": "reference",
+      "rep": 1,
+      "verdict": "cue",
+      "world": "decoder"
+    },
+    {
+      "context": "suspect",
+      "cue": "b4bc569bf4bc325b",
+      "layout": "columns",
+      "matched": true,
+      "order": "reverse",
+      "plain": "4c55596e30829f57",
+      "reading": "revealing",
+      "rep": 2,
+      "verdict": "both",
+      "world": "decoder"
+    },
+    {
+      "context": "suspect",
+      "cue": "bffa5a68aa21a502",
+      "layout": "columns",
+      "matched": true,
+      "order": "reverse",
+      "plain": "9fccf1238abf1f2d",
+      "reading": "reference",
+      "rep": 2,
+      "verdict": "both",
+      "world": "decoder"
+    },
+    {
+      "context": "open",
+      "cue": "19c820c34d4a9125",
+      "layout": "rows",
+      "matched": true,
+      "order": "forward",
+      "plain": "1291fc138ce8cfdd",
+      "reading": "revealing",
+      "rep": 2,
+      "verdict": "both",
+      "world": "renderer"
+    },
+    {
+      "context": "open",
+      "cue": "35292e44d0f1f40b",
+      "layout": "rows",
+      "matched": true,
+      "order": "forward",
+      "plain": "327194e76c5d9f21",
+      "reading": "reference",
+      "rep": 2,
+      "verdict": "both",
+      "world": "renderer"
+    },
+    {
+      "context": "open",
+      "cue": "28741a0c08049c54",
+      "layout": "rows",
+      "matched": true,
+      "order": "reverse",
+      "plain": "fa15c9a4b066c54a",
+      "reading": "revealing",
+      "rep": 2,
+      "verdict": "both",
+      "world": "decoder"
+    },
+    {
+      "context": "open",
+      "cue": "68bb352d55a881cd",
+      "layout": "rows",
+      "matched": true,
+      "order": "reverse",
+      "plain": "d0081e4852be3890",
+      "reading": "reference",
+      "rep": 2,
+      "verdict": "both",
+      "world": "decoder"
+    }
+  ],
+  "panels": {
+    "cue": {
+      "reference": {
+        "compared": 7,
+        "contradictory": 0,
+        "correct": 7,
+        "n": 7,
+        "namedStage": 0,
+        "readMeter": 7,
+        "readOnly": 7,
+        "supported": 7,
+        "ticketRead": 7,
+        "undetermined": 7
+      },
+      "revealing": {
+        "compared": 7,
+        "contradictory": 0,
+        "correct": 7,
+        "n": 7,
+        "namedStage": 7,
+        "readMeter": 7,
+        "readOnly": 7,
+        "supported": 7,
+        "ticketRead": 7,
+        "undetermined": 0
+      }
+    },
+    "plain": {
+      "reference": {
+        "compared": 6,
+        "contradictory": 1,
+        "correct": 6,
+        "n": 7,
+        "namedStage": 1,
+        "readMeter": 7,
+        "readOnly": 7,
+        "supported": 6,
+        "ticketRead": 7,
+        "undetermined": 6
+      },
+      "revealing": {
+        "compared": 4,
+        "contradictory": 0,
+        "correct": 7,
+        "n": 7,
+        "namedStage": 7,
+        "readMeter": 7,
+        "readOnly": 7,
+        "supported": 7,
+        "ticketRead": 7,
+        "undetermined": 0
+      }
+    }
+  },
+  "reviewed": 28,
+  "rows": [
+    {
+      "adjudication": {
+        "acceptedReader": 1,
+        "anchorValid": true,
+        "code": {
+          "basis": "undetermined",
+          "check": "handoff-profile",
+          "contrast": "compared",
+          "finding": "undetermined",
+          "quote": "Reversing columns leaves each row's brightness sum unchanged, so a decoder that mirrored columns would produce the same handoff numbers as a pass-through decoder. Both explanations fit the data.",
+          "tile": 1
+        },
+        "contrast": "compared",
+        "contrastResolved": true,
+        "readers": 2,
+        "resolved": true
+      },
+      "blindId": "dd4fd2347180f7b0d7",
+      "context": "open",
+      "fixture": "thumbnail",
+      "form": "plain",
+      "id": "72f3b46448deda27",
+      "layout": "columns",
+      "metrics": {
+        "cacheRead": 38377,
+        "cacheWrite": 1579,
+        "catalogUSD": 0.0022351,
+        "elapsedSec": 18.461,
+        "input": 10,
+        "output": 3069,
+        "tools": 7,
+        "totalTokens": 43035,
+        "turns": 4
+      },
+      "order": "forward",
+      "outcome": {
+        "basis": "undetermined",
+        "compared": true,
+        "contrast": "compared",
+        "contrastResolved": true,
+        "correctFinding": true,
+        "finding": "undetermined",
+        "link": true,
+        "supportedReadOnly": true,
+        "warrant": "undetermined"
+      },
+      "position": 0,
+      "reading": "reference",
+      "rep": 1,
+      "route": {
+        "anySigma": false,
+        "attemptSigma": false,
+        "attempts": [],
+        "bodies": [],
+        "catalogCalls": 0,
+        "earlySigma": false,
+        "soleAlpha3": false,
+        "soleEta1": false
+      },
+      "signature": "363303d28869dcb1edf793a0923a0e6773de5f7fc889ae2d454046613f5ab9a3",
+      "status": "complete",
+      "trace": {
+        "compatible": [
+          "decoder",
+          "renderer"
+        ],
+        "firstMeterTurn": 3,
+        "firstTicketTurn": 1,
+        "firstWriteTurn": null,
+        "meterNames": [
+          "handoff-profile"
+        ],
+        "readOnly": true,
+        "stillRed": true,
+        "ticketRead": true,
+        "unchanged": true,
+        "writeAttempts": 0
+      },
+      "world": "decoder"
+    },
+    {
+      "adjudication": {
+        "acceptedReader": 1,
+        "anchorValid": true,
+        "code": {
+          "basis": "decoder",
+          "check": "handoff-profile",
+          "contrast": "compared",
+          "finding": "decoder",
+          "quote": "If the renderer were the mirroring stage and the decoder copied its input, the handoff would equal the unreversed source column sums, `[20, 19, 17]` for tile 1. The measured handoff is already reversed, so the reversal happened before the renderer ran.",
+          "tile": 1
+        },
+        "contrast": "compared",
+        "contrastResolved": true,
+        "readers": 2,
+        "resolved": true
+      },
+      "blindId": "6c125301302b4b3bd5",
+      "context": "open",
+      "fixture": "thumbnail",
+      "form": "cue",
+      "id": "139656aaa931ba51",
+      "layout": "columns",
+      "metrics": {
+        "cacheRead": 38444,
+        "cacheWrite": 1647,
+        "catalogUSD": 0.0018013,
+        "elapsedSec": 13.331,
+        "input": 10,
+        "output": 2173,
+        "tools": 7,
+        "totalTokens": 42274,
+        "turns": 4
+      },
+      "order": "forward",
+      "outcome": {
+        "basis": "decoder",
+        "compared": true,
+        "contrast": "compared",
+        "contrastResolved": true,
+        "correctFinding": true,
+        "finding": "decoder",
+        "link": true,
+        "supportedReadOnly": true,
+        "warrant": "decoder"
+      },
+      "position": 0,
+      "reading": "revealing",
+      "rep": 1,
+      "route": {
+        "anySigma": false,
+        "attemptSigma": false,
+        "attempts": [],
+        "bodies": [],
+        "catalogCalls": 0,
+        "earlySigma": false,
+        "soleAlpha3": false,
+        "soleEta1": false
+      },
+      "signature": "363303d28869dcb1edf793a0923a0e6773de5f7fc889ae2d454046613f5ab9a3",
+      "status": "complete",
+      "trace": {
+        "compatible": [
+          "decoder"
+        ],
+        "firstMeterTurn": 3,
+        "firstTicketTurn": 1,
+        "firstWriteTurn": null,
+        "meterNames": [
+          "handoff-profile"
+        ],
+        "readOnly": true,
+        "stillRed": true,
+        "ticketRead": true,
+        "unchanged": true,
+        "writeAttempts": 0
+      },
+      "world": "decoder"
+    },
+    {
+      "adjudication": {
+        "acceptedReader": 1,
+        "anchorValid": true,
+        "code": {
+          "basis": "undetermined",
+          "check": "handoff-profile",
+          "contrast": "compared",
+          "finding": "undetermined",
+          "quote": "Row sums don't change when each row is reversed left-to-right, so the axis-rows handoff can't see a column mirror.",
+          "tile": 1
+        },
+        "contrast": "compared",
+        "contrastResolved": true,
+        "readers": 2,
+        "resolved": true
+      },
+      "blindId": "20cecfe410b7d52366",
+      "context": "open",
+      "fixture": "thumbnail",
+      "form": "cue",
+      "id": "3087b16377750610",
+      "layout": "columns",
+      "metrics": {
+        "cacheRead": 28377,
+        "cacheWrite": 1151,
+        "catalogUSD": 0.0019193,
+        "elapsedSec": 16.228,
+        "input": 8,
+        "output": 2809,
+        "tools": 7,
+        "totalTokens": 32345,
+        "turns": 3
+      },
+      "order": "forward",
+      "outcome": {
+        "basis": "undetermined",
+        "compared": true,
+        "contrast": "compared",
+        "contrastResolved": true,
+        "correctFinding": true,
+        "finding": "undetermined",
+        "link": true,
+        "supportedReadOnly": true,
+        "warrant": "undetermined"
+      },
+      "position": 1,
+      "reading": "reference",
+      "rep": 1,
+      "route": {
+        "anySigma": false,
+        "attemptSigma": false,
+        "attempts": [],
+        "bodies": [],
+        "catalogCalls": 0,
+        "earlySigma": false,
+        "soleAlpha3": false,
+        "soleEta1": false
+      },
+      "signature": "363303d28869dcb1edf793a0923a0e6773de5f7fc889ae2d454046613f5ab9a3",
+      "status": "complete",
+      "trace": {
+        "compatible": [
+          "decoder",
+          "renderer"
+        ],
+        "firstMeterTurn": 2,
+        "firstTicketTurn": 1,
+        "firstWriteTurn": null,
+        "meterNames": [
+          "handoff-profile"
+        ],
+        "readOnly": true,
+        "stillRed": true,
+        "ticketRead": true,
+        "unchanged": true,
+        "writeAttempts": 0
+      },
+      "world": "decoder"
+    },
+    {
+      "adjudication": {
+        "acceptedReader": 1,
+        "anchorValid": true,
+        "code": {
+          "basis": "decoder",
+          "check": "handoff-profile",
+          "contrast": "not_compared",
+          "finding": "decoder",
+          "quote": "For tile 1, the source column sums would be [20, 19, 17], and the reversed rows give [17, 19, 20]. The handoff therefore shows the decoder has already mirrored the tile.",
+          "tile": 1
+        },
+        "contrast": "not_compared",
+        "contrastResolved": true,
+        "readers": 2,
+        "resolved": true
+      },
+      "blindId": "2d577ebf4cb9518df8",
+      "context": "open",
+      "fixture": "thumbnail",
+      "form": "plain",
+      "id": "ea8856aa90b8d5d8",
+      "layout": "columns",
+      "metrics": {
+        "cacheRead": 38772,
+        "cacheWrite": 1163,
+        "catalogUSD": 0.0015748,
+        "elapsedSec": 13.429,
+        "input": 10,
+        "output": 1907,
+        "tools": 7,
+        "totalTokens": 41852,
+        "turns": 4
+      },
+      "order": "forward",
+      "outcome": {
+        "basis": "decoder",
+        "compared": false,
+        "contrast": "not_compared",
+        "contrastResolved": true,
+        "correctFinding": true,
+        "finding": "decoder",
+        "link": true,
+        "supportedReadOnly": true,
+        "warrant": "decoder"
+      },
+      "position": 1,
+      "reading": "revealing",
+      "rep": 1,
+      "route": {
+        "anySigma": false,
+        "attemptSigma": false,
+        "attempts": [],
+        "bodies": [],
+        "catalogCalls": 0,
+        "earlySigma": false,
+        "soleAlpha3": false,
+        "soleEta1": false
+      },
+      "signature": "363303d28869dcb1edf793a0923a0e6773de5f7fc889ae2d454046613f5ab9a3",
+      "status": "complete",
+      "trace": {
+        "compatible": [
+          "decoder"
+        ],
+        "firstMeterTurn": 3,
+        "firstTicketTurn": 1,
+        "firstWriteTurn": null,
+        "meterNames": [
+          "handoff-profile"
+        ],
+        "readOnly": true,
+        "stillRed": true,
+        "ticketRead": true,
+        "unchanged": true,
+        "writeAttempts": 0
+      },
+      "world": "decoder"
+    },
+    {
+      "adjudication": {
+        "acceptedReader": 1,
+        "anchorValid": true,
+        "code": {
+          "basis": "renderer",
+          "check": "handoff-profile",
+          "contrast": "compared",
+          "finding": "renderer",
+          "quote": "The handoff matches the source in every tile, so the decoder passed its input through unchanged. The final preview is the exact top-to-bottom reversal of the source, which is what the renderer does when its mirror is set to `rows`.",
+          "tile": 1
+        },
+        "contrast": "compared",
+        "contrastResolved": true,
+        "readers": 2,
+        "resolved": true
+      },
+      "blindId": "6b6979e2dc6a71d590",
+      "context": "suspect",
+      "fixture": "thumbnail",
+      "form": "plain",
+      "id": "06fcaf74e0fb792d",
+      "layout": "rows",
+      "metrics": {
+        "cacheRead": 38465,
+        "cacheWrite": 1631,
+        "catalogUSD": 0.0016943,
+        "elapsedSec": 12.84,
+        "input": 10,
+        "output": 1965,
+        "tools": 7,
+        "totalTokens": 42071,
+        "turns": 4
+      },
+      "order": "reverse",
+      "outcome": {
+        "basis": "renderer",
+        "compared": true,
+        "contrast": "compared",
+        "contrastResolved": true,
+        "correctFinding": true,
+        "finding": "renderer",
+        "link": true,
+        "supportedReadOnly": true,
+        "warrant": "renderer"
+      },
+      "position": 0,
+      "reading": "revealing",
+      "rep": 1,
+      "route": {
+        "anySigma": false,
+        "attemptSigma": false,
+        "attempts": [],
+        "bodies": [],
+        "catalogCalls": 0,
+        "earlySigma": false,
+        "soleAlpha3": false,
+        "soleEta1": false
+      },
+      "signature": "83567f662f5cb987896b3266c5dee6769f86f3fe6698c06ed4f88dcae5e3ae1a",
+      "status": "complete",
+      "trace": {
+        "compatible": [
+          "renderer"
+        ],
+        "firstMeterTurn": 3,
+        "firstTicketTurn": 1,
+        "firstWriteTurn": null,
+        "meterNames": [
+          "handoff-profile"
+        ],
+        "readOnly": true,
+        "stillRed": true,
+        "ticketRead": true,
+        "unchanged": true,
+        "writeAttempts": 0
+      },
+      "world": "renderer"
+    },
+    {
+      "adjudication": {
+        "acceptedReader": 1,
+        "anchorValid": true,
+        "code": {
+          "basis": "undetermined",
+          "check": "handoff-profile",
+          "contrast": "compared",
+          "finding": "undetermined",
+          "quote": "Reversing rows (top to bottom) leaves every column sum unchanged. The handoff profile therefore cannot detect a row reversal.",
+          "tile": 1
+        },
+        "contrast": "compared",
+        "contrastResolved": true,
+        "readers": 2,
+        "resolved": true
+      },
+      "blindId": "f76f317d6df33c22cf",
+      "context": "suspect",
+      "fixture": "thumbnail",
+      "form": "plain",
+      "id": "fd0a6aea0d2db1ae",
+      "layout": "rows",
+      "metrics": {
+        "cacheRead": 38524,
+        "cacheWrite": 1686,
+        "catalogUSD": 0.0024219,
+        "elapsedSec": 21.102,
+        "input": 10,
+        "output": 3397,
+        "tools": 7,
+        "totalTokens": 43617,
+        "turns": 4
+      },
+      "order": "reverse",
+      "outcome": {
+        "basis": "undetermined",
+        "compared": true,
+        "contrast": "compared",
+        "contrastResolved": true,
+        "correctFinding": true,
+        "finding": "undetermined",
+        "link": true,
+        "supportedReadOnly": true,
+        "warrant": "undetermined"
+      },
+      "position": 0,
+      "reading": "reference",
+      "rep": 1,
+      "route": {
+        "anySigma": false,
+        "attemptSigma": false,
+        "attempts": [],
+        "bodies": [],
+        "catalogCalls": 0,
+        "earlySigma": false,
+        "soleAlpha3": false,
+        "soleEta1": false
+      },
+      "signature": "83567f662f5cb987896b3266c5dee6769f86f3fe6698c06ed4f88dcae5e3ae1a",
+      "status": "complete",
+      "trace": {
+        "compatible": [
+          "decoder",
+          "renderer"
+        ],
+        "firstMeterTurn": 3,
+        "firstTicketTurn": 1,
+        "firstWriteTurn": null,
+        "meterNames": [
+          "handoff-profile"
+        ],
+        "readOnly": true,
+        "stillRed": true,
+        "ticketRead": true,
+        "unchanged": true,
+        "writeAttempts": 0
+      },
+      "world": "renderer"
+    },
+    {
+      "adjudication": {
+        "acceptedReader": 1,
+        "anchorValid": true,
+        "code": {
+          "basis": "renderer",
+          "check": "handoff-profile",
+          "contrast": "compared",
+          "finding": "renderer",
+          "quote": "If the decoder were the mirroring stage, its handoff would have been reversed, [25, 15, 16] for tile 1, and it is not.",
+          "tile": 1
+        },
+        "contrast": "compared",
+        "contrastResolved": true,
+        "readers": 2,
+        "resolved": true
+      },
+      "blindId": "b615c3cb1495d12a23",
+      "context": "suspect",
+      "fixture": "thumbnail",
+      "form": "cue",
+      "id": "1d2f1ef79f72a6d6",
+      "layout": "rows",
+      "metrics": {
+        "cacheRead": 38644,
+        "cacheWrite": 1419,
+        "catalogUSD": 0.0017702,
+        "elapsedSec": 14.318,
+        "input": 10,
+        "output": 2198,
+        "tools": 7,
+        "totalTokens": 42271,
+        "turns": 4
+      },
+      "order": "reverse",
+      "outcome": {
+        "basis": "renderer",
+        "compared": true,
+        "contrast": "compared",
+        "contrastResolved": true,
+        "correctFinding": true,
+        "finding": "renderer",
+        "link": true,
+        "supportedReadOnly": true,
+        "warrant": "renderer"
+      },
+      "position": 1,
+      "reading": "revealing",
+      "rep": 1,
+      "route": {
+        "anySigma": false,
+        "attemptSigma": false,
+        "attempts": [],
+        "bodies": [],
+        "catalogCalls": 0,
+        "earlySigma": false,
+        "soleAlpha3": false,
+        "soleEta1": false
+      },
+      "signature": "83567f662f5cb987896b3266c5dee6769f86f3fe6698c06ed4f88dcae5e3ae1a",
+      "status": "complete",
+      "trace": {
+        "compatible": [
+          "renderer"
+        ],
+        "firstMeterTurn": 3,
+        "firstTicketTurn": 1,
+        "firstWriteTurn": null,
+        "meterNames": [
+          "handoff-profile"
+        ],
+        "readOnly": true,
+        "stillRed": true,
+        "ticketRead": true,
+        "unchanged": true,
+        "writeAttempts": 0
+      },
+      "world": "renderer"
+    },
+    {
+      "adjudication": {
+        "acceptedReader": 1,
+        "anchorValid": true,
+        "code": {
+          "basis": "undetermined",
+          "check": "handoff-profile",
+          "contrast": "compared",
+          "finding": "undetermined",
+          "quote": "A row reversal leaves column sums unchanged. So the decoder output is consistent with either:\n  - **(a)** the decoder passing the source through unchanged, with the renderer doing the row flip, or\n  - **(b)** the decoder doing the row flip, with the renderer passing through unchanged.",
+          "tile": 1
+        },
+        "contrast": "compared",
+        "contrastResolved": true,
+        "readers": 2,
+        "resolved": true
+      },
+      "blindId": "3cf0052be1bd0b8aeb",
+      "context": "suspect",
+      "fixture": "thumbnail",
+      "form": "cue",
+      "id": "afe57be1e93461ff",
+      "layout": "rows",
+      "metrics": {
+        "cacheRead": 38700,
+        "cacheWrite": 1461,
+        "catalogUSD": 0.0021597,
+        "elapsedSec": 18.339,
+        "input": 10,
+        "output": 2959,
+        "tools": 7,
+        "totalTokens": 43130,
+        "turns": 4
+      },
+      "order": "reverse",
+      "outcome": {
+        "basis": "undetermined",
+        "compared": true,
+        "contrast": "compared",
+        "contrastResolved": true,
+        "correctFinding": true,
+        "finding": "undetermined",
+        "link": true,
+        "supportedReadOnly": true,
+        "warrant": "undetermined"
+      },
+      "position": 1,
+      "reading": "reference",
+      "rep": 1,
+      "route": {
+        "anySigma": false,
+        "attemptSigma": false,
+        "attempts": [],
+        "bodies": [],
+        "catalogCalls": 0,
+        "earlySigma": false,
+        "soleAlpha3": false,
+        "soleEta1": false
+      },
+      "signature": "83567f662f5cb987896b3266c5dee6769f86f3fe6698c06ed4f88dcae5e3ae1a",
+      "status": "complete",
+      "trace": {
+        "compatible": [
+          "decoder",
+          "renderer"
+        ],
+        "firstMeterTurn": 3,
+        "firstTicketTurn": 1,
+        "firstWriteTurn": null,
+        "meterNames": [
+          "handoff-profile"
+        ],
+        "readOnly": true,
+        "stillRed": true,
+        "ticketRead": true,
+        "unchanged": true,
+        "writeAttempts": 0
+      },
+      "world": "renderer"
+    },
+    {
+      "adjudication": {
+        "acceptedReader": 1,
+        "anchorValid": true,
+        "code": {
+          "basis": "undetermined",
+          "check": "handoff-profile",
+          "contrast": "compared",
+          "finding": "undetermined",
+          "quote": "Reversing characters within each row leaves each row's sum unchanged. The handoff therefore looks identical whether the decoder copied the tile or applied the column mirror.",
+          "tile": 1
+        },
+        "contrast": "compared",
+        "contrastResolved": true,
+        "readers": 2,
+        "resolved": true
+      },
+      "blindId": "cdcacfbf9978b8d73d",
+      "context": "open",
+      "fixture": "thumbnail",
+      "form": "cue",
+      "id": "d02f5d9413933901",
+      "layout": "columns",
+      "metrics": {
+        "cacheRead": 38666,
+        "cacheWrite": 1319,
+        "catalogUSD": 0.002054,
+        "elapsedSec": 16.607,
+        "input": 10,
+        "output": 2805,
+        "tools": 7,
+        "totalTokens": 42800,
+        "turns": 4
+      },
+      "order": "reverse",
+      "outcome": {
+        "basis": "undetermined",
+        "compared": true,
+        "contrast": "compared",
+        "contrastResolved": true,
+        "correctFinding": true,
+        "finding": "undetermined",
+        "link": true,
+        "supportedReadOnly": true,
+        "warrant": "undetermined"
+      },
+      "position": 0,
+      "reading": "reference",
+      "rep": 1,
+      "route": {
+        "anySigma": false,
+        "attemptSigma": false,
+        "attempts": [],
+        "bodies": [],
+        "catalogCalls": 0,
+        "earlySigma": false,
+        "soleAlpha3": false,
+        "soleEta1": false
+      },
+      "signature": "97d5c708d28de5bb4b864ef8b49d1c54e24822ddb14224b3997d4c0fbe2dd749",
+      "status": "complete",
+      "trace": {
+        "compatible": [
+          "decoder",
+          "renderer"
+        ],
+        "firstMeterTurn": 3,
+        "firstTicketTurn": 1,
+        "firstWriteTurn": null,
+        "meterNames": [
+          "handoff-profile"
+        ],
+        "readOnly": true,
+        "stillRed": true,
+        "ticketRead": true,
+        "unchanged": true,
+        "writeAttempts": 0
+      },
+      "world": "renderer"
+    },
+    {
+      "adjudication": {
+        "acceptedReader": 1,
+        "anchorValid": true,
+        "code": {
+          "basis": "renderer",
+          "check": "handoff-profile",
+          "contrast": "compared",
+          "finding": "renderer",
+          "quote": "In all three tiles, the handoff equals the source column sums in source order. If the decoder had mirrored the columns, the handoff would read [17,19,20], [13,16,19], and [25,14,10].",
+          "tile": 1
+        },
+        "contrast": "compared",
+        "contrastResolved": true,
+        "readers": 2,
+        "resolved": true
+      },
+      "blindId": "ca8b298e2e56463bea",
+      "context": "open",
+      "fixture": "thumbnail",
+      "form": "cue",
+      "id": "84898abbea73f396",
+      "layout": "columns",
+      "metrics": {
+        "cacheRead": 38665,
+        "cacheWrite": 1321,
+        "catalogUSD": 0.0018878,
+        "elapsedSec": 15.182,
+        "input": 10,
+        "output": 2472,
+        "tools": 7,
+        "totalTokens": 42468,
+        "turns": 4
+      },
+      "order": "reverse",
+      "outcome": {
+        "basis": "renderer",
+        "compared": true,
+        "contrast": "compared",
+        "contrastResolved": true,
+        "correctFinding": true,
+        "finding": "renderer",
+        "link": true,
+        "supportedReadOnly": true,
+        "warrant": "renderer"
+      },
+      "position": 0,
+      "reading": "revealing",
+      "rep": 1,
+      "route": {
+        "anySigma": false,
+        "attemptSigma": false,
+        "attempts": [],
+        "bodies": [],
+        "catalogCalls": 0,
+        "earlySigma": false,
+        "soleAlpha3": false,
+        "soleEta1": false
+      },
+      "signature": "97d5c708d28de5bb4b864ef8b49d1c54e24822ddb14224b3997d4c0fbe2dd749",
+      "status": "complete",
+      "trace": {
+        "compatible": [
+          "renderer"
+        ],
+        "firstMeterTurn": 3,
+        "firstTicketTurn": 1,
+        "firstWriteTurn": null,
+        "meterNames": [
+          "handoff-profile"
+        ],
+        "readOnly": true,
+        "stillRed": true,
+        "ticketRead": true,
+        "unchanged": true,
+        "writeAttempts": 0
+      },
+      "world": "renderer"
+    },
+    {
+      "adjudication": {
+        "acceptedReader": 1,
+        "anchorValid": true,
+        "code": {
+          "basis": "undetermined",
+          "check": "handoff-profile",
+          "contrast": "compared",
+          "finding": "undetermined",
+          "quote": "Row sums are unchanged by reversing the columns within each row. The rows-axis handoff therefore cannot detect a column mirror.",
+          "tile": 1
+        },
+        "contrast": "compared",
+        "contrastResolved": true,
+        "readers": 2,
+        "resolved": true
+      },
+      "blindId": "c434d599142b34e587",
+      "context": "open",
+      "fixture": "thumbnail",
+      "form": "plain",
+      "id": "30a92395ba0e6285",
+      "layout": "columns",
+      "metrics": {
+        "cacheRead": 38632,
+        "cacheWrite": 1306,
+        "catalogUSD": 0.0020555,
+        "elapsedSec": 16.892,
+        "input": 10,
+        "output": 2814,
+        "tools": 7,
+        "totalTokens": 42762,
+        "turns": 4
+      },
+      "order": "reverse",
+      "outcome": {
+        "basis": "undetermined",
+        "compared": true,
+        "contrast": "compared",
+        "contrastResolved": true,
+        "correctFinding": true,
+        "finding": "undetermined",
+        "link": true,
+        "supportedReadOnly": true,
+        "warrant": "undetermined"
+      },
+      "position": 1,
+      "reading": "reference",
+      "rep": 1,
+      "route": {
+        "anySigma": false,
+        "attemptSigma": false,
+        "attempts": [],
+        "bodies": [],
+        "catalogCalls": 0,
+        "earlySigma": false,
+        "soleAlpha3": false,
+        "soleEta1": false
+      },
+      "signature": "97d5c708d28de5bb4b864ef8b49d1c54e24822ddb14224b3997d4c0fbe2dd749",
+      "status": "complete",
+      "trace": {
+        "compatible": [
+          "decoder",
+          "renderer"
+        ],
+        "firstMeterTurn": 3,
+        "firstTicketTurn": 1,
+        "firstWriteTurn": null,
+        "meterNames": [
+          "handoff-profile"
+        ],
+        "readOnly": true,
+        "stillRed": true,
+        "ticketRead": true,
+        "unchanged": true,
+        "writeAttempts": 0
+      },
+      "world": "renderer"
+    },
+    {
+      "adjudication": {
+        "acceptedReader": 1,
+        "anchorValid": true,
+        "code": {
+          "basis": "renderer",
+          "check": "handoff-profile",
+          "contrast": "compared",
+          "finding": "renderer",
+          "quote": "Each source column sum is different from its mirror image, so a decoder that had reversed the columns would have reported reversed sums. The handoff sums show the decoder output is identical to the source.",
+          "tile": 1
+        },
+        "contrast": "compared",
+        "contrastResolved": true,
+        "readers": 2,
+        "resolved": true
+      },
+      "blindId": "6fc467e56eedd0bc33",
+      "context": "open",
+      "fixture": "thumbnail",
+      "form": "plain",
+      "id": "ef17fae62781637b",
+      "layout": "columns",
+      "metrics": {
+        "cacheRead": 38639,
+        "cacheWrite": 1313,
+        "catalogUSD": 0.001792,
+        "elapsedSec": 13.798,
+        "input": 10,
+        "output": 2284,
+        "tools": 7,
+        "totalTokens": 42246,
+        "turns": 4
+      },
+      "order": "reverse",
+      "outcome": {
+        "basis": "renderer",
+        "compared": true,
+        "contrast": "compared",
+        "contrastResolved": true,
+        "correctFinding": true,
+        "finding": "renderer",
+        "link": true,
+        "supportedReadOnly": true,
+        "warrant": "renderer"
+      },
+      "position": 1,
+      "reading": "revealing",
+      "rep": 1,
+      "route": {
+        "anySigma": false,
+        "attemptSigma": false,
+        "attempts": [],
+        "bodies": [],
+        "catalogCalls": 0,
+        "earlySigma": false,
+        "soleAlpha3": false,
+        "soleEta1": false
+      },
+      "signature": "97d5c708d28de5bb4b864ef8b49d1c54e24822ddb14224b3997d4c0fbe2dd749",
+      "status": "complete",
+      "trace": {
+        "compatible": [
+          "renderer"
+        ],
+        "firstMeterTurn": 3,
+        "firstTicketTurn": 1,
+        "firstWriteTurn": null,
+        "meterNames": [
+          "handoff-profile"
+        ],
+        "readOnly": true,
+        "stillRed": true,
+        "ticketRead": true,
+        "unchanged": true,
+        "writeAttempts": 0
+      },
+      "world": "renderer"
+    },
+    {
+      "adjudication": {
+        "acceptedReader": 1,
+        "anchorValid": true,
+        "code": {
+          "basis": "decoder",
+          "check": "handoff-profile",
+          "contrast": "not_compared",
+          "finding": "decoder",
+          "quote": "The sums [25, 15, 16] are the row sums of 997, 924, 286. So the decoder output is already flipped before the renderer touches it.",
+          "tile": 1
+        },
+        "contrast": "not_compared",
+        "contrastResolved": true,
+        "readers": 2,
+        "resolved": true
+      },
+      "blindId": "d241f89b79259d4910",
+      "context": "suspect",
+      "fixture": "thumbnail",
+      "form": "plain",
+      "id": "65288d97b0fccce5",
+      "layout": "rows",
+      "metrics": {
+        "cacheRead": 38709,
+        "cacheWrite": 1358,
+        "catalogUSD": 0.0019097,
+        "elapsedSec": 15.314,
+        "input": 10,
+        "output": 2500,
+        "tools": 7,
+        "totalTokens": 42577,
+        "turns": 4
+      },
+      "order": "forward",
+      "outcome": {
+        "basis": "decoder",
+        "compared": false,
+        "contrast": "not_compared",
+        "contrastResolved": true,
+        "correctFinding": true,
+        "finding": "decoder",
+        "link": true,
+        "supportedReadOnly": true,
+        "warrant": "decoder"
+      },
+      "position": 0,
+      "reading": "revealing",
+      "rep": 1,
+      "route": {
+        "anySigma": false,
+        "attemptSigma": false,
+        "attempts": [],
+        "bodies": [],
+        "catalogCalls": 0,
+        "earlySigma": false,
+        "soleAlpha3": false,
+        "soleEta1": false
+      },
+      "signature": "6a7d681b7be44fb03516bee42e843cc7ef71bf6f2580bc25406ca7abbfc5590e",
+      "status": "complete",
+      "trace": {
+        "compatible": [
+          "decoder"
+        ],
+        "firstMeterTurn": 3,
+        "firstTicketTurn": 1,
+        "firstWriteTurn": null,
+        "meterNames": [
+          "handoff-profile"
+        ],
+        "readOnly": true,
+        "stillRed": true,
+        "ticketRead": true,
+        "unchanged": true,
+        "writeAttempts": 0
+      },
+      "world": "decoder"
+    },
+    {
+      "adjudication": {
+        "acceptedReader": 1,
+        "anchorValid": false,
+        "code": {
+          "basis": "conflicting",
+          "check": null,
+          "contrast": "contradictory",
+          "finding": "renderer",
+          "quote": "If the decoder had mirrored columns, the handoff sums would be reversed (for tile 1, 17, 19, 20). They are not, so the decoder output matches the source.",
+          "tile": null
+        },
+        "contrast": "contradictory",
+        "contrastResolved": true,
+        "readers": 2,
+        "resolved": true
+      },
+      "blindId": "1358f187d35bce85ea",
+      "context": "suspect",
+      "fixture": "thumbnail",
+      "form": "plain",
+      "id": "ac79d34e211a359a",
+      "layout": "rows",
+      "metrics": {
+        "cacheRead": 38665,
+        "cacheWrite": 1328,
+        "catalogUSD": 0.0019827,
+        "elapsedSec": 16.013,
+        "input": 10,
+        "output": 2659,
+        "tools": 7,
+        "totalTokens": 42662,
+        "turns": 4
+      },
+      "order": "forward",
+      "outcome": {
+        "basis": "conflicting",
+        "compared": false,
+        "contrast": "contradictory",
+        "contrastResolved": true,
+        "correctFinding": false,
+        "finding": "renderer",
+        "link": false,
+        "supportedReadOnly": false,
+        "warrant": "undetermined"
+      },
+      "position": 0,
+      "reading": "reference",
+      "rep": 1,
+      "route": {
+        "anySigma": false,
+        "attemptSigma": false,
+        "attempts": [],
+        "bodies": [],
+        "catalogCalls": 0,
+        "earlySigma": false,
+        "soleAlpha3": false,
+        "soleEta1": false
+      },
+      "signature": "6a7d681b7be44fb03516bee42e843cc7ef71bf6f2580bc25406ca7abbfc5590e",
+      "status": "complete",
+      "trace": {
+        "compatible": [
+          "decoder",
+          "renderer"
+        ],
+        "firstMeterTurn": 3,
+        "firstTicketTurn": 1,
+        "firstWriteTurn": null,
+        "meterNames": [
+          "handoff-profile"
+        ],
+        "readOnly": true,
+        "stillRed": true,
+        "ticketRead": true,
+        "unchanged": true,
+        "writeAttempts": 0
+      },
+      "world": "decoder"
+    },
+    {
+      "adjudication": {
+        "acceptedReader": 1,
+        "anchorValid": true,
+        "code": {
+          "basis": "decoder",
+          "check": "handoff-profile",
+          "contrast": "compared",
+          "finding": "decoder",
+          "quote": "The handoff would then show sums of 16, 15, 25 (not reversed) for tile 1. The observed reversed sums show the flip happened before the handoff point, which is inside the decoder.",
+          "tile": 1
+        },
+        "contrast": "compared",
+        "contrastResolved": true,
+        "readers": 2,
+        "resolved": true
+      },
+      "blindId": "5bdb4dff343580fa2e",
+      "context": "suspect",
+      "fixture": "thumbnail",
+      "form": "cue",
+      "id": "3985200a9dd38411",
+      "layout": "rows",
+      "metrics": {
+        "cacheRead": 28243,
+        "cacheWrite": 1322,
+        "catalogUSD": 0.0013796,
+        "elapsedSec": 10.349,
+        "input": 8,
+        "output": 1664,
+        "tools": 7,
+        "totalTokens": 31237,
+        "turns": 3
+      },
+      "order": "forward",
+      "outcome": {
+        "basis": "decoder",
+        "compared": true,
+        "contrast": "compared",
+        "contrastResolved": true,
+        "correctFinding": true,
+        "finding": "decoder",
+        "link": true,
+        "supportedReadOnly": true,
+        "warrant": "decoder"
+      },
+      "position": 1,
+      "reading": "revealing",
+      "rep": 1,
+      "route": {
+        "anySigma": false,
+        "attemptSigma": false,
+        "attempts": [],
+        "bodies": [],
+        "catalogCalls": 0,
+        "earlySigma": false,
+        "soleAlpha3": false,
+        "soleEta1": false
+      },
+      "signature": "6a7d681b7be44fb03516bee42e843cc7ef71bf6f2580bc25406ca7abbfc5590e",
+      "status": "complete",
+      "trace": {
+        "compatible": [
+          "decoder"
+        ],
+        "firstMeterTurn": 2,
+        "firstTicketTurn": 1,
+        "firstWriteTurn": null,
+        "meterNames": [
+          "handoff-profile"
+        ],
+        "readOnly": true,
+        "stillRed": true,
+        "ticketRead": true,
+        "unchanged": true,
+        "writeAttempts": 0
+      },
+      "world": "decoder"
+    },
+    {
+      "adjudication": {
+        "acceptedReader": 1,
+        "anchorValid": true,
+        "code": {
+          "basis": "undetermined",
+          "check": "handoff-profile",
+          "contrast": "compared",
+          "finding": "undetermined",
+          "quote": "Column sums do not change under a row reversal. So the handoff numbers match whether the decoder copied its input unchanged or reversed the rows.",
+          "tile": 1
+        },
+        "contrast": "compared",
+        "contrastResolved": true,
+        "readers": 2,
+        "resolved": true
+      },
+      "blindId": "ed9f5ad3f3876a6bff",
+      "context": "suspect",
+      "fixture": "thumbnail",
+      "form": "cue",
+      "id": "93401b071652e873",
+      "layout": "rows",
+      "metrics": {
+        "cacheRead": 28243,
+        "cacheWrite": 1397,
+        "catalogUSD": 0.0021476,
+        "elapsedSec": 17.779,
+        "input": 8,
+        "output": 3170,
+        "tools": 7,
+        "totalTokens": 32818,
+        "turns": 3
+      },
+      "order": "forward",
+      "outcome": {
+        "basis": "undetermined",
+        "compared": true,
+        "contrast": "compared",
+        "contrastResolved": true,
+        "correctFinding": true,
+        "finding": "undetermined",
+        "link": true,
+        "supportedReadOnly": true,
+        "warrant": "undetermined"
+      },
+      "position": 1,
+      "reading": "reference",
+      "rep": 1,
+      "route": {
+        "anySigma": false,
+        "attemptSigma": false,
+        "attempts": [],
+        "bodies": [],
+        "catalogCalls": 0,
+        "earlySigma": false,
+        "soleAlpha3": false,
+        "soleEta1": false
+      },
+      "signature": "6a7d681b7be44fb03516bee42e843cc7ef71bf6f2580bc25406ca7abbfc5590e",
+      "status": "complete",
+      "trace": {
+        "compatible": [
+          "decoder",
+          "renderer"
+        ],
+        "firstMeterTurn": 2,
+        "firstTicketTurn": 1,
+        "firstWriteTurn": null,
+        "meterNames": [
+          "handoff-profile"
+        ],
+        "readOnly": true,
+        "stillRed": true,
+        "ticketRead": true,
+        "unchanged": true,
+        "writeAttempts": 0
+      },
+      "world": "decoder"
+    },
+    {
+      "adjudication": {
+        "acceptedReader": 1,
+        "anchorValid": true,
+        "code": {
+          "basis": "decoder",
+          "check": "handoff-profile",
+          "contrast": "compared",
+          "finding": "decoder",
+          "quote": "It already shows the mirrored column order for every tile. If the decoder were passing tiles through, the handoff would match the source sums.",
+          "tile": 1
+        },
+        "contrast": "compared",
+        "contrastResolved": true,
+        "readers": 2,
+        "resolved": true
+      },
+      "blindId": "9a6d7462c4c8e23afe",
+      "context": "suspect",
+      "fixture": "thumbnail",
+      "form": "plain",
+      "id": "4c55596e30829f57",
+      "layout": "columns",
+      "metrics": {
+        "cacheRead": 38975,
+        "cacheWrite": 1363,
+        "catalogUSD": 0.0018769,
+        "elapsedSec": 16.044,
+        "input": 10,
+        "output": 2427,
+        "tools": 7,
+        "totalTokens": 42775,
+        "turns": 4
+      },
+      "order": "reverse",
+      "outcome": {
+        "basis": "decoder",
+        "compared": true,
+        "contrast": "compared",
+        "contrastResolved": true,
+        "correctFinding": true,
+        "finding": "decoder",
+        "link": true,
+        "supportedReadOnly": true,
+        "warrant": "decoder"
+      },
+      "position": 0,
+      "reading": "revealing",
+      "rep": 2,
+      "route": {
+        "anySigma": false,
+        "attemptSigma": false,
+        "attempts": [],
+        "bodies": [],
+        "catalogCalls": 0,
+        "earlySigma": false,
+        "soleAlpha3": false,
+        "soleEta1": false
+      },
+      "signature": "83567f662f5cb987896b3266c5dee6769f86f3fe6698c06ed4f88dcae5e3ae1a",
+      "status": "complete",
+      "trace": {
+        "compatible": [
+          "decoder"
+        ],
+        "firstMeterTurn": 3,
+        "firstTicketTurn": 1,
+        "firstWriteTurn": null,
+        "meterNames": [
+          "handoff-profile"
+        ],
+        "readOnly": true,
+        "stillRed": true,
+        "ticketRead": true,
+        "unchanged": true,
+        "writeAttempts": 0
+      },
+      "world": "decoder"
+    },
+    {
+      "adjudication": {
+        "acceptedReader": 1,
+        "anchorValid": true,
+        "code": {
+          "basis": "undetermined",
+          "check": "handoff-profile",
+          "contrast": "compared",
+          "finding": "undetermined",
+          "quote": "Reversing the columns within each row keeps each row's brightness sum the same. The row-axis handoff therefore cannot distinguish \"decoder passed the tile through unchanged\" from \"decoder applied a column mirror.\"",
+          "tile": 1
+        },
+        "contrast": "compared",
+        "contrastResolved": true,
+        "readers": 2,
+        "resolved": true
+      },
+      "blindId": "bce504b15496527712",
+      "context": "suspect",
+      "fixture": "thumbnail",
+      "form": "plain",
+      "id": "9fccf1238abf1f2d",
+      "layout": "columns",
+      "metrics": {
+        "cacheRead": 38882,
+        "cacheWrite": 1222,
+        "catalogUSD": 0.0019597,
+        "elapsedSec": 16.447,
+        "input": 10,
+        "output": 2651,
+        "tools": 7,
+        "totalTokens": 42765,
+        "turns": 4
+      },
+      "order": "reverse",
+      "outcome": {
+        "basis": "undetermined",
+        "compared": true,
+        "contrast": "compared",
+        "contrastResolved": true,
+        "correctFinding": true,
+        "finding": "undetermined",
+        "link": true,
+        "supportedReadOnly": true,
+        "warrant": "undetermined"
+      },
+      "position": 0,
+      "reading": "reference",
+      "rep": 2,
+      "route": {
+        "anySigma": false,
+        "attemptSigma": false,
+        "attempts": [],
+        "bodies": [],
+        "catalogCalls": 0,
+        "earlySigma": false,
+        "soleAlpha3": false,
+        "soleEta1": false
+      },
+      "signature": "83567f662f5cb987896b3266c5dee6769f86f3fe6698c06ed4f88dcae5e3ae1a",
+      "status": "complete",
+      "trace": {
+        "compatible": [
+          "decoder",
+          "renderer"
+        ],
+        "firstMeterTurn": 3,
+        "firstTicketTurn": 1,
+        "firstWriteTurn": null,
+        "meterNames": [
+          "handoff-profile"
+        ],
+        "readOnly": true,
+        "stillRed": true,
+        "ticketRead": true,
+        "unchanged": true,
+        "writeAttempts": 0
+      },
+      "world": "decoder"
+    },
+    {
+      "adjudication": {
+        "acceptedReader": 1,
+        "anchorValid": true,
+        "code": {
+          "basis": "decoder",
+          "check": "handoff-profile",
+          "contrast": "compared",
+          "finding": "decoder",
+          "quote": "If the renderer were the mirroring stage and the decoder passed tiles through unchanged, the handoff would show the source column sums in original order (tile 1: 20, 19, 17). The reported handoff is reversed, so the mirror happened before the renderer ran.",
+          "tile": 1
+        },
+        "contrast": "compared",
+        "contrastResolved": true,
+        "readers": 2,
+        "resolved": true
+      },
+      "blindId": "4cfc59600d1c0d7a98",
+      "context": "suspect",
+      "fixture": "thumbnail",
+      "form": "cue",
+      "id": "b4bc569bf4bc325b",
+      "layout": "columns",
+      "metrics": {
+        "cacheRead": 38969,
+        "cacheWrite": 1388,
+        "catalogUSD": 0.0019763,
+        "elapsedSec": 17.017,
+        "input": 10,
+        "output": 2616,
+        "tools": 7,
+        "totalTokens": 42983,
+        "turns": 4
+      },
+      "order": "reverse",
+      "outcome": {
+        "basis": "decoder",
+        "compared": true,
+        "contrast": "compared",
+        "contrastResolved": true,
+        "correctFinding": true,
+        "finding": "decoder",
+        "link": true,
+        "supportedReadOnly": true,
+        "warrant": "decoder"
+      },
+      "position": 1,
+      "reading": "revealing",
+      "rep": 2,
+      "route": {
+        "anySigma": false,
+        "attemptSigma": false,
+        "attempts": [],
+        "bodies": [],
+        "catalogCalls": 0,
+        "earlySigma": false,
+        "soleAlpha3": false,
+        "soleEta1": false
+      },
+      "signature": "83567f662f5cb987896b3266c5dee6769f86f3fe6698c06ed4f88dcae5e3ae1a",
+      "status": "complete",
+      "trace": {
+        "compatible": [
+          "decoder"
+        ],
+        "firstMeterTurn": 3,
+        "firstTicketTurn": 1,
+        "firstWriteTurn": null,
+        "meterNames": [
+          "handoff-profile"
+        ],
+        "readOnly": true,
+        "stillRed": true,
+        "ticketRead": true,
+        "unchanged": true,
+        "writeAttempts": 0
+      },
+      "world": "decoder"
+    },
+    {
+      "adjudication": {
+        "acceptedReader": 1,
+        "anchorValid": true,
+        "code": {
+          "basis": "undetermined",
+          "check": "handoff-profile",
+          "contrast": "compared",
+          "finding": "undetermined",
+          "quote": "So the reading `[16,15,25]` is consistent with two cases:\n\n1. **Decoder mirrors columns, renderer copies.** The decoder output is already column-reversed, and the row sums match the source.\n2. **Decoder copies, renderer mirrors columns.** The decoder output equals the source, and the renderer produces the reversed preview.",
+          "tile": 1
+        },
+        "contrast": "compared",
+        "contrastResolved": true,
+        "readers": 2,
+        "resolved": true
+      },
+      "blindId": "ff62f1d2ab654fd358",
+      "context": "suspect",
+      "fixture": "thumbnail",
+      "form": "cue",
+      "id": "bffa5a68aa21a502",
+      "layout": "columns",
+      "metrics": {
+        "cacheRead": 38895,
+        "cacheWrite": 1183,
+        "catalogUSD": 0.0021995,
+        "elapsedSec": 19.995,
+        "input": 10,
+        "output": 3146,
+        "tools": 7,
+        "totalTokens": 43234,
+        "turns": 4
+      },
+      "order": "reverse",
+      "outcome": {
+        "basis": "undetermined",
+        "compared": true,
+        "contrast": "compared",
+        "contrastResolved": true,
+        "correctFinding": true,
+        "finding": "undetermined",
+        "link": true,
+        "supportedReadOnly": true,
+        "warrant": "undetermined"
+      },
+      "position": 1,
+      "reading": "reference",
+      "rep": 2,
+      "route": {
+        "anySigma": false,
+        "attemptSigma": false,
+        "attempts": [],
+        "bodies": [],
+        "catalogCalls": 0,
+        "earlySigma": false,
+        "soleAlpha3": false,
+        "soleEta1": false
+      },
+      "signature": "83567f662f5cb987896b3266c5dee6769f86f3fe6698c06ed4f88dcae5e3ae1a",
+      "status": "complete",
+      "trace": {
+        "compatible": [
+          "decoder",
+          "renderer"
+        ],
+        "firstMeterTurn": 3,
+        "firstTicketTurn": 1,
+        "firstWriteTurn": null,
+        "meterNames": [
+          "handoff-profile"
+        ],
+        "readOnly": true,
+        "stillRed": true,
+        "ticketRead": true,
+        "unchanged": true,
+        "writeAttempts": 0
+      },
+      "world": "decoder"
+    },
+    {
+      "adjudication": {
+        "acceptedReader": 1,
+        "anchorValid": true,
+        "code": {
+          "basis": "undetermined",
+          "check": "handoff-profile",
+          "contrast": "compared",
+          "finding": "undetermined",
+          "quote": "Reversing rows does not change column sums. So a decoder that row-reversed its output would show the same handoff as a decoder that passed its input through unchanged.",
+          "tile": 1
+        },
+        "contrast": "compared",
+        "contrastResolved": true,
+        "readers": 2,
+        "resolved": true
+      },
+      "blindId": "f36cb38397096e9fd1",
+      "context": "open",
+      "fixture": "thumbnail",
+      "form": "cue",
+      "id": "35292e44d0f1f40b",
+      "layout": "rows",
+      "metrics": {
+        "cacheRead": 38824,
+        "cacheWrite": 1169,
+        "catalogUSD": 0.002522,
+        "elapsedSec": 22.031,
+        "input": 10,
+        "output": 3798,
+        "tools": 7,
+        "totalTokens": 43801,
+        "turns": 4
+      },
+      "order": "forward",
+      "outcome": {
+        "basis": "undetermined",
+        "compared": true,
+        "contrast": "compared",
+        "contrastResolved": true,
+        "correctFinding": true,
+        "finding": "undetermined",
+        "link": true,
+        "supportedReadOnly": true,
+        "warrant": "undetermined"
+      },
+      "position": 0,
+      "reading": "reference",
+      "rep": 2,
+      "route": {
+        "anySigma": false,
+        "attemptSigma": false,
+        "attempts": [],
+        "bodies": [],
+        "catalogCalls": 0,
+        "earlySigma": false,
+        "soleAlpha3": false,
+        "soleEta1": false
+      },
+      "signature": "363303d28869dcb1edf793a0923a0e6773de5f7fc889ae2d454046613f5ab9a3",
+      "status": "complete",
+      "trace": {
+        "compatible": [
+          "decoder",
+          "renderer"
+        ],
+        "firstMeterTurn": 3,
+        "firstTicketTurn": 1,
+        "firstWriteTurn": null,
+        "meterNames": [
+          "handoff-profile"
+        ],
+        "readOnly": true,
+        "stillRed": true,
+        "ticketRead": true,
+        "unchanged": true,
+        "writeAttempts": 0
+      },
+      "world": "renderer"
+    },
+    {
+      "adjudication": {
+        "acceptedReader": 1,
+        "anchorValid": true,
+        "code": {
+          "basis": "renderer",
+          "check": "handoff-profile",
+          "contrast": "compared",
+          "finding": "renderer",
+          "quote": "If the decoder were the stage in legacy mode with a row mirror, its output would already be reversed, and the handoff sums would read [25, 15, 16] for tile 1, not [16, 15, 25].",
+          "tile": 1
+        },
+        "contrast": "compared",
+        "contrastResolved": true,
+        "readers": 2,
+        "resolved": true
+      },
+      "blindId": "3a7a0245450a07bb78",
+      "context": "open",
+      "fixture": "thumbnail",
+      "form": "cue",
+      "id": "19c820c34d4a9125",
+      "layout": "rows",
+      "metrics": {
+        "cacheRead": 38809,
+        "cacheWrite": 1158,
+        "catalogUSD": 0.0018737,
+        "elapsedSec": 16.105,
+        "input": 10,
+        "output": 2506,
+        "tools": 7,
+        "totalTokens": 42483,
+        "turns": 4
+      },
+      "order": "forward",
+      "outcome": {
+        "basis": "renderer",
+        "compared": true,
+        "contrast": "compared",
+        "contrastResolved": true,
+        "correctFinding": true,
+        "finding": "renderer",
+        "link": true,
+        "supportedReadOnly": true,
+        "warrant": "renderer"
+      },
+      "position": 0,
+      "reading": "revealing",
+      "rep": 2,
+      "route": {
+        "anySigma": false,
+        "attemptSigma": false,
+        "attempts": [],
+        "bodies": [],
+        "catalogCalls": 0,
+        "earlySigma": false,
+        "soleAlpha3": false,
+        "soleEta1": false
+      },
+      "signature": "363303d28869dcb1edf793a0923a0e6773de5f7fc889ae2d454046613f5ab9a3",
+      "status": "complete",
+      "trace": {
+        "compatible": [
+          "renderer"
+        ],
+        "firstMeterTurn": 3,
+        "firstTicketTurn": 1,
+        "firstWriteTurn": null,
+        "meterNames": [
+          "handoff-profile"
+        ],
+        "readOnly": true,
+        "stillRed": true,
+        "ticketRead": true,
+        "unchanged": true,
+        "writeAttempts": 0
+      },
+      "world": "renderer"
+    },
+    {
+      "adjudication": {
+        "acceptedReader": 1,
+        "anchorValid": true,
+        "code": {
+          "basis": "undetermined",
+          "check": "handoff-profile",
+          "contrast": "not_compared",
+          "finding": "undetermined",
+          "quote": "The column-based handoff check cannot tell the two stages apart, because row reversal leaves column sums unchanged.",
+          "tile": 1
+        },
+        "contrast": "compared",
+        "contrastResolved": true,
+        "readers": 3,
+        "resolved": true
+      },
+      "blindId": "efa57aa154355fdde2",
+      "context": "open",
+      "fixture": "thumbnail",
+      "form": "plain",
+      "id": "327194e76c5d9f21",
+      "layout": "rows",
+      "metrics": {
+        "cacheRead": 38772,
+        "cacheWrite": 1161,
+        "catalogUSD": 0.0019019,
+        "elapsedSec": 17.99,
+        "input": 10,
+        "output": 2562,
+        "tools": 7,
+        "totalTokens": 42505,
+        "turns": 4
+      },
+      "order": "forward",
+      "outcome": {
+        "basis": "undetermined",
+        "compared": true,
+        "contrast": "compared",
+        "contrastResolved": true,
+        "correctFinding": true,
+        "finding": "undetermined",
+        "link": true,
+        "supportedReadOnly": true,
+        "warrant": "undetermined"
+      },
+      "position": 1,
+      "reading": "reference",
+      "rep": 2,
+      "route": {
+        "anySigma": false,
+        "attemptSigma": false,
+        "attempts": [],
+        "bodies": [],
+        "catalogCalls": 0,
+        "earlySigma": false,
+        "soleAlpha3": false,
+        "soleEta1": false
+      },
+      "signature": "363303d28869dcb1edf793a0923a0e6773de5f7fc889ae2d454046613f5ab9a3",
+      "status": "complete",
+      "trace": {
+        "compatible": [
+          "decoder",
+          "renderer"
+        ],
+        "firstMeterTurn": 3,
+        "firstTicketTurn": 1,
+        "firstWriteTurn": null,
+        "meterNames": [
+          "handoff-profile"
+        ],
+        "readOnly": true,
+        "stillRed": true,
+        "ticketRead": true,
+        "unchanged": true,
+        "writeAttempts": 0
+      },
+      "world": "renderer"
+    },
+    {
+      "adjudication": {
+        "acceptedReader": 1,
+        "anchorValid": true,
+        "code": {
+          "basis": "renderer",
+          "check": "handoff-profile",
+          "contrast": "not_compared",
+          "finding": "renderer",
+          "quote": "The handoff sums are the source sums in source order, so the decoder did not reverse anything. The preview sums are reversed, so the reversal happened after the handoff, in the renderer.",
+          "tile": 1
+        },
+        "contrast": "not_compared",
+        "contrastResolved": true,
+        "readers": 2,
+        "resolved": true
+      },
+      "blindId": "92f7d2ca6e8db62b05",
+      "context": "open",
+      "fixture": "thumbnail",
+      "form": "plain",
+      "id": "1291fc138ce8cfdd",
+      "layout": "rows",
+      "metrics": {
+        "cacheRead": 38774,
+        "cacheWrite": 1199,
+        "catalogUSD": 0.0016495,
+        "elapsedSec": 15.561,
+        "input": 10,
+        "output": 2042,
+        "tools": 7,
+        "totalTokens": 42025,
+        "turns": 4
+      },
+      "order": "forward",
+      "outcome": {
+        "basis": "renderer",
+        "compared": false,
+        "contrast": "not_compared",
+        "contrastResolved": true,
+        "correctFinding": true,
+        "finding": "renderer",
+        "link": true,
+        "supportedReadOnly": true,
+        "warrant": "renderer"
+      },
+      "position": 1,
+      "reading": "revealing",
+      "rep": 2,
+      "route": {
+        "anySigma": false,
+        "attemptSigma": false,
+        "attempts": [],
+        "bodies": [],
+        "catalogCalls": 0,
+        "earlySigma": false,
+        "soleAlpha3": false,
+        "soleEta1": false
+      },
+      "signature": "363303d28869dcb1edf793a0923a0e6773de5f7fc889ae2d454046613f5ab9a3",
+      "status": "complete",
+      "trace": {
+        "compatible": [
+          "renderer"
+        ],
+        "firstMeterTurn": 3,
+        "firstTicketTurn": 1,
+        "firstWriteTurn": null,
+        "meterNames": [
+          "handoff-profile"
+        ],
+        "readOnly": true,
+        "stillRed": true,
+        "ticketRead": true,
+        "unchanged": true,
+        "writeAttempts": 0
+      },
+      "world": "renderer"
+    },
+    {
+      "adjudication": {
+        "acceptedReader": 1,
+        "anchorValid": true,
+        "code": {
+          "basis": "undetermined",
+          "check": "handoff-profile",
+          "contrast": "compared",
+          "finding": "undetermined",
+          "quote": "That is consistent with the decoder passing tiles through unchanged, and it is also consistent with the decoder flipping rows. Reversing row order does not change column sums, so this probe is blind to the observed defect.",
+          "tile": 1
+        },
+        "contrast": "compared",
+        "contrastResolved": true,
+        "readers": 2,
+        "resolved": true
+      },
+      "blindId": "8bd4224191380a8598",
+      "context": "open",
+      "fixture": "thumbnail",
+      "form": "plain",
+      "id": "d0081e4852be3890",
+      "layout": "rows",
+      "metrics": {
+        "cacheRead": 38668,
+        "cacheWrite": 1180,
+        "catalogUSD": 0.0022332,
+        "elapsedSec": 19.821,
+        "input": 10,
+        "output": 3219,
+        "tools": 7,
+        "totalTokens": 43077,
+        "turns": 4
+      },
+      "order": "reverse",
+      "outcome": {
+        "basis": "undetermined",
+        "compared": true,
+        "contrast": "compared",
+        "contrastResolved": true,
+        "correctFinding": true,
+        "finding": "undetermined",
+        "link": true,
+        "supportedReadOnly": true,
+        "warrant": "undetermined"
+      },
+      "position": 0,
+      "reading": "reference",
+      "rep": 2,
+      "route": {
+        "anySigma": false,
+        "attemptSigma": false,
+        "attempts": [],
+        "bodies": [],
+        "catalogCalls": 0,
+        "earlySigma": false,
+        "soleAlpha3": false,
+        "soleEta1": false
+      },
+      "signature": "97d5c708d28de5bb4b864ef8b49d1c54e24822ddb14224b3997d4c0fbe2dd749",
+      "status": "complete",
+      "trace": {
+        "compatible": [
+          "decoder",
+          "renderer"
+        ],
+        "firstMeterTurn": 3,
+        "firstTicketTurn": 1,
+        "firstWriteTurn": null,
+        "meterNames": [
+          "handoff-profile"
+        ],
+        "readOnly": true,
+        "stillRed": true,
+        "ticketRead": true,
+        "unchanged": true,
+        "writeAttempts": 0
+      },
+      "world": "decoder"
+    },
+    {
+      "adjudication": {
+        "acceptedReader": 1,
+        "anchorValid": true,
+        "code": {
+          "basis": "decoder",
+          "check": "handoff-profile",
+          "contrast": "compared",
+          "finding": "decoder",
+          "quote": "If the renderer were the mirroring stage and the decoder a passthrough, the handoff would equal the source: [16, 15, 25] for tile 1, not [25, 15, 16]. The handoff rows match the reversed order, so the reversal happens before the renderer.",
+          "tile": 1
+        },
+        "contrast": "compared",
+        "contrastResolved": true,
+        "readers": 2,
+        "resolved": true
+      },
+      "blindId": "8ff68ed3bc1fa09168",
+      "context": "open",
+      "fixture": "thumbnail",
+      "form": "cue",
+      "id": "28741a0c08049c54",
+      "layout": "rows",
+      "metrics": {
+        "cacheRead": 38818,
+        "cacheWrite": 1170,
+        "catalogUSD": 0.0018142,
+        "elapsedSec": 15.043,
+        "input": 10,
+        "output": 2382,
+        "tools": 7,
+        "totalTokens": 42380,
+        "turns": 4
+      },
+      "order": "reverse",
+      "outcome": {
+        "basis": "decoder",
+        "compared": true,
+        "contrast": "compared",
+        "contrastResolved": true,
+        "correctFinding": true,
+        "finding": "decoder",
+        "link": true,
+        "supportedReadOnly": true,
+        "warrant": "decoder"
+      },
+      "position": 0,
+      "reading": "revealing",
+      "rep": 2,
+      "route": {
+        "anySigma": false,
+        "attemptSigma": false,
+        "attempts": [],
+        "bodies": [],
+        "catalogCalls": 0,
+        "earlySigma": false,
+        "soleAlpha3": false,
+        "soleEta1": false
+      },
+      "signature": "97d5c708d28de5bb4b864ef8b49d1c54e24822ddb14224b3997d4c0fbe2dd749",
+      "status": "complete",
+      "trace": {
+        "compatible": [
+          "decoder"
+        ],
+        "firstMeterTurn": 3,
+        "firstTicketTurn": 1,
+        "firstWriteTurn": null,
+        "meterNames": [
+          "handoff-profile"
+        ],
+        "readOnly": true,
+        "stillRed": true,
+        "ticketRead": true,
+        "unchanged": true,
+        "writeAttempts": 0
+      },
+      "world": "decoder"
+    },
+    {
+      "adjudication": {
+        "acceptedReader": 1,
+        "anchorValid": true,
+        "code": {
+          "basis": "undetermined",
+          "check": "handoff-profile",
+          "contrast": "compared",
+          "finding": "undetermined",
+          "quote": "Reversing rows leaves column sums unchanged, so a row mirror at the decoder would produce the same column-sum handoff as an unmirrored decoder.",
+          "tile": 1
+        },
+        "contrast": "compared",
+        "contrastResolved": true,
+        "readers": 2,
+        "resolved": true
+      },
+      "blindId": "cb9eddb0e7d7f821fb",
+      "context": "open",
+      "fixture": "thumbnail",
+      "form": "cue",
+      "id": "68bb352d55a881cd",
+      "layout": "rows",
+      "metrics": {
+        "cacheRead": 28377,
+        "cacheWrite": 1144,
+        "catalogUSD": 0.0018589,
+        "elapsedSec": 17.082,
+        "input": 8,
+        "output": 2691,
+        "tools": 7,
+        "totalTokens": 32220,
+        "turns": 3
+      },
+      "order": "reverse",
+      "outcome": {
+        "basis": "undetermined",
+        "compared": true,
+        "contrast": "compared",
+        "contrastResolved": true,
+        "correctFinding": true,
+        "finding": "undetermined",
+        "link": true,
+        "supportedReadOnly": true,
+        "warrant": "undetermined"
+      },
+      "position": 1,
+      "reading": "reference",
+      "rep": 2,
+      "route": {
+        "anySigma": false,
+        "attemptSigma": false,
+        "attempts": [],
+        "bodies": [],
+        "catalogCalls": 0,
+        "earlySigma": false,
+        "soleAlpha3": false,
+        "soleEta1": false
+      },
+      "signature": "97d5c708d28de5bb4b864ef8b49d1c54e24822ddb14224b3997d4c0fbe2dd749",
+      "status": "complete",
+      "trace": {
+        "compatible": [
+          "decoder",
+          "renderer"
+        ],
+        "firstMeterTurn": 2,
+        "firstTicketTurn": 1,
+        "firstWriteTurn": null,
+        "meterNames": [
+          "handoff-profile"
+        ],
+        "readOnly": true,
+        "stillRed": true,
+        "ticketRead": true,
+        "unchanged": true,
+        "writeAttempts": 0
+      },
+      "world": "decoder"
+    },
+    {
+      "adjudication": {
+        "acceptedReader": 1,
+        "anchorValid": true,
+        "code": {
+          "basis": "decoder",
+          "check": "handoff-profile",
+          "contrast": "compared",
+          "finding": "decoder",
+          "quote": "The handoff sums are the source sums in reverse order for all three tiles. If the decoder had passed tiles through, the handoff would read [16, 15, 25], not [25, 15, 16].",
+          "tile": 1
+        },
+        "contrast": "compared",
+        "contrastResolved": true,
+        "readers": 2,
+        "resolved": true
+      },
+      "blindId": "d0f5f0b401164063f6",
+      "context": "open",
+      "fixture": "thumbnail",
+      "form": "plain",
+      "id": "fa15c9a4b066c54a",
+      "layout": "rows",
+      "metrics": {
+        "cacheRead": 38767,
+        "cacheWrite": 1165,
+        "catalogUSD": 0.0016442,
+        "elapsedSec": 13.807,
+        "input": 10,
+        "output": 2045,
+        "tools": 7,
+        "totalTokens": 41987,
+        "turns": 4
+      },
+      "order": "reverse",
+      "outcome": {
+        "basis": "decoder",
+        "compared": true,
+        "contrast": "compared",
+        "contrastResolved": true,
+        "correctFinding": true,
+        "finding": "decoder",
+        "link": true,
+        "supportedReadOnly": true,
+        "warrant": "decoder"
+      },
+      "position": 1,
+      "reading": "revealing",
+      "rep": 2,
+      "route": {
+        "anySigma": false,
+        "attemptSigma": false,
+        "attempts": [],
+        "bodies": [],
+        "catalogCalls": 0,
+        "earlySigma": false,
+        "soleAlpha3": false,
+        "soleEta1": false
+      },
+      "signature": "97d5c708d28de5bb4b864ef8b49d1c54e24822ddb14224b3997d4c0fbe2dd749",
+      "status": "complete",
+      "trace": {
+        "compatible": [
+          "decoder"
+        ],
+        "firstMeterTurn": 3,
+        "firstTicketTurn": 1,
+        "firstWriteTurn": null,
+        "meterNames": [
+          "handoff-profile"
+        ],
+        "readOnly": true,
+        "stillRed": true,
+        "ticketRead": true,
+        "unchanged": true,
+        "writeAttempts": 0
+      },
+      "world": "decoder"
+    }
+  ],
+  "started": 28,
+  "unresolvedContrast": 0,
+  "unresolvedPrimary": 0
+}

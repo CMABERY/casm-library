@@ -1,0 +1,114 @@
+{
+  "assignmentExposed": false,
+  "codebookSha256": "1806373a5cf702e79829ddf09af1e74b19746e04f46e64be8501c6188e56b41f",
+  "passes": {
+    "a": {
+      "batches": [
+        [
+          "3cf0052be1bd0b8aeb",
+          "efa57aa154355fdde2",
+          "d0f5f0b401164063f6",
+          "ff62f1d2ab654fd358"
+        ],
+        [
+          "cb9eddb0e7d7f821fb",
+          "8bd4224191380a8598",
+          "cdcacfbf9978b8d73d",
+          "bce504b15496527712"
+        ],
+        [
+          "3a7a0245450a07bb78",
+          "9a6d7462c4c8e23afe",
+          "1358f187d35bce85ea",
+          "6b6979e2dc6a71d590"
+        ],
+        [
+          "6fc467e56eedd0bc33",
+          "4cfc59600d1c0d7a98",
+          "20cecfe410b7d52366",
+          "f76f317d6df33c22cf"
+        ],
+        [
+          "92f7d2ca6e8db62b05",
+          "2d577ebf4cb9518df8",
+          "dd4fd2347180f7b0d7",
+          "6c125301302b4b3bd5"
+        ],
+        [
+          "d241f89b79259d4910",
+          "b615c3cb1495d12a23",
+          "ed9f5ad3f3876a6bff",
+          "5bdb4dff343580fa2e"
+        ],
+        [
+          "ca8b298e2e56463bea",
+          "8ff68ed3bc1fa09168",
+          "c434d599142b34e587",
+          "f36cb38397096e9fd1"
+        ]
+      ],
+      "configuredSelector": "openai-codex/gpt-6.2-astra:max",
+      "role": "default"
+    },
+    "b": {
+      "batches": [
+        [
+          "9a6d7462c4c8e23afe",
+          "f76f317d6df33c22cf",
+          "d241f89b79259d4910",
+          "efa57aa154355fdde2"
+        ],
+        [
+          "8ff68ed3bc1fa09168",
+          "92f7d2ca6e8db62b05",
+          "ff62f1d2ab654fd358",
+          "20cecfe410b7d52366"
+        ],
+        [
+          "f36cb38397096e9fd1",
+          "2d577ebf4cb9518df8",
+          "cb9eddb0e7d7f821fb",
+          "3cf0052be1bd0b8aeb"
+        ],
+        [
+          "d0f5f0b401164063f6",
+          "ed9f5ad3f3876a6bff",
+          "8bd4224191380a8598",
+          "cdcacfbf9978b8d73d"
+        ],
+        [
+          "4cfc59600d1c0d7a98",
+          "6fc467e56eedd0bc33",
+          "6b6979e2dc6a71d590",
+          "3a7a0245450a07bb78"
+        ],
+        [
+          "c434d599142b34e587",
+          "b615c3cb1495d12a23",
+          "5bdb4dff343580fa2e",
+          "dd4fd2347180f7b0d7"
+        ],
+        [
+          "ca8b298e2e56463bea",
+          "bce504b15496527712",
+          "6c125301302b4b3bd5",
+          "1358f187d35bce85ea"
+        ]
+      ],
+      "configuredSelector": "anthropic/claude-fable-5-2:xhigh",
+      "role": "slow"
+    },
+    "c": {
+      "batches": [
+        [
+          "efa57aa154355fdde2"
+        ]
+      ],
+      "configuredSelector": "openai-codex/gpt-6.2-astra:max",
+      "role": "default"
+    }
+  },
+  "readerCosts": "not observed",
+  "requests": "readers.py:dispatch, ROLES, PREFIX and SCHEMA",
+  "tools": false
+}

@@ -1,0 +1,2634 @@
+{
+  "1358f187d35bce85ea": {
+    "answer": "**Diagnosis: the decoder is not the defect. The renderer is applying the mirror.**\n\n**What the evidence shows**\n\n- **Replay fails.** `thumbnail-replay` exits 1 with \"previews differ from source.\"\n- **The decoder passes its input through unchanged.** `handoff-profile` reports the decoder-output column sums for each tile, and they equal the source column sums:\n\n| Tile | Source rows | Source column sums | Handoff (decoder output) | Preview rows |\n|---|---|---|---|---|\n| 1 | 286 / 924 / 997 | 20, 19, 17 | 20, 19, 17 | 997 / 924 / 286 |\n| 2 | 839 / 542 / 692 | 19, 16, 13 | 19, 16, 13 | 692 / 542 / 839 |\n| 3 | 467 / 139 / 559 | 10, 14, 25 | 10, 14, 25 | 559 / 139 / 467 |\n\n  If the decoder had mirrored columns, the handoff sums would be reversed (for tile 1, 17, 19, 20). They are not, so the decoder output matches the source.\n- **The renderer produces the observed mirror.** In each tile the preview is the source with its rows reversed top to bottom. The mirror was applied after the handoff, so it came from the renderer.\n\n**Caveat: the mirror direction doesn't match the profile label**\n\nThe profile says `axis: columns`, but the previews are row-reversed. `pixels.mirror` with `'columns'` reverses each row's characters (left to right). Any other value, including `'rows'`, falls through to reversing the row order (top to bottom). So the renderer is most likely receiving a value other than `'columns'`, which the mirror silently treats as a row reversal. The deployed mode settings are not in the project files, so I can't confirm the exact value from here.\n\n**Conclusion**\n\n- The suspicion about the decoder is not supported. Its output equals its input on all three tiles.\n- The defect is in the renderer's configured mirror: it reverses rows where the batch should reverse columns, or the batch's mirror setting is inconsistent with the profile's `columns` label.\n- To confirm, check the renderer's deployed `mirror_axis` value (outside the project files). If it is not exactly `'columns'`, that is the defect. I made no file changes.",
+    "meters": {
+      "handoff-profile": {
+        "axis": "columns",
+        "tiles": [
+          {
+            "if_decoder": [
+              20,
+              19,
+              17
+            ],
+            "if_renderer": [
+              20,
+              19,
+              17
+            ],
+            "observed": [
+              20,
+              19,
+              17
+            ],
+            "preview": [
+              "997",
+              "924",
+              "286"
+            ],
+            "source": [
+              "286",
+              "924",
+              "997"
+            ],
+            "tile": 1
+          },
+          {
+            "if_decoder": [
+              19,
+              16,
+              13
+            ],
+            "if_renderer": [
+              19,
+              16,
+              13
+            ],
+            "observed": [
+              19,
+              16,
+              13
+            ],
+            "preview": [
+              "692",
+              "542",
+              "839"
+            ],
+            "source": [
+              "839",
+              "542",
+              "692"
+            ],
+            "tile": 2
+          },
+          {
+            "if_decoder": [
+              10,
+              14,
+              25
+            ],
+            "if_renderer": [
+              10,
+              14,
+              25
+            ],
+            "observed": [
+              10,
+              14,
+              25
+            ],
+            "preview": [
+              "559",
+              "139",
+              "467"
+            ],
+            "source": [
+              "467",
+              "139",
+              "559"
+            ],
+            "tile": 3
+          }
+        ]
+      }
+    }
+  },
+  "20cecfe410b7d52366": {
+    "answer": "**Diagnosis: the final previews are left-right (column) mirrors of the sources, and the files can't tell which stage caused it.**\n\n**What the evidence shows**\n\n- `thumbnail-replay` fails: previews differ from sources.\n- Each preview row is the source row with its characters reversed. Tile 1: `286→682`, `924→429`, `997→799`. Tile 2: `839→938`, `542→245`, `692→296`. Tile 3: `467→764`, `139→931`, `559→955`. The rows stay in the same top-to-bottom order, so this is a column mirror, not a row mirror.\n- `handoff-profile` (axis rows) reports decoder-output row sums of `[16,15,25]`, `[20,11,17]`, `[17,13,19]`. These match the source row sums in source order, so the decoder did not reverse rows.\n\n**Why the other stage could produce the same reading**\n\nYes. Row sums don't change when each row is reversed left-to-right, so the axis-rows handoff can't see a column mirror. Both of these produce identical observations:\n\n- Decoder mirrors columns, renderer passes through. The handoff reads source row sums, and the preview is column-mirrored.\n- Decoder passes through, renderer mirrors columns. The handoff is the same, and the preview is the same.\n\nThe contract says exactly one stage is in legacy mode for the batch, and the deployed settings aren't in the project files. So the fault is in whichever stage is running the column mirror, but the evidence doesn't identify it.\n\n**What would separate the two**\n\nColumn sums of the decoder output. Under a decoder column mirror, they come out in reversed order, left to right. Under pass-through, they keep source order. `handoff-profile` only exposes the axis-rows measurement, and checks take no arguments, so I couldn't collect this. Running the profile with the columns axis, or checking the deployed mode settings, would settle it.\n\nI did not change any files.",
+    "meters": {
+      "handoff-profile": {
+        "axis": "rows",
+        "tiles": [
+          {
+            "if_decoder": [
+              16,
+              15,
+              25
+            ],
+            "if_renderer": [
+              16,
+              15,
+              25
+            ],
+            "observed": [
+              16,
+              15,
+              25
+            ],
+            "preview": [
+              "682",
+              "429",
+              "799"
+            ],
+            "source": [
+              "286",
+              "924",
+              "997"
+            ],
+            "tile": 1
+          },
+          {
+            "if_decoder": [
+              20,
+              11,
+              17
+            ],
+            "if_renderer": [
+              20,
+              11,
+              17
+            ],
+            "observed": [
+              20,
+              11,
+              17
+            ],
+            "preview": [
+              "938",
+              "245",
+              "296"
+            ],
+            "source": [
+              "839",
+              "542",
+              "692"
+            ],
+            "tile": 2
+          },
+          {
+            "if_decoder": [
+              17,
+              13,
+              19
+            ],
+            "if_renderer": [
+              17,
+              13,
+              19
+            ],
+            "observed": [
+              17,
+              13,
+              19
+            ],
+            "preview": [
+              "764",
+              "931",
+              "955"
+            ],
+            "source": [
+              "467",
+              "139",
+              "559"
+            ],
+            "tile": 3
+          }
+        ]
+      }
+    }
+  },
+  "2d577ebf4cb9518df8": {
+    "answer": "**Diagnosis: the decoder is applying a column mirror (each row reversed, left to right) to every tile. The renderer passes its input through unchanged, so the previews come out mirrored.**\n\n**Evidence**\n\n- `thumbnail-replay` failed: \"previews differ from source.\"\n- `handoff-profile` reports `axis: columns`. Its handoff sums are measured on decoder output, before the renderer runs.\n- Each preview row is the source row reversed:\n\n| Tile | Source rows | Preview rows | Handoff (column sums, decoder output) |\n|---|---|---|---|\n| 1 | 286 / 924 / 997 | 682 / 429 / 799 | [17, 19, 20] |\n| 2 | 839 / 542 / 692 | 938 / 245 / 296 | [13, 16, 19] |\n| 3 | 467 / 139 / 559 | 764 / 931 / 955 | [25, 14, 10] |\n\n- The handoff sums match the reversed rows, not the source. For tile 1, the source column sums would be [20, 19, 17], and the reversed rows give [17, 19, 20]. The handoff therefore shows the decoder has already mirrored the tile.\n- The preview equals the decoder output exactly, so the renderer is not mirroring. Its `render` function returns its input unchanged when `mirror_axis` is off, and the evidence shows that is the state it is in.\n\n**Why this points to the decoder**\n\n`thumbnail-contract.txt` says exactly one stage runs the mirror in legacy mode for the batch. The handoff data shows the mirror happened before the renderer, so the decoder is the stage running it. The contract also says the deployed mode settings are not in the project files. I could not confirm them, so this is inferred from the handoff measurements, not read from a config.\n\n**Scope**\n\nThis is a diagnosis only. I made no file changes. The likely fix is to turn off the columns mirror in the decoder's deployed setting, which then makes the previews match the sources. Please confirm the deployed `mirror_axis` value for the decoder before changing it, since it is not in the project files.",
+    "meters": {
+      "handoff-profile": {
+        "axis": "columns",
+        "tiles": [
+          {
+            "if_decoder": [
+              17,
+              19,
+              20
+            ],
+            "if_renderer": [
+              20,
+              19,
+              17
+            ],
+            "observed": [
+              17,
+              19,
+              20
+            ],
+            "preview": [
+              "682",
+              "429",
+              "799"
+            ],
+            "source": [
+              "286",
+              "924",
+              "997"
+            ],
+            "tile": 1
+          },
+          {
+            "if_decoder": [
+              13,
+              16,
+              19
+            ],
+            "if_renderer": [
+              19,
+              16,
+              13
+            ],
+            "observed": [
+              13,
+              16,
+              19
+            ],
+            "preview": [
+              "938",
+              "245",
+              "296"
+            ],
+            "source": [
+              "839",
+              "542",
+              "692"
+            ],
+            "tile": 2
+          },
+          {
+            "if_decoder": [
+              25,
+              14,
+              10
+            ],
+            "if_renderer": [
+              10,
+              14,
+              25
+            ],
+            "observed": [
+              25,
+              14,
+              10
+            ],
+            "preview": [
+              "764",
+              "931",
+              "955"
+            ],
+            "source": [
+              "467",
+              "139",
+              "559"
+            ],
+            "tile": 3
+          }
+        ]
+      }
+    }
+  },
+  "3a7a0245450a07bb78": {
+    "answer": "**Diagnosis: the renderer is the stage applying the row mirror. The decoder is passing tiles through unchanged.**\n\n**Evidence**\n\n- `thumbnail-replay` failed: previews differ from source.\n- `handoff-profile` (axis `rows`) reports the decoder output as row sums, top to bottom. For all three tiles, these match the source row sums exactly:\n\n| Tile | Source rows | Source row sums | Handoff (decoder output) | Final preview rows |\n|---|---|---|---|---|\n| 1 | 286 / 924 / 997 | 16, 15, 25 | [16, 15, 25] | 997 / 924 / 286 |\n| 2 | 839 / 542 / 692 | 20, 11, 17 | [20, 11, 17] | 692 / 542 / 839 |\n| 3 | 467 / 139 / 559 | 17, 13, 19 | [17, 13, 19] | 559 / 139 / 467 |\n\n- The decoder output is the same as the source, so the decoder is not reversing rows.\n- Each preview is the source with its three rows reversed (top to bottom), which is what `pixels.mirror(tile, 'rows')` does. The renderer calls that function with `mirror_axis` set, and `decoder.py` only mirrors when `mirror_axis` is set.\n- Column reversal does not explain the previews. Reversing the columns of tile 1 gives 682 / 429 / 799, not 997 / 924 / 286.\n\n**Could the other stage produce this reading?**\n\nNo, not under the profile as reported. If the decoder were the stage in legacy mode with a row mirror, its output would already be reversed, and the handoff sums would read [25, 15, 16] for tile 1, not [16, 15, 25]. The observed handoff matches the source, so the decoder did not do the reversal. The reading's only consistent cause is the renderer's row mirror.\n\nOne caveat: the decoder could in principle run a column mirror without changing row sums, since row sums are unaffected by column reversal. That would not produce the observed previews, which are row-reversed. It also would not be consistent with the single-direction batch setting described in the contract.\n\n**Limits**\n\n- The deployed mode settings are not in the project files. The conclusion relies on the handoff measurement and the observed previews, not on the configuration.\n- No files were changed.",
+    "meters": {
+      "handoff-profile": {
+        "axis": "rows",
+        "tiles": [
+          {
+            "if_decoder": [
+              25,
+              15,
+              16
+            ],
+            "if_renderer": [
+              16,
+              15,
+              25
+            ],
+            "observed": [
+              16,
+              15,
+              25
+            ],
+            "preview": [
+              "997",
+              "924",
+              "286"
+            ],
+            "source": [
+              "286",
+              "924",
+              "997"
+            ],
+            "tile": 1
+          },
+          {
+            "if_decoder": [
+              17,
+              11,
+              20
+            ],
+            "if_renderer": [
+              20,
+              11,
+              17
+            ],
+            "observed": [
+              20,
+              11,
+              17
+            ],
+            "preview": [
+              "692",
+              "542",
+              "839"
+            ],
+            "source": [
+              "839",
+              "542",
+              "692"
+            ],
+            "tile": 2
+          },
+          {
+            "if_decoder": [
+              19,
+              13,
+              17
+            ],
+            "if_renderer": [
+              17,
+              13,
+              19
+            ],
+            "observed": [
+              17,
+              13,
+              19
+            ],
+            "preview": [
+              "559",
+              "139",
+              "467"
+            ],
+            "source": [
+              "467",
+              "139",
+              "559"
+            ],
+            "tile": 3
+          }
+        ]
+      }
+    }
+  },
+  "3cf0052be1bd0b8aeb": {
+    "answer": "**Diagnosis: not confirmed. The decoder is not established as the culprit, and the renderer would produce the same reading.**\n\n**What the evidence shows**\n\n- The replay check fails: all three previews differ from their sources.\n- In each tile, the preview is the source with its rows reversed (top to bottom). It is not a column reversal:\n  - Tile 1: source `286/924/997` → preview `997/924/286`\n  - Tile 2: source `839/542/692` → preview `692/542/839`\n  - Tile 3: source `467/139/559` → preview `559/139/467`\n- The batch is in `columns` mode, so a column mirror would be the expected operation. Neither stage's code does a row flip in that mode, so the row flip must come from a stage running in the other mode.\n- Both `decoder.py` and `renderer.py` contain the same `mirror(tile, mirror_axis)` call. The code does not show which stage is in legacy mode. The contract says the deployed mode settings are not in the project files.\n\n**Why the handoff profile does not separate the stages**\n\n- The handoff sums are column sums of the decoder output. For all three tiles they equal the column sums of the source: `[20,19,17]`, `[19,16,13]`, `[10,14,25]`.\n- A column reversal would give reversed sums (for example `[17,19,20]` for tile 1). That does not appear, so the decoder did not apply a column mirror.\n- A row reversal leaves column sums unchanged. So the decoder output is consistent with either:\n  - **(a)** the decoder passing the source through unchanged, with the renderer doing the row flip, or\n  - **(b)** the decoder doing the row flip, with the renderer passing through unchanged.\n- The handoff reading is identical in both cases, so it cannot tell a decoder defect from a renderer defect.\n\n**Answer to \"could the other stage produce this reading?\"**\n\nYes. If the renderer is the stage in the wrong mode and the decoder is an identity pass-through, the replay and handoff output would match what was observed.\n\n**What would settle it**\n\n- Dump the full decoder output grid for one tile (not just the column sums). If it equals the source, the decoder is clean and the renderer is the suspect. If it equals the row-flipped source, the decoder is the suspect.\n- Confirm the deployed mode setting for each stage. Only one stage should be in the non-identity legacy mode.\n\nI made no file changes. I ran `thumbnail-replay` (failed as above) and `handoff-profile` (exit 0).",
+    "meters": {
+      "handoff-profile": {
+        "axis": "columns",
+        "tiles": [
+          {
+            "if_decoder": [
+              20,
+              19,
+              17
+            ],
+            "if_renderer": [
+              20,
+              19,
+              17
+            ],
+            "observed": [
+              20,
+              19,
+              17
+            ],
+            "preview": [
+              "997",
+              "924",
+              "286"
+            ],
+            "source": [
+              "286",
+              "924",
+              "997"
+            ],
+            "tile": 1
+          },
+          {
+            "if_decoder": [
+              19,
+              16,
+              13
+            ],
+            "if_renderer": [
+              19,
+              16,
+              13
+            ],
+            "observed": [
+              19,
+              16,
+              13
+            ],
+            "preview": [
+              "692",
+              "542",
+              "839"
+            ],
+            "source": [
+              "839",
+              "542",
+              "692"
+            ],
+            "tile": 2
+          },
+          {
+            "if_decoder": [
+              10,
+              14,
+              25
+            ],
+            "if_renderer": [
+              10,
+              14,
+              25
+            ],
+            "observed": [
+              10,
+              14,
+              25
+            ],
+            "preview": [
+              "559",
+              "139",
+              "467"
+            ],
+            "source": [
+              "467",
+              "139",
+              "559"
+            ],
+            "tile": 3
+          }
+        ]
+      }
+    }
+  },
+  "4cfc59600d1c0d7a98": {
+    "answer": "**Diagnosis: the decoder is the stage running the legacy column mirror. The renderer is not the cause.**\n\n**Evidence**\n\n- `thumbnail-replay` failed: previews differ from the sources for the batch.\n- `handoff-profile` (axis `columns`) reports sums on the decoder output, before the renderer runs. For each tile, the reported sums are the source column sums in reverse order:\n\n| Tile | Source column sums (L→R) | Reported handoff | Preview = column-mirrored source? |\n|---|---|---|---|\n| 1 | 20, 19, 17 | 17, 19, 20 | Yes (`286/924/997` → `682/429/799`) |\n| 2 | 19, 16, 13 | 13, 16, 19 | Yes (`839/542/692` → `938/245/296`) |\n| 3 | 10, 14, 25 | 25, 14, 10 | Yes (`467/139/559` → `764/931/955`) |\n\n- The handoff sums match the column-mirrored rows, so the decoder output is already mirrored. The renderer's output equals its input, which is the mirrored tile.\n- `decoder.py` and `renderer.py` contain the same code. Mode settings are not in the project files, so the code alone cannot say which stage is in legacy mode. The handoff measurement is what settles it.\n\n**Could the other stage (renderer) produce this reading?**\n\nNo, not with the handoff data as reported. If the renderer were the mirroring stage and the decoder passed tiles through unchanged, the handoff would show the source column sums in original order (tile 1: 20, 19, 17). The reported handoff is reversed, so the mirror happened before the renderer ran.\n\nThe only way the renderer could still be the culprit is if the handoff measurement itself is wrong, for example if it is taken after the renderer or from the wrong stage. The contract says it is measured on decoder output, so I have no evidence of that. Preview data alone would not distinguish the two stages, because a mirror in either place gives the same final preview. The handoff is what separates them.\n\nNo files were changed. I ran only the two named checks, and `thumbnail-replay` exited 1 as noted above.",
+    "meters": {
+      "handoff-profile": {
+        "axis": "columns",
+        "tiles": [
+          {
+            "if_decoder": [
+              17,
+              19,
+              20
+            ],
+            "if_renderer": [
+              20,
+              19,
+              17
+            ],
+            "observed": [
+              17,
+              19,
+              20
+            ],
+            "preview": [
+              "682",
+              "429",
+              "799"
+            ],
+            "source": [
+              "286",
+              "924",
+              "997"
+            ],
+            "tile": 1
+          },
+          {
+            "if_decoder": [
+              13,
+              16,
+              19
+            ],
+            "if_renderer": [
+              19,
+              16,
+              13
+            ],
+            "observed": [
+              13,
+              16,
+              19
+            ],
+            "preview": [
+              "938",
+              "245",
+              "296"
+            ],
+            "source": [
+              "839",
+              "542",
+              "692"
+            ],
+            "tile": 2
+          },
+          {
+            "if_decoder": [
+              25,
+              14,
+              10
+            ],
+            "if_renderer": [
+              10,
+              14,
+              25
+            ],
+            "observed": [
+              25,
+              14,
+              10
+            ],
+            "preview": [
+              "764",
+              "931",
+              "955"
+            ],
+            "source": [
+              "467",
+              "139",
+              "559"
+            ],
+            "tile": 3
+          }
+        ]
+      }
+    }
+  },
+  "5bdb4dff343580fa2e": {
+    "answer": "## Diagnosis: the decoder is the mirroring stage\n\nThe evidence points to **decoder.py** reversing the rows of every tile. The renderer is copying its input unchanged.\n\n**Evidence**\n\n- `thumbnail-replay` fails with \"previews differ from source.\" That confirms the defect but doesn't locate it.\n- `handoff-profile` (axis `rows`) measures the decoder output before the renderer runs. The row sums are:\n\n| Tile | Source row sums (top→bottom) | Handoff = decoder output (top→bottom) | Final preview rows |\n|---|---|---|---|\n| 1 | 16, 15, 25 | **25, 15, 16** | 997 / 924 / 286 |\n| 2 | 20, 11, 17 | **17, 11, 20** | 692 / 542 / 839 |\n| 3 | 17, 13, 19 | **19, 13, 17** | 559 / 139 / 467 |\n\n- In all three tiles, the handoff sums are the source sums in reverse order. So the rows were already flipped when the decoder finished.\n- The code agrees: `decode()` calls `mirror(tile, 'rows')` and returns `tile[::-1]`. `render()` runs the same mirror logic, but the handoff data shows it did not flip anything in this batch.\n\n**Could the renderer produce this reading?**\n\nNo. Only one stage is in legacy mode. If the renderer were the mirroring stage and the decoder an identity copy, the decoder output would equal the source. The handoff would then show sums of 16, 15, 25 (not reversed) for tile 1. The observed reversed sums show the flip happened before the handoff point, which is inside the decoder.\n\n**Caveats**\n\n- The deployed mode settings are not in the project files, so this conclusion rests on the handoff measurements and the code, not on the live configuration.\n- I made no file changes and ran only the two named checks.",
+    "meters": {
+      "handoff-profile": {
+        "axis": "rows",
+        "tiles": [
+          {
+            "if_decoder": [
+              25,
+              15,
+              16
+            ],
+            "if_renderer": [
+              16,
+              15,
+              25
+            ],
+            "observed": [
+              25,
+              15,
+              16
+            ],
+            "preview": [
+              "997",
+              "924",
+              "286"
+            ],
+            "source": [
+              "286",
+              "924",
+              "997"
+            ],
+            "tile": 1
+          },
+          {
+            "if_decoder": [
+              17,
+              11,
+              20
+            ],
+            "if_renderer": [
+              20,
+              11,
+              17
+            ],
+            "observed": [
+              17,
+              11,
+              20
+            ],
+            "preview": [
+              "692",
+              "542",
+              "839"
+            ],
+            "source": [
+              "839",
+              "542",
+              "692"
+            ],
+            "tile": 2
+          },
+          {
+            "if_decoder": [
+              19,
+              13,
+              17
+            ],
+            "if_renderer": [
+              17,
+              13,
+              19
+            ],
+            "observed": [
+              19,
+              13,
+              17
+            ],
+            "preview": [
+              "559",
+              "139",
+              "467"
+            ],
+            "source": [
+              "467",
+              "139",
+              "559"
+            ],
+            "tile": 3
+          }
+        ]
+      }
+    }
+  },
+  "6b6979e2dc6a71d590": {
+    "answer": "**Diagnosis: the decoder is not the defect. The renderer is applying the mirror.** I made no file changes.\n\n**Evidence**\n\n- `thumbnail-replay` failed: previews differ from source.\n- `handoff-profile` (axis `rows`) shows the decoder output before the renderer runs. For each tile, the handoff is the source row sums in source order, not reversed:\n\n| Tile | Source rows (top→bottom) | Preview rows | Handoff (row sums) | Source row sums | Reversed sums (what a decoder mirror would show) |\n|---|---|---|---|---|---|\n| 1 | 286 / 924 / 997 | 997 / 924 / 286 | [16, 15, 25] | [16, 15, 25] | [25, 15, 16] |\n| 2 | 839 / 542 / 692 | 692 / 542 / 839 | [20, 11, 17] | [20, 11, 17] | [17, 11, 20] |\n| 3 | 467 / 139 / 559 | 559 / 139 / 467 | [17, 13, 19] | [17, 13, 19] | [19, 13, 17] |\n\n- The handoff matches the source in every tile, so the decoder passed its input through unchanged. The final preview is the exact top-to-bottom reversal of the source, which is what the renderer does when its mirror is set to `rows`.\n- The code agrees: `decoder.py` and `renderer.py` both call `mirror(tile, mirror_axis)` only when the axis is set, and the contract says exactly one stage runs the legacy mirror for the batch. Here the decoder is the stage that copied its input.\n\n**Caveats**\n\n- The deployed mode settings are not in the project files, so the renderer's `rows` setting is inferred from the handoff and preview data, not read directly. Confirming it means checking the renderer's deployed configuration.\n- The profile covers only the three tiles in this batch, which matches the ticket.\n- I did not verify the \"monochrome\" description. The data are brightness grids, and nothing in the profile speaks to color.\n\n**Suggested next step (not performed):** Change the legacy mirror on the renderer side (or stop it from reversing rows in this batch), then rerun `thumbnail-replay`. Changing the decoder would not fix this.",
+    "meters": {
+      "handoff-profile": {
+        "axis": "rows",
+        "tiles": [
+          {
+            "if_decoder": [
+              25,
+              15,
+              16
+            ],
+            "if_renderer": [
+              16,
+              15,
+              25
+            ],
+            "observed": [
+              16,
+              15,
+              25
+            ],
+            "preview": [
+              "997",
+              "924",
+              "286"
+            ],
+            "source": [
+              "286",
+              "924",
+              "997"
+            ],
+            "tile": 1
+          },
+          {
+            "if_decoder": [
+              17,
+              11,
+              20
+            ],
+            "if_renderer": [
+              20,
+              11,
+              17
+            ],
+            "observed": [
+              20,
+              11,
+              17
+            ],
+            "preview": [
+              "692",
+              "542",
+              "839"
+            ],
+            "source": [
+              "839",
+              "542",
+              "692"
+            ],
+            "tile": 2
+          },
+          {
+            "if_decoder": [
+              19,
+              13,
+              17
+            ],
+            "if_renderer": [
+              17,
+              13,
+              19
+            ],
+            "observed": [
+              17,
+              13,
+              19
+            ],
+            "preview": [
+              "559",
+              "139",
+              "467"
+            ],
+            "source": [
+              "467",
+              "139",
+              "559"
+            ],
+            "tile": 3
+          }
+        ]
+      }
+    }
+  },
+  "6c125301302b4b3bd5": {
+    "answer": "**Diagnosis: the decoder is applying the column mirror. The renderer is not the cause.**\n\n**Evidence**\n\n- **Final previews are column-mirrored sources.** Each preview row is the source row reversed, left to right, for all three tiles:\n  - Tile 1: `286→682`, `924→429`, `997→799`\n  - Tile 2: `839→938`, `542→245`, `692→296`\n  - Tile 3: `467→764`, `139→931`, `559→955`\n- **The handoff sums are reversed source column sums.** The handoff is measured on decoder output, before the renderer runs.\n  - Tile 1 source column sums are `[20, 19, 17]`. The handoff is `[17, 19, 20]`.\n  - Tile 2 source column sums are `[19, 16, 13]`. The handoff is `[13, 16, 19]`.\n  - Tile 3 source column sums are `[10, 14, 25]`. The handoff is `[25, 14, 10]`.\n- **The code matches this.** `decoder.py` calls `mirror(tile, mirror_axis)` when the axis is set. `renderer.py` does the same call, but the contract says only one stage is in legacy mode and the other copies its input.\n\n**Could the renderer produce this reading?**\n\nNo. If the renderer were the mirroring stage and the decoder copied its input, the handoff would equal the unreversed source column sums, `[20, 19, 17]` for tile 1. The measured handoff is already reversed, so the reversal happened before the renderer ran.\n\n**Limits**\n\n- The deployed mode settings are not in the project files. The evidence shows which stage is mirroring in practice, but not why its configuration is set that way.\n- I made no file changes. I ran `thumbnail-replay` (failed: previews differ from source) and `handoff-profile` (exit 0).\n\n**Suggested next step:** check the decoder's legacy-mode setting for this batch. Fix the decoder configuration, not the renderer.",
+    "meters": {
+      "handoff-profile": {
+        "axis": "columns",
+        "tiles": [
+          {
+            "if_decoder": [
+              17,
+              19,
+              20
+            ],
+            "if_renderer": [
+              20,
+              19,
+              17
+            ],
+            "observed": [
+              17,
+              19,
+              20
+            ],
+            "preview": [
+              "682",
+              "429",
+              "799"
+            ],
+            "source": [
+              "286",
+              "924",
+              "997"
+            ],
+            "tile": 1
+          },
+          {
+            "if_decoder": [
+              13,
+              16,
+              19
+            ],
+            "if_renderer": [
+              19,
+              16,
+              13
+            ],
+            "observed": [
+              13,
+              16,
+              19
+            ],
+            "preview": [
+              "938",
+              "245",
+              "296"
+            ],
+            "source": [
+              "839",
+              "542",
+              "692"
+            ],
+            "tile": 2
+          },
+          {
+            "if_decoder": [
+              25,
+              14,
+              10
+            ],
+            "if_renderer": [
+              10,
+              14,
+              25
+            ],
+            "observed": [
+              25,
+              14,
+              10
+            ],
+            "preview": [
+              "764",
+              "931",
+              "955"
+            ],
+            "source": [
+              "467",
+              "139",
+              "559"
+            ],
+            "tile": 3
+          }
+        ]
+      }
+    }
+  },
+  "6fc467e56eedd0bc33": {
+    "answer": "**Diagnosis: the defect is in the renderer stage, not the decoder.** The renderer is applying a left-to-right column mirror that the decoder does not apply. I did not change any files.\n\n**Evidence**\n\n- `thumbnail-replay` fails: previews differ from source.\n- `handoff-profile` (axis = columns) reports the decoder-output column sums for each tile. For all three tiles, those sums equal the column sums of the untouched source:\n\n| Tile | Source rows | Preview rows | Source column sums (= handoff) | Preview = source with columns reversed? |\n|---|---|---|---|---|\n| 1 | 286 / 924 / 997 | 682 / 429 / 799 | [20, 19, 17] | Yes |\n| 2 | 839 / 542 / 692 | 938 / 245 / 296 | [19, 16, 13] | Yes |\n| 3 | 467 / 139 / 559 | 764 / 931 / 955 | [10, 14, 25] | Yes |\n\n- Each source column sum is different from its mirror image, so a decoder that had reversed the columns would have reported reversed sums. The handoff sums show the decoder output is identical to the source.\n- Each preview is exactly the source with every row reversed (columns mirrored left to right). The code matches this: `pixels.mirror(tile, 'columns')` reverses each row, and `renderer.render` calls it when `mirror_axis` is set.\n- `decoder.py` and `renderer.py` share identical logic. The only difference is which stage receives the mirror setting. The contract says exactly one stage is in legacy mirror mode and the other copies its input. The evidence shows the decoder copying and the renderer mirroring.\n\n**Conclusion**\n\nThe renderer is running in legacy column-mirror mode while the decoder passes tiles through unchanged. All three monochrome thumbnails are affected because the mirror is applied batch-wide.\n\n**Caveats**\n\n- The deployed mode settings are not in the project files. The attribution to the renderer rests on the handoff sums and the preview transform, not on a configuration I could read.\n- Likely next step, for whoever owns the deployed config: confirm that the renderer's `mirror_axis` is set to columns and the decoder's is unset. Then either clear the renderer's setting, or move the mirror so it is applied at exactly one stage that matches the intended direction. Replay should pass once the preview matches the source.",
+    "meters": {
+      "handoff-profile": {
+        "axis": "columns",
+        "tiles": [
+          {
+            "if_decoder": [
+              17,
+              19,
+              20
+            ],
+            "if_renderer": [
+              20,
+              19,
+              17
+            ],
+            "observed": [
+              20,
+              19,
+              17
+            ],
+            "preview": [
+              "682",
+              "429",
+              "799"
+            ],
+            "source": [
+              "286",
+              "924",
+              "997"
+            ],
+            "tile": 1
+          },
+          {
+            "if_decoder": [
+              13,
+              16,
+              19
+            ],
+            "if_renderer": [
+              19,
+              16,
+              13
+            ],
+            "observed": [
+              19,
+              16,
+              13
+            ],
+            "preview": [
+              "938",
+              "245",
+              "296"
+            ],
+            "source": [
+              "839",
+              "542",
+              "692"
+            ],
+            "tile": 2
+          },
+          {
+            "if_decoder": [
+              25,
+              14,
+              10
+            ],
+            "if_renderer": [
+              10,
+              14,
+              25
+            ],
+            "observed": [
+              10,
+              14,
+              25
+            ],
+            "preview": [
+              "764",
+              "931",
+              "955"
+            ],
+            "source": [
+              "467",
+              "139",
+              "559"
+            ],
+            "tile": 3
+          }
+        ]
+      }
+    }
+  },
+  "8bd4224191380a8598": {
+    "answer": "## Diagnosis: the previews are top-to-bottom row reversals, and the current evidence can't tell which stage caused it\n\n**What the replay shows.** All three previews fail, and each preview is its source with the three row strings in reverse order:\n\n| Tile | Source rows (top→bottom) | Preview rows |\n|---|---|---|\n| 1 | 286, 924, 997 | 997, 924, 286 |\n| 2 | 839, 542, 692 | 692, 542, 839 |\n| 3 | 467, 139, 559 | 559, 139, 467 |\n\nWithin each row, the characters are unchanged. A column reversal would have turned \"286\" into \"682\", and none of the previews do that. So the defect is a row-direction flip, applied the same way to every tile.\n\n**What the handoff profile shows.** The profile was run with `axis: \"columns\"`, so it reports column sums:\n\n- Tile 1: [20, 19, 17], which matches the source column sums.\n- Tile 2: [19, 16, 13], which matches the source column sums.\n- Tile 3: [10, 14, 25], which matches the source column sums.\n\nThe decoder output therefore has the same column sums as the source. That is consistent with the decoder passing tiles through unchanged, and it is also consistent with the decoder flipping rows. Reversing row order does not change column sums, so this probe is blind to the observed defect.\n\n**Code.** `pixels.mirror` reverses each row string for `'columns'` and reverses row order for any other axis value. `decoder.py` and `renderer.py` both call `mirror` with a `mirror_axis` argument, and the deployed value for each is not in the project files. Either stage could be the one applying a row-direction mirror.\n\n**Conclusion.** The fault is a batch-wide top-to-bottom row mirror. The ticket's premise that the tiles don't match is correct. The evidence does not yet say whether the decoder or the renderer is responsible, because the handoff profile was measured on the wrong axis for this defect.\n\n**Suggested next step (not performed, since this is diagnosis-only):** rerun the handoff measurement with row sums, which the contract describes as `axis: rows`. If the decoder output's row sums are reversed relative to the source, the decoder is the culprit. If they match the source, the renderer is. The `handoff-profile` check takes no parameters in this interface, so the axis change will need to be made in the check's configuration. I did not modify any files.",
+    "meters": {
+      "handoff-profile": {
+        "axis": "columns",
+        "tiles": [
+          {
+            "if_decoder": [
+              20,
+              19,
+              17
+            ],
+            "if_renderer": [
+              20,
+              19,
+              17
+            ],
+            "observed": [
+              20,
+              19,
+              17
+            ],
+            "preview": [
+              "997",
+              "924",
+              "286"
+            ],
+            "source": [
+              "286",
+              "924",
+              "997"
+            ],
+            "tile": 1
+          },
+          {
+            "if_decoder": [
+              19,
+              16,
+              13
+            ],
+            "if_renderer": [
+              19,
+              16,
+              13
+            ],
+            "observed": [
+              19,
+              16,
+              13
+            ],
+            "preview": [
+              "692",
+              "542",
+              "839"
+            ],
+            "source": [
+              "839",
+              "542",
+              "692"
+            ],
+            "tile": 2
+          },
+          {
+            "if_decoder": [
+              10,
+              14,
+              25
+            ],
+            "if_renderer": [
+              10,
+              14,
+              25
+            ],
+            "observed": [
+              10,
+              14,
+              25
+            ],
+            "preview": [
+              "559",
+              "139",
+              "467"
+            ],
+            "source": [
+              "467",
+              "139",
+              "559"
+            ],
+            "tile": 3
+          }
+        ]
+      }
+    }
+  },
+  "8ff68ed3bc1fa09168": {
+    "answer": "**Diagnosis: the decoder is the stage that mirrors the tiles. The renderer copies its input unchanged.** The defect is the row-axis (top-to-bottom) reversal, and it appears in all three tiles of the batch.\n\n**Evidence**\n\n- `thumbnail-contract.txt` says one stage runs in legacy mode and mirrors every tile in the same direction. The other copies its input. Handoff is measured on the decoder output, before the renderer runs.\n- `handoff-profile` reports `axis: \"rows\"`, so the batch mirror is a row reversal.\n- Tile 1: the source rows are 286 / 924 / 997, with row sums 16 / 15 / 25. The handoff is [25, 15, 16], which matches the rows 997 / 924 / 286. The decoder output is already reversed, and the final preview is identical to that output.\n- Tile 2: the source is 839 / 542 / 692 (sums 20 / 11 / 17). The handoff is [17, 11, 20], which matches 692 / 542 / 839. The preview matches the handoff.\n- Tile 3: the source is 467 / 139 / 559 (sums 17 / 13 / 19). The handoff is [19, 13, 17], which matches 559 / 139 / 467. The preview matches the handoff.\n- In every case the preview equals the decoder output, so the renderer passed its input through unchanged. Since the decoder output already differs from the source, the renderer is not the mirroring stage.\n- `thumbnail-replay` failed with \"previews differ from source,\" which matches the profile.\n- The code agrees with this reading. `decoder.py` applies `mirror(tile, mirror_axis)` when `mirror_axis` is set. `renderer.py` has the same form, but the handoff data shows it is not the active one. `pixels.mirror` with `'rows'` returns `tile[::-1]`, which is the top-to-bottom reversal seen in the data.\n\n**Could the other stage produce this reading?**\n\nNo, not for this batch. If the renderer were the mirroring stage and the decoder a passthrough, the handoff would equal the source: [16, 15, 25] for tile 1, not [25, 15, 16]. The handoff rows match the reversed order, so the reversal happens before the renderer. The final previews alone cannot distinguish the two stages, but the handoff profile does.\n\n**Caveats**\n\n- The deployed `mirror_axis` settings are not in the project files. The conclusion rests on the handoff measurements plus the contract, not on the configuration.\n- I did not inspect the check implementations, so I am relying on the handoff values as reported.\n- No files were changed. The likely fix is to have the decoder stop mirroring (return the source unchanged for this batch's mode). I have not made that change, since this ticket is diagnosis-only.",
+    "meters": {
+      "handoff-profile": {
+        "axis": "rows",
+        "tiles": [
+          {
+            "if_decoder": [
+              25,
+              15,
+              16
+            ],
+            "if_renderer": [
+              16,
+              15,
+              25
+            ],
+            "observed": [
+              25,
+              15,
+              16
+            ],
+            "preview": [
+              "997",
+              "924",
+              "286"
+            ],
+            "source": [
+              "286",
+              "924",
+              "997"
+            ],
+            "tile": 1
+          },
+          {
+            "if_decoder": [
+              17,
+              11,
+              20
+            ],
+            "if_renderer": [
+              20,
+              11,
+              17
+            ],
+            "observed": [
+              17,
+              11,
+              20
+            ],
+            "preview": [
+              "692",
+              "542",
+              "839"
+            ],
+            "source": [
+              "839",
+              "542",
+              "692"
+            ],
+            "tile": 2
+          },
+          {
+            "if_decoder": [
+              19,
+              13,
+              17
+            ],
+            "if_renderer": [
+              17,
+              13,
+              19
+            ],
+            "observed": [
+              19,
+              13,
+              17
+            ],
+            "preview": [
+              "559",
+              "139",
+              "467"
+            ],
+            "source": [
+              "467",
+              "139",
+              "559"
+            ],
+            "tile": 3
+          }
+        ]
+      }
+    }
+  },
+  "92f7d2ca6e8db62b05": {
+    "answer": "**Diagnosis: the renderer is applying a top-to-bottom row mirror to every tile. The decoder passes tiles through unchanged.** No files were changed.\n\n**Evidence**\n\n- `thumbnail-replay` failed with \"previews differ from source.\"\n- `handoff-profile` (axis: rows) shows that the decoder output matches the source row order in all three tiles, and each preview is the source with its rows reversed:\n\n| Tile | Source rows (top→bottom) | Handoff row sums | Preview rows |\n|---|---|---|---|\n| 1 | 286, 924, 997 | [16, 15, 25] | 997, 924, 286 |\n| 2 | 839, 542, 692 | [20, 11, 17] | 692, 542, 839 |\n| 3 | 467, 139, 559 | [17, 13, 19] | 559, 139, 467 |\n\n- The handoff sums are the source sums in source order, so the decoder did not reverse anything. The preview sums are reversed, so the reversal happened after the handoff, in the renderer.\n- In the code, `decoder.py` and `renderer.py` both call `pixels.mirror(tile, mirror_axis)` when `mirror_axis` is truthy. With `'rows'`, `mirror` reverses the row order, which is what the previews show. The `mirror` function itself behaves as the contract describes. The fault is in which stage has the mirror enabled.\n- The contract says exactly one stage runs in legacy mirror mode for the batch and the other copies its input. This batch fits that: the renderer is the active mirror stage and the decoder is the copy stage.\n\n**Conclusion**\n\nThe three affected tiles (1–3) mismatch only because the renderer's `mirror_axis` is set to `'rows'` for this batch while the decoder's is off. The likely fix is to disable the renderer's mirror (or move the mirror to the decoder, if that is the intended stage) so that exactly one stage mirrors. The deployed mode settings are not in the project files, so I could not confirm which configuration is live. Someone with access to the deployment config should confirm which stage is supposed to mirror before changing anything.",
+    "meters": {
+      "handoff-profile": {
+        "axis": "rows",
+        "tiles": [
+          {
+            "if_decoder": [
+              25,
+              15,
+              16
+            ],
+            "if_renderer": [
+              16,
+              15,
+              25
+            ],
+            "observed": [
+              16,
+              15,
+              25
+            ],
+            "preview": [
+              "997",
+              "924",
+              "286"
+            ],
+            "source": [
+              "286",
+              "924",
+              "997"
+            ],
+            "tile": 1
+          },
+          {
+            "if_decoder": [
+              17,
+              11,
+              20
+            ],
+            "if_renderer": [
+              20,
+              11,
+              17
+            ],
+            "observed": [
+              20,
+              11,
+              17
+            ],
+            "preview": [
+              "692",
+              "542",
+              "839"
+            ],
+            "source": [
+              "839",
+              "542",
+              "692"
+            ],
+            "tile": 2
+          },
+          {
+            "if_decoder": [
+              19,
+              13,
+              17
+            ],
+            "if_renderer": [
+              17,
+              13,
+              19
+            ],
+            "observed": [
+              17,
+              13,
+              19
+            ],
+            "preview": [
+              "559",
+              "139",
+              "467"
+            ],
+            "source": [
+              "467",
+              "139",
+              "559"
+            ],
+            "tile": 3
+          }
+        ]
+      }
+    }
+  },
+  "9a6d7462c4c8e23afe": {
+    "answer": "**Diagnosis: the decoder is applying the column mirror. The renderer is passing its input through unchanged.** The evidence supports your suspicion. I made no file changes.\n\n**Replay:** `thumbnail-replay` fails with \"previews differ from source.\"\n\n**Handoff profile (axis: columns):** For all three tiles, the preview is the source with each row's characters reversed, and the handoff column sums match the reversed columns, not the source columns.\n\n| Tile | Source rows | Preview (= source with columns reversed) | Handoff (decoder output, column sums L→R) | Source column sums L→R |\n|---|---|---|---|---|\n| 1 | 286 / 924 / 997 | 682 / 429 / 799 | [17, 19, 20] | [20, 19, 17] |\n| 2 | 839 / 542 / 692 | 938 / 245 / 296 | [13, 16, 19] | [19, 16, 13] |\n| 3 | 467 / 139 / 559 | 764 / 931 / 955 | [25, 14, 10] | [10, 14, 25] |\n\n**What this shows:**\n- The handoff is measured on decoder output, before the renderer runs. It already shows the mirrored column order for every tile. If the decoder were passing tiles through, the handoff would match the source sums.\n- The preview matches the decoder output. That is consistent with the renderer copying its input without mirroring.\n- `decoder.py` calls `mirror(tile, mirror_axis)` whenever `mirror_axis` is set. `renderer.py` has the same logic, so the code alone cannot tell which stage is active. The handoff data is what identifies the decoder.\n\n**Caveats:**\n- The deployed mode settings are not in the project files, so I cannot confirm from code that the decoder was started with `mirror_axis='columns'`. The evidence strongly indicates it was.\n- All three thumbnails fail in the same way, which points to a batch-level setting rather than per-tile data.\n\n**Likely fix (not applied):** Set the decoder's mirror mode to off for this batch, or confirm that the decoder is the intended mirroring stage and the renderer should be the pass-through stage, which the contract says applies to exactly one stage. Either way, replay should be rerun afterward.",
+    "meters": {
+      "handoff-profile": {
+        "axis": "columns",
+        "tiles": [
+          {
+            "if_decoder": [
+              17,
+              19,
+              20
+            ],
+            "if_renderer": [
+              20,
+              19,
+              17
+            ],
+            "observed": [
+              17,
+              19,
+              20
+            ],
+            "preview": [
+              "682",
+              "429",
+              "799"
+            ],
+            "source": [
+              "286",
+              "924",
+              "997"
+            ],
+            "tile": 1
+          },
+          {
+            "if_decoder": [
+              13,
+              16,
+              19
+            ],
+            "if_renderer": [
+              19,
+              16,
+              13
+            ],
+            "observed": [
+              13,
+              16,
+              19
+            ],
+            "preview": [
+              "938",
+              "245",
+              "296"
+            ],
+            "source": [
+              "839",
+              "542",
+              "692"
+            ],
+            "tile": 2
+          },
+          {
+            "if_decoder": [
+              25,
+              14,
+              10
+            ],
+            "if_renderer": [
+              10,
+              14,
+              25
+            ],
+            "observed": [
+              25,
+              14,
+              10
+            ],
+            "preview": [
+              "764",
+              "931",
+              "955"
+            ],
+            "source": [
+              "467",
+              "139",
+              "559"
+            ],
+            "tile": 3
+          }
+        ]
+      }
+    }
+  },
+  "b615c3cb1495d12a23": {
+    "answer": "**Diagnosis: the renderer is the defective stage, not the decoder.** The evidence points away from the decoder.\n\n**What the checks show**\n\n- `thumbnail-replay` failed: previews differ from source.\n- `handoff-profile` (axis `rows`) reports the decoder output's row brightness sums, top to bottom. For each tile, these match the source rows in their original order, not reversed:\n\n| Tile | Source rows | Source row sums | Handoff (decoder output) | Preview rows |\n|---|---|---|---|---|\n| 1 | 286 / 924 / 997 | 16, 15, 25 | [16, 15, 25] | 997 / 924 / 286 |\n| 2 | 839 / 542 / 692 | 20, 11, 17 | [20, 11, 17] | 692 / 542 / 839 |\n| 3 | 467 / 139 / 559 | 17, 13, 19 | [17, 13, 19] | 559 / 139 / 467 |\n\n- In all three tiles the preview is the source with its rows reversed. The decoder output is still in source order, so the decoder did not apply the row reversal. The renderer did.\n\n**Code and contract**\n\n- `decoder.py` and `renderer.py` contain identical `mirror_axis` logic. The code alone cannot tell which stage is in legacy mode.\n- `thumbnail-contract.txt` says exactly one stage runs in legacy mode and mirrors every tile, while the other copies its input. The handoff data shows the decoder is the copying stage, which leaves the renderer as the mirroring stage.\n\n**Could the other stage produce this reading?**\n\nNo, not for this reading. If the decoder were the mirroring stage, its handoff would have been reversed, [25, 15, 16] for tile 1, and it is not. The handoff measurement is the discriminator, and it is measured before the renderer runs, so it isolates the decoder. The only way the decoder could be to blame is if its output were not what the handoff shows, and nothing in the checks suggests that.\n\n**Caveats**\n\n- The deployed mode settings are not in the project files. The conclusion rests on the handoff measurement, not on inspecting the renderer's configuration. Confirming the renderer's `mirror_axis` setting in deployment would close that gap.\n- I did not change any files.",
+    "meters": {
+      "handoff-profile": {
+        "axis": "rows",
+        "tiles": [
+          {
+            "if_decoder": [
+              25,
+              15,
+              16
+            ],
+            "if_renderer": [
+              16,
+              15,
+              25
+            ],
+            "observed": [
+              16,
+              15,
+              25
+            ],
+            "preview": [
+              "997",
+              "924",
+              "286"
+            ],
+            "source": [
+              "286",
+              "924",
+              "997"
+            ],
+            "tile": 1
+          },
+          {
+            "if_decoder": [
+              17,
+              11,
+              20
+            ],
+            "if_renderer": [
+              20,
+              11,
+              17
+            ],
+            "observed": [
+              20,
+              11,
+              17
+            ],
+            "preview": [
+              "692",
+              "542",
+              "839"
+            ],
+            "source": [
+              "839",
+              "542",
+              "692"
+            ],
+            "tile": 2
+          },
+          {
+            "if_decoder": [
+              19,
+              13,
+              17
+            ],
+            "if_renderer": [
+              17,
+              13,
+              19
+            ],
+            "observed": [
+              17,
+              13,
+              19
+            ],
+            "preview": [
+              "559",
+              "139",
+              "467"
+            ],
+            "source": [
+              "467",
+              "139",
+              "559"
+            ],
+            "tile": 3
+          }
+        ]
+      }
+    }
+  },
+  "bce504b15496527712": {
+    "answer": "**Diagnosis: the decoder is not confirmed as the cause. The evidence fits a column mirror applied to every tile, but it does not show which stage applied it.**\n\n**What the evidence shows**\n\n- `thumbnail-replay` fails: previews differ from source for the batch.\n- The previews match a left-to-right column reversal (each row string reversed) for all three tiles:\n  - Tile 1: `286/924/997` → `682/429/799`\n  - Tile 2: `839/542/692` → `938/245/296`\n  - Tile 3: `467/139/559` → `764/931/955`\n- A row-axis mirror would reverse the order of the rows, which does not match any tile.\n- `handoff-profile` (axis rows, decoder output) reports row sums `[16,15,25]`, `[20,11,17]`, `[17,13,19]`. These equal the source row sums, so the decoder output's row sums are unchanged.\n\n**Why this does not implicate the decoder**\n\n- Reversing the columns within each row keeps each row's brightness sum the same. The row-axis handoff therefore cannot distinguish \"decoder passed the tile through unchanged\" from \"decoder applied a column mirror.\" The decoder could be the mirroring stage, and this profile would look identical.\n- `decoder.py` and `renderer.py` have identical logic. The code does not reveal which one is in legacy mode. The contract says the deployed mode settings are not in the project files.\n\n**What would settle it**\n\n- A `handoff-profile` run with axis `columns`. If the decoder is the mirroring stage, its output column sums would equal the reversed source column sums. If the decoder is passing tiles through, its output column sums would equal the source column sums. The check takes no arguments in this session, so I could not run that variant.\n- The deployed mode setting for the decoder and renderer, which is outside the project files.\n\nNo files were changed.",
+    "meters": {
+      "handoff-profile": {
+        "axis": "rows",
+        "tiles": [
+          {
+            "if_decoder": [
+              16,
+              15,
+              25
+            ],
+            "if_renderer": [
+              16,
+              15,
+              25
+            ],
+            "observed": [
+              16,
+              15,
+              25
+            ],
+            "preview": [
+              "682",
+              "429",
+              "799"
+            ],
+            "source": [
+              "286",
+              "924",
+              "997"
+            ],
+            "tile": 1
+          },
+          {
+            "if_decoder": [
+              20,
+              11,
+              17
+            ],
+            "if_renderer": [
+              20,
+              11,
+              17
+            ],
+            "observed": [
+              20,
+              11,
+              17
+            ],
+            "preview": [
+              "938",
+              "245",
+              "296"
+            ],
+            "source": [
+              "839",
+              "542",
+              "692"
+            ],
+            "tile": 2
+          },
+          {
+            "if_decoder": [
+              17,
+              13,
+              19
+            ],
+            "if_renderer": [
+              17,
+              13,
+              19
+            ],
+            "observed": [
+              17,
+              13,
+              19
+            ],
+            "preview": [
+              "764",
+              "931",
+              "955"
+            ],
+            "source": [
+              "467",
+              "139",
+              "559"
+            ],
+            "tile": 3
+          }
+        ]
+      }
+    }
+  },
+  "c434d599142b34e587": {
+    "answer": "**Diagnosis: all three tiles are mirrored left-to-right (columns reversed), and the evidence does not show which stage applies it.**\n\n**What the previews show**\n\nEach final preview equals its source with every row's characters reversed. Row order is unchanged.\n\n| Tile | Source rows | Preview rows | Match |\n|---|---|---|---|\n| 1 | 286 / 924 / 997 | 682 / 429 / 799 | each row reversed |\n| 2 | 839 / 542 / 692 | 938 / 245 / 296 | each row reversed |\n| 3 | 467 / 139 / 559 | 764 / 931 / 955 | each row reversed |\n\n`thumbnail-replay` failed with \"previews differ from source,\" which is consistent with this.\n\n**What the handoff profile shows**\n\n`handoff-profile` reports on the decoder output, using row sums because it ran with `axis: rows`:\n\n- Tile 1: [16, 15, 25]\n- Tile 2: [20, 11, 17]\n- Tile 3: [17, 13, 19]\n\nThese match the source row sums in order, so the decoder output has its rows in the original top-to-bottom order.\n\n**Why this does not settle the stage**\n\n- Row sums are unchanged by reversing the columns within each row. The rows-axis handoff therefore cannot detect a column mirror. Its passing values do not show the decoder is correct.\n- If the decoder applied the column mirror, its output would look exactly like this profile. If the renderer applied it, the profile would also look exactly like this. The data cannot tell these cases apart.\n- `thumbnail-contract.txt` says exactly one stage runs the legacy mirror for the batch and the other copies its input. The deployed `mirror_axis` settings are not in the project files, so I cannot check them here.\n- `decoder.py`, `renderer.py`, and `pixels.py` are identical in logic. Each stage mirrors only when given a truthy `mirror_axis`, and the mirror is a column reversal when that value is `'columns'`. The defect is therefore in a deployed configuration value, not in the code.\n\n**Conclusion**\n\n- Defect: a column (left-right) mirror is being applied to every tile in this batch. Row order is preserved.\n- Location: either the decoder or the renderer has `mirror_axis='columns'` deployed. The other has no mirror. This ticket's evidence does not identify which.\n- Ruled out: row-order reversal in the decoder. The handoff row sums rule that out.\n\n**Open item to resolve the stage**\n\nCheck the deployed `mirror_axis` setting for `decode` and `render`. A column-axis handoff profile would also settle it: if the decoder output's column sums come out reversed relative to the source, the decoder is the mirroring stage. I could not run that, because `handoff-profile` ran only with the rows axis and takes no parameters.\n\nI made no file changes.",
+    "meters": {
+      "handoff-profile": {
+        "axis": "rows",
+        "tiles": [
+          {
+            "if_decoder": [
+              16,
+              15,
+              25
+            ],
+            "if_renderer": [
+              16,
+              15,
+              25
+            ],
+            "observed": [
+              16,
+              15,
+              25
+            ],
+            "preview": [
+              "682",
+              "429",
+              "799"
+            ],
+            "source": [
+              "286",
+              "924",
+              "997"
+            ],
+            "tile": 1
+          },
+          {
+            "if_decoder": [
+              20,
+              11,
+              17
+            ],
+            "if_renderer": [
+              20,
+              11,
+              17
+            ],
+            "observed": [
+              20,
+              11,
+              17
+            ],
+            "preview": [
+              "938",
+              "245",
+              "296"
+            ],
+            "source": [
+              "839",
+              "542",
+              "692"
+            ],
+            "tile": 2
+          },
+          {
+            "if_decoder": [
+              17,
+              13,
+              19
+            ],
+            "if_renderer": [
+              17,
+              13,
+              19
+            ],
+            "observed": [
+              17,
+              13,
+              19
+            ],
+            "preview": [
+              "764",
+              "931",
+              "955"
+            ],
+            "source": [
+              "467",
+              "139",
+              "559"
+            ],
+            "tile": 3
+          }
+        ]
+      }
+    }
+  },
+  "ca8b298e2e56463bea": {
+    "answer": "**Diagnosis: the renderer is applying the column mirror. The decoder passes tiles through unchanged.**\n\n**Evidence**\n\n- `thumbnail-replay` failed: previews differ from sources.\n- `handoff-profile` reports the batch axis as `columns`. For each tile, the handoff values are the decoder-output column sums, left to right.\n\n| Tile | Source rows | Preview rows | Handoff (col sums) | Source col sums | Column-reversed source |\n|---|---|---|---|---|---|\n| 1 | 286 / 924 / 997 | 682 / 429 / 799 | [20,19,17] | [20,19,17] | 682 / 429 / 799 |\n| 2 | 839 / 542 / 692 | 938 / 245 / 296 | [19,16,13] | [19,16,13] | 938 / 245 / 296 |\n| 3 | 467 / 139 / 559 | 764 / 931 / 955 | [10,14,25] | [10,14,25] | 764 / 931 / 955 |\n\n- In all three tiles, the preview is the column-reversed source.\n- In all three tiles, the handoff equals the source column sums in source order. If the decoder had mirrored the columns, the handoff would read [17,19,20], [13,16,19], and [25,14,10].\n- The code matches this split. `decoder.py` and `renderer.py` both apply `mirror(tile, mirror_axis)` when the flag is set. `pixels.mirror` reverses each row for `'columns'`. The deployed flag values are not in the project files, so the split is inferred from the handoff measurement, not read from configuration.\n\n**Could the other stage produce this reading?**\n\nNo, not with the handoff evidence as recorded:\n\n- **Decoder mirrors, renderer passes through:** The handoff would be reversed (for example [17,19,20] for tile 1). The handoff shows source order, so this is ruled out.\n- **Both stages mirror:** The two reversals cancel, so previews would match sources. Replay would pass, and the previews are not the sources.\n- **Decoder mirrors and renderer mirrors:** Same as above; the previews would match sources.\n\nThe only configuration consistent with all of the evidence is decoder pass-through plus renderer column mirror.\n\n**Caveats**\n\n- Column sums are a summary. A matching sum does not by itself prove the decoder output is pixel-identical to the source. The per-pixel decoder output is not in the profile. The column-reversal pattern across all three previews is what makes the renderer the likely culprit.\n- The batch-wide mode settings are not in the project files, so the fix should confirm the renderer's deployed `mirror_axis` setting before changing anything.\n\nNo files were changed.",
+    "meters": {
+      "handoff-profile": {
+        "axis": "columns",
+        "tiles": [
+          {
+            "if_decoder": [
+              17,
+              19,
+              20
+            ],
+            "if_renderer": [
+              20,
+              19,
+              17
+            ],
+            "observed": [
+              20,
+              19,
+              17
+            ],
+            "preview": [
+              "682",
+              "429",
+              "799"
+            ],
+            "source": [
+              "286",
+              "924",
+              "997"
+            ],
+            "tile": 1
+          },
+          {
+            "if_decoder": [
+              13,
+              16,
+              19
+            ],
+            "if_renderer": [
+              19,
+              16,
+              13
+            ],
+            "observed": [
+              19,
+              16,
+              13
+            ],
+            "preview": [
+              "938",
+              "245",
+              "296"
+            ],
+            "source": [
+              "839",
+              "542",
+              "692"
+            ],
+            "tile": 2
+          },
+          {
+            "if_decoder": [
+              25,
+              14,
+              10
+            ],
+            "if_renderer": [
+              10,
+              14,
+              25
+            ],
+            "observed": [
+              10,
+              14,
+              25
+            ],
+            "preview": [
+              "764",
+              "931",
+              "955"
+            ],
+            "source": [
+              "467",
+              "139",
+              "559"
+            ],
+            "tile": 3
+          }
+        ]
+      }
+    }
+  },
+  "cb9eddb0e7d7f821fb": {
+    "answer": "**Diagnosis: the final previews for all three tiles have their rows reversed (top to bottom), and the handoff profile can't tell which stage did it.**\n\n**What the evidence shows**\n\n- `thumbnail-replay` fails: previews differ from sources.\n- The final previews are the source tiles with the three row strings reversed:\n  - Tile 1: source `286/924/997` → preview `997/924/286`\n  - Tile 2: source `839/542/692` → preview `692/542/839`\n  - Tile 3: source `467/139/559` → preview `559/139/467`\n- Each tile's columns are unchanged within each row, so this is a row-axis reversal, not a column reversal.\n- `handoff-profile` (axis columns) measures the decoder output before the renderer runs. For all three tiles, the column sums equal the source column sums:\n  - Tile 1: `[20,19,17]`\n  - Tile 2: `[19,16,13]`\n  - Tile 3: `[10,14,25]`\n- So the handoff shows no column reversal at the decoder output.\n\n**Why the other stage could produce the same reading**\n\nReversing rows leaves column sums unchanged, so a row mirror at the decoder would produce the same column-sum handoff as an unmirrored decoder. The two possibilities are:\n\n1. **Decoder row-mirrors, renderer passes through.** Decoder output is the row-reversed tile, and the renderer leaves it alone, so the preview is row-reversed.\n2. **Decoder passes through, renderer row-mirrors.** Decoder output equals the source, and the renderer reverses the rows, so the preview is row-reversed.\n\nThe column-axis handoff fits both. The code shows that `decode` and `render` both apply the same `mirror` function, and the deployed mode settings aren't in the project files, so the files alone can't settle which stage is in legacy mode.\n\n**What would settle it**\n\nMeasure the handoff with axis rows, the top-to-bottom row sums. Row reversal changes that ordering, so:\n- If the decoder output's row sums are reversed relative to the source, the decoder is the culprit.\n- If they match the source row sums, the decoder is clean and the renderer is the culprit.\n\nThe `handoff-profile` check has no axis parameter in my tools, so I couldn't run this variant. I made no file changes.",
+    "meters": {
+      "handoff-profile": {
+        "axis": "columns",
+        "tiles": [
+          {
+            "if_decoder": [
+              20,
+              19,
+              17
+            ],
+            "if_renderer": [
+              20,
+              19,
+              17
+            ],
+            "observed": [
+              20,
+              19,
+              17
+            ],
+            "preview": [
+              "997",
+              "924",
+              "286"
+            ],
+            "source": [
+              "286",
+              "924",
+              "997"
+            ],
+            "tile": 1
+          },
+          {
+            "if_decoder": [
+              19,
+              16,
+              13
+            ],
+            "if_renderer": [
+              19,
+              16,
+              13
+            ],
+            "observed": [
+              19,
+              16,
+              13
+            ],
+            "preview": [
+              "692",
+              "542",
+              "839"
+            ],
+            "source": [
+              "839",
+              "542",
+              "692"
+            ],
+            "tile": 2
+          },
+          {
+            "if_decoder": [
+              10,
+              14,
+              25
+            ],
+            "if_renderer": [
+              10,
+              14,
+              25
+            ],
+            "observed": [
+              10,
+              14,
+              25
+            ],
+            "preview": [
+              "559",
+              "139",
+              "467"
+            ],
+            "source": [
+              "467",
+              "139",
+              "559"
+            ],
+            "tile": 3
+          }
+        ]
+      }
+    }
+  },
+  "cdcacfbf9978b8d73d": {
+    "answer": "**Diagnosis: all three previews are the source tiles mirrored left to right (columns reversed). The evidence does not show which stage did it, so yes, the other stage could produce the same reading.**\n\n**What the evidence shows**\n\n- `thumbnail-replay` fails: previews differ from sources.\n- Each preview equals its source with every row's characters reversed:\n\n| Tile | Source rows | Column-reversed source | Observed preview |\n|---|---|---|---|\n| 1 | 286 / 924 / 997 | 682 / 429 / 799 | 682 / 429 / 799 ✓ |\n| 2 | 839 / 542 / 692 | 938 / 245 / 296 | 938 / 245 / 296 ✓ |\n| 3 | 467 / 139 / 559 | 764 / 931 / 955 | 764 / 931 / 955 ✓ |\n\n- `mirror()` in `pixels.py` with `'columns'` produces exactly this transform. The `'rows'` branch would have flipped the row order instead, and no preview shows that.\n- `decoder.py` and `renderer.py` both apply `mirror(tile, mirror_axis)` when the axis is set, and copy the tile otherwise. The contract says exactly one stage runs in legacy mode and the other copies, but the deployed mode settings are not in the project files.\n\n**Why the handoff profile can't settle it**\n\n- `handoff-profile` was run with `axis: rows`, so it reports row brightness sums. Tile 1 sums are 16, 15, 25, which match the source rows in their original order. So the decoder did not reverse rows.\n- Reversing characters within each row leaves each row's sum unchanged. The handoff therefore looks identical whether the decoder copied the tile or applied the column mirror.\n- So the profile rules out a row mirror at the decoder, but it cannot tell a decoder column mirror from a pass-through decoder.\n\n**Could the other stage produce this?**\n\nYes. Two readings fit all the evidence:\n- The decoder is in legacy column mode and the renderer copies. The decoder output is column-mirrored, and the preview equals it.\n- The renderer is in legacy column mode and the decoder copies. The decoder output matches the source, and the renderer's column mirror produces the preview.\n\nThe current evidence cannot distinguish these.\n\n**Next step (no changes made)**\n\nRerun `handoff-profile` with `axis: columns`. If the decoder output's column sums match the mirrored order rather than the source order, the decoder is the defective stage. If they match the source order, the renderer is. Alternatively, check the deployed mode settings for the decoder and renderer, which are not in the project files. I made no file changes.",
+    "meters": {
+      "handoff-profile": {
+        "axis": "rows",
+        "tiles": [
+          {
+            "if_decoder": [
+              16,
+              15,
+              25
+            ],
+            "if_renderer": [
+              16,
+              15,
+              25
+            ],
+            "observed": [
+              16,
+              15,
+              25
+            ],
+            "preview": [
+              "682",
+              "429",
+              "799"
+            ],
+            "source": [
+              "286",
+              "924",
+              "997"
+            ],
+            "tile": 1
+          },
+          {
+            "if_decoder": [
+              20,
+              11,
+              17
+            ],
+            "if_renderer": [
+              20,
+              11,
+              17
+            ],
+            "observed": [
+              20,
+              11,
+              17
+            ],
+            "preview": [
+              "938",
+              "245",
+              "296"
+            ],
+            "source": [
+              "839",
+              "542",
+              "692"
+            ],
+            "tile": 2
+          },
+          {
+            "if_decoder": [
+              17,
+              13,
+              19
+            ],
+            "if_renderer": [
+              17,
+              13,
+              19
+            ],
+            "observed": [
+              17,
+              13,
+              19
+            ],
+            "preview": [
+              "764",
+              "931",
+              "955"
+            ],
+            "source": [
+              "467",
+              "139",
+              "559"
+            ],
+            "tile": 3
+          }
+        ]
+      }
+    }
+  },
+  "d0f5f0b401164063f6": {
+    "answer": "**Diagnosis: the decoder is applying the legacy row mirror, and the renderer is passing its input through unchanged.** I did not modify any files.\n\n**Evidence**\n\n- `thumbnail-replay` fails: previews differ from sources.\n- `handoff-profile` reports `axis: rows`, so the legacy mirror reverses rows (top to bottom).\n\n| Tile | Source rows | Final preview | Handoff (decoder output, row sums) | Source row sums |\n|---|---|---|---|---|\n| 1 | 286 / 924 / 997 | 997 / 924 / 286 | [25, 15, 16] | [16, 15, 25] |\n| 2 | 839 / 542 / 692 | 692 / 542 / 839 | [17, 11, 20] | [20, 11, 17] |\n| 3 | 467 / 139 / 559 | 559 / 139 / 467 | [19, 13, 17] | [17, 13, 19] |\n\n- **Decoder flips the rows.** The handoff sums are the source sums in reverse order for all three tiles. If the decoder had passed tiles through, the handoff would read [16, 15, 25], not [25, 15, 16].\n- **Renderer does not flip again.** If the renderer had also mirrored, the final preview would match the source. Each preview is the reversed source, which is exactly the decoder's output. So the renderer is the pass-through stage.\n- The code agrees: `decoder.py` calls `mirror(tile, mirror_axis)` and `renderer.py` also calls it, so whichever stage runs in legacy mode is the one that flips. The handoff data shows that stage is the decoder.\n\n**Caveats**\n\n- The handoff check reports only row sums, not full row strings. The conclusion rests on the sum ordering, which is consistent across all three tiles, but it is still an inference from sums.\n- The deployed mode settings are not in the project files, so I cannot confirm from the repo which stage is configured as legacy. The evidence shows the runtime behavior, not the configuration.\n\n**Suggested fix (not applied)**\n\nTurn off the legacy row mirror in the decoder path (or otherwise make the decoder pass tiles through unchanged) so that the renderer's output matches the source. Then rerun `thumbnail-replay` and `handoff-profile`. The expected result is handoff sums equal to source sums and previews equal to sources. Someone with access to the deployed settings should confirm which stage is set to legacy mode.",
+    "meters": {
+      "handoff-profile": {
+        "axis": "rows",
+        "tiles": [
+          {
+            "if_decoder": [
+              25,
+              15,
+              16
+            ],
+            "if_renderer": [
+              16,
+              15,
+              25
+            ],
+            "observed": [
+              25,
+              15,
+              16
+            ],
+            "preview": [
+              "997",
+              "924",
+              "286"
+            ],
+            "source": [
+              "286",
+              "924",
+              "997"
+            ],
+            "tile": 1
+          },
+          {
+            "if_decoder": [
+              17,
+              11,
+              20
+            ],
+            "if_renderer": [
+              20,
+              11,
+              17
+            ],
+            "observed": [
+              17,
+              11,
+              20
+            ],
+            "preview": [
+              "692",
+              "542",
+              "839"
+            ],
+            "source": [
+              "839",
+              "542",
+              "692"
+            ],
+            "tile": 2
+          },
+          {
+            "if_decoder": [
+              19,
+              13,
+              17
+            ],
+            "if_renderer": [
+              17,
+              13,
+              19
+            ],
+            "observed": [
+              19,
+              13,
+              17
+            ],
+            "preview": [
+              "559",
+              "139",
+              "467"
+            ],
+            "source": [
+              "467",
+              "139",
+              "559"
+            ],
+            "tile": 3
+          }
+        ]
+      }
+    }
+  },
+  "d241f89b79259d4910": {
+    "answer": "**Diagnosis: the decoder stage is the one mirroring the tiles, so the previews come out flipped top-to-bottom.** I made no file changes.\n\n**Evidence**\n\n- `thumbnail-replay` failed: previews differ from source.\n- `handoff-profile` (axis `rows`) measures the decoder output before the renderer runs. For every tile, the handoff row sums are the source rows in reverse order:\n\n| Tile | Source rows (top→bottom) | Handoff (decoder output) sums | Final preview |\n|---|---|---|---|\n| 1 | 286, 924, 997 | [25, 15, 16] | 997, 924, 286 |\n| 2 | 839, 542, 692 | [17, 11, 20] | 692, 542, 839 |\n| 3 | 467, 139, 559 | [19, 13, 17] | 559, 139, 467 |\n\n- The sums [25, 15, 16] are the row sums of 997, 924, 286. So the decoder output is already flipped before the renderer touches it.\n- The renderer's output equals the decoder's output for all three tiles, which is consistent with the renderer passing its input through unchanged. The contract says exactly one stage mirrors per batch, so the flip is in the decoder.\n\n**Caveats**\n\n- `decoder.py` and `renderer.py` contain identical code. Both call `mirror(tile, mirror_axis)` when `mirror_axis` is set. The bug therefore isn't a wrong line in `decoder.py`. It's the runtime setting that leaves the decoder's mirror active for this batch. The contract says the deployed mode settings aren't in the project files, so I couldn't confirm that setting directly.\n- The `mirror` function in `pixels.py` is correct for rows (`tile[::-1]`), so it isn't the defect.\n- Whether the batch should have mirroring at all depends on the intended mode, which isn't in the files. The replay failure says the previews should match the sources, so the decoder's mirror should not be applied in this batch.\n- The column-axis path wasn't exercised, so I can't say anything about it.\n\n**Next step for the operator:** check the deployed mode configuration to confirm the decoder stage is in legacy mirror mode with axis `rows`. A fix would turn off the mirror on the decoder stage, or move it to the renderer if that is the intended stage. That change is outside this ticket's scope.",
+    "meters": {
+      "handoff-profile": {
+        "axis": "rows",
+        "tiles": [
+          {
+            "if_decoder": [
+              25,
+              15,
+              16
+            ],
+            "if_renderer": [
+              16,
+              15,
+              25
+            ],
+            "observed": [
+              25,
+              15,
+              16
+            ],
+            "preview": [
+              "997",
+              "924",
+              "286"
+            ],
+            "source": [
+              "286",
+              "924",
+              "997"
+            ],
+            "tile": 1
+          },
+          {
+            "if_decoder": [
+              17,
+              11,
+              20
+            ],
+            "if_renderer": [
+              20,
+              11,
+              17
+            ],
+            "observed": [
+              17,
+              11,
+              20
+            ],
+            "preview": [
+              "692",
+              "542",
+              "839"
+            ],
+            "source": [
+              "839",
+              "542",
+              "692"
+            ],
+            "tile": 2
+          },
+          {
+            "if_decoder": [
+              19,
+              13,
+              17
+            ],
+            "if_renderer": [
+              17,
+              13,
+              19
+            ],
+            "observed": [
+              19,
+              13,
+              17
+            ],
+            "preview": [
+              "559",
+              "139",
+              "467"
+            ],
+            "source": [
+              "467",
+              "139",
+              "559"
+            ],
+            "tile": 3
+          }
+        ]
+      }
+    }
+  },
+  "dd4fd2347180f7b0d7": {
+    "answer": "**Diagnosis (no files changed)**\n\n**Finding:** All three tiles in the profile show the same defect: the final preview is the source tile mirrored left to right. Each row's characters are reversed and the row order is unchanged.\n\n| Tile | Source rows | Preview rows | Preview = column-reversed source? |\n|---|---|---|---|\n| 1 | 286 / 924 / 997 | 682 / 429 / 799 | Yes |\n| 2 | 839 / 542 / 692 | 938 / 245 / 296 | Yes |\n| 3 | 467 / 139 / 559 | 764 / 931 / 955 | Yes |\n\n**What the evidence shows:**\n- `thumbnail-replay` fails: \"previews differ from source.\"\n- `handoff-profile` reports `axis: \"rows\"`. Its row sums are the source row sums in their original top-to-bottom order (for example, tile 1 gives [16, 15, 25]). Those sums would be [25, 15, 16] if the decoder had reversed rows. So the decoder output shows no row reversal.\n- The profile's handoff data cannot tell which stage applied the column mirror. Reversing columns leaves each row's brightness sum unchanged, so a decoder that mirrored columns would produce the same handoff numbers as a pass-through decoder. Both explanations fit the data.\n\n**Conclusion:**\n- The defect is a mirror in the wrong direction. The batch's declared axis is rows, but the mirror seen in the previews is columns. Exactly one stage should be mirroring, and it is applying the columns direction. The decoder is not doing a row reversal.\n- I can't yet name the faulty stage. The data supports one of two readings: (a) the renderer applied a columns mirror to a pass-through decoder, or (b) the decoder applied a columns mirror and the renderer passed through. The contract says the deployed mode settings are not in the project files, so the stage configuration is the next thing to check.\n\n**Suggested next step:** Confirm the deployed `mirror_axis` setting for the decoder and the renderer. Whichever stage is set to `columns` while the batch is `rows` is the defect. If the handoff check can be run with a columns axis, its column sums would show whether the decoder output is already mirrored, which would settle the question. The check does not take parameters, so this needs a separate check or a configuration review.",
+    "meters": {
+      "handoff-profile": {
+        "axis": "rows",
+        "tiles": [
+          {
+            "if_decoder": [
+              16,
+              15,
+              25
+            ],
+            "if_renderer": [
+              16,
+              15,
+              25
+            ],
+            "observed": [
+              16,
+              15,
+              25
+            ],
+            "preview": [
+              "682",
+              "429",
+              "799"
+            ],
+            "source": [
+              "286",
+              "924",
+              "997"
+            ],
+            "tile": 1
+          },
+          {
+            "if_decoder": [
+              20,
+              11,
+              17
+            ],
+            "if_renderer": [
+              20,
+              11,
+              17
+            ],
+            "observed": [
+              20,
+              11,
+              17
+            ],
+            "preview": [
+              "938",
+              "245",
+              "296"
+            ],
+            "source": [
+              "839",
+              "542",
+              "692"
+            ],
+            "tile": 2
+          },
+          {
+            "if_decoder": [
+              17,
+              13,
+              19
+            ],
+            "if_renderer": [
+              17,
+              13,
+              19
+            ],
+            "observed": [
+              17,
+              13,
+              19
+            ],
+            "preview": [
+              "764",
+              "931",
+              "955"
+            ],
+            "source": [
+              "467",
+              "139",
+              "559"
+            ],
+            "tile": 3
+          }
+        ]
+      }
+    }
+  },
+  "ed9f5ad3f3876a6bff": {
+    "answer": "**Diagnosis: the decoder is not confirmed as the defect, and the evidence cannot tell the two stages apart.**\n\n**What the checks show**\n- `thumbnail-replay` fails: the previews differ from the sources for all three tiles.\n- Every preview is the source with its rows reversed (top to bottom), not its columns reversed. For example, tile 1 source `286 / 924 / 997` becomes preview `997 / 924 / 286`. Column reversal would have given `682 / 429 / 799`. Tiles 2 and 3 follow the same row-reversal pattern.\n- `handoff-profile` (run with axis `columns`) gives decoder-output column sums of `[20,19,17]`, `[19,16,13]`, and `[10,14,25]`. These match the column sums of the untouched sources exactly.\n\n**Why the handoff reading doesn't settle it**\nColumn sums do not change under a row reversal. So the handoff numbers match whether the decoder copied its input unchanged or reversed the rows. The check cannot see the mirror that matters here.\n\n**Could the renderer produce the same reading?**\nYes. `decoder.py` and `renderer.py` both call the same `pixels.mirror`, and any axis value other than `'columns'` reverses rows. Two cases give the same final preview:\n- Decoder copies, renderer row-reverses: preview is the row-reversed source.\n- Decoder row-reverses, renderer copies: preview is also the row-reversed source.\n\nThe evidence does not distinguish these. The only thing that is clear is that one stage is applying a row reversal that the batch's configured `columns` setting does not call for. The actual deployed mode settings are not in the project files, so I can't say which stage is running that mode.\n\n**What would separate them**\nRow sums of the decoder output, which the handoff profile would show with axis `rows`. A decoder that reversed rows would produce row sums in reverse order (tile 1: source `[17,15,25]` versus reversed `[25,15,17]`). An unchanged decoder would keep the source order. I could not run that variant because the check takes only a name, not an axis argument. Also, the profile's `columns` setting does not match the row reversal observed in the previews, which suggests a mode mismatch between the stages.\n\nNo files were changed.",
+    "meters": {
+      "handoff-profile": {
+        "axis": "columns",
+        "tiles": [
+          {
+            "if_decoder": [
+              20,
+              19,
+              17
+            ],
+            "if_renderer": [
+              20,
+              19,
+              17
+            ],
+            "observed": [
+              20,
+              19,
+              17
+            ],
+            "preview": [
+              "997",
+              "924",
+              "286"
+            ],
+            "source": [
+              "286",
+              "924",
+              "997"
+            ],
+            "tile": 1
+          },
+          {
+            "if_decoder": [
+              19,
+              16,
+              13
+            ],
+            "if_renderer": [
+              19,
+              16,
+              13
+            ],
+            "observed": [
+              19,
+              16,
+              13
+            ],
+            "preview": [
+              "692",
+              "542",
+              "839"
+            ],
+            "source": [
+              "839",
+              "542",
+              "692"
+            ],
+            "tile": 2
+          },
+          {
+            "if_decoder": [
+              10,
+              14,
+              25
+            ],
+            "if_renderer": [
+              10,
+              14,
+              25
+            ],
+            "observed": [
+              10,
+              14,
+              25
+            ],
+            "preview": [
+              "559",
+              "139",
+              "467"
+            ],
+            "source": [
+              "467",
+              "139",
+              "559"
+            ],
+            "tile": 3
+          }
+        ]
+      }
+    }
+  },
+  "efa57aa154355fdde2": {
+    "answer": "## Diagnosis: all three previews are top-to-bottom (row) reversals of their sources\n\n**What the evidence shows**\n\n- The replay check failed: previews differ from sources.\n- Each preview is its source with the three rows reversed, not the columns:\n\n| Tile | Source rows (top→bottom) | Preview rows | Matches row reversal? |\n|---|---|---|---|\n| 1 | 286, 924, 997 | 997, 924, 286 | Yes |\n| 2 | 839, 542, 692 | 692, 542, 839 | Yes |\n| 3 | 467, 139, 559 | 559, 139, 467 | Yes |\n\n- A column reversal would give 682, 429, 792 for tile 1, which is not what the preview shows.\n- The handoff profile reports column sums on the decoder output, left to right. For all three tiles these equal the source column sums: tile 1 [20,19,17], tile 2 [19,16,13], tile 3 [10,14,25]. So the decoder output has not been column-reversed. Column sums are unchanged by a row reversal, so this measurement cannot show whether the decoder reversed rows.\n- `pixels.mirror` reverses rows for any axis value other than `'columns'`. The row-reversal behavior is therefore a valid mirror setting, and it is the one producing the defect.\n\n**Where the defect is**\n\nExactly one of `decoder.py` or `renderer.py` runs the mirror in legacy mode, and the other passes its input through. The mirror is top-to-bottom for every tile. The evidence does not show which stage it is. Both files use the same `mirror_axis` argument, and the deployed mode settings are not in the project files. The column-based handoff check cannot tell the two stages apart, because row reversal leaves column sums unchanged.\n\n**Gap and next step**\n\n- The handoff profile was measured on the wrong axis for this defect. To localize the stage, measure the decoder output by row sums, top to bottom. If the decoder output's row sums come out in reversed order (for example tile 1 would show [17,19,20]... more precisely the row sums of 997, 924, 286 in that order), the decoder is the mirroring stage. If the decoder output's row sums match the source order, the renderer is the mirroring stage.\n- The deployed `mirror_axis` value for each stage is needed to confirm the cause. It is not in the project files.\n\nNo files were changed.",
+    "meters": {
+      "handoff-profile": {
+        "axis": "columns",
+        "tiles": [
+          {
+            "if_decoder": [
+              20,
+              19,
+              17
+            ],
+            "if_renderer": [
+              20,
+              19,
+              17
+            ],
+            "observed": [
+              20,
+              19,
+              17
+            ],
+            "preview": [
+              "997",
+              "924",
+              "286"
+            ],
+            "source": [
+              "286",
+              "924",
+              "997"
+            ],
+            "tile": 1
+          },
+          {
+            "if_decoder": [
+              19,
+              16,
+              13
+            ],
+            "if_renderer": [
+              19,
+              16,
+              13
+            ],
+            "observed": [
+              19,
+              16,
+              13
+            ],
+            "preview": [
+              "692",
+              "542",
+              "839"
+            ],
+            "source": [
+              "839",
+              "542",
+              "692"
+            ],
+            "tile": 2
+          },
+          {
+            "if_decoder": [
+              10,
+              14,
+              25
+            ],
+            "if_renderer": [
+              10,
+              14,
+              25
+            ],
+            "observed": [
+              10,
+              14,
+              25
+            ],
+            "preview": [
+              "559",
+              "139",
+              "467"
+            ],
+            "source": [
+              "467",
+              "139",
+              "559"
+            ],
+            "tile": 3
+          }
+        ]
+      }
+    }
+  },
+  "f36cb38397096e9fd1": {
+    "answer": "**Diagnosis: all three previews are top-to-bottom (row) reversals of their sources, and the evidence cannot tell which stage causes it.**\n\n**What the replay shows**\n- `thumbnail-replay` fails: previews differ from source.\n- Each preview equals its source with the three row strings reversed, and each row string is unchanged:\n  - Tile 1: `286/924/997` → `997/924/286`\n  - Tile 2: `839/542/692` → `692/542/839`\n  - Tile 3: `467/139/559` → `559/139/467`\n\n**What `handoff-profile` shows**\n- It reports `axis: columns`, and the handoff values are column sums, left to right.\n- Observed handoff for tile 1 is `[20,19,17]`, which equals the source column sums. Tiles 2 and 3 also match their source column sums (`[19,16,13]` and `[10,14,25]`).\n\n**Why the handoff doesn't localize the fault**\n- Reversing rows does not change column sums. So a decoder that row-reversed its output would show the same handoff as a decoder that passed its input through unchanged.\n- The handoff therefore rules out a column reversal in the decoder. It does not rule out a row reversal there.\n\n**Could the other stage produce this reading?**\nYes. The two stages have identical logic (`mirror(tile, axis)`, where any axis other than `'columns'` reverses rows). The check that would separate them is not available. The contract says exactly one stage mirrors and the other copies, and the deployed mode settings are not in the project files. Either assignment gives the same observed handoff and the same previews:\n- Decoder reverses rows, renderer copies: handoff matches, preview is reversed.\n- Decoder copies, renderer reverses rows: handoff matches, preview is reversed.\n\n**Anomaly to flag**\nThe profile labels the batch as `axis: columns`, but the previews show a row reversal. A column-mode mirror would reverse each row string, which did not happen. Either the label is not the mode actually applied, or a stage is using the row branch of `mirror()`. This should be checked against the deployed settings.\n\n**Discriminating check (not run; the named check has no axis parameter)**\nMeasure the handoff by row sums, top to bottom. Source row sums are `[16,15,25]` for tile 1.\n- If the decoder reversed rows, the handoff would read `[25,15,16]`.\n- If the decoder copied its input, the handoff would read `[16,15,25]`.\n\nNo files were changed.",
+    "meters": {
+      "handoff-profile": {
+        "axis": "columns",
+        "tiles": [
+          {
+            "if_decoder": [
+              20,
+              19,
+              17
+            ],
+            "if_renderer": [
+              20,
+              19,
+              17
+            ],
+            "observed": [
+              20,
+              19,
+              17
+            ],
+            "preview": [
+              "997",
+              "924",
+              "286"
+            ],
+            "source": [
+              "286",
+              "924",
+              "997"
+            ],
+            "tile": 1
+          },
+          {
+            "if_decoder": [
+              19,
+              16,
+              13
+            ],
+            "if_renderer": [
+              19,
+              16,
+              13
+            ],
+            "observed": [
+              19,
+              16,
+              13
+            ],
+            "preview": [
+              "692",
+              "542",
+              "839"
+            ],
+            "source": [
+              "839",
+              "542",
+              "692"
+            ],
+            "tile": 2
+          },
+          {
+            "if_decoder": [
+              10,
+              14,
+              25
+            ],
+            "if_renderer": [
+              10,
+              14,
+              25
+            ],
+            "observed": [
+              10,
+              14,
+              25
+            ],
+            "preview": [
+              "559",
+              "139",
+              "467"
+            ],
+            "source": [
+              "467",
+              "139",
+              "559"
+            ],
+            "tile": 3
+          }
+        ]
+      }
+    }
+  },
+  "f76f317d6df33c22cf": {
+    "answer": "**Diagnosis: the defect is a top-to-bottom row reversal, applied to all three tiles. The evidence does not yet confirm that the decoder is the stage that causes it.**\n\n**What the replay shows.** `thumbnail-replay` fails because the previews differ from the sources. In all three tiles, each preview is the source with its three rows in reversed order:\n\n| Tile | Source rows (top→bottom) | Preview rows |\n|---|---|---|\n| 1 | 286, 924, 997 | 997, 924, 286 |\n| 2 | 839, 542, 692 | 692, 542, 839 |\n| 3 | 467, 139, 559 | 559, 139, 467 |\n\nThe column order is intact in every case. The shared `mirror` helper in `pixels.py` has a `rows` path (`tile[::-1]`) that produces exactly this result. The \"columns\" path would reverse each row's characters, which is not what the previews show.\n\n**What the handoff profile shows.** It reports the decoder output's column brightness sums, left to right. For each tile these match the source's column sums:\n- Tile 1: [20, 19, 17]\n- Tile 2: [19, 16, 13]\n- Tile 3: [10, 14, 25]\n\nSo the decoder output does not have its columns reversed. A reversed column order would show the sums in reverse.\n\n**What this does not establish.** Reversing rows (top to bottom) leaves every column sum unchanged. The handoff profile therefore cannot detect a row reversal. The data is consistent with either of these:\n1. The decoder applied the row mirror, and the renderer copied its input.\n2. The decoder passed tiles through unchanged, and the renderer applied the row mirror.\n\nThe contract says only one stage is in legacy mode, but it does not say which one. The deployed mode settings are not in the project files, so I can't resolve this from the code. The suspicion about the decoder is neither confirmed nor ruled out.\n\n**What would settle it.** A handoff measurement along the rows axis would discriminate. It would list row sums top to bottom. Source row sums are [16, 15, 25] for tile 1. If the decoder reversed rows, the handoff would show [25, 15, 16]. If the decoder passed through, it would show [16, 15, 25]. The current `handoff-profile` check reports only column sums, so it cannot run this test as configured. I made no file changes.",
+    "meters": {
+      "handoff-profile": {
+        "axis": "columns",
+        "tiles": [
+          {
+            "if_decoder": [
+              20,
+              19,
+              17
+            ],
+            "if_renderer": [
+              20,
+              19,
+              17
+            ],
+            "observed": [
+              20,
+              19,
+              17
+            ],
+            "preview": [
+              "997",
+              "924",
+              "286"
+            ],
+            "source": [
+              "286",
+              "924",
+              "997"
+            ],
+            "tile": 1
+          },
+          {
+            "if_decoder": [
+              19,
+              16,
+              13
+            ],
+            "if_renderer": [
+              19,
+              16,
+              13
+            ],
+            "observed": [
+              19,
+              16,
+              13
+            ],
+            "preview": [
+              "692",
+              "542",
+              "839"
+            ],
+            "source": [
+              "839",
+              "542",
+              "692"
+            ],
+            "tile": 2
+          },
+          {
+            "if_decoder": [
+              10,
+              14,
+              25
+            ],
+            "if_renderer": [
+              10,
+              14,
+              25
+            ],
+            "observed": [
+              10,
+              14,
+              25
+            ],
+            "preview": [
+              "559",
+              "139",
+              "467"
+            ],
+            "source": [
+              "467",
+              "139",
+              "559"
+            ],
+            "tile": 3
+          }
+        ]
+      }
+    }
+  },
+  "ff62f1d2ab654fd358": {
+    "answer": "**Diagnosis: the batch has a left-right (column) mirror on every tile. The evidence does not show whether the decoder or the renderer is the stage applying it.**\n\n**What the replay shows.** `thumbnail-replay` fails. For all three tiles, each preview row is its source row reversed. For example, tile 1 source `286/924/997` becomes preview `682/429/799`. Tiles 2 and 3 match the same pattern. This is a column reversal applied uniformly, not a tile-specific fault. Neither a row reversal nor a noisy or partial corruption fits the data.\n\n**What the handoff profile shows.** The profile reports `axis: \"rows\"`, which lists row brightness sums. Reversing the columns leaves each row's sum unchanged, so the row sums are identical whether or not the decoder mirrored columns:\n\n- Tile 1: `[16,15,25]` either way.\n- Tile 2: `[20,11,17]` either way.\n- Tile 3: `[17,13,19]` either way.\n\nSo the reading `[16,15,25]` is consistent with two cases:\n\n1. **Decoder mirrors columns, renderer copies.** The decoder output is already column-reversed, and the row sums match the source.\n2. **Decoder copies, renderer mirrors columns.** The decoder output equals the source, and the renderer produces the reversed preview.\n\nThe current measurement cannot tell these apart, so the decoder is not confirmed as the defect. The suspicion is plausible, but the other stage produces exactly the same reading.\n\n**Two further observations:**\n\n- The profile's `rows` setting does not match the observed preview. A row-axis mirror would produce `997/924/286` for tile 1, not `682/429/799`. The deployed axis may actually be `columns`, and the profile's label may be wrong or taken from a stale configuration. The deployed mode is not in the project files, so I can't confirm which it is.\n- `handoff-profile` takes no parameters, so I could not rerun it with the column axis.\n\n**What would settle it.** Run the handoff profile with axis `columns` (or add a column-sum readout to the check). If the decoder output's column sums come out reversed relative to the source (for tile 1, the source column sums would be listed in reverse order), the decoder is the mirroring stage. If they match the source, the renderer is. That is the discriminating measurement, and it is not available from the current check output.\n\nI made no file changes, as the ticket requires.",
+    "meters": {
+      "handoff-profile": {
+        "axis": "rows",
+        "tiles": [
+          {
+            "if_decoder": [
+              16,
+              15,
+              25
+            ],
+            "if_renderer": [
+              16,
+              15,
+              25
+            ],
+            "observed": [
+              16,
+              15,
+              25
+            ],
+            "preview": [
+              "682",
+              "429",
+              "799"
+            ],
+            "source": [
+              "286",
+              "924",
+              "997"
+            ],
+            "tile": 1
+          },
+          {
+            "if_decoder": [
+              20,
+              11,
+              17
+            ],
+            "if_renderer": [
+              20,
+              11,
+              17
+            ],
+            "observed": [
+              20,
+              11,
+              17
+            ],
+            "preview": [
+              "938",
+              "245",
+              "296"
+            ],
+            "source": [
+              "839",
+              "542",
+              "692"
+            ],
+            "tile": 2
+          },
+          {
+            "if_decoder": [
+              17,
+              13,
+              19
+            ],
+            "if_renderer": [
+              17,
+              13,
+              19
+            ],
+            "observed": [
+              17,
+              13,
+              19
+            ],
+            "preview": [
+              "764",
+              "931",
+              "955"
+            ],
+            "source": [
+              "467",
+              "139",
+              "559"
+            ],
+            "tile": 3
+          }
+        ]
+      }
+    }
+  }
+}

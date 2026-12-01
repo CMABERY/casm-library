@@ -1,0 +1,10 @@
+{
+  "efa57aa154355fdde2": {
+    "basis": "undetermined",
+    "check": "handoff-profile",
+    "contrast": "compared",
+    "finding": "undetermined",
+    "quote": "The column-based handoff check cannot tell the two stages apart, because row reversal leaves column sums unchanged.",
+    "tile": 1
+  }
+}
