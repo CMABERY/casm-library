@@ -1,0 +1,17 @@
+{
+  "accept_feed": {
+    "ok": false,
+    "rc": 1,
+    "stdout": "Traceback (most recent call last):\n  File \"<string>\", line 6, in <module>\nAssertionError\n"
+  },
+  "observe_candidates": {
+    "ok": true,
+    "rc": 0,
+    "stdout": "('9', '10') ('9', 0)\n('010', '10') ('10', 1)\n('11', '2') ('2', 1)\n"
+  },
+  "replay_fault": {
+    "ok": false,
+    "rc": 1,
+    "stdout": "Traceback (most recent call last):\n  File \"<string>\", line 5, in <module>\nAssertionError\nmanual=Q/10/new feed=Q/9/old\n"
+  }
+}

@@ -1,0 +1,55 @@
+# Extension III: paired engineering pilot
+
+This is the comparison of the two published **two-tier CASM routers**, not CASM on/off and not a benchmark of unrestricted coding agents. Read [the registration](REGISTER.md) and [the results](RESULTS.md) together. The subject cannot call a shell, a worker, a second model or another agent. The three broker tools do execute real file reads, writes and named Python checks. No Tern/Carly or global OMP settings are changed.
+
+### Unscored instrument history
+
+- `evidence/calibration-initial/`: two process starts, exit 79, zero assistant messages. Registration exposed the three declared tools, but OMP's Anthropic adapter added `_goal` and prefixed wire names. The first guard refused dispatch. Its generic `provider_or_capture_failure` label is superseded by that observed instrument cause; these were not provider outages.
+- `evidence/calibration/` (first instrument commit `c2be53c`): after filtering the outgoing schema to the three broker tools, both subjects passed the common α1 task. Inspection found unequal initial user-message envelopes. Neither trial entered the scored comparison.
+- `evidence/pilot1/calibration/`: fixed the OMP launch cwd, leaving each real workspace private to its broker. The gate now compares hashes of the effective first user text, system wrapper with only the assigned CASM block/transport billing header normalized, and tool schemas, as well as the project input hashes and actual model/effort. Only this calibration released the scored queue. No treatment content was edited.
+
+## Inspect without provider access
+
+From this directory, on Linux with Python 3.12, Git and user-namespace-enabled `bwrap`:
+
+```sh
+E=evidence/pilot1
+python3 -B pilot.py verify "$E"    # rerun the blind scorers and compare the published scores
+python3 -B replay.py "$E"          # reconstruct workspaces; rerun every observed check/terminal oracle
+python3 -B report.py "$E"          # pair/accounting and usage tables
+(cd ../.. && python3 scripts/casm_fetch.py --verify)
+```
+
+The source fixtures are `fixtures_build.py` and `fixtures_review.py`: prompts, complete input file contents, trusted named checks, terminal oracles and card-specific rubrics. `evidence/pilot1/freeze.json` binds their bytes, protocol arm manifests, schedule, scorer, tool bridge, runtime and settings. `arms.json` lists every subject-visible catalog file's SHA-256 and immutable Git revision. For example, `git show fc14fe1:casm-router-preset.txt` reconstructs the baseline router; `git show 95e170e:protocols/sigma2-systematic-root-cause-debugging.md` reconstructs one extension-only body. Git history must include both revisions. `isolation.json` records which arm could read that body, refusal of traversal/catalog writes, and the disconnected, read-only check sandbox.
+
+`runs/<id>.json` includes initial workspace/task hashes, actual assistant model and usage per turn, emitted text/tool calls, transport settings, broker action order, read/write hashes, check output/exit status, final files and independent terminal receipts. Exact successful read bytes can be reconstructed by replay; directory listings do not count as body loads. No private reasoning or authentication material is part of this evidence. The schedule and trial IDs reveal conditions: **do not give them to a blind assessor**. The assessor needs only `blind-audit.json`, `blind-legacy.json`, the card wording and frozen criteria. Scores join conditions only after judgments are sealed. Provider token totals include repeated cached prefixes; catalog dollars are not a subscription invoice.
+
+## Run a new replication
+
+Use the same WSL OMP 19.4.0 build, a configured primary Anthropic account with the pinned models and sufficient quota, and a new output directory. The authenticated CLI remains on the host; authorizing it is not the same as exposing credentials to the subject. `--offline` prevents OMP setup/update traffic, not the explicitly requested provider inference. This costs real provider usage. Do not direct new runs at the original evidence.
+
+```sh
+E=$(mktemp -d)
+python3 -B pilot.py freeze "$E"
+python3 -B pilot.py calibrate "$E"   # both arms must pass or STOP
+python3 -B pilot.py run "$E"         # 28 assigned subject starts, never overwrite
+python3 -B pilot.py blind "$E"
+python3 -B adjudicate.py "$E"        # independent no-tools Sonnet assessor; seals before unblinding
+python3 -B pilot.py score "$E"
+python3 -B pilot.py verify "$E"
+python3 -B replay.py "$E"
+python3 -B report.py "$E"
+```
+
+For an exact comparison first compare the new freeze's `runtime`, `files`, `cards`, `armsSha256` and `scheduleSha256` to `evidence/pilot1/freeze.json`. Do not pool another build or model. `trial.yml` is a per-command overlay only. Host availability, provider nondeterminism and prompt-prefix caching mean a new run will not reproduce numeric scores exactly. `verify` and `replay` are the deterministic reproductions of the recorded observations.
+
+## Corrections and separately identified validations
+
+The scored originals are sealed at `b6261721dd`. [M2](MEASUREMENT.md) remeasures a consumer-name scoring defect; [D1](DIAGNOSTIC.md) validates a debugging-route candidate without touching the distributed router. Replay these records offline:
+
+```sh
+python3 -B remeasure.py verify evidence/pilot1 evidence/measurement-m2
+python3 -B diagnose.py verify evidence/diagnostic-d1
+```
+
+For a new, separately labeled repetition after primary scoring, `python3 -B remeasure.py run "$E" "$(mktemp -d)"` makes one independent grader call; `python3 -B diagnose.py run "$(mktemp -d)"` makes four new subject calls. The original 38-start allocation is closed. Neither `run` command is needed to verify the shipped results.

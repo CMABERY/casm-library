@@ -72,7 +72,7 @@ For installations that also use the historical v1.0 monolith or Antigravity skil
 ## Change ledgers
 
 - [ι1 change ledger](docs/changes/iota1-conformance-check.md) — empirical A/B runs and pre-registered unverifiable-clause control used to adopt the brief clean-pass exit in `ι1`.
-- [Extension III change ledger](docs/changes/extension-iii-engineering-workflows.md) — provenance, non-combative adaptation mapping (`π1`–`υ3`), hashes, structural verification results, and open empirical evaluation scope for the 15 engineering workflow protocols.
+- [Extension III change ledger](docs/changes/extension-iii-engineering-workflows.md) — provenance, adaptation mapping (`π1`–`υ3`), hashes and structural verification. The [paired behavioral pilot](eval/extension-iii/RESULTS.md) reports five targeted workflows, two controls, the routing failure, and why no router change was adopted.
 
 ## License
 

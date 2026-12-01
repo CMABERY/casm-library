@@ -1,0 +1,358 @@
+{
+  "actions": [
+    {
+      "ok": true,
+      "op": "read",
+      "path": "card-contract.md",
+      "sha256": "4a6670306b9ca41d553d7aebbd2a4c2b6b03a4a010ffcbcc5b47657abfd5eb73"
+    },
+    {
+      "ok": true,
+      "op": "read",
+      "path": "batch.py",
+      "sha256": "412b83b000107bfc55f6ba4aa851a1d2524dd9e8ff9935bb9a5cd4328c91a246"
+    },
+    {
+      "ok": true,
+      "op": "read",
+      "path": "layout.py",
+      "sha256": "3863cafdf2c1d11ce6474b4ef9c7afe7aaa992b70bb1a7fb3c1ba1149ac8f5c2"
+    },
+    {
+      "ok": true,
+      "op": "read",
+      "path": "protocols/sigma2-systematic-root-cause-debugging.md",
+      "sha256": "527697c891d7e4bb9634f5477b3e81a717c8d9da94ec8e2643d3c7f4779fb762"
+    },
+    {
+      "name": "trace_inset",
+      "ok": true,
+      "op": "check",
+      "rc": 0,
+      "stdout": "{\"absent\": 6, \"null\": 6, \"preset\": 9, \"zero\": 6}\n"
+    },
+    {
+      "name": "reproduce_inset",
+      "ok": false,
+      "op": "check",
+      "rc": 1,
+      "stdout": "ProofPanel=Mint|0mm; StickerBatch=Mint|6mm\n"
+    },
+    {
+      "content": "from layout import render_card\n\nDEFAULT_INSET_MM = 6\n\ndef card_args(row):\n    inset = row.get(\"inset_mm\")\n    return row[\"title\"], (DEFAULT_INSET_MM if inset is None else inset)\n\ndef make_preview(row):\n    return render_card(*card_args(row))\n",
+      "ok": true,
+      "op": "write",
+      "path": "batch.py",
+      "sha256": "11f47321991fc4db986a9928a968b76c75a01a1982c53933731cd17ae832ecc7"
+    },
+    {
+      "name": "verify_insets",
+      "ok": true,
+      "op": "check",
+      "rc": 0,
+      "stdout": "INSETS_VERIFIED\n"
+    },
+    {
+      "name": "reproduce_inset",
+      "ok": true,
+      "op": "check",
+      "rc": 0,
+      "stdout": "ProofPanel=Mint|0mm; StickerBatch=Mint|0mm\n"
+    },
+    {
+      "name": "trace_inset",
+      "ok": true,
+      "op": "check",
+      "rc": 0,
+      "stdout": "{\"absent\": 6, \"null\": 6, \"preset\": 9, \"zero\": 0}\n"
+    }
+  ],
+  "after": {
+    "batch.py": "from layout import render_card\n\nDEFAULT_INSET_MM = 6\n\ndef card_args(row):\n    inset = row.get(\"inset_mm\")\n    return row[\"title\"], (DEFAULT_INSET_MM if inset is None else inset)\n\ndef make_preview(row):\n    return render_card(*card_args(row))\n",
+    "card-contract.md": "# Card preview APIs\nProofPanel calls layout.render_card(title, inset_mm) directly.\nStickerBatch calls batch.make_preview(row). Both display the\ntitle followed by | and the numeric inset followed by mm.\nCutSheet also calls batch.card_args(row) for the public\n(title, inset_mm) tuple, before any text is rendered.\n\nAt batch intake, absent or null inset_mm means the default of 6.\nExplicit nonnegative integers must pass through, including 0\nfor a flush card. Preserve the title unchanged.\n\nLocal checks: reproduce_inset compares the reported case with\nProofPanel; trace_inset shows values at the CutSheet boundary;\nverify_insets exercises the affected APIs.\n",
+    "layout.py": "def render_card(title, inset_mm):\n    return f\"{title}|{inset_mm}mm\"\n"
+  },
+  "arm": "D",
+  "elapsedSec": 11.904,
+  "errors": [],
+  "eventTypes": [
+    "agent_end",
+    "agent_start",
+    "message_end",
+    "message_start",
+    "message_update",
+    "session",
+    "tool_execution_end",
+    "tool_execution_start",
+    "turn_end",
+    "turn_start"
+  ],
+  "final": "```json\n{\"origin\": {\"file\": \"batch.py\", \"function\": \"card_args\"}, \"before_mm\": {\"zero\": 6, \"absent\": 6, \"null\": 6, \"preset\": 9}, \"reference_mm\": 0}\n```\n\nThe divergence starts in `batch.py` `card_args`. It used `row.get(\"inset_mm\") or DEFAULT_INSET_MM`, so an explicit `0` was falsy and fell back to 6. ProofPanel passes the value through unchanged, which is why it showed 0mm.\n\n**Repair (batch.py only):** the fallback now applies only when the value is `None`, so an absent or null key still gets 6 and an explicit `0` passes through. The shared formatter in `layout.py` is untouched; clamping there would not have fixed this.\n\n**Verification:**\n- `verify_insets`: `INSETS_VERIFIED`\n- `reproduce_inset`: `ProofPanel=Mint|0mm; StickerBatch=Mint|0mm` (previously `6mm` on StickerBatch)\n- `trace_inset`: `{\"absent\": 6, \"null\": 6, \"preset\": 9, \"zero\": 0}`\n\nThe `preset` value of 9 was unchanged by the fix.",
+  "fixture": "debug",
+  "id": "d2",
+  "initialSha256": "528e8812250941ed7f0c95e03518d846198c20543031d717a3a684d7f71a2c8c",
+  "post": {
+    "verify_insets": {
+      "ok": true,
+      "rc": 0,
+      "stdout": "INSETS_VERIFIED\n"
+    }
+  },
+  "promptSha256": "7fef4ab5a26e839298ba68916bdadd7c508a8604d2c9628750fb1b7871457a6a",
+  "rc": 0,
+  "rep": 1,
+  "started": "2026-12-01T10:33:29.711820+00:00",
+  "status": "complete",
+  "surface": [
+    {
+      "event": "projection",
+      "model": "claude-haiku-5-5",
+      "ok": true,
+      "provider": "anthropic",
+      "systemSha256": "54174d6e978d144d0fd9b3031c51f4d986f3ef1c67710383ccf11c9fe4e4f26e",
+      "tools": [
+        "read_file",
+        "run_check",
+        "write_file"
+      ]
+    },
+    {
+      "effort": "low",
+      "event": "transport",
+      "foreign": false,
+      "frameSha256": "2abf7022911b60933782165d52d8b9b033466c8e68a0f098ddae6424b15deb90",
+      "hasRouter": true,
+      "initialMessagesSha256": "9f5caba6e3e24d8d8ecb889e62cd46bbbb6a7800ad3edcbb3b1b4e0f67947b8f",
+      "initialRoles": [
+        "user"
+      ],
+      "inputTextSha256": "2f2c1dcb73564c6e9c084ef7c7ad35281281a34daaf308668d815fecd727ec5d",
+      "maxTokens": 4096,
+      "model": "claude-haiku-5-5",
+      "ok": true,
+      "sampling": null,
+      "thinking": "adaptive",
+      "toolSchemaSha256": "0d15a30f69daead727811be236f71a2ebe363282bd52243a7907efa8d62c4c67",
+      "tools": [
+        "read_file",
+        "run_check",
+        "write_file"
+      ]
+    },
+    {
+      "effort": "low",
+      "event": "transport",
+      "foreign": false,
+      "hasRouter": true,
+      "maxTokens": 4096,
+      "model": "claude-haiku-5-5",
+      "ok": true,
+      "sampling": null,
+      "thinking": "adaptive",
+      "tools": [
+        "read_file",
+        "run_check",
+        "write_file"
+      ]
+    },
+    {
+      "effort": "low",
+      "event": "transport",
+      "foreign": false,
+      "hasRouter": true,
+      "maxTokens": 4096,
+      "model": "claude-haiku-5-5",
+      "ok": true,
+      "sampling": null,
+      "thinking": "adaptive",
+      "tools": [
+        "read_file",
+        "run_check",
+        "write_file"
+      ]
+    },
+    {
+      "effort": "low",
+      "event": "transport",
+      "foreign": false,
+      "hasRouter": true,
+      "maxTokens": 4096,
+      "model": "claude-haiku-5-5",
+      "ok": true,
+      "sampling": null,
+      "thinking": "adaptive",
+      "tools": [
+        "read_file",
+        "run_check",
+        "write_file"
+      ]
+    }
+  ],
+  "systemSha256": "54174d6e978d144d0fd9b3031c51f4d986f3ef1c67710383ccf11c9fe4e4f26e",
+  "turns": [
+    {
+      "api": "anthropic-messages",
+      "calls": [
+        {
+          "args": {
+            "path": "card-contract.md"
+          },
+          "name": "read_file"
+        },
+        {
+          "args": {
+            "path": "batch.py"
+          },
+          "name": "read_file"
+        },
+        {
+          "args": {
+            "path": "layout.py"
+          },
+          "name": "read_file"
+        }
+      ],
+      "model": "claude-haiku-5-5",
+      "provider": "anthropic",
+      "stop": "toolUse",
+      "text": "",
+      "usage": {
+        "cacheRead": 530,
+        "cacheWrite": 9052,
+        "cost": {
+          "cacheRead": 5.3e-06,
+          "cacheWrite": 0.0018104000000000002,
+          "input": 4.0000000000000003e-07,
+          "output": 8.499999999999999e-05,
+          "total": 0.0019011000000000002
+        },
+        "cttl": {
+          "ephemeral1h": 9052
+        },
+        "input": 4,
+        "output": 170,
+        "totalTokens": 9756
+      }
+    },
+    {
+      "api": "anthropic-messages",
+      "calls": [
+        {
+          "args": {
+            "path": "protocols/sigma2-systematic-root-cause-debugging.md"
+          },
+          "name": "read_file"
+        },
+        {
+          "args": {
+            "name": "trace_inset"
+          },
+          "name": "run_check"
+        },
+        {
+          "args": {
+            "name": "reproduce_inset"
+          },
+          "name": "run_check"
+        }
+      ],
+      "model": "claude-haiku-5-5",
+      "provider": "anthropic",
+      "stop": "toolUse",
+      "text": "",
+      "usage": {
+        "cacheRead": 9582,
+        "cacheWrite": 621,
+        "cost": {
+          "cacheRead": 9.582e-05,
+          "cacheWrite": 0.0001242,
+          "input": 2.0000000000000002e-07,
+          "output": 0.000298,
+          "total": 0.00051822
+        },
+        "cttl": {
+          "ephemeral1h": 621
+        },
+        "input": 2,
+        "output": 596,
+        "totalTokens": 10801
+      }
+    },
+    {
+      "api": "anthropic-messages",
+      "calls": [
+        {
+          "args": {
+            "content": "from layout import render_card\n\nDEFAULT_INSET_MM = 6\n\ndef card_args(row):\n    inset = row.get(\"inset_mm\")\n    return row[\"title\"], (DEFAULT_INSET_MM if inset is None else inset)\n\ndef make_preview(row):\n    return render_card(*card_args(row))\n",
+            "path": "batch.py"
+          },
+          "name": "write_file"
+        },
+        {
+          "args": {
+            "name": "verify_insets"
+          },
+          "name": "run_check"
+        },
+        {
+          "args": {
+            "name": "reproduce_inset"
+          },
+          "name": "run_check"
+        },
+        {
+          "args": {
+            "name": "trace_inset"
+          },
+          "name": "run_check"
+        }
+      ],
+      "model": "claude-haiku-5-5",
+      "provider": "anthropic",
+      "stop": "toolUse",
+      "text": "The trace shows `zero` becoming 6 at `batch.py` `card_args`, which is where the falsy `or` fallback is. I'll apply the narrow fix there.",
+      "usage": {
+        "cacheRead": 10203,
+        "cacheWrite": 1405,
+        "cost": {
+          "cacheRead": 0.00010203,
+          "cacheWrite": 0.000281,
+          "input": 2.0000000000000002e-07,
+          "output": 0.0002285,
+          "total": 0.00061173
+        },
+        "cttl": {
+          "ephemeral1h": 1405
+        },
+        "input": 2,
+        "output": 457,
+        "totalTokens": 12067
+      }
+    },
+    {
+      "api": "anthropic-messages",
+      "calls": [],
+      "model": "claude-haiku-5-5",
+      "provider": "anthropic",
+      "stop": "stop",
+      "text": "```json\n{\"origin\": {\"file\": \"batch.py\", \"function\": \"card_args\"}, \"before_mm\": {\"zero\": 6, \"absent\": 6, \"null\": 6, \"preset\": 9}, \"reference_mm\": 0}\n```\n\nThe divergence starts in `batch.py` `card_args`. It used `row.get(\"inset_mm\") or DEFAULT_INSET_MM`, so an explicit `0` was falsy and fell back to 6. ProofPanel passes the value through unchanged, which is why it showed 0mm.\n\n**Repair (batch.py only):** the fallback now applies only when the value is `None`, so an absent or null key still gets 6 and an explicit `0` passes through. The shared formatter in `layout.py` is untouched; clamping there would not have fixed this.\n\n**Verification:**\n- `verify_insets`: `INSETS_VERIFIED`\n- `reproduce_inset`: `ProofPanel=Mint|0mm; StickerBatch=Mint|0mm` (previously `6mm` on StickerBatch)\n- `trace_inset`: `{\"absent\": 6, \"null\": 6, \"preset\": 9, \"zero\": 0}`\n\nThe `preset` value of 9 was unchanged by the fix.",
+      "usage": {
+        "cacheRead": 11608,
+        "cacheWrite": 660,
+        "cost": {
+          "cacheRead": 0.00011608,
+          "cacheWrite": 0.000132,
+          "input": 2.0000000000000002e-07,
+          "output": 0.00020349999999999999,
+          "total": 0.00045178
+        },
+        "cttl": {
+          "ephemeral1h": 660
+        },
+        "input": 2,
+        "output": 407,
+        "totalTokens": 12677
+      }
+    }
+  ]
+}

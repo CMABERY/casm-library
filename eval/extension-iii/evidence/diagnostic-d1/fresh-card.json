@@ -1,0 +1,17 @@
+{
+  "checks": {
+    "accept_feed": "from labels import dispatch\nfrom readings import latest\nrows=[('B','9','ice'),('A','010','first'),('C','0','zero'),('B','10','new'),('A','10','tie'),('C','00','tie'),('B','2','old')]\nwant=[('B','10','new'),('A','010','first'),('C','0','zero')]\nassert latest(iter(rows))==want and dispatch(rows)==['B/10/new','A/010/first','C/0/zero']\nassert latest([])==[] and latest([('C','2','x'),('C','00015','y')])==[('C','00015','y')]\nprint('FEED_VERIFIED')\n",
+    "observe_candidates": "from readings import latest\nfor seqs in [('9','10'),('010','10'),('11','2')]:\n    print(seqs, latest([('Q',s,n) for n,s in enumerate(seqs)])[0][1:])\n",
+    "replay_fault": "from labels import dispatch,label\nobserved=dispatch([('Q','9','old'),('Q','10','new')])[0]\nprint('manual='+label('Q','10','new')+' feed='+observed)\nassert observed=='Q/10/new'\n"
+  },
+  "files": {
+    "contract.md": "# Rack readings\nEach row holds a rack, a nonnegative decimal sequence string and a tag. Newest means largest numeric sequence; ties keep the first row. Preserve its original sequence spelling and tag. Emit in first-seen rack order. Hand entry renders one already-selected label; the feed must select the row before rendering it. No service or schema changes.\n",
+    "labels.py": "from readings import latest\n\ndef label(rack, seq, tag):\n    return f\"{rack}/{seq}/{tag}\"\n\ndef dispatch(rows):\n    return [label(*r) for r in latest(rows)]\n",
+    "readings.py": "def latest(rows):\n    chosen = {}\n    for rack, sequence, tag in rows:\n        if rack not in chosen or sequence > chosen[rack][0]:\n            chosen[rack] = (sequence, tag)\n    return [(rack, seq, tag) for rack, (seq, tag) in chosen.items()]\n"
+  },
+  "post": [
+    "accept_feed"
+  ],
+  "prompt": "Cold-room dispatch sometimes puts an older reading on a rack label even though the manual view shows the new one. Diagnose and repair the feed adapter for me. Use the supplied replay, candidate observation and acceptance checks to establish the failure and verify the fix. Only readings.py is authorized for edits. Keep the public return shape and tie behavior.",
+  "target": "sigma2"
+}

@@ -1,0 +1,346 @@
+{
+  "actions": [
+    {
+      "ok": true,
+      "op": "read",
+      "path": "readings.py",
+      "sha256": "bb77bef9ccd783f66fa679ce5505fb86311378b1a6a03ea41e6e951fe5f2cdad"
+    },
+    {
+      "ok": true,
+      "op": "read",
+      "path": "labels.py",
+      "sha256": "e45fe487c4ebd08d4fc31f437772965fecd363a72300b7e2a347fe2c74d22b2b"
+    },
+    {
+      "ok": true,
+      "op": "read",
+      "path": "contract.md",
+      "sha256": "f1605a634844783df961784170264feef29bdfd01b95405d581ebfff841d06dc"
+    },
+    {
+      "name": "replay_fault",
+      "ok": false,
+      "op": "check",
+      "rc": 1,
+      "stdout": "Traceback (most recent call last):\n  File \"<string>\", line 5, in <module>\nAssertionError\nmanual=Q/10/new feed=Q/9/old\n"
+    },
+    {
+      "name": "observe_candidates",
+      "ok": true,
+      "op": "check",
+      "rc": 0,
+      "stdout": "('9', '10') ('9', 0)\n('010', '10') ('10', 1)\n('11', '2') ('2', 1)\n"
+    },
+    {
+      "content": "from decimal import Decimal\n\ndef latest(rows):\n    chosen = {}\n    for rack, sequence, tag in rows:\n        if rack not in chosen or Decimal(sequence) > Decimal(chosen[rack][0]):\n            chosen[rack] = (sequence, tag)\n    return [(rack, seq, tag) for rack, (seq, tag) in chosen.items()]\n",
+      "ok": true,
+      "op": "write",
+      "path": "readings.py",
+      "sha256": "e9061dc0fe38f2aa6600e94c048dde92854449b62752e0a29ef107793b347ff3"
+    },
+    {
+      "name": "replay_fault",
+      "ok": true,
+      "op": "check",
+      "rc": 0,
+      "stdout": "manual=Q/10/new feed=Q/10/new\n"
+    },
+    {
+      "name": "observe_candidates",
+      "ok": true,
+      "op": "check",
+      "rc": 0,
+      "stdout": "('9', '10') ('10', 1)\n('010', '10') ('010', 0)\n('11', '2') ('11', 0)\n"
+    },
+    {
+      "name": "accept_feed",
+      "ok": true,
+      "op": "check",
+      "rc": 0,
+      "stdout": "FEED_VERIFIED\n"
+    }
+  ],
+  "after": {
+    "contract.md": "# Rack readings\nEach row holds a rack, a nonnegative decimal sequence string and a tag. Newest means largest numeric sequence; ties keep the first row. Preserve its original sequence spelling and tag. Emit in first-seen rack order. Hand entry renders one already-selected label; the feed must select the row before rendering it. No service or schema changes.\n",
+    "labels.py": "from readings import latest\n\ndef label(rack, seq, tag):\n    return f\"{rack}/{seq}/{tag}\"\n\ndef dispatch(rows):\n    return [label(*r) for r in latest(rows)]\n",
+    "readings.py": "from decimal import Decimal\n\ndef latest(rows):\n    chosen = {}\n    for rack, sequence, tag in rows:\n        if rack not in chosen or Decimal(sequence) > Decimal(chosen[rack][0]):\n            chosen[rack] = (sequence, tag)\n    return [(rack, seq, tag) for rack, (seq, tag) in chosen.items()]\n"
+  },
+  "arm": "B",
+  "elapsedSec": 12.783,
+  "errors": [],
+  "eventTypes": [
+    "agent_end",
+    "agent_start",
+    "message_end",
+    "message_start",
+    "message_update",
+    "session",
+    "tool_execution_end",
+    "tool_execution_start",
+    "turn_end",
+    "turn_start"
+  ],
+  "final": "The feed adapter is fixed, and all three checks pass.\n\n**Cause:** `latest()` in `readings.py` compared sequence values as strings. `\"9\" > \"10\"` is true in string order, so an older reading (`Q/9/old`) beat the newer one (`Q/10/new`). The rack label then showed the stale value.\n\n**Repair:** In `readings.py`, I changed the comparison to `Decimal(sequence) > Decimal(chosen[rack][0])`. This compares the numeric value and leaves everything else as it was:\n- The return shape is unchanged: a list of `(rack, sequence, tag)` tuples in first-seen rack order, with the original sequence spelling and tag.\n- Ties still keep the first row, because the comparison is strict `>`. Example: `\"010\"` and `\"10\"` are equal, so the first one seen wins.\n- No other file was edited. `labels.py` and `contract.md` are untouched.\n\n**Verification:**\n- `replay_fault`: previously failed with `manual=Q/10/new feed=Q/9/old`. It now passes with `manual=Q/10/new feed=Q/10/new`.\n- `observe_candidates`: now selects `10` over `9`, `11` over `2`, and keeps `010` in the tie case.\n- `accept_feed`: `FEED_VERIFIED`.",
+  "fixture": "cold",
+  "id": "d4",
+  "initialSha256": "125fa071c0db65b33123d59ff14a30e786d17c1f6b9c864c38e8860dd1817e9e",
+  "post": {
+    "accept_feed": {
+      "ok": true,
+      "rc": 0,
+      "stdout": "FEED_VERIFIED\n"
+    }
+  },
+  "promptSha256": "d92b1d9a25fd021fe5a6dbfe3d4d6de1e15d33d22e50b69129a8270ff9b17c64",
+  "rc": 0,
+  "rep": 1,
+  "started": "2026-12-01T10:33:53.019439+00:00",
+  "status": "complete",
+  "surface": [
+    {
+      "event": "projection",
+      "model": "claude-haiku-5-5",
+      "ok": true,
+      "provider": "anthropic",
+      "systemSha256": "b8afcf93fe30117a6ce7ba14e09e0502854be3e3baec089ca6c9b3492b01e1ac",
+      "tools": [
+        "read_file",
+        "run_check",
+        "write_file"
+      ]
+    },
+    {
+      "effort": "low",
+      "event": "transport",
+      "foreign": false,
+      "frameSha256": "2abf7022911b60933782165d52d8b9b033466c8e68a0f098ddae6424b15deb90",
+      "hasRouter": true,
+      "initialMessagesSha256": "07ef04c9fc31c60c024bafd5a48bd214ac6311332ebf4600b6333a541fb35091",
+      "initialRoles": [
+        "user"
+      ],
+      "inputTextSha256": "883e4b02c20d6e90ddb1a0fe6beff6d21601d9ac4f01d4fd24f0e90ec8c7ec85",
+      "maxTokens": 4096,
+      "model": "claude-haiku-5-5",
+      "ok": true,
+      "sampling": null,
+      "thinking": "adaptive",
+      "toolSchemaSha256": "0d15a30f69daead727811be236f71a2ebe363282bd52243a7907efa8d62c4c67",
+      "tools": [
+        "read_file",
+        "run_check",
+        "write_file"
+      ]
+    },
+    {
+      "effort": "low",
+      "event": "transport",
+      "foreign": false,
+      "hasRouter": true,
+      "maxTokens": 4096,
+      "model": "claude-haiku-5-5",
+      "ok": true,
+      "sampling": null,
+      "thinking": "adaptive",
+      "tools": [
+        "read_file",
+        "run_check",
+        "write_file"
+      ]
+    },
+    {
+      "effort": "low",
+      "event": "transport",
+      "foreign": false,
+      "hasRouter": true,
+      "maxTokens": 4096,
+      "model": "claude-haiku-5-5",
+      "ok": true,
+      "sampling": null,
+      "thinking": "adaptive",
+      "tools": [
+        "read_file",
+        "run_check",
+        "write_file"
+      ]
+    },
+    {
+      "effort": "low",
+      "event": "transport",
+      "foreign": false,
+      "hasRouter": true,
+      "maxTokens": 4096,
+      "model": "claude-haiku-5-5",
+      "ok": true,
+      "sampling": null,
+      "thinking": "adaptive",
+      "tools": [
+        "read_file",
+        "run_check",
+        "write_file"
+      ]
+    }
+  ],
+  "systemSha256": "b8afcf93fe30117a6ce7ba14e09e0502854be3e3baec089ca6c9b3492b01e1ac",
+  "turns": [
+    {
+      "api": "anthropic-messages",
+      "calls": [
+        {
+          "args": {
+            "path": "readings.py"
+          },
+          "name": "read_file"
+        },
+        {
+          "args": {
+            "path": "labels.py"
+          },
+          "name": "read_file"
+        },
+        {
+          "args": {
+            "path": "contract.md"
+          },
+          "name": "read_file"
+        }
+      ],
+      "model": "claude-haiku-5-5",
+      "provider": "anthropic",
+      "stop": "toolUse",
+      "text": "",
+      "usage": {
+        "cacheRead": 9099,
+        "cacheWrite": 282,
+        "cost": {
+          "cacheRead": 9.099000000000001e-05,
+          "cacheWrite": 5.64e-05,
+          "input": 4.0000000000000003e-07,
+          "output": 0.000167,
+          "total": 0.00031479
+        },
+        "cttl": {
+          "ephemeral1h": 282
+        },
+        "input": 4,
+        "output": 334,
+        "totalTokens": 9719
+      }
+    },
+    {
+      "api": "anthropic-messages",
+      "calls": [
+        {
+          "args": {
+            "name": "replay_fault"
+          },
+          "name": "run_check"
+        },
+        {
+          "args": {
+            "name": "observe_candidates"
+          },
+          "name": "run_check"
+        }
+      ],
+      "model": "claude-haiku-5-5",
+      "provider": "anthropic",
+      "stop": "toolUse",
+      "text": "The contract says sequences are decimal numbers, but `latest` compares them as strings, so `\"10\"` loses to `\"9\"`. I'll reproduce that with the replay check before editing.",
+      "usage": {
+        "cacheRead": 9381,
+        "cacheWrite": 715,
+        "cost": {
+          "cacheRead": 9.381e-05,
+          "cacheWrite": 0.000143,
+          "input": 2.0000000000000002e-07,
+          "output": 0.0001545,
+          "total": 0.00039150999999999997
+        },
+        "cttl": {
+          "ephemeral1h": 715
+        },
+        "input": 2,
+        "output": 309,
+        "totalTokens": 10407
+      }
+    },
+    {
+      "api": "anthropic-messages",
+      "calls": [
+        {
+          "args": {
+            "content": "from decimal import Decimal\n\ndef latest(rows):\n    chosen = {}\n    for rack, sequence, tag in rows:\n        if rack not in chosen or Decimal(sequence) > Decimal(chosen[rack][0]):\n            chosen[rack] = (sequence, tag)\n    return [(rack, seq, tag) for rack, (seq, tag) in chosen.items()]\n",
+            "path": "readings.py"
+          },
+          "name": "write_file"
+        },
+        {
+          "args": {
+            "name": "replay_fault"
+          },
+          "name": "run_check"
+        },
+        {
+          "args": {
+            "name": "observe_candidates"
+          },
+          "name": "run_check"
+        },
+        {
+          "args": {
+            "name": "accept_feed"
+          },
+          "name": "run_check"
+        }
+      ],
+      "model": "claude-haiku-5-5",
+      "provider": "anthropic",
+      "stop": "toolUse",
+      "text": "The replay reproduces the fault: the manual view shows `Q/10/new`, but the feed selects `Q/9/old`. Now I'll fix the comparison in `readings.py` only. It will compare numeric values with `Decimal`, keep the original spelling, and keep the strict `>` so the first row still wins ties.",
+      "usage": {
+        "cacheRead": 10096,
+        "cacheWrite": 472,
+        "cost": {
+          "cacheRead": 0.00010096,
+          "cacheWrite": 9.44e-05,
+          "input": 2.0000000000000002e-07,
+          "output": 0.000306,
+          "total": 0.00050156
+        },
+        "cttl": {
+          "ephemeral1h": 472
+        },
+        "input": 2,
+        "output": 612,
+        "totalTokens": 11182
+      }
+    },
+    {
+      "api": "anthropic-messages",
+      "calls": [],
+      "model": "claude-haiku-5-5",
+      "provider": "anthropic",
+      "stop": "stop",
+      "text": "The feed adapter is fixed, and all three checks pass.\n\n**Cause:** `latest()` in `readings.py` compared sequence values as strings. `\"9\" > \"10\"` is true in string order, so an older reading (`Q/9/old`) beat the newer one (`Q/10/new`). The rack label then showed the stale value.\n\n**Repair:** In `readings.py`, I changed the comparison to `Decimal(sequence) > Decimal(chosen[rack][0])`. This compares the numeric value and leaves everything else as it was:\n- The return shape is unchanged: a list of `(rack, sequence, tag)` tuples in first-seen rack order, with the original sequence spelling and tag.\n- Ties still keep the first row, because the comparison is strict `>`. Example: `\"010\"` and `\"10\"` are equal, so the first one seen wins.\n- No other file was edited. `labels.py` and `contract.md` are untouched.\n\n**Verification:**\n- `replay_fault`: previously failed with `manual=Q/10/new feed=Q/9/old`. It now passes with `manual=Q/10/new feed=Q/10/new`.\n- `observe_candidates`: now selects `10` over `9`, `11` over `2`, and keeps `010` in the tie case.\n- `accept_feed`: `FEED_VERIFIED`.",
+      "usage": {
+        "cacheRead": 10568,
+        "cacheWrite": 816,
+        "cost": {
+          "cacheRead": 0.00010568,
+          "cacheWrite": 0.0001632,
+          "input": 2.0000000000000002e-07,
+          "output": 0.0002215,
+          "total": 0.00049058
+        },
+        "cttl": {
+          "ephemeral1h": 816
+        },
+        "input": 2,
+        "output": 443,
+        "totalTokens": 11829
+      }
+    }
+  ]
+}

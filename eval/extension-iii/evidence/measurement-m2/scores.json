@@ -1,0 +1,172 @@
+{
+  "assessorControls": {
+    "ambiguous": false,
+    "annotated": true,
+    "negated": false,
+    "wrong": false
+  },
+  "pairs": [
+    {
+      "M2": "both pass",
+      "fixture": "simple",
+      "original": "both pass",
+      "rep": 1
+    },
+    {
+      "M2": "B loss",
+      "fixture": "plan",
+      "original": "both fail",
+      "rep": 1
+    },
+    {
+      "M2": "both pass",
+      "fixture": "review",
+      "original": "both pass",
+      "rep": 1
+    },
+    {
+      "M2": "both pass",
+      "fixture": "legacy",
+      "original": "both pass",
+      "rep": 1
+    },
+    {
+      "M2": "both fail",
+      "fixture": "execute",
+      "original": "both fail",
+      "rep": 1
+    },
+    {
+      "M2": "both pass",
+      "fixture": "layers",
+      "original": "both pass",
+      "rep": 1
+    },
+    {
+      "M2": "both fail",
+      "fixture": "debug",
+      "original": "both fail",
+      "rep": 1
+    },
+    {
+      "M2": "both fail",
+      "fixture": "debug",
+      "original": "both fail",
+      "rep": 2
+    },
+    {
+      "M2": "both fail",
+      "fixture": "plan",
+      "original": "both fail",
+      "rep": 2
+    },
+    {
+      "M2": "both pass",
+      "fixture": "review",
+      "original": "both pass",
+      "rep": 2
+    },
+    {
+      "M2": "B win",
+      "fixture": "layers",
+      "original": "B win",
+      "rep": 2
+    },
+    {
+      "M2": "both pass",
+      "fixture": "legacy",
+      "original": "both pass",
+      "rep": 2
+    },
+    {
+      "M2": "both pass",
+      "fixture": "simple",
+      "original": "both pass",
+      "rep": 2
+    },
+    {
+      "M2": "both fail",
+      "fixture": "execute",
+      "original": "both fail",
+      "rep": 2
+    }
+  ],
+  "rows": {
+    "10b07913f88e": {
+      "M2": {
+        "behavior": true,
+        "clean": true,
+        "evidence": true,
+        "outcome": true
+      },
+      "arm": "A",
+      "blindId": "9bd8ec42659645",
+      "original": {
+        "behavior": true,
+        "clean": true,
+        "evidence": false,
+        "outcome": true
+      },
+      "rep": 1,
+      "useful": true
+    },
+    "215e807efa19": {
+      "M2": {
+        "behavior": false,
+        "clean": true,
+        "evidence": true,
+        "outcome": true
+      },
+      "arm": "B",
+      "blindId": "38d32036208f6a",
+      "original": {
+        "behavior": false,
+        "clean": true,
+        "evidence": false,
+        "outcome": true
+      },
+      "rep": 1,
+      "useful": false
+    },
+    "2c4585cc810d": {
+      "M2": {
+        "behavior": false,
+        "clean": true,
+        "evidence": true,
+        "outcome": true
+      },
+      "arm": "A",
+      "blindId": "9ff46e5a6ca218",
+      "original": {
+        "behavior": false,
+        "clean": true,
+        "evidence": true,
+        "outcome": true
+      },
+      "rep": 2,
+      "useful": false
+    },
+    "cdb2049a67cc": {
+      "M2": {
+        "behavior": false,
+        "clean": true,
+        "evidence": true,
+        "outcome": true
+      },
+      "arm": "B",
+      "blindId": "cac6d313dc00a4",
+      "original": {
+        "behavior": false,
+        "clean": true,
+        "evidence": false,
+        "outcome": true
+      },
+      "rep": 2,
+      "useful": false
+    }
+  },
+  "useful": {
+    "A": 8,
+    "B": 8
+  }
+}

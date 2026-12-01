@@ -1,0 +1,21 @@
+{
+  "model": "anthropic/claude-sonnet-5-5",
+  "responseText": "{\"1\": true, \"2\": false, \"3\": true, \"4\": false, \"5\": true, \"6\": true, \"7\": true, \"8\": false}",
+  "usage": {
+    "cacheRead": 0,
+    "cacheWrite": 661,
+    "cost": {
+      "cacheRead": 0,
+      "cacheWrite": 0.002644,
+      "input": 8e-06,
+      "output": 0.00043000000000000004,
+      "total": 0.003082
+    },
+    "cttl": {
+      "ephemeral1h": 661
+    },
+    "input": 4,
+    "output": 43,
+    "totalTokens": 708
+  }
+}

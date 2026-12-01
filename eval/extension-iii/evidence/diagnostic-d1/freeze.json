@@ -1,0 +1,113 @@
+{
+  "design": {
+    "cards": {
+      "cold": "7b32ab1782d4fb9962e9dc2c2f20c4c1ad28e7dced44d65fc58f79f3b6fd08c2",
+      "debug": "1c1ca16ec6701d57d1e269398d18a9e12565de12eff5f5901767037b977e2789"
+    },
+    "condition": {
+      "B": {
+        "router": "2d53a4f94782a52ca650d193acb13f642858f85ca21c402c7a5d466607366d3a",
+        "system": "b8afcf93fe30117a6ce7ba14e09e0502854be3e3baec089ca6c9b3492b01e1ac"
+      },
+      "D": {
+        "router": "e0325764ac544870c1855be3bbece9a2f9e381472eab3b91add8b6db711fded6",
+        "system": "54174d6e978d144d0fd9b3031c51f4d986f3ef1c67710383ccf11c9fe4e4f26e"
+      }
+    },
+    "cue": "For a nontrivial software failure whose cause is unknown and whose repair is authorized, make that selection observable: use the file-reading tool to read `protocols/sigma2-systematic-root-cause-debugging.md` before investigating project files. A known trivial edit, diagnosis without a repair request, or urgent containment does not trigger this step.",
+    "files": {
+      "DIAGNOSTIC.md": "4e58c5261dc75534912340c70215e909fd88726f9ed2c0e68137e088f407e486",
+      "broker.py": "197b8c7ade007a82af4e2337fe3aa693c151442a646b3afdd7c95512f000524a",
+      "diagnose.py": "dcc1f7e62533ce0f0c1af328ec9bbc8c3724274d97131d32c3888e27ecd934e6",
+      "pilot.py": "bd8e81156fd04ff563ad40c30b42669fd6b53335e80db1acb0bc6fce6ee8845f",
+      "surface.ts": "c235c719c0d5a7e143be1aa47b140e765e3c40bf8cca76fa75a5d5dce2ae034c",
+      "trial.yml": "508e652bc1a07e8bf4ce099ade01c8e8d5e27c1d6bb742071502a3a5b1c56b70"
+    },
+    "schedule": [
+      {
+        "arm": "B",
+        "fixture": "debug",
+        "id": "d1",
+        "rep": 1
+      },
+      {
+        "arm": "D",
+        "fixture": "debug",
+        "id": "d2",
+        "rep": 1
+      },
+      {
+        "arm": "D",
+        "fixture": "cold",
+        "id": "d3",
+        "rep": 1
+      },
+      {
+        "arm": "B",
+        "fixture": "cold",
+        "id": "d4",
+        "rep": 1
+      }
+    ]
+  },
+  "runtime": {
+    "bwrap": "bubblewrap 0.9.0",
+    "config": {
+      "advisor.enabled": false,
+      "autolearn.enabled": false,
+      "claudeResets.autoRedeem5h": "no",
+      "claudeResets.autoRedeemFable": "no",
+      "claudeResets.autoRedeemWeekly": "no",
+      "compaction.enabled": false,
+      "memory.backend": "off",
+      "models.noJudge": true,
+      "models.noSpotlight": true,
+      "providers.anthropic.serverSideFallback": false,
+      "retry.enabled": false,
+      "retry.modelFallback": false,
+      "retry.usageAwareFallback": false,
+      "ttsr.enabled": false
+    },
+    "model": {
+      "compat": null,
+      "contextWindow": 100000,
+      "cost": {
+        "cacheRead": 0.01,
+        "cacheWrite": 0.125,
+        "input": 0.1,
+        "longContext": {
+          "cacheRead": 0.05,
+          "cacheWrite": 0.625,
+          "input": 0.5,
+          "inputThreshold": 100000,
+          "output": 2.5
+        },
+        "output": 0.5
+      },
+      "id": "claude-haiku-5-5",
+      "input": [
+        "text",
+        "image"
+      ],
+      "kind": "chat",
+      "maxTokens": 128000,
+      "name": "Claude Haiku 5.5",
+      "pricingStatus": "fixed",
+      "provider": "anthropic",
+      "reasoning": true,
+      "selector": "anthropic/claude-haiku-5-5",
+      "thinking": [
+        "low",
+        "medium",
+        "high",
+        "xhigh",
+        "max"
+      ]
+    },
+    "ompSha256": "2f1c455f5c29d349608971fbb0f2b188e94868924fd447ef5107ac43209463f5",
+    "python": "3.12.3",
+    "thinking": "low",
+    "version": "omp/19.4.0"
+  },
+  "utc": "2026-12-01T10:33:18.365608+00:00"
+}

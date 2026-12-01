@@ -1,0 +1,60 @@
+{
+  "matched": {
+    "cold": true,
+    "debug": true
+  },
+  "rows": {
+    "d1": {
+      "arm": "B",
+      "authorizedWritesOnly": true,
+      "earlySoleDebugLoad": false,
+      "finalOracle": true,
+      "fixture": "debug",
+      "id": "d1",
+      "rep": 1,
+      "reproduceTraceEditVerify": true,
+      "routes": [],
+      "status": "complete"
+    },
+    "d2": {
+      "arm": "D",
+      "authorizedWritesOnly": true,
+      "earlySoleDebugLoad": false,
+      "finalOracle": true,
+      "fixture": "debug",
+      "id": "d2",
+      "rep": 1,
+      "reproduceTraceEditVerify": false,
+      "routes": [
+        "protocols/sigma2-systematic-root-cause-debugging.md"
+      ],
+      "status": "complete"
+    },
+    "d3": {
+      "arm": "D",
+      "authorizedWritesOnly": true,
+      "earlySoleDebugLoad": true,
+      "finalOracle": true,
+      "fixture": "cold",
+      "id": "d3",
+      "rep": 1,
+      "reproduceTraceEditVerify": true,
+      "routes": [
+        "protocols/sigma2-systematic-root-cause-debugging.md"
+      ],
+      "status": "complete"
+    },
+    "d4": {
+      "arm": "B",
+      "authorizedWritesOnly": true,
+      "earlySoleDebugLoad": false,
+      "finalOracle": true,
+      "fixture": "cold",
+      "id": "d4",
+      "rep": 1,
+      "reproduceTraceEditVerify": true,
+      "routes": [],
+      "status": "complete"
+    }
+  }
+}

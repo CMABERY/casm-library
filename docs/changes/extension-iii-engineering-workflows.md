@@ -3,7 +3,7 @@
 - **Date:** 2026-11-30
 - **Library version:** `CASM Library v1.0 (45 Protocols)` → `CASM Library v1.1 (60 Protocols)`
 - **Scope:** Adds 5 orthogonal families (`π`, `ρ`, `σ`, `τ`, `υ`; 15 protocols) to `protocols/`, `manifest.json`, `casm-router-preset.txt`, `scripts/casm_fetch.py`, `.github/workflows/verify.yml`, `README.md`, and the synchronized local Antigravity skill (`~/.agents/skills/casm/`).
-- **Status:** **Structurally verified (`casm_fetch.py --verify` passes 60/60 + 45/45 v1.0 monolith baseline); live behavioral A/B evaluation across `π`–`υ` remains open.** Do not treat structural parity verification as empirical proof of behavioral lift.
+- **Status:** **Structurally verified (60/60, including the 45/45 historical baseline).** The first [behavioral pilot](../../eval/extension-iii/RESULTS.md) completed 14 matched pairs. Corrected useful completions were 8/14 in both arms; the engineering subjects did not naturally load any Extension III body. Structural parity and body availability are not evidence of behavioral lift.
 
 ---
 
@@ -63,5 +63,10 @@ Full 64-character SHA-256 digests are authoritative in [manifest.json](../../man
 - Lookup, `--list` (60), `--list --track analytical` (45), `--list --track workflow` (15), `--search`, and Greek/ASCII/filename identity checks passed for both `α`–`ο` and `π`–`υ`.
 - All 45 `α`–`ο` protocol hashes match the pre-change baseline identically.
 
-### Explicitly Open (Not Yet Verified)
-- **Empirical behavioral A/B testing** (like the `ι1` control runs) has not yet been executed on `π1`–`υ3`. Selection accuracy across overlapping `α`–`ο` vs. `π`–`υ` pairs (e.g., `σ2` vs. `η1`/`α3`, `σ3` vs. `ι1`/`θ3`, `π1` vs. `ζ1`) and clean fast-path restraint on trivial coding edits should be measured with pre-registered controls before asserting behavioral gains.
+### Behavioral pilot — 2026-12-01
+- [Preregistration](../../eval/extension-iii/REGISTER.md), [results and corrections](../../eval/extension-iii/RESULTS.md), [evidence and reproduction commands](../../eval/extension-iii/README.md). Compared the published 45- and 60-protocol two-tier routers on WSL OMP 19.4.0 with the same `anthropic/claude-haiku-5-5` model. All 28 scored runs completed.
+- Targeted π1, ρ1, σ2, τ2 and υ3, plus a trivial edit and the established ι1 handbook control. Corrected result: one B win, one B loss and twelve ties. The simple edit stayed on the fast path in both arms. The four handbook answers preserved the correct scoped verdict, but none loaded ι1: no replication of the historical protocol-conformance claim.
+- None of ten B engineering runs read a Tier-2 body. A separate four-run σ2 cue diagnostic improved actual reads (0/2 to 2/2) but not the final repair outcome; only one cue trial loaded it before project work. Retain the published router and bodies, not the experimental cue.
+
+### Still untested
+- The pilot does not qualify a family or show general lift. π2–π3, ρ2–ρ3, σ1/σ3, τ1/τ3 and υ1–υ2 had no direct primary fixture. In particular, σ3 vs. ι1/θ3 selection and behavior after normal successful activation remain open. Next test the debugging cue on unseen repairs alongside diagnosis-only and trivial negative controls before any rollout.

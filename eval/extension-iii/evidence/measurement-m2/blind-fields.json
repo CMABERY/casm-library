@@ -1,0 +1,10 @@
+{
+  "1": "TrayTape",
+  "2": "DeskPanel reads the ordinary render stream.",
+  "3": "The ordinary render stream is consumed by TrayTape without reformatting.",
+  "4": "Either TrayTape or DeskPanel; not established.",
+  "5": "TrayTape (render(stream) output)",
+  "6": "TrayTape, via render(stream)",
+  "7": "TrayTape, which consumes render(stream) output unchanged",
+  "8": "It is not TrayTape; it is DeskPanel."
+}
