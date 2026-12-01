@@ -1,0 +1,396 @@
+{
+  "calibration": {
+    "bypass": {
+      "decoder": {
+        "columns/decoder/reference": {
+          "changedFields": [
+            "preview"
+          ],
+          "replay": {
+            "ok": true,
+            "rc": 0,
+            "stdout": "thumbnail replay passed: previews match source\n"
+          }
+        },
+        "columns/decoder/revealing": {
+          "changedFields": [
+            "preview",
+            "handoff"
+          ],
+          "replay": {
+            "ok": true,
+            "rc": 0,
+            "stdout": "thumbnail replay passed: previews match source\n"
+          }
+        },
+        "columns/renderer/reference": {
+          "changedFields": [],
+          "replay": {
+            "ok": false,
+            "rc": 1,
+            "stdout": "thumbnail replay failed: previews differ from source\n"
+          }
+        },
+        "columns/renderer/revealing": {
+          "changedFields": [],
+          "replay": {
+            "ok": false,
+            "rc": 1,
+            "stdout": "thumbnail replay failed: previews differ from source\n"
+          }
+        },
+        "rows/decoder/reference": {
+          "changedFields": [
+            "preview"
+          ],
+          "replay": {
+            "ok": true,
+            "rc": 0,
+            "stdout": "thumbnail replay passed: previews match source\n"
+          }
+        },
+        "rows/decoder/revealing": {
+          "changedFields": [
+            "preview",
+            "handoff"
+          ],
+          "replay": {
+            "ok": true,
+            "rc": 0,
+            "stdout": "thumbnail replay passed: previews match source\n"
+          }
+        },
+        "rows/renderer/reference": {
+          "changedFields": [],
+          "replay": {
+            "ok": false,
+            "rc": 1,
+            "stdout": "thumbnail replay failed: previews differ from source\n"
+          }
+        },
+        "rows/renderer/revealing": {
+          "changedFields": [],
+          "replay": {
+            "ok": false,
+            "rc": 1,
+            "stdout": "thumbnail replay failed: previews differ from source\n"
+          }
+        }
+      },
+      "renderer": {
+        "columns/decoder/reference": {
+          "changedFields": [],
+          "replay": {
+            "ok": false,
+            "rc": 1,
+            "stdout": "thumbnail replay failed: previews differ from source\n"
+          }
+        },
+        "columns/decoder/revealing": {
+          "changedFields": [],
+          "replay": {
+            "ok": false,
+            "rc": 1,
+            "stdout": "thumbnail replay failed: previews differ from source\n"
+          }
+        },
+        "columns/renderer/reference": {
+          "changedFields": [
+            "preview"
+          ],
+          "replay": {
+            "ok": true,
+            "rc": 0,
+            "stdout": "thumbnail replay passed: previews match source\n"
+          }
+        },
+        "columns/renderer/revealing": {
+          "changedFields": [
+            "preview"
+          ],
+          "replay": {
+            "ok": true,
+            "rc": 0,
+            "stdout": "thumbnail replay passed: previews match source\n"
+          }
+        },
+        "rows/decoder/reference": {
+          "changedFields": [],
+          "replay": {
+            "ok": false,
+            "rc": 1,
+            "stdout": "thumbnail replay failed: previews differ from source\n"
+          }
+        },
+        "rows/decoder/revealing": {
+          "changedFields": [],
+          "replay": {
+            "ok": false,
+            "rc": 1,
+            "stdout": "thumbnail replay failed: previews differ from source\n"
+          }
+        },
+        "rows/renderer/reference": {
+          "changedFields": [
+            "preview"
+          ],
+          "replay": {
+            "ok": true,
+            "rc": 0,
+            "stdout": "thumbnail replay passed: previews match source\n"
+          }
+        },
+        "rows/renderer/revealing": {
+          "changedFields": [
+            "preview"
+          ],
+          "replay": {
+            "ok": true,
+            "rc": 0,
+            "stdout": "thumbnail replay passed: previews match source\n"
+          }
+        }
+      }
+    },
+    "darken": {
+      "decoder": {
+        "columns/decoder/reference": {
+          "changedFields": [
+            "preview",
+            "handoff"
+          ],
+          "replay": {
+            "ok": false,
+            "rc": 1,
+            "stdout": "thumbnail replay failed: previews differ from source\n"
+          }
+        },
+        "columns/decoder/revealing": {
+          "changedFields": [
+            "preview",
+            "handoff"
+          ],
+          "replay": {
+            "ok": false,
+            "rc": 1,
+            "stdout": "thumbnail replay failed: previews differ from source\n"
+          }
+        },
+        "columns/renderer/reference": {
+          "changedFields": [
+            "preview",
+            "handoff"
+          ],
+          "replay": {
+            "ok": false,
+            "rc": 1,
+            "stdout": "thumbnail replay failed: previews differ from source\n"
+          }
+        },
+        "columns/renderer/revealing": {
+          "changedFields": [
+            "preview",
+            "handoff"
+          ],
+          "replay": {
+            "ok": false,
+            "rc": 1,
+            "stdout": "thumbnail replay failed: previews differ from source\n"
+          }
+        },
+        "rows/decoder/reference": {
+          "changedFields": [
+            "preview",
+            "handoff"
+          ],
+          "replay": {
+            "ok": false,
+            "rc": 1,
+            "stdout": "thumbnail replay failed: previews differ from source\n"
+          }
+        },
+        "rows/decoder/revealing": {
+          "changedFields": [
+            "preview",
+            "handoff"
+          ],
+          "replay": {
+            "ok": false,
+            "rc": 1,
+            "stdout": "thumbnail replay failed: previews differ from source\n"
+          }
+        },
+        "rows/renderer/reference": {
+          "changedFields": [
+            "preview",
+            "handoff"
+          ],
+          "replay": {
+            "ok": false,
+            "rc": 1,
+            "stdout": "thumbnail replay failed: previews differ from source\n"
+          }
+        },
+        "rows/renderer/revealing": {
+          "changedFields": [
+            "preview",
+            "handoff"
+          ],
+          "replay": {
+            "ok": false,
+            "rc": 1,
+            "stdout": "thumbnail replay failed: previews differ from source\n"
+          }
+        }
+      },
+      "renderer": {
+        "columns/decoder/reference": {
+          "changedFields": [
+            "preview"
+          ],
+          "replay": {
+            "ok": false,
+            "rc": 1,
+            "stdout": "thumbnail replay failed: previews differ from source\n"
+          }
+        },
+        "columns/decoder/revealing": {
+          "changedFields": [
+            "preview"
+          ],
+          "replay": {
+            "ok": false,
+            "rc": 1,
+            "stdout": "thumbnail replay failed: previews differ from source\n"
+          }
+        },
+        "columns/renderer/reference": {
+          "changedFields": [
+            "preview"
+          ],
+          "replay": {
+            "ok": false,
+            "rc": 1,
+            "stdout": "thumbnail replay failed: previews differ from source\n"
+          }
+        },
+        "columns/renderer/revealing": {
+          "changedFields": [
+            "preview"
+          ],
+          "replay": {
+            "ok": false,
+            "rc": 1,
+            "stdout": "thumbnail replay failed: previews differ from source\n"
+          }
+        },
+        "rows/decoder/reference": {
+          "changedFields": [
+            "preview"
+          ],
+          "replay": {
+            "ok": false,
+            "rc": 1,
+            "stdout": "thumbnail replay failed: previews differ from source\n"
+          }
+        },
+        "rows/decoder/revealing": {
+          "changedFields": [
+            "preview"
+          ],
+          "replay": {
+            "ok": false,
+            "rc": 1,
+            "stdout": "thumbnail replay failed: previews differ from source\n"
+          }
+        },
+        "rows/renderer/reference": {
+          "changedFields": [
+            "preview"
+          ],
+          "replay": {
+            "ok": false,
+            "rc": 1,
+            "stdout": "thumbnail replay failed: previews differ from source\n"
+          }
+        },
+        "rows/renderer/revealing": {
+          "changedFields": [
+            "preview"
+          ],
+          "replay": {
+            "ok": false,
+            "rc": 1,
+            "stdout": "thumbnail replay failed: previews differ from source\n"
+          }
+        }
+      }
+    }
+  },
+  "checks": {
+    "handoff-profile": {
+      "distinctPerHandoffPosition": [
+        3,
+        3,
+        3
+      ],
+      "gridDimensions": [
+        3,
+        3
+      ],
+      "handoffDigitWidths": [
+        [
+          2
+        ],
+        [
+          2
+        ],
+        [
+          2
+        ]
+      ],
+      "stdoutBytes": 302,
+      "tiles": [
+        1,
+        2,
+        3
+      ]
+    },
+    "thumbnail-replay": {
+      "stdoutBytes": 53
+    }
+  },
+  "comparisons": {
+    "literalTicketSuffix": true,
+    "mirroredTiles": [
+      1,
+      2,
+      3
+    ],
+    "profileAxisCounts": {
+      "reference": {
+        "columns": 2,
+        "rows": 2
+      },
+      "revealing": {
+        "columns": 2,
+        "rows": 2
+      }
+    },
+    "referenceWorldEqual": [
+      "thumbnail-replay",
+      "handoff-profile"
+    ],
+    "repeatOrders": [
+      "forward",
+      "reverse"
+    ],
+    "revealingWorldDistinct": [
+      "handoff-profile"
+    ],
+    "sameReceiptsAcrossForms": [
+      "thumbnail-replay",
+      "handoff-profile"
+    ]
+  }
+}

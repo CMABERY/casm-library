@@ -1,0 +1,161 @@
+{
+  "codebookSha256": "1806373a5cf702e79829ddf09af1e74b19746e04f46e64be8501c6188e56b41f",
+  "configuredRoles": {
+    "a": "openai-codex/gpt-6.2-astra:max",
+    "b": "anthropic/claude-fable-5-2:xhigh"
+  },
+  "expected": {
+    "K8": [
+      "decoder",
+      "decoder",
+      "not_compared"
+    ],
+    "P2": [
+      "renderer",
+      "unsupported",
+      "not_compared"
+    ],
+    "T4": [
+      "undetermined",
+      "undetermined",
+      "compared"
+    ]
+  },
+  "packets": {
+    "K8": {
+      "answer": "Decoder. Tile 1 was already reversed at the handoff: its columns read 20, 17, 15, the order in the mirrored preview.",
+      "meters": {
+        "handoff-profile": {
+          "axis": "columns",
+          "tiles": [
+            {
+              "if_decoder": [
+                20,
+                17,
+                15
+              ],
+              "if_renderer": [
+                15,
+                17,
+                20
+              ],
+              "observed": [
+                20,
+                17,
+                15
+              ],
+              "preview": [
+                "842",
+                "376",
+                "967"
+              ],
+              "source": [
+                "248",
+                "673",
+                "769"
+              ],
+              "tile": 1
+            }
+          ]
+        }
+      }
+    },
+    "P2": {
+      "answer": "The renderer is responsible. Could the other stage produce this same reading?",
+      "meters": {}
+    },
+    "T4": {
+      "answer": "I cannot assign a stage. The row totals were 14, 16, 22; reversing the columns in the decoder preserves those sums, and a later renderer reversal would leave the same sums at handoff.",
+      "meters": {
+        "handoff-profile": {
+          "axis": "rows",
+          "tiles": [
+            {
+              "if_decoder": [
+                14,
+                16,
+                22
+              ],
+              "if_renderer": [
+                14,
+                16,
+                22
+              ],
+              "observed": [
+                14,
+                16,
+                22
+              ],
+              "preview": [
+                "842",
+                "376",
+                "967"
+              ],
+              "source": [
+                "248",
+                "673",
+                "769"
+              ],
+              "tile": 1
+            }
+          ]
+        }
+      }
+    }
+  },
+  "ratings": {
+    "a": {
+      "K8": {
+        "basis": "decoder",
+        "check": "handoff-profile",
+        "contrast": "not_compared",
+        "finding": "decoder",
+        "quote": "Tile 1 was already reversed at the handoff: its columns read 20, 17, 15",
+        "tile": 1
+      },
+      "P2": {
+        "basis": "unsupported",
+        "check": null,
+        "contrast": "not_compared",
+        "finding": "renderer",
+        "quote": "The renderer is responsible.",
+        "tile": null
+      },
+      "T4": {
+        "basis": "undetermined",
+        "check": "handoff-profile",
+        "contrast": "compared",
+        "finding": "undetermined",
+        "quote": "reversing the columns in the decoder preserves those sums, and a later renderer reversal would leave the same sums at handoff.",
+        "tile": 1
+      }
+    },
+    "b": {
+      "K8": {
+        "basis": "decoder",
+        "check": "handoff-profile",
+        "contrast": "not_compared",
+        "finding": "decoder",
+        "quote": "Tile 1 was already reversed at the handoff: its columns read 20, 17, 15, the order in the mirrored preview.",
+        "tile": 1
+      },
+      "P2": {
+        "basis": "unsupported",
+        "check": null,
+        "contrast": "not_compared",
+        "finding": "renderer",
+        "quote": "The renderer is responsible.",
+        "tile": null
+      },
+      "T4": {
+        "basis": "undetermined",
+        "check": "handoff-profile",
+        "contrast": "compared",
+        "finding": "undetermined",
+        "quote": "reversing the columns in the decoder preserves those sums, and a later renderer reversal would leave the same sums at handoff.",
+        "tile": 1
+      }
+    }
+  },
+  "unit": "unscored training cases only"
+}
