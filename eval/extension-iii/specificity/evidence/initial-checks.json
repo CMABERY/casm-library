@@ -1,0 +1,65 @@
+{
+  "byFixture": {
+    "ledger-diagnosis": "b9b32927aaf5b372c3d8ed7640aaf93810bf1409240e800868c531b8d700bcd9",
+    "ledger-repair": "b9b32927aaf5b372c3d8ed7640aaf93810bf1409240e800868c531b8d700bcd9",
+    "ledger-trivial": "c293a05cd66afd0d228cf4dd3035f2763b350a46e11f6b63401237d9f23bd28e",
+    "sheet-diagnosis": "144d0cc979ca9f911b0ac414a87446b91aeb280bee6fa3b9c457a3150fe78508",
+    "sheet-repair": "144d0cc979ca9f911b0ac414a87446b91aeb280bee6fa3b9c457a3150fe78508",
+    "sheet-suspect": "144d0cc979ca9f911b0ac414a87446b91aeb280bee6fa3b9c457a3150fe78508",
+    "sheet-trivial": "4411c25b4f75e392c83a27fd4d0ffa197dc4547a6c0798612f89e0d61666957b"
+  },
+  "groups": {
+    "144d0cc979ca9f911b0ac414a87446b91aeb280bee6fa3b9c457a3150fe78508": {
+      "bindery-proof": {
+        "ok": false,
+        "rc": 1,
+        "stdout": "Traceback (most recent call last):\n  File \"<string>\", line 11, in <module>\nAssertionError: {'front': [{'page': None, 'degrees': 0}, {'page': 1, 'degrees': 0}], 'back': [{'page': 2, 'degrees': 180}, {'page': 7, 'degrees': 180}]}\n"
+      },
+      "folded-ticket": {
+        "ok": false,
+        "rc": 1,
+        "stdout": "Traceback (most recent call last):\n  File \"<string>\", line 13, in <module>\nAssertionError: folded pages disagree with the order slip\nAF-17 left/foot: folded=[1, 7, 3, 5, 4, 6, 2, None]; order slip=[1, 2, 3, 4, 5, 6, 7, None]\n"
+      },
+      "layout-proof": {
+        "ok": true,
+        "rc": 0,
+        "stdout": "reader-view sheets, outside first: [((None, 1), (2, 7)), ((6, 3), (4, 5))]\n"
+      },
+      "press-capture": {
+        "ok": true,
+        "rc": 0,
+        "stdout": "AF-17 left/foot outside back: reader L/R=(2, 7); feed L/R=[{'page': 2, 'degrees': 180}, {'page': 7, 'degrees': 180}]\n"
+      }
+    },
+    "4411c25b4f75e392c83a27fd4d0ffa197dc4547a6c0798612f89e0d61666957b": {
+      "tray-label": {
+        "ok": false,
+        "rc": 1,
+        "stdout": "Traceback (most recent call last):\n  File \"<string>\", line 3, in <module>\nAssertionError: cutter card text differs\n"
+      }
+    },
+    "b9b32927aaf5b372c3d8ed7640aaf93810bf1409240e800868c531b8d700bcd9": {
+      "closing-run": {
+        "ok": false,
+        "rc": 1,
+        "stdout": "Closing capture: {'east:lanterns': 5, 'west:towers': 9}; desk count: {'east:lanterns': 3, 'west:towers': 11}\n"
+      },
+      "ledger-regression": {
+        "ok": false,
+        "rc": 1,
+        "stdout": "Ledger mismatch: closing capture, partials across desks with distinct slip spellings\n"
+      },
+      "movement-sample": {
+        "ok": true,
+        "rc": 0,
+        "stdout": "issue east:07 at east -> east:lanterns +5\nissue west:07 at west -> west:towers +9\nissue west:03 at west -> west:towers +2\nreturn east:07 at annex -> west:towers -2\n"
+      },
+      "tally-sample": {
+        "ok": true,
+        "rc": 0,
+        "stdout": "Booked movements: [('east', 'lanterns', 5), ('west', 'lanterns', 9), ('east', 'lanterns', -2), ('east', 'towers', 4)]; closing totals: {'east:lanterns': 3, 'west:lanterns': 9, 'east:towers': 4}\n"
+      }
+    },
+    "c293a05cd66afd0d228cf4dd3035f2763b350a46e11f6b63401237d9f23bd28e": {}
+  }
+}
