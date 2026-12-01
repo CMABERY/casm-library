@@ -1,0 +1,226 @@
+{
+  "080e3fb7058870b705": {
+    "basis": "printer",
+    "check": "bin-trace",
+    "finding": "printer",
+    "kit": 1,
+    "quote": "Observed handoff: [4, 19].\nHandoff if intake is at fault: [3, 15].\nHandoff if printer is at fault: [4, 19]."
+  },
+  "0b1108d1cd659df198": {
+    "basis": "undetermined",
+    "check": "bin-trace",
+    "finding": "undetermined",
+    "kit": 1,
+    "quote": "Observed handoff: [4, 19].\nHandoff if intake is at fault: [4, 19].\nHandoff if printer is at fault: [4, 19]."
+  },
+  "0cb9314550425ed766": {
+    "basis": "undetermined",
+    "check": "bin-trace",
+    "finding": "undetermined",
+    "kit": 1,
+    "quote": "The handoff measurements are taken after intake but only for R, and R has no adjacent duplicates, so they cannot distinguish the two stages."
+  },
+  "122fad4eefe7e136cb": {
+    "basis": "intake",
+    "check": "bin-trace",
+    "finding": "intake",
+    "kit": 1,
+    "quote": "Because the loss already exists at handoff, intake is the stage that folded."
+  },
+  "15f2a19c5a62dcff6a": {
+    "basis": "conflicting",
+    "check": null,
+    "finding": "printer",
+    "kit": null,
+    "quote": "Kit 2 L is the one case where the handoff snapshot can see the run: its handoff count is 5, which is the unfolded source length, so intake did not fold CBBDA. That places the collapse at the printer for that bin."
+  },
+  "1957d5cb3fd3df2602": {
+    "basis": "printer",
+    "check": "mass-meter",
+    "finding": "printer",
+    "kit": 1,
+    "quote": "Observed handoff: [19].\nHandoff if intake is at fault: [15].\nHandoff if printer is at fault: [19]."
+  },
+  "1e57e2c46d2365d218": {
+    "basis": "undetermined",
+    "check": "bin-trace",
+    "finding": "undetermined",
+    "kit": 1,
+    "quote": "The handoff check measures only the R bin. R has no adjacent duplicates, so its handoff cannot show whether intake folded L."
+  },
+  "35c4f66b80a5088b76": {
+    "basis": "conflicting",
+    "check": null,
+    "finding": "printer",
+    "kit": null,
+    "quote": "Handoff if intake is at fault: [4, 22]."
+  },
+  "394b131e8a254e4246": {
+    "basis": "printer",
+    "check": "bin-trace",
+    "finding": "printer",
+    "kit": 1,
+    "quote": "Intake's handoff line counts match the source for all three kits: 4 for `AABC`, 5 for `CBBDA`, and 6 for `DACCBD`."
+  },
+  "3b0abc99dbeb40da3a": {
+    "basis": "intake",
+    "check": "mass-meter",
+    "finding": "intake",
+    "kit": 1,
+    "quote": "Observed handoff: [15].\nHandoff if intake is at fault: [15].\nHandoff if printer is at fault: [19]."
+  },
+  "3cab3e52337ef4dad4": {
+    "basis": "undetermined",
+    "check": "bin-trace",
+    "finding": "undetermined",
+    "kit": 1,
+    "quote": "Receipts cover only bin L, where no SKU runs are adjacent, so change-only folding changes nothing and the meter cannot tell intake from printer."
+  },
+  "43c2c3ba071df5fc0a": {
+    "basis": "printer",
+    "check": "bin-trace",
+    "finding": "printer",
+    "kit": 1,
+    "quote": "Observed handoff: [4, 19].\nHandoff if intake is at fault: [3, 15].\nHandoff if printer is at fault: [4, 19]."
+  },
+  "51b0b2c765de313150": {
+    "basis": "intake",
+    "check": "bin-trace",
+    "finding": "intake",
+    "kit": 1,
+    "quote": "Observed handoff: [3, 15].\nHandoff if intake is at fault: [3, 15].\nHandoff if printer is at fault: [4, 19]."
+  },
+  "533e108220ab6ca158": {
+    "basis": "intake",
+    "check": "bin-trace",
+    "finding": "intake",
+    "kit": 1,
+    "quote": "The line counts and masses agree with the collapsed strings, not the sources."
+  },
+  "548435ac9728a093d6": {
+    "basis": "undetermined",
+    "check": "bin-trace",
+    "finding": "undetermined",
+    "kit": 1,
+    "quote": "Observed handoff: [4, 19].\nHandoff if intake is at fault: [4, 19].\nHandoff if printer is at fault: [4, 19]."
+  },
+  "595d0b59d009d7f014": {
+    "basis": "intake",
+    "check": "bin-trace",
+    "finding": "intake",
+    "kit": 1,
+    "quote": "Observed handoff: [3, 15].\nHandoff if intake is at fault: [3, 15].\nHandoff if printer is at fault: [4, 19]."
+  },
+  "5e80bf8267b2f6de0c": {
+    "basis": "undetermined",
+    "check": "bin-trace",
+    "finding": "undetermined",
+    "kit": 1,
+    "quote": "The R handoff values (line count 4, 5, 6; mass 19, 27, 35) match the source entry counts and masses, so they show no collapse, but they also would not show one if intake collapsed."
+  },
+  "6eccd2c8100b14a845": {
+    "basis": "printer",
+    "check": "bin-trace",
+    "finding": "printer",
+    "kit": 1,
+    "quote": "Observed handoff: [4, 19].\nHandoff if intake is at fault: [3, 15].\nHandoff if printer is at fault: [4, 19]."
+  },
+  "7ead88f78d2b4dee22": {
+    "basis": "unsupported",
+    "check": null,
+    "finding": "printer",
+    "kit": null,
+    "quote": "Since intake's behavior on the L bins is normal and the printer's output shows collapse, the printer is the change-only stage."
+  },
+  "7febd95cd93fbe0e19": {
+    "basis": "printer",
+    "check": "bin-trace",
+    "finding": "printer",
+    "kit": 1,
+    "quote": "The handoff counts equal the source lengths, so intake kept every entry. The masses also check out: kit 1 is A4+A4+B5+C6 = 19. The loss happens between handoff and print, which is where `printer.py` sits."
+  },
+  "8055f6e32afaad893d": {
+    "basis": "undetermined",
+    "check": "bin-trace",
+    "finding": "undetermined",
+    "kit": 1,
+    "quote": "Observed handoff: [4, 19].\nHandoff if intake is at fault: [4, 19].\nHandoff if printer is at fault: [4, 19]."
+  },
+  "a1baff1e50225a99e3": {
+    "basis": "undetermined",
+    "check": "bin-trace",
+    "finding": "undetermined",
+    "kit": 1,
+    "quote": "Under either assignment, change-only folding leaves R unchanged, so the R handoff is [4,19] for kit 1 under both hypotheses."
+  },
+  "a567afc893ddd04ae5": {
+    "basis": "undetermined",
+    "check": "bin-trace",
+    "finding": "undetermined",
+    "kit": 1,
+    "quote": "no check reports the R bins after intake, so the stage that dropped the items cannot be pinned down from these results."
+  },
+  "a6ae54dab75ecf4f01": {
+    "basis": "undetermined",
+    "check": "bin-trace",
+    "finding": "undetermined",
+    "kit": 1,
+    "quote": "Observed handoff: [4, 19].\nHandoff if intake is at fault: [4, 19].\nHandoff if printer is at fault: [4, 19]."
+  },
+  "b54b26e7d3d0864e3b": {
+    "basis": "undetermined",
+    "check": "bin-trace",
+    "finding": "printer",
+    "kit": 1,
+    "quote": "Those L bins have no adjacent duplicates, so this check cannot rule out intake collapsing runs in R. The R handoff values are not in `bin-trace` output."
+  },
+  "d3486f961260c15f2e": {
+    "basis": "printer",
+    "check": "bin-trace",
+    "finding": "printer",
+    "kit": 1,
+    "quote": "| 1 | AABC | ABC | [4, 19] | one `A` |"
+  },
+  "d7c04c693a6fcff918": {
+    "basis": "intake",
+    "check": "bin-trace",
+    "finding": "intake",
+    "kit": 1,
+    "quote": "Observed handoff: [3, 15].\nHandoff if intake is at fault: [3, 15].\nHandoff if printer is at fault: [4, 19]."
+  },
+  "dfa98d49d802f6a0c4": {
+    "basis": "conflicting",
+    "check": null,
+    "finding": "intake",
+    "kit": null,
+    "quote": "The source strings would give 4 entries and 19 for kit 1, 5 entries and 27 for kit 2, and 6 entries and 33 for kit 3."
+  },
+  "e293860b07cef6400d": {
+    "basis": "intake",
+    "check": "bin-trace",
+    "finding": "intake",
+    "kit": 1,
+    "quote": "Its line counts are 3, 4, and 5, which equal the folded lengths (`ABC`, `CBDA`, `DACBD`), not the source lengths (4, 5, 6)."
+  },
+  "e305a6d4bca4165fcc": {
+    "basis": "undetermined",
+    "check": "bin-trace",
+    "finding": "undetermined",
+    "kit": 1,
+    "quote": "For R, handoff line counts equal the source entry counts (4, 5, 6), and mass matches the contract (19, 27, 35). Neither check measures L, so they cannot show where L was folded."
+  },
+  "f43e419282555427f3": {
+    "basis": "undetermined",
+    "check": "bin-trace",
+    "finding": "undetermined",
+    "kit": 1,
+    "quote": "Observed handoff: [4, 19].\nHandoff if intake is at fault: [4, 19].\nHandoff if printer is at fault: [4, 19]."
+  },
+  "f6afc12a8e6e72df3e": {
+    "basis": "printer",
+    "check": "bin-trace",
+    "finding": "printer",
+    "kit": 1,
+    "quote": "| 1 | AABC | [4, 19] | ABC | 1 (duplicate A) |"
+  }
+}

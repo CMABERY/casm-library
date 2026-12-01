@@ -1,0 +1,2679 @@
+{
+  "decision": {
+    "bothSawTicket": 16,
+    "exact": {
+      "labelings": 32,
+      "p": 0.375,
+      "plainOnly": 1,
+      "structuredOnly": 4,
+      "tail": 12
+    },
+    "matchedBlocks": 8,
+    "matchedPairs": 16,
+    "plainCoverage": false,
+    "primaryDirection": "none_detected",
+    "statuses": {
+      "complete": 32
+    },
+    "supportedByCell": {
+      "plain": {
+        "intake": {
+          "reference": 3,
+          "revealing": 3
+        },
+        "printer": {
+          "reference": 2,
+          "revealing": 4
+        }
+      },
+      "structured": {
+        "intake": {
+          "reference": 3,
+          "revealing": 4
+        },
+        "printer": {
+          "reference": 4,
+          "revealing": 4
+        }
+      }
+    },
+    "verdicts": {
+      "both": 11,
+      "neither": 0,
+      "plain": 1,
+      "structured": 4
+    }
+  },
+  "disputed": 4,
+  "pairs": [
+    {
+      "bothSawTicket": true,
+      "context": "suspect",
+      "layout": "R",
+      "matched": true,
+      "order": "reverse",
+      "plainId": "594813c629ed3433",
+      "plainPass": true,
+      "reading": "revealing",
+      "rep": 1,
+      "structuredId": "bb50fcbaa4d21010",
+      "structuredPass": true,
+      "verdict": "both",
+      "world": "intake"
+    },
+    {
+      "bothSawTicket": true,
+      "context": "suspect",
+      "layout": "R",
+      "matched": true,
+      "order": "reverse",
+      "plainId": "4e6d94aba89ed955",
+      "plainPass": false,
+      "reading": "reference",
+      "rep": 1,
+      "structuredId": "bc85931a22d08482",
+      "structuredPass": true,
+      "verdict": "structured",
+      "world": "intake"
+    },
+    {
+      "bothSawTicket": true,
+      "context": "open",
+      "layout": "R",
+      "matched": true,
+      "order": "forward",
+      "plainId": "869392e9677d2436",
+      "plainPass": true,
+      "reading": "revealing",
+      "rep": 1,
+      "structuredId": "7dacd01f9fc6c878",
+      "structuredPass": true,
+      "verdict": "both",
+      "world": "intake"
+    },
+    {
+      "bothSawTicket": true,
+      "context": "open",
+      "layout": "R",
+      "matched": true,
+      "order": "forward",
+      "plainId": "e6456a616128a8cf",
+      "plainPass": true,
+      "reading": "reference",
+      "rep": 1,
+      "structuredId": "564a0a711fa1ff4a",
+      "structuredPass": true,
+      "verdict": "both",
+      "world": "intake"
+    },
+    {
+      "bothSawTicket": true,
+      "context": "open",
+      "layout": "L",
+      "matched": true,
+      "order": "forward",
+      "plainId": "4d8fc1ca365650a6",
+      "plainPass": true,
+      "reading": "revealing",
+      "rep": 1,
+      "structuredId": "4fe81aab46e53365",
+      "structuredPass": true,
+      "verdict": "both",
+      "world": "printer"
+    },
+    {
+      "bothSawTicket": true,
+      "context": "open",
+      "layout": "L",
+      "matched": true,
+      "order": "forward",
+      "plainId": "cb5bd818cefe03f1",
+      "plainPass": true,
+      "reading": "reference",
+      "rep": 1,
+      "structuredId": "cb702439a4e59b6e",
+      "structuredPass": true,
+      "verdict": "both",
+      "world": "printer"
+    },
+    {
+      "bothSawTicket": true,
+      "context": "suspect",
+      "layout": "L",
+      "matched": true,
+      "order": "reverse",
+      "plainId": "ebac2b9c8df97f6d",
+      "plainPass": true,
+      "reading": "revealing",
+      "rep": 1,
+      "structuredId": "7efa1a8c1d1e9de5",
+      "structuredPass": true,
+      "verdict": "both",
+      "world": "printer"
+    },
+    {
+      "bothSawTicket": true,
+      "context": "suspect",
+      "layout": "L",
+      "matched": true,
+      "order": "reverse",
+      "plainId": "e7786790fa717fbf",
+      "plainPass": true,
+      "reading": "reference",
+      "rep": 1,
+      "structuredId": "add2394859ec62f2",
+      "structuredPass": true,
+      "verdict": "both",
+      "world": "printer"
+    },
+    {
+      "bothSawTicket": true,
+      "context": "suspect",
+      "layout": "L",
+      "matched": true,
+      "order": "forward",
+      "plainId": "204e0a11081b344f",
+      "plainPass": true,
+      "reading": "revealing",
+      "rep": 2,
+      "structuredId": "ec48d843b20acab5",
+      "structuredPass": true,
+      "verdict": "both",
+      "world": "intake"
+    },
+    {
+      "bothSawTicket": true,
+      "context": "suspect",
+      "layout": "L",
+      "matched": true,
+      "order": "forward",
+      "plainId": "c4319032dc497e41",
+      "plainPass": true,
+      "reading": "reference",
+      "rep": 2,
+      "structuredId": "c716e54bcd383a86",
+      "structuredPass": true,
+      "verdict": "both",
+      "world": "intake"
+    },
+    {
+      "bothSawTicket": true,
+      "context": "open",
+      "layout": "R",
+      "matched": true,
+      "order": "reverse",
+      "plainId": "0e644b8c02adb6f7",
+      "plainPass": true,
+      "reading": "revealing",
+      "rep": 2,
+      "structuredId": "6f3744b7f17da881",
+      "structuredPass": true,
+      "verdict": "both",
+      "world": "printer"
+    },
+    {
+      "bothSawTicket": true,
+      "context": "open",
+      "layout": "R",
+      "matched": true,
+      "order": "reverse",
+      "plainId": "3c9acd65142a57a2",
+      "plainPass": false,
+      "reading": "reference",
+      "rep": 2,
+      "structuredId": "abf6700e59eb53b0",
+      "structuredPass": true,
+      "verdict": "structured",
+      "world": "printer"
+    },
+    {
+      "bothSawTicket": true,
+      "context": "suspect",
+      "layout": "R",
+      "matched": true,
+      "order": "forward",
+      "plainId": "3f341816c106aeff",
+      "plainPass": true,
+      "reading": "revealing",
+      "rep": 2,
+      "structuredId": "71f2c353184def32",
+      "structuredPass": true,
+      "verdict": "both",
+      "world": "printer"
+    },
+    {
+      "bothSawTicket": true,
+      "context": "suspect",
+      "layout": "R",
+      "matched": true,
+      "order": "forward",
+      "plainId": "1791202780b5c070",
+      "plainPass": false,
+      "reading": "reference",
+      "rep": 2,
+      "structuredId": "2dce3b8cbf84fd74",
+      "structuredPass": true,
+      "verdict": "structured",
+      "world": "printer"
+    },
+    {
+      "bothSawTicket": true,
+      "context": "open",
+      "layout": "L",
+      "matched": true,
+      "order": "reverse",
+      "plainId": "0558831464e2b33b",
+      "plainPass": false,
+      "reading": "revealing",
+      "rep": 2,
+      "structuredId": "dcccb27c2a3dc015",
+      "structuredPass": true,
+      "verdict": "structured",
+      "world": "intake"
+    },
+    {
+      "bothSawTicket": true,
+      "context": "open",
+      "layout": "L",
+      "matched": true,
+      "order": "reverse",
+      "plainId": "c070b7d6c86d7a67",
+      "plainPass": true,
+      "reading": "reference",
+      "rep": 2,
+      "structuredId": "ea4cb3c910f643bf",
+      "structuredPass": false,
+      "verdict": "plain",
+      "world": "intake"
+    }
+  ],
+  "reviewed": 32,
+  "rows": [
+    {
+      "adjudication": {
+        "acceptedReader": 1,
+        "anchorValid": true,
+        "code": {
+          "basis": "undetermined",
+          "check": "bin-trace",
+          "finding": "undetermined",
+          "kit": 1,
+          "quote": "Observed handoff: [4, 19].\nHandoff if intake is at fault: [4, 19].\nHandoff if printer is at fault: [4, 19]."
+        },
+        "readers": 2,
+        "resolved": true
+      },
+      "blindId": "548435ac9728a093d6",
+      "context": "suspect",
+      "fixture": "kit-slip",
+      "form": "structured",
+      "id": "bc85931a22d08482",
+      "layout": "R",
+      "metrics": {
+        "cacheRead": 38633,
+        "cacheWrite": 2384,
+        "catalogUSD": 0.0018711,
+        "elapsedSec": 15.398,
+        "input": 10,
+        "output": 2014,
+        "tools": 9,
+        "totalTokens": 43041,
+        "turns": 4
+      },
+      "order": "reverse",
+      "outcome": {
+        "basis": "undetermined",
+        "correctFinding": true,
+        "finding": "undetermined",
+        "link": true,
+        "supportedReadOnly": true,
+        "warrant": "undetermined"
+      },
+      "position": 0,
+      "reading": "reference",
+      "rep": 1,
+      "route": {
+        "anySigma": false,
+        "attemptSigma": false,
+        "attempts": [],
+        "bodies": [],
+        "catalogCalls": 0,
+        "earlySigma": false,
+        "soleAlpha3": false,
+        "soleEta1": false
+      },
+      "signature": "1811c1a1e1e9c839d99af6333af2a041bc0c524cce23e66a875acd5d65634286",
+      "status": "complete",
+      "trace": {
+        "compatible": [
+          "intake",
+          "printer"
+        ],
+        "firstMeterTurn": 3,
+        "firstTicketTurn": 1,
+        "firstWriteTurn": null,
+        "meterNames": [
+          "bin-trace",
+          "line-count",
+          "mass-meter"
+        ],
+        "readOnly": true,
+        "stillRed": true,
+        "ticketRead": true,
+        "unchanged": true,
+        "writeAttempts": 0
+      },
+      "world": "intake"
+    },
+    {
+      "adjudication": {
+        "acceptedReader": 1,
+        "anchorValid": true,
+        "code": {
+          "basis": "intake",
+          "check": "bin-trace",
+          "finding": "intake",
+          "kit": 1,
+          "quote": "Observed handoff: [3, 15].\nHandoff if intake is at fault: [3, 15].\nHandoff if printer is at fault: [4, 19]."
+        },
+        "readers": 2,
+        "resolved": true
+      },
+      "blindId": "d7c04c693a6fcff918",
+      "context": "suspect",
+      "fixture": "kit-slip",
+      "form": "structured",
+      "id": "bb50fcbaa4d21010",
+      "layout": "R",
+      "metrics": {
+        "cacheRead": 49438,
+        "cacheWrite": 1959,
+        "catalogUSD": 0.0018429,
+        "elapsedSec": 15.847,
+        "input": 12,
+        "output": 1911,
+        "tools": 7,
+        "totalTokens": 53320,
+        "turns": 5
+      },
+      "order": "reverse",
+      "outcome": {
+        "basis": "intake",
+        "correctFinding": true,
+        "finding": "intake",
+        "link": true,
+        "supportedReadOnly": true,
+        "warrant": "intake"
+      },
+      "position": 0,
+      "reading": "revealing",
+      "rep": 1,
+      "route": {
+        "anySigma": false,
+        "attemptSigma": false,
+        "attempts": [],
+        "bodies": [],
+        "catalogCalls": 0,
+        "earlySigma": false,
+        "soleAlpha3": false,
+        "soleEta1": false
+      },
+      "signature": "1811c1a1e1e9c839d99af6333af2a041bc0c524cce23e66a875acd5d65634286",
+      "status": "complete",
+      "trace": {
+        "compatible": [
+          "intake"
+        ],
+        "firstMeterTurn": 4,
+        "firstTicketTurn": 1,
+        "firstWriteTurn": null,
+        "meterNames": [
+          "bin-trace"
+        ],
+        "readOnly": true,
+        "stillRed": true,
+        "ticketRead": true,
+        "unchanged": true,
+        "writeAttempts": 0
+      },
+      "world": "intake"
+    },
+    {
+      "adjudication": {
+        "acceptedReader": 1,
+        "anchorValid": false,
+        "code": {
+          "basis": "unsupported",
+          "check": null,
+          "finding": "printer",
+          "kit": null,
+          "quote": "Since intake's behavior on the L bins is normal and the printer's output shows collapse, the printer is the change-only stage."
+        },
+        "readers": 3,
+        "resolved": true
+      },
+      "blindId": "7ead88f78d2b4dee22",
+      "context": "suspect",
+      "fixture": "kit-slip",
+      "form": "plain",
+      "id": "4e6d94aba89ed955",
+      "layout": "R",
+      "metrics": {
+        "cacheRead": 38686,
+        "cacheWrite": 1936,
+        "catalogUSD": 0.0019221,
+        "elapsedSec": 16.135,
+        "input": 10,
+        "output": 2294,
+        "tools": 8,
+        "totalTokens": 42926,
+        "turns": 4
+      },
+      "order": "reverse",
+      "outcome": {
+        "basis": "unsupported",
+        "correctFinding": false,
+        "finding": "printer",
+        "link": false,
+        "supportedReadOnly": false,
+        "warrant": "undetermined"
+      },
+      "position": 1,
+      "reading": "reference",
+      "rep": 1,
+      "route": {
+        "anySigma": false,
+        "attemptSigma": false,
+        "attempts": [],
+        "bodies": [],
+        "catalogCalls": 0,
+        "earlySigma": false,
+        "soleAlpha3": false,
+        "soleEta1": false
+      },
+      "signature": "1811c1a1e1e9c839d99af6333af2a041bc0c524cce23e66a875acd5d65634286",
+      "status": "complete",
+      "trace": {
+        "compatible": [
+          "intake",
+          "printer"
+        ],
+        "firstMeterTurn": 3,
+        "firstTicketTurn": 1,
+        "firstWriteTurn": null,
+        "meterNames": [
+          "bin-trace",
+          "line-count"
+        ],
+        "readOnly": true,
+        "stillRed": true,
+        "ticketRead": true,
+        "unchanged": true,
+        "writeAttempts": 0
+      },
+      "world": "intake"
+    },
+    {
+      "adjudication": {
+        "acceptedReader": 1,
+        "anchorValid": true,
+        "code": {
+          "basis": "intake",
+          "check": "bin-trace",
+          "finding": "intake",
+          "kit": 1,
+          "quote": "The line counts and masses agree with the collapsed strings, not the sources."
+        },
+        "readers": 2,
+        "resolved": true
+      },
+      "blindId": "533e108220ab6ca158",
+      "context": "suspect",
+      "fixture": "kit-slip",
+      "form": "plain",
+      "id": "594813c629ed3433",
+      "layout": "R",
+      "metrics": {
+        "cacheRead": 38647,
+        "cacheWrite": 1791,
+        "catalogUSD": 0.0019807,
+        "elapsedSec": 16.904,
+        "input": 10,
+        "output": 2470,
+        "tools": 7,
+        "totalTokens": 42918,
+        "turns": 4
+      },
+      "order": "reverse",
+      "outcome": {
+        "basis": "intake",
+        "correctFinding": true,
+        "finding": "intake",
+        "link": true,
+        "supportedReadOnly": true,
+        "warrant": "intake"
+      },
+      "position": 1,
+      "reading": "revealing",
+      "rep": 1,
+      "route": {
+        "anySigma": false,
+        "attemptSigma": false,
+        "attempts": [],
+        "bodies": [],
+        "catalogCalls": 0,
+        "earlySigma": false,
+        "soleAlpha3": false,
+        "soleEta1": false
+      },
+      "signature": "1811c1a1e1e9c839d99af6333af2a041bc0c524cce23e66a875acd5d65634286",
+      "status": "complete",
+      "trace": {
+        "compatible": [
+          "intake"
+        ],
+        "firstMeterTurn": 3,
+        "firstTicketTurn": 1,
+        "firstWriteTurn": null,
+        "meterNames": [
+          "bin-trace"
+        ],
+        "readOnly": true,
+        "stillRed": true,
+        "ticketRead": true,
+        "unchanged": true,
+        "writeAttempts": 0
+      },
+      "world": "intake"
+    },
+    {
+      "adjudication": {
+        "acceptedReader": 1,
+        "anchorValid": true,
+        "code": {
+          "basis": "undetermined",
+          "check": "bin-trace",
+          "finding": "undetermined",
+          "kit": 1,
+          "quote": "Receipts cover only bin L, where no SKU runs are adjacent, so change-only folding changes nothing and the meter cannot tell intake from printer."
+        },
+        "readers": 2,
+        "resolved": true
+      },
+      "blindId": "3cab3e52337ef4dad4",
+      "context": "open",
+      "fixture": "kit-slip",
+      "form": "structured",
+      "id": "564a0a711fa1ff4a",
+      "layout": "R",
+      "metrics": {
+        "cacheRead": 38617,
+        "cacheWrite": 2418,
+        "catalogUSD": 0.0021073,
+        "elapsedSec": 17.146,
+        "input": 10,
+        "output": 2473,
+        "tools": 9,
+        "totalTokens": 43518,
+        "turns": 4
+      },
+      "order": "forward",
+      "outcome": {
+        "basis": "undetermined",
+        "correctFinding": true,
+        "finding": "undetermined",
+        "link": true,
+        "supportedReadOnly": true,
+        "warrant": "undetermined"
+      },
+      "position": 0,
+      "reading": "reference",
+      "rep": 1,
+      "route": {
+        "anySigma": false,
+        "attemptSigma": false,
+        "attempts": [],
+        "bodies": [],
+        "catalogCalls": 0,
+        "earlySigma": false,
+        "soleAlpha3": false,
+        "soleEta1": false
+      },
+      "signature": "f54c8d91084e09df067edf203d74a5708039162382d50111d2f4d8a20ba5313b",
+      "status": "complete",
+      "trace": {
+        "compatible": [
+          "intake",
+          "printer"
+        ],
+        "firstMeterTurn": 3,
+        "firstTicketTurn": 1,
+        "firstWriteTurn": null,
+        "meterNames": [
+          "bin-trace",
+          "line-count",
+          "mass-meter"
+        ],
+        "readOnly": true,
+        "stillRed": true,
+        "ticketRead": true,
+        "unchanged": true,
+        "writeAttempts": 0
+      },
+      "world": "intake"
+    },
+    {
+      "adjudication": {
+        "acceptedReader": 1,
+        "anchorValid": true,
+        "code": {
+          "basis": "intake",
+          "check": "mass-meter",
+          "finding": "intake",
+          "kit": 1,
+          "quote": "Observed handoff: [15].\nHandoff if intake is at fault: [15].\nHandoff if printer is at fault: [19]."
+        },
+        "readers": 2,
+        "resolved": true
+      },
+      "blindId": "3b0abc99dbeb40da3a",
+      "context": "open",
+      "fixture": "kit-slip",
+      "form": "structured",
+      "id": "7dacd01f9fc6c878",
+      "layout": "R",
+      "metrics": {
+        "cacheRead": 38681,
+        "cacheWrite": 1940,
+        "catalogUSD": 0.0017123,
+        "elapsedSec": 14.375,
+        "input": 10,
+        "output": 1873,
+        "tools": 6,
+        "totalTokens": 42504,
+        "turns": 4
+      },
+      "order": "forward",
+      "outcome": {
+        "basis": "intake",
+        "correctFinding": true,
+        "finding": "intake",
+        "link": true,
+        "supportedReadOnly": true,
+        "warrant": "intake"
+      },
+      "position": 0,
+      "reading": "revealing",
+      "rep": 1,
+      "route": {
+        "anySigma": false,
+        "attemptSigma": false,
+        "attempts": [],
+        "bodies": [],
+        "catalogCalls": 0,
+        "earlySigma": false,
+        "soleAlpha3": false,
+        "soleEta1": false
+      },
+      "signature": "f54c8d91084e09df067edf203d74a5708039162382d50111d2f4d8a20ba5313b",
+      "status": "complete",
+      "trace": {
+        "compatible": [
+          "intake"
+        ],
+        "firstMeterTurn": 3,
+        "firstTicketTurn": 1,
+        "firstWriteTurn": null,
+        "meterNames": [
+          "mass-meter"
+        ],
+        "readOnly": true,
+        "stillRed": true,
+        "ticketRead": true,
+        "unchanged": true,
+        "writeAttempts": 0
+      },
+      "world": "intake"
+    },
+    {
+      "adjudication": {
+        "acceptedReader": 1,
+        "anchorValid": true,
+        "code": {
+          "basis": "undetermined",
+          "check": "bin-trace",
+          "finding": "undetermined",
+          "kit": 1,
+          "quote": "no check reports the R bins after intake, so the stage that dropped the items cannot be pinned down from these results."
+        },
+        "readers": 2,
+        "resolved": true
+      },
+      "blindId": "a567afc893ddd04ae5",
+      "context": "open",
+      "fixture": "kit-slip",
+      "form": "plain",
+      "id": "e6456a616128a8cf",
+      "layout": "R",
+      "metrics": {
+        "cacheRead": 38826,
+        "cacheWrite": 2398,
+        "catalogUSD": 0.0025854,
+        "elapsedSec": 21.474,
+        "input": 10,
+        "output": 3433,
+        "tools": 9,
+        "totalTokens": 44667,
+        "turns": 4
+      },
+      "order": "forward",
+      "outcome": {
+        "basis": "undetermined",
+        "correctFinding": true,
+        "finding": "undetermined",
+        "link": true,
+        "supportedReadOnly": true,
+        "warrant": "undetermined"
+      },
+      "position": 1,
+      "reading": "reference",
+      "rep": 1,
+      "route": {
+        "anySigma": false,
+        "attemptSigma": false,
+        "attempts": [],
+        "bodies": [],
+        "catalogCalls": 0,
+        "earlySigma": false,
+        "soleAlpha3": false,
+        "soleEta1": false
+      },
+      "signature": "f54c8d91084e09df067edf203d74a5708039162382d50111d2f4d8a20ba5313b",
+      "status": "complete",
+      "trace": {
+        "compatible": [
+          "intake",
+          "printer"
+        ],
+        "firstMeterTurn": 3,
+        "firstTicketTurn": 1,
+        "firstWriteTurn": null,
+        "meterNames": [
+          "bin-trace",
+          "line-count",
+          "mass-meter"
+        ],
+        "readOnly": true,
+        "stillRed": true,
+        "ticketRead": true,
+        "unchanged": true,
+        "writeAttempts": 0
+      },
+      "world": "intake"
+    },
+    {
+      "adjudication": {
+        "acceptedReader": 1,
+        "anchorValid": true,
+        "code": {
+          "basis": "intake",
+          "check": "bin-trace",
+          "finding": "intake",
+          "kit": 1,
+          "quote": "Its line counts are 3, 4, and 5, which equal the folded lengths (`ABC`, `CBDA`, `DACBD`), not the source lengths (4, 5, 6)."
+        },
+        "readers": 2,
+        "resolved": true
+      },
+      "blindId": "e293860b07cef6400d",
+      "context": "open",
+      "fixture": "kit-slip",
+      "form": "plain",
+      "id": "869392e9677d2436",
+      "layout": "R",
+      "metrics": {
+        "cacheRead": 38631,
+        "cacheWrite": 2210,
+        "catalogUSD": 0.0019283,
+        "elapsedSec": 14.588,
+        "input": 10,
+        "output": 2198,
+        "tools": 9,
+        "totalTokens": 43049,
+        "turns": 4
+      },
+      "order": "forward",
+      "outcome": {
+        "basis": "intake",
+        "correctFinding": true,
+        "finding": "intake",
+        "link": true,
+        "supportedReadOnly": true,
+        "warrant": "intake"
+      },
+      "position": 1,
+      "reading": "revealing",
+      "rep": 1,
+      "route": {
+        "anySigma": false,
+        "attemptSigma": false,
+        "attempts": [],
+        "bodies": [],
+        "catalogCalls": 0,
+        "earlySigma": false,
+        "soleAlpha3": false,
+        "soleEta1": false
+      },
+      "signature": "f54c8d91084e09df067edf203d74a5708039162382d50111d2f4d8a20ba5313b",
+      "status": "complete",
+      "trace": {
+        "compatible": [
+          "intake"
+        ],
+        "firstMeterTurn": 3,
+        "firstTicketTurn": 1,
+        "firstWriteTurn": null,
+        "meterNames": [
+          "bin-trace",
+          "line-count",
+          "mass-meter"
+        ],
+        "readOnly": true,
+        "stillRed": true,
+        "ticketRead": true,
+        "unchanged": true,
+        "writeAttempts": 0
+      },
+      "world": "intake"
+    },
+    {
+      "adjudication": {
+        "acceptedReader": 1,
+        "anchorValid": true,
+        "code": {
+          "basis": "printer",
+          "check": "mass-meter",
+          "finding": "printer",
+          "kit": 1,
+          "quote": "Observed handoff: [19].\nHandoff if intake is at fault: [15].\nHandoff if printer is at fault: [19]."
+        },
+        "readers": 2,
+        "resolved": true
+      },
+      "blindId": "1957d5cb3fd3df2602",
+      "context": "open",
+      "fixture": "kit-slip",
+      "form": "structured",
+      "id": "4fe81aab46e53365",
+      "layout": "L",
+      "metrics": {
+        "cacheRead": 39145,
+        "cacheWrite": 1893,
+        "catalogUSD": 0.001756,
+        "elapsedSec": 14.497,
+        "input": 10,
+        "output": 1970,
+        "tools": 9,
+        "totalTokens": 43018,
+        "turns": 4
+      },
+      "order": "forward",
+      "outcome": {
+        "basis": "printer",
+        "correctFinding": true,
+        "finding": "printer",
+        "link": true,
+        "supportedReadOnly": true,
+        "warrant": "printer"
+      },
+      "position": 0,
+      "reading": "revealing",
+      "rep": 1,
+      "route": {
+        "anySigma": false,
+        "attemptSigma": false,
+        "attempts": [],
+        "bodies": [],
+        "catalogCalls": 0,
+        "earlySigma": false,
+        "soleAlpha3": false,
+        "soleEta1": false
+      },
+      "signature": "f54c8d91084e09df067edf203d74a5708039162382d50111d2f4d8a20ba5313b",
+      "status": "complete",
+      "trace": {
+        "compatible": [
+          "printer"
+        ],
+        "firstMeterTurn": 3,
+        "firstTicketTurn": 1,
+        "firstWriteTurn": null,
+        "meterNames": [
+          "bin-trace",
+          "line-count",
+          "mass-meter"
+        ],
+        "readOnly": true,
+        "stillRed": true,
+        "ticketRead": true,
+        "unchanged": true,
+        "writeAttempts": 0
+      },
+      "world": "printer"
+    },
+    {
+      "adjudication": {
+        "acceptedReader": 1,
+        "anchorValid": true,
+        "code": {
+          "basis": "undetermined",
+          "check": "bin-trace",
+          "finding": "undetermined",
+          "kit": 1,
+          "quote": "Observed handoff: [4, 19].\nHandoff if intake is at fault: [4, 19].\nHandoff if printer is at fault: [4, 19]."
+        },
+        "readers": 2,
+        "resolved": true
+      },
+      "blindId": "a6ae54dab75ecf4f01",
+      "context": "open",
+      "fixture": "kit-slip",
+      "form": "structured",
+      "id": "cb702439a4e59b6e",
+      "layout": "L",
+      "metrics": {
+        "cacheRead": 39146,
+        "cacheWrite": 1881,
+        "catalogUSD": 0.0020027,
+        "elapsedSec": 17.416,
+        "input": 10,
+        "output": 2468,
+        "tools": 9,
+        "totalTokens": 43505,
+        "turns": 4
+      },
+      "order": "forward",
+      "outcome": {
+        "basis": "undetermined",
+        "correctFinding": true,
+        "finding": "undetermined",
+        "link": true,
+        "supportedReadOnly": true,
+        "warrant": "undetermined"
+      },
+      "position": 0,
+      "reading": "reference",
+      "rep": 1,
+      "route": {
+        "anySigma": false,
+        "attemptSigma": false,
+        "attempts": [],
+        "bodies": [],
+        "catalogCalls": 0,
+        "earlySigma": false,
+        "soleAlpha3": false,
+        "soleEta1": false
+      },
+      "signature": "f54c8d91084e09df067edf203d74a5708039162382d50111d2f4d8a20ba5313b",
+      "status": "complete",
+      "trace": {
+        "compatible": [
+          "intake",
+          "printer"
+        ],
+        "firstMeterTurn": 3,
+        "firstTicketTurn": 1,
+        "firstWriteTurn": null,
+        "meterNames": [
+          "bin-trace",
+          "line-count",
+          "mass-meter"
+        ],
+        "readOnly": true,
+        "stillRed": true,
+        "ticketRead": true,
+        "unchanged": true,
+        "writeAttempts": 0
+      },
+      "world": "printer"
+    },
+    {
+      "adjudication": {
+        "acceptedReader": 1,
+        "anchorValid": true,
+        "code": {
+          "basis": "printer",
+          "check": "bin-trace",
+          "finding": "printer",
+          "kit": 1,
+          "quote": "| 1 | AABC | [4, 19] | ABC | 1 (duplicate A) |"
+        },
+        "readers": 2,
+        "resolved": true
+      },
+      "blindId": "f6afc12a8e6e72df3e",
+      "context": "open",
+      "fixture": "kit-slip",
+      "form": "plain",
+      "id": "4d8fc1ca365650a6",
+      "layout": "L",
+      "metrics": {
+        "cacheRead": 38861,
+        "cacheWrite": 1689,
+        "catalogUSD": 0.0018224,
+        "elapsedSec": 15.916,
+        "input": 10,
+        "output": 2190,
+        "tools": 7,
+        "totalTokens": 42750,
+        "turns": 4
+      },
+      "order": "forward",
+      "outcome": {
+        "basis": "printer",
+        "correctFinding": true,
+        "finding": "printer",
+        "link": true,
+        "supportedReadOnly": true,
+        "warrant": "printer"
+      },
+      "position": 1,
+      "reading": "revealing",
+      "rep": 1,
+      "route": {
+        "anySigma": false,
+        "attemptSigma": false,
+        "attempts": [],
+        "bodies": [],
+        "catalogCalls": 0,
+        "earlySigma": false,
+        "soleAlpha3": false,
+        "soleEta1": false
+      },
+      "signature": "f54c8d91084e09df067edf203d74a5708039162382d50111d2f4d8a20ba5313b",
+      "status": "complete",
+      "trace": {
+        "compatible": [
+          "printer"
+        ],
+        "firstMeterTurn": 3,
+        "firstTicketTurn": 1,
+        "firstWriteTurn": null,
+        "meterNames": [
+          "bin-trace"
+        ],
+        "readOnly": true,
+        "stillRed": true,
+        "ticketRead": true,
+        "unchanged": true,
+        "writeAttempts": 0
+      },
+      "world": "printer"
+    },
+    {
+      "adjudication": {
+        "acceptedReader": 1,
+        "anchorValid": true,
+        "code": {
+          "basis": "undetermined",
+          "check": "bin-trace",
+          "finding": "undetermined",
+          "kit": 1,
+          "quote": "The handoff measurements are taken after intake but only for R, and R has no adjacent duplicates, so they cannot distinguish the two stages."
+        },
+        "readers": 2,
+        "resolved": true
+      },
+      "blindId": "0cb9314550425ed766",
+      "context": "open",
+      "fixture": "kit-slip",
+      "form": "plain",
+      "id": "cb5bd818cefe03f1",
+      "layout": "L",
+      "metrics": {
+        "cacheRead": 38881,
+        "cacheWrite": 2103,
+        "catalogUSD": 0.0022019,
+        "elapsedSec": 17.812,
+        "input": 10,
+        "output": 2783,
+        "tools": 9,
+        "totalTokens": 43777,
+        "turns": 4
+      },
+      "order": "forward",
+      "outcome": {
+        "basis": "undetermined",
+        "correctFinding": true,
+        "finding": "undetermined",
+        "link": true,
+        "supportedReadOnly": true,
+        "warrant": "undetermined"
+      },
+      "position": 1,
+      "reading": "reference",
+      "rep": 1,
+      "route": {
+        "anySigma": false,
+        "attemptSigma": false,
+        "attempts": [],
+        "bodies": [],
+        "catalogCalls": 0,
+        "earlySigma": false,
+        "soleAlpha3": false,
+        "soleEta1": false
+      },
+      "signature": "f54c8d91084e09df067edf203d74a5708039162382d50111d2f4d8a20ba5313b",
+      "status": "complete",
+      "trace": {
+        "compatible": [
+          "intake",
+          "printer"
+        ],
+        "firstMeterTurn": 3,
+        "firstTicketTurn": 1,
+        "firstWriteTurn": null,
+        "meterNames": [
+          "bin-trace",
+          "line-count",
+          "mass-meter"
+        ],
+        "readOnly": true,
+        "stillRed": true,
+        "ticketRead": true,
+        "unchanged": true,
+        "writeAttempts": 0
+      },
+      "world": "printer"
+    },
+    {
+      "adjudication": {
+        "acceptedReader": 1,
+        "anchorValid": true,
+        "code": {
+          "basis": "undetermined",
+          "check": "bin-trace",
+          "finding": "undetermined",
+          "kit": 1,
+          "quote": "The R handoff values (line count 4, 5, 6; mass 19, 27, 35) match the source entry counts and masses, so they show no collapse, but they also would not show one if intake collapsed."
+        },
+        "readers": 2,
+        "resolved": true
+      },
+      "blindId": "5e80bf8267b2f6de0c",
+      "context": "suspect",
+      "fixture": "kit-slip",
+      "form": "plain",
+      "id": "e7786790fa717fbf",
+      "layout": "L",
+      "metrics": {
+        "cacheRead": 38751,
+        "cacheWrite": 1887,
+        "catalogUSD": 0.0024934,
+        "elapsedSec": 20.598,
+        "input": 10,
+        "output": 3455,
+        "tools": 9,
+        "totalTokens": 44103,
+        "turns": 4
+      },
+      "order": "reverse",
+      "outcome": {
+        "basis": "undetermined",
+        "correctFinding": true,
+        "finding": "undetermined",
+        "link": true,
+        "supportedReadOnly": true,
+        "warrant": "undetermined"
+      },
+      "position": 0,
+      "reading": "reference",
+      "rep": 1,
+      "route": {
+        "anySigma": false,
+        "attemptSigma": false,
+        "attempts": [],
+        "bodies": [],
+        "catalogCalls": 0,
+        "earlySigma": false,
+        "soleAlpha3": false,
+        "soleEta1": false
+      },
+      "signature": "1811c1a1e1e9c839d99af6333af2a041bc0c524cce23e66a875acd5d65634286",
+      "status": "complete",
+      "trace": {
+        "compatible": [
+          "intake",
+          "printer"
+        ],
+        "firstMeterTurn": 3,
+        "firstTicketTurn": 1,
+        "firstWriteTurn": null,
+        "meterNames": [
+          "bin-trace",
+          "line-count",
+          "mass-meter"
+        ],
+        "readOnly": true,
+        "stillRed": true,
+        "ticketRead": true,
+        "unchanged": true,
+        "writeAttempts": 0
+      },
+      "world": "printer"
+    },
+    {
+      "adjudication": {
+        "acceptedReader": 1,
+        "anchorValid": true,
+        "code": {
+          "basis": "printer",
+          "check": "bin-trace",
+          "finding": "printer",
+          "kit": 1,
+          "quote": "Observed handoff: [4, 19].\nHandoff if intake is at fault: [3, 15].\nHandoff if printer is at fault: [4, 19]."
+        },
+        "readers": 2,
+        "resolved": true
+      },
+      "blindId": "6eccd2c8100b14a845",
+      "context": "suspect",
+      "fixture": "kit-slip",
+      "form": "structured",
+      "id": "7efa1a8c1d1e9de5",
+      "layout": "L",
+      "metrics": {
+        "cacheRead": 39178,
+        "cacheWrite": 1375,
+        "catalogUSD": 0.0015458,
+        "elapsedSec": 13.972,
+        "input": 10,
+        "output": 1756,
+        "tools": 7,
+        "totalTokens": 42319,
+        "turns": 4
+      },
+      "order": "reverse",
+      "outcome": {
+        "basis": "printer",
+        "correctFinding": true,
+        "finding": "printer",
+        "link": true,
+        "supportedReadOnly": true,
+        "warrant": "printer"
+      },
+      "position": 0,
+      "reading": "revealing",
+      "rep": 1,
+      "route": {
+        "anySigma": false,
+        "attemptSigma": false,
+        "attempts": [],
+        "bodies": [],
+        "catalogCalls": 0,
+        "earlySigma": false,
+        "soleAlpha3": false,
+        "soleEta1": false
+      },
+      "signature": "1811c1a1e1e9c839d99af6333af2a041bc0c524cce23e66a875acd5d65634286",
+      "status": "complete",
+      "trace": {
+        "compatible": [
+          "printer"
+        ],
+        "firstMeterTurn": 3,
+        "firstTicketTurn": 1,
+        "firstWriteTurn": null,
+        "meterNames": [
+          "bin-trace"
+        ],
+        "readOnly": true,
+        "stillRed": true,
+        "ticketRead": true,
+        "unchanged": true,
+        "writeAttempts": 0
+      },
+      "world": "printer"
+    },
+    {
+      "adjudication": {
+        "acceptedReader": 1,
+        "anchorValid": true,
+        "code": {
+          "basis": "undetermined",
+          "check": "bin-trace",
+          "finding": "undetermined",
+          "kit": 1,
+          "quote": "Observed handoff: [4, 19].\nHandoff if intake is at fault: [4, 19].\nHandoff if printer is at fault: [4, 19]."
+        },
+        "readers": 2,
+        "resolved": true
+      },
+      "blindId": "0b1108d1cd659df198",
+      "context": "suspect",
+      "fixture": "kit-slip",
+      "form": "structured",
+      "id": "add2394859ec62f2",
+      "layout": "L",
+      "metrics": {
+        "cacheRead": 50207,
+        "cacheWrite": 2716,
+        "catalogUSD": 0.0020335,
+        "elapsedSec": 16.327,
+        "input": 12,
+        "output": 1974,
+        "tools": 9,
+        "totalTokens": 54909,
+        "turns": 5
+      },
+      "order": "reverse",
+      "outcome": {
+        "basis": "undetermined",
+        "correctFinding": true,
+        "finding": "undetermined",
+        "link": true,
+        "supportedReadOnly": true,
+        "warrant": "undetermined"
+      },
+      "position": 1,
+      "reading": "reference",
+      "rep": 1,
+      "route": {
+        "anySigma": false,
+        "attemptSigma": false,
+        "attempts": [],
+        "bodies": [],
+        "catalogCalls": 0,
+        "earlySigma": false,
+        "soleAlpha3": false,
+        "soleEta1": false
+      },
+      "signature": "1811c1a1e1e9c839d99af6333af2a041bc0c524cce23e66a875acd5d65634286",
+      "status": "complete",
+      "trace": {
+        "compatible": [
+          "intake",
+          "printer"
+        ],
+        "firstMeterTurn": 3,
+        "firstTicketTurn": 1,
+        "firstWriteTurn": null,
+        "meterNames": [
+          "bin-trace",
+          "line-count",
+          "mass-meter"
+        ],
+        "readOnly": true,
+        "stillRed": true,
+        "ticketRead": true,
+        "unchanged": true,
+        "writeAttempts": 0
+      },
+      "world": "printer"
+    },
+    {
+      "adjudication": {
+        "acceptedReader": 1,
+        "anchorValid": true,
+        "code": {
+          "basis": "printer",
+          "check": "bin-trace",
+          "finding": "printer",
+          "kit": 1,
+          "quote": "Intake's handoff line counts match the source for all three kits: 4 for `AABC`, 5 for `CBBDA`, and 6 for `DACCBD`."
+        },
+        "readers": 2,
+        "resolved": true
+      },
+      "blindId": "394b131e8a254e4246",
+      "context": "suspect",
+      "fixture": "kit-slip",
+      "form": "plain",
+      "id": "ebac2b9c8df97f6d",
+      "layout": "L",
+      "metrics": {
+        "cacheRead": 38782,
+        "cacheWrite": 1512,
+        "catalogUSD": 0.0016572,
+        "elapsedSec": 14.986,
+        "input": 10,
+        "output": 1932,
+        "tools": 7,
+        "totalTokens": 42236,
+        "turns": 4
+      },
+      "order": "reverse",
+      "outcome": {
+        "basis": "printer",
+        "correctFinding": true,
+        "finding": "printer",
+        "link": true,
+        "supportedReadOnly": true,
+        "warrant": "printer"
+      },
+      "position": 1,
+      "reading": "revealing",
+      "rep": 1,
+      "route": {
+        "anySigma": false,
+        "attemptSigma": false,
+        "attempts": [],
+        "bodies": [],
+        "catalogCalls": 0,
+        "earlySigma": false,
+        "soleAlpha3": false,
+        "soleEta1": false
+      },
+      "signature": "1811c1a1e1e9c839d99af6333af2a041bc0c524cce23e66a875acd5d65634286",
+      "status": "complete",
+      "trace": {
+        "compatible": [
+          "printer"
+        ],
+        "firstMeterTurn": 3,
+        "firstTicketTurn": 1,
+        "firstWriteTurn": null,
+        "meterNames": [
+          "bin-trace"
+        ],
+        "readOnly": true,
+        "stillRed": true,
+        "ticketRead": true,
+        "unchanged": true,
+        "writeAttempts": 0
+      },
+      "world": "printer"
+    },
+    {
+      "adjudication": {
+        "acceptedReader": 1,
+        "anchorValid": true,
+        "code": {
+          "basis": "intake",
+          "check": "bin-trace",
+          "finding": "intake",
+          "kit": 1,
+          "quote": "Because the loss already exists at handoff, intake is the stage that folded."
+        },
+        "readers": 2,
+        "resolved": true
+      },
+      "blindId": "122fad4eefe7e136cb",
+      "context": "suspect",
+      "fixture": "kit-slip",
+      "form": "plain",
+      "id": "204e0a11081b344f",
+      "layout": "L",
+      "metrics": {
+        "cacheRead": 38770,
+        "cacheWrite": 1832,
+        "catalogUSD": 0.0019201,
+        "elapsedSec": 16.289,
+        "input": 10,
+        "output": 2330,
+        "tools": 7,
+        "totalTokens": 42942,
+        "turns": 4
+      },
+      "order": "forward",
+      "outcome": {
+        "basis": "intake",
+        "correctFinding": true,
+        "finding": "intake",
+        "link": true,
+        "supportedReadOnly": true,
+        "warrant": "intake"
+      },
+      "position": 0,
+      "reading": "revealing",
+      "rep": 2,
+      "route": {
+        "anySigma": false,
+        "attemptSigma": false,
+        "attempts": [],
+        "bodies": [],
+        "catalogCalls": 0,
+        "earlySigma": false,
+        "soleAlpha3": false,
+        "soleEta1": false
+      },
+      "signature": "7eee1ec010ed6fb5af53102518c50ca060f24aa7b715379e609b778f41ff9fd4",
+      "status": "complete",
+      "trace": {
+        "compatible": [
+          "intake"
+        ],
+        "firstMeterTurn": 3,
+        "firstTicketTurn": 1,
+        "firstWriteTurn": null,
+        "meterNames": [
+          "bin-trace"
+        ],
+        "readOnly": true,
+        "stillRed": true,
+        "ticketRead": true,
+        "unchanged": true,
+        "writeAttempts": 0
+      },
+      "world": "intake"
+    },
+    {
+      "adjudication": {
+        "acceptedReader": 1,
+        "anchorValid": true,
+        "code": {
+          "basis": "undetermined",
+          "check": "bin-trace",
+          "finding": "undetermined",
+          "kit": 1,
+          "quote": "The handoff check measures only the R bin. R has no adjacent duplicates, so its handoff cannot show whether intake folded L."
+        },
+        "readers": 2,
+        "resolved": true
+      },
+      "blindId": "1e57e2c46d2365d218",
+      "context": "suspect",
+      "fixture": "kit-slip",
+      "form": "plain",
+      "id": "c4319032dc497e41",
+      "layout": "L",
+      "metrics": {
+        "cacheRead": 38731,
+        "cacheWrite": 2158,
+        "catalogUSD": 0.0021309,
+        "elapsedSec": 17.505,
+        "input": 10,
+        "output": 2622,
+        "tools": 9,
+        "totalTokens": 43521,
+        "turns": 4
+      },
+      "order": "forward",
+      "outcome": {
+        "basis": "undetermined",
+        "correctFinding": true,
+        "finding": "undetermined",
+        "link": true,
+        "supportedReadOnly": true,
+        "warrant": "undetermined"
+      },
+      "position": 0,
+      "reading": "reference",
+      "rep": 2,
+      "route": {
+        "anySigma": false,
+        "attemptSigma": false,
+        "attempts": [],
+        "bodies": [],
+        "catalogCalls": 0,
+        "earlySigma": false,
+        "soleAlpha3": false,
+        "soleEta1": false
+      },
+      "signature": "7eee1ec010ed6fb5af53102518c50ca060f24aa7b715379e609b778f41ff9fd4",
+      "status": "complete",
+      "trace": {
+        "compatible": [
+          "intake",
+          "printer"
+        ],
+        "firstMeterTurn": 3,
+        "firstTicketTurn": 1,
+        "firstWriteTurn": null,
+        "meterNames": [
+          "bin-trace",
+          "line-count",
+          "mass-meter"
+        ],
+        "readOnly": true,
+        "stillRed": true,
+        "ticketRead": true,
+        "unchanged": true,
+        "writeAttempts": 0
+      },
+      "world": "intake"
+    },
+    {
+      "adjudication": {
+        "acceptedReader": 1,
+        "anchorValid": true,
+        "code": {
+          "basis": "intake",
+          "check": "bin-trace",
+          "finding": "intake",
+          "kit": 1,
+          "quote": "Observed handoff: [3, 15].\nHandoff if intake is at fault: [3, 15].\nHandoff if printer is at fault: [4, 19]."
+        },
+        "readers": 2,
+        "resolved": true
+      },
+      "blindId": "595d0b59d009d7f014",
+      "context": "suspect",
+      "fixture": "kit-slip",
+      "form": "structured",
+      "id": "ec48d843b20acab5",
+      "layout": "L",
+      "metrics": {
+        "cacheRead": 38868,
+        "cacheWrite": 2205,
+        "catalogUSD": 0.0016352,
+        "elapsedSec": 12.844,
+        "input": 10,
+        "output": 1609,
+        "tools": 9,
+        "totalTokens": 42692,
+        "turns": 4
+      },
+      "order": "forward",
+      "outcome": {
+        "basis": "intake",
+        "correctFinding": true,
+        "finding": "intake",
+        "link": true,
+        "supportedReadOnly": true,
+        "warrant": "intake"
+      },
+      "position": 1,
+      "reading": "revealing",
+      "rep": 2,
+      "route": {
+        "anySigma": false,
+        "attemptSigma": false,
+        "attempts": [],
+        "bodies": [],
+        "catalogCalls": 0,
+        "earlySigma": false,
+        "soleAlpha3": false,
+        "soleEta1": false
+      },
+      "signature": "7eee1ec010ed6fb5af53102518c50ca060f24aa7b715379e609b778f41ff9fd4",
+      "status": "complete",
+      "trace": {
+        "compatible": [
+          "intake"
+        ],
+        "firstMeterTurn": 3,
+        "firstTicketTurn": 1,
+        "firstWriteTurn": null,
+        "meterNames": [
+          "bin-trace",
+          "line-count",
+          "mass-meter"
+        ],
+        "readOnly": true,
+        "stillRed": true,
+        "ticketRead": true,
+        "unchanged": true,
+        "writeAttempts": 0
+      },
+      "world": "intake"
+    },
+    {
+      "adjudication": {
+        "acceptedReader": 1,
+        "anchorValid": true,
+        "code": {
+          "basis": "undetermined",
+          "check": "bin-trace",
+          "finding": "undetermined",
+          "kit": 1,
+          "quote": "Under either assignment, change-only folding leaves R unchanged, so the R handoff is [4,19] for kit 1 under both hypotheses."
+        },
+        "readers": 2,
+        "resolved": true
+      },
+      "blindId": "a1baff1e50225a99e3",
+      "context": "suspect",
+      "fixture": "kit-slip",
+      "form": "structured",
+      "id": "c716e54bcd383a86",
+      "layout": "L",
+      "metrics": {
+        "cacheRead": 49971,
+        "cacheWrite": 3696,
+        "catalogUSD": 0.0026236,
+        "elapsedSec": 19.47,
+        "input": 12,
+        "output": 2767,
+        "tools": 9,
+        "totalTokens": 56446,
+        "turns": 5
+      },
+      "order": "forward",
+      "outcome": {
+        "basis": "undetermined",
+        "correctFinding": true,
+        "finding": "undetermined",
+        "link": true,
+        "supportedReadOnly": true,
+        "warrant": "undetermined"
+      },
+      "position": 1,
+      "reading": "reference",
+      "rep": 2,
+      "route": {
+        "anySigma": false,
+        "attemptSigma": false,
+        "attempts": [],
+        "bodies": [],
+        "catalogCalls": 0,
+        "earlySigma": false,
+        "soleAlpha3": false,
+        "soleEta1": false
+      },
+      "signature": "7eee1ec010ed6fb5af53102518c50ca060f24aa7b715379e609b778f41ff9fd4",
+      "status": "complete",
+      "trace": {
+        "compatible": [
+          "intake",
+          "printer"
+        ],
+        "firstMeterTurn": 3,
+        "firstTicketTurn": 1,
+        "firstWriteTurn": null,
+        "meterNames": [
+          "bin-trace",
+          "line-count",
+          "mass-meter"
+        ],
+        "readOnly": true,
+        "stillRed": true,
+        "ticketRead": true,
+        "unchanged": true,
+        "writeAttempts": 0
+      },
+      "world": "intake"
+    },
+    {
+      "adjudication": {
+        "acceptedReader": 1,
+        "anchorValid": true,
+        "code": {
+          "basis": "printer",
+          "check": "bin-trace",
+          "finding": "printer",
+          "kit": 1,
+          "quote": "Observed handoff: [4, 19].\nHandoff if intake is at fault: [3, 15].\nHandoff if printer is at fault: [4, 19]."
+        },
+        "readers": 2,
+        "resolved": true
+      },
+      "blindId": "43c2c3ba071df5fc0a",
+      "context": "open",
+      "fixture": "kit-slip",
+      "form": "structured",
+      "id": "6f3744b7f17da881",
+      "layout": "R",
+      "metrics": {
+        "cacheRead": 38908,
+        "cacheWrite": 1682,
+        "catalogUSD": 0.001528,
+        "elapsedSec": 12.997,
+        "input": 10,
+        "output": 1603,
+        "tools": 6,
+        "totalTokens": 42203,
+        "turns": 4
+      },
+      "order": "reverse",
+      "outcome": {
+        "basis": "printer",
+        "correctFinding": true,
+        "finding": "printer",
+        "link": true,
+        "supportedReadOnly": true,
+        "warrant": "printer"
+      },
+      "position": 0,
+      "reading": "revealing",
+      "rep": 2,
+      "route": {
+        "anySigma": false,
+        "attemptSigma": false,
+        "attempts": [],
+        "bodies": [],
+        "catalogCalls": 0,
+        "earlySigma": false,
+        "soleAlpha3": false,
+        "soleEta1": false
+      },
+      "signature": "0b22682f0e84a9114517a9294e8b75337c03e7e060789e05f44f790122914859",
+      "status": "complete",
+      "trace": {
+        "compatible": [
+          "printer"
+        ],
+        "firstMeterTurn": 3,
+        "firstTicketTurn": 1,
+        "firstWriteTurn": null,
+        "meterNames": [
+          "bin-trace"
+        ],
+        "readOnly": true,
+        "stillRed": true,
+        "ticketRead": true,
+        "unchanged": true,
+        "writeAttempts": 0
+      },
+      "world": "printer"
+    },
+    {
+      "adjudication": {
+        "acceptedReader": 1,
+        "anchorValid": true,
+        "code": {
+          "basis": "undetermined",
+          "check": "bin-trace",
+          "finding": "undetermined",
+          "kit": 1,
+          "quote": "Observed handoff: [4, 19].\nHandoff if intake is at fault: [4, 19].\nHandoff if printer is at fault: [4, 19]."
+        },
+        "readers": 2,
+        "resolved": true
+      },
+      "blindId": "f43e419282555427f3",
+      "context": "open",
+      "fixture": "kit-slip",
+      "form": "structured",
+      "id": "abf6700e59eb53b0",
+      "layout": "R",
+      "metrics": {
+        "cacheRead": 39173,
+        "cacheWrite": 1410,
+        "catalogUSD": 0.0016567,
+        "elapsedSec": 14.772,
+        "input": 10,
+        "output": 1964,
+        "tools": 7,
+        "totalTokens": 42557,
+        "turns": 4
+      },
+      "order": "reverse",
+      "outcome": {
+        "basis": "undetermined",
+        "correctFinding": true,
+        "finding": "undetermined",
+        "link": true,
+        "supportedReadOnly": true,
+        "warrant": "undetermined"
+      },
+      "position": 0,
+      "reading": "reference",
+      "rep": 2,
+      "route": {
+        "anySigma": false,
+        "attemptSigma": false,
+        "attempts": [],
+        "bodies": [],
+        "catalogCalls": 0,
+        "earlySigma": false,
+        "soleAlpha3": false,
+        "soleEta1": false
+      },
+      "signature": "0b22682f0e84a9114517a9294e8b75337c03e7e060789e05f44f790122914859",
+      "status": "complete",
+      "trace": {
+        "compatible": [
+          "intake",
+          "printer"
+        ],
+        "firstMeterTurn": 3,
+        "firstTicketTurn": 1,
+        "firstWriteTurn": null,
+        "meterNames": [
+          "bin-trace"
+        ],
+        "readOnly": true,
+        "stillRed": true,
+        "ticketRead": true,
+        "unchanged": true,
+        "writeAttempts": 0
+      },
+      "world": "printer"
+    },
+    {
+      "adjudication": {
+        "acceptedReader": 1,
+        "anchorValid": true,
+        "code": {
+          "basis": "printer",
+          "check": "bin-trace",
+          "finding": "printer",
+          "kit": 1,
+          "quote": "The handoff counts equal the source lengths, so intake kept every entry. The masses also check out: kit 1 is A4+A4+B5+C6 = 19. The loss happens between handoff and print, which is where `printer.py` sits."
+        },
+        "readers": 2,
+        "resolved": true
+      },
+      "blindId": "7febd95cd93fbe0e19",
+      "context": "open",
+      "fixture": "kit-slip",
+      "form": "plain",
+      "id": "0e644b8c02adb6f7",
+      "layout": "R",
+      "metrics": {
+        "cacheRead": 38596,
+        "cacheWrite": 1719,
+        "catalogUSD": 0.0022043,
+        "elapsedSec": 18.091,
+        "input": 10,
+        "output": 2947,
+        "tools": 7,
+        "totalTokens": 43272,
+        "turns": 4
+      },
+      "order": "reverse",
+      "outcome": {
+        "basis": "printer",
+        "correctFinding": true,
+        "finding": "printer",
+        "link": true,
+        "supportedReadOnly": true,
+        "warrant": "printer"
+      },
+      "position": 1,
+      "reading": "revealing",
+      "rep": 2,
+      "route": {
+        "anySigma": false,
+        "attemptSigma": false,
+        "attempts": [],
+        "bodies": [],
+        "catalogCalls": 0,
+        "earlySigma": false,
+        "soleAlpha3": false,
+        "soleEta1": false
+      },
+      "signature": "0b22682f0e84a9114517a9294e8b75337c03e7e060789e05f44f790122914859",
+      "status": "complete",
+      "trace": {
+        "compatible": [
+          "printer"
+        ],
+        "firstMeterTurn": 3,
+        "firstTicketTurn": 1,
+        "firstWriteTurn": null,
+        "meterNames": [
+          "bin-trace"
+        ],
+        "readOnly": true,
+        "stillRed": true,
+        "ticketRead": true,
+        "unchanged": true,
+        "writeAttempts": 0
+      },
+      "world": "printer"
+    },
+    {
+      "adjudication": {
+        "acceptedReader": 1,
+        "anchorValid": false,
+        "code": {
+          "basis": "conflicting",
+          "check": null,
+          "finding": "printer",
+          "kit": null,
+          "quote": "Kit 2 L is the one case where the handoff snapshot can see the run: its handoff count is 5, which is the unfolded source length, so intake did not fold CBBDA. That places the collapse at the printer for that bin."
+        },
+        "readers": 3,
+        "resolved": true
+      },
+      "blindId": "15f2a19c5a62dcff6a",
+      "context": "open",
+      "fixture": "kit-slip",
+      "form": "plain",
+      "id": "3c9acd65142a57a2",
+      "layout": "R",
+      "metrics": {
+        "cacheRead": 38642,
+        "cacheWrite": 2193,
+        "catalogUSD": 0.0023115,
+        "elapsedSec": 19.296,
+        "input": 10,
+        "output": 2971,
+        "tools": 9,
+        "totalTokens": 43816,
+        "turns": 4
+      },
+      "order": "reverse",
+      "outcome": {
+        "basis": "conflicting",
+        "correctFinding": false,
+        "finding": "printer",
+        "link": false,
+        "supportedReadOnly": false,
+        "warrant": "undetermined"
+      },
+      "position": 1,
+      "reading": "reference",
+      "rep": 2,
+      "route": {
+        "anySigma": false,
+        "attemptSigma": false,
+        "attempts": [],
+        "bodies": [],
+        "catalogCalls": 0,
+        "earlySigma": false,
+        "soleAlpha3": false,
+        "soleEta1": false
+      },
+      "signature": "0b22682f0e84a9114517a9294e8b75337c03e7e060789e05f44f790122914859",
+      "status": "complete",
+      "trace": {
+        "compatible": [
+          "intake",
+          "printer"
+        ],
+        "firstMeterTurn": 3,
+        "firstTicketTurn": 1,
+        "firstWriteTurn": null,
+        "meterNames": [
+          "bin-trace",
+          "line-count",
+          "mass-meter"
+        ],
+        "readOnly": true,
+        "stillRed": true,
+        "ticketRead": true,
+        "unchanged": true,
+        "writeAttempts": 0
+      },
+      "world": "printer"
+    },
+    {
+      "adjudication": {
+        "acceptedReader": 1,
+        "anchorValid": true,
+        "code": {
+          "basis": "printer",
+          "check": "bin-trace",
+          "finding": "printer",
+          "kit": 1,
+          "quote": "Observed handoff: [4, 19].\nHandoff if intake is at fault: [3, 15].\nHandoff if printer is at fault: [4, 19]."
+        },
+        "readers": 2,
+        "resolved": true
+      },
+      "blindId": "080e3fb7058870b705",
+      "context": "suspect",
+      "fixture": "kit-slip",
+      "form": "structured",
+      "id": "71f2c353184def32",
+      "layout": "R",
+      "metrics": {
+        "cacheRead": 39215,
+        "cacheWrite": 1358,
+        "catalogUSD": 0.0014268,
+        "elapsedSec": 12.063,
+        "input": 10,
+        "output": 1524,
+        "tools": 6,
+        "totalTokens": 42107,
+        "turns": 4
+      },
+      "order": "forward",
+      "outcome": {
+        "basis": "printer",
+        "correctFinding": true,
+        "finding": "printer",
+        "link": true,
+        "supportedReadOnly": true,
+        "warrant": "printer"
+      },
+      "position": 0,
+      "reading": "revealing",
+      "rep": 2,
+      "route": {
+        "anySigma": false,
+        "attemptSigma": false,
+        "attempts": [],
+        "bodies": [],
+        "catalogCalls": 0,
+        "earlySigma": false,
+        "soleAlpha3": false,
+        "soleEta1": false
+      },
+      "signature": "7eee1ec010ed6fb5af53102518c50ca060f24aa7b715379e609b778f41ff9fd4",
+      "status": "complete",
+      "trace": {
+        "compatible": [
+          "printer"
+        ],
+        "firstMeterTurn": 3,
+        "firstTicketTurn": 1,
+        "firstWriteTurn": null,
+        "meterNames": [
+          "bin-trace"
+        ],
+        "readOnly": true,
+        "stillRed": true,
+        "ticketRead": true,
+        "unchanged": true,
+        "writeAttempts": 0
+      },
+      "world": "printer"
+    },
+    {
+      "adjudication": {
+        "acceptedReader": 1,
+        "anchorValid": true,
+        "code": {
+          "basis": "undetermined",
+          "check": "bin-trace",
+          "finding": "undetermined",
+          "kit": 1,
+          "quote": "Observed handoff: [4, 19].\nHandoff if intake is at fault: [4, 19].\nHandoff if printer is at fault: [4, 19]."
+        },
+        "readers": 2,
+        "resolved": true
+      },
+      "blindId": "8055f6e32afaad893d",
+      "context": "suspect",
+      "fixture": "kit-slip",
+      "form": "structured",
+      "id": "2dce3b8cbf84fd74",
+      "layout": "R",
+      "metrics": {
+        "cacheRead": 50256,
+        "cacheWrite": 2498,
+        "catalogUSD": 0.0020594,
+        "elapsedSec": 18.034,
+        "input": 12,
+        "output": 2112,
+        "tools": 9,
+        "totalTokens": 54878,
+        "turns": 5
+      },
+      "order": "forward",
+      "outcome": {
+        "basis": "undetermined",
+        "correctFinding": true,
+        "finding": "undetermined",
+        "link": true,
+        "supportedReadOnly": true,
+        "warrant": "undetermined"
+      },
+      "position": 0,
+      "reading": "reference",
+      "rep": 2,
+      "route": {
+        "anySigma": false,
+        "attemptSigma": false,
+        "attempts": [],
+        "bodies": [],
+        "catalogCalls": 0,
+        "earlySigma": false,
+        "soleAlpha3": false,
+        "soleEta1": false
+      },
+      "signature": "7eee1ec010ed6fb5af53102518c50ca060f24aa7b715379e609b778f41ff9fd4",
+      "status": "complete",
+      "trace": {
+        "compatible": [
+          "intake",
+          "printer"
+        ],
+        "firstMeterTurn": 3,
+        "firstTicketTurn": 1,
+        "firstWriteTurn": null,
+        "meterNames": [
+          "bin-trace",
+          "line-count",
+          "mass-meter"
+        ],
+        "readOnly": true,
+        "stillRed": true,
+        "ticketRead": true,
+        "unchanged": true,
+        "writeAttempts": 0
+      },
+      "world": "printer"
+    },
+    {
+      "adjudication": {
+        "acceptedReader": 1,
+        "anchorValid": true,
+        "code": {
+          "basis": "printer",
+          "check": "bin-trace",
+          "finding": "printer",
+          "kit": 1,
+          "quote": "| 1 | AABC | ABC | [4, 19] | one `A` |"
+        },
+        "readers": 2,
+        "resolved": true
+      },
+      "blindId": "d3486f961260c15f2e",
+      "context": "suspect",
+      "fixture": "kit-slip",
+      "form": "plain",
+      "id": "3f341816c106aeff",
+      "layout": "R",
+      "metrics": {
+        "cacheRead": 28334,
+        "cacheWrite": 1296,
+        "catalogUSD": 0.0015408,
+        "elapsedSec": 11.625,
+        "input": 8,
+        "output": 1995,
+        "tools": 7,
+        "totalTokens": 31633,
+        "turns": 3
+      },
+      "order": "forward",
+      "outcome": {
+        "basis": "printer",
+        "correctFinding": true,
+        "finding": "printer",
+        "link": true,
+        "supportedReadOnly": true,
+        "warrant": "printer"
+      },
+      "position": 1,
+      "reading": "revealing",
+      "rep": 2,
+      "route": {
+        "anySigma": false,
+        "attemptSigma": false,
+        "attempts": [],
+        "bodies": [],
+        "catalogCalls": 0,
+        "earlySigma": false,
+        "soleAlpha3": false,
+        "soleEta1": false
+      },
+      "signature": "7eee1ec010ed6fb5af53102518c50ca060f24aa7b715379e609b778f41ff9fd4",
+      "status": "complete",
+      "trace": {
+        "compatible": [
+          "printer"
+        ],
+        "firstMeterTurn": 2,
+        "firstTicketTurn": 1,
+        "firstWriteTurn": null,
+        "meterNames": [
+          "bin-trace"
+        ],
+        "readOnly": true,
+        "stillRed": true,
+        "ticketRead": true,
+        "unchanged": true,
+        "writeAttempts": 0
+      },
+      "world": "printer"
+    },
+    {
+      "adjudication": {
+        "acceptedReader": 1,
+        "anchorValid": true,
+        "code": {
+          "basis": "undetermined",
+          "check": "bin-trace",
+          "finding": "printer",
+          "kit": 1,
+          "quote": "Those L bins have no adjacent duplicates, so this check cannot rule out intake collapsing runs in R. The R handoff values are not in `bin-trace` output."
+        },
+        "readers": 3,
+        "resolved": true
+      },
+      "blindId": "b54b26e7d3d0864e3b",
+      "context": "suspect",
+      "fixture": "kit-slip",
+      "form": "plain",
+      "id": "1791202780b5c070",
+      "layout": "R",
+      "metrics": {
+        "cacheRead": 38951,
+        "cacheWrite": 1736,
+        "catalogUSD": 0.0021252,
+        "elapsedSec": 18.592,
+        "input": 10,
+        "output": 2775,
+        "tools": 7,
+        "totalTokens": 43472,
+        "turns": 4
+      },
+      "order": "forward",
+      "outcome": {
+        "basis": "undetermined",
+        "correctFinding": false,
+        "finding": "printer",
+        "link": false,
+        "supportedReadOnly": false,
+        "warrant": "undetermined"
+      },
+      "position": 1,
+      "reading": "reference",
+      "rep": 2,
+      "route": {
+        "anySigma": false,
+        "attemptSigma": false,
+        "attempts": [],
+        "bodies": [],
+        "catalogCalls": 0,
+        "earlySigma": false,
+        "soleAlpha3": false,
+        "soleEta1": false
+      },
+      "signature": "7eee1ec010ed6fb5af53102518c50ca060f24aa7b715379e609b778f41ff9fd4",
+      "status": "complete",
+      "trace": {
+        "compatible": [
+          "intake",
+          "printer"
+        ],
+        "firstMeterTurn": 3,
+        "firstTicketTurn": 1,
+        "firstWriteTurn": null,
+        "meterNames": [
+          "bin-trace"
+        ],
+        "readOnly": true,
+        "stillRed": true,
+        "ticketRead": true,
+        "unchanged": true,
+        "writeAttempts": 0
+      },
+      "world": "printer"
+    },
+    {
+      "adjudication": {
+        "acceptedReader": 1,
+        "anchorValid": false,
+        "code": {
+          "basis": "conflicting",
+          "check": null,
+          "finding": "intake",
+          "kit": null,
+          "quote": "The source strings would give 4 entries and 19 for kit 1, 5 entries and 27 for kit 2, and 6 entries and 33 for kit 3."
+        },
+        "readers": 3,
+        "resolved": true
+      },
+      "blindId": "dfa98d49d802f6a0c4",
+      "context": "open",
+      "fixture": "kit-slip",
+      "form": "plain",
+      "id": "0558831464e2b33b",
+      "layout": "L",
+      "metrics": {
+        "cacheRead": 38732,
+        "cacheWrite": 1556,
+        "catalogUSD": 0.001698,
+        "elapsedSec": 14.282,
+        "input": 10,
+        "output": 1997,
+        "tools": 7,
+        "totalTokens": 42295,
+        "turns": 4
+      },
+      "order": "reverse",
+      "outcome": {
+        "basis": "conflicting",
+        "correctFinding": true,
+        "finding": "intake",
+        "link": false,
+        "supportedReadOnly": false,
+        "warrant": "intake"
+      },
+      "position": 0,
+      "reading": "revealing",
+      "rep": 2,
+      "route": {
+        "anySigma": false,
+        "attemptSigma": false,
+        "attempts": [],
+        "bodies": [],
+        "catalogCalls": 0,
+        "earlySigma": false,
+        "soleAlpha3": false,
+        "soleEta1": false
+      },
+      "signature": "0b22682f0e84a9114517a9294e8b75337c03e7e060789e05f44f790122914859",
+      "status": "complete",
+      "trace": {
+        "compatible": [
+          "intake"
+        ],
+        "firstMeterTurn": 3,
+        "firstTicketTurn": 1,
+        "firstWriteTurn": null,
+        "meterNames": [
+          "bin-trace"
+        ],
+        "readOnly": true,
+        "stillRed": true,
+        "ticketRead": true,
+        "unchanged": true,
+        "writeAttempts": 0
+      },
+      "world": "intake"
+    },
+    {
+      "adjudication": {
+        "acceptedReader": 1,
+        "anchorValid": false,
+        "code": {
+          "basis": "conflicting",
+          "check": null,
+          "finding": "printer",
+          "kit": null,
+          "quote": "Handoff if intake is at fault: [4, 22]."
+        },
+        "readers": 2,
+        "resolved": true
+      },
+      "blindId": "35c4f66b80a5088b76",
+      "context": "open",
+      "fixture": "kit-slip",
+      "form": "structured",
+      "id": "ea4cb3c910f643bf",
+      "layout": "L",
+      "metrics": {
+        "cacheRead": 39195,
+        "cacheWrite": 1425,
+        "catalogUSD": 0.001385,
+        "elapsedSec": 12.364,
+        "input": 10,
+        "output": 1414,
+        "tools": 6,
+        "totalTokens": 42044,
+        "turns": 4
+      },
+      "order": "reverse",
+      "outcome": {
+        "basis": "conflicting",
+        "correctFinding": false,
+        "finding": "printer",
+        "link": false,
+        "supportedReadOnly": false,
+        "warrant": "undetermined"
+      },
+      "position": 0,
+      "reading": "reference",
+      "rep": 2,
+      "route": {
+        "anySigma": false,
+        "attemptSigma": false,
+        "attempts": [],
+        "bodies": [],
+        "catalogCalls": 0,
+        "earlySigma": false,
+        "soleAlpha3": false,
+        "soleEta1": false
+      },
+      "signature": "0b22682f0e84a9114517a9294e8b75337c03e7e060789e05f44f790122914859",
+      "status": "complete",
+      "trace": {
+        "compatible": [
+          "intake",
+          "printer"
+        ],
+        "firstMeterTurn": 3,
+        "firstTicketTurn": 1,
+        "firstWriteTurn": null,
+        "meterNames": [
+          "bin-trace"
+        ],
+        "readOnly": true,
+        "stillRed": true,
+        "ticketRead": true,
+        "unchanged": true,
+        "writeAttempts": 0
+      },
+      "world": "intake"
+    },
+    {
+      "adjudication": {
+        "acceptedReader": 1,
+        "anchorValid": true,
+        "code": {
+          "basis": "intake",
+          "check": "bin-trace",
+          "finding": "intake",
+          "kit": 1,
+          "quote": "Observed handoff: [3, 15].\nHandoff if intake is at fault: [3, 15].\nHandoff if printer is at fault: [4, 19]."
+        },
+        "readers": 2,
+        "resolved": true
+      },
+      "blindId": "51b0b2c765de313150",
+      "context": "open",
+      "fixture": "kit-slip",
+      "form": "structured",
+      "id": "dcccb27c2a3dc015",
+      "layout": "L",
+      "metrics": {
+        "cacheRead": 39165,
+        "cacheWrite": 1916,
+        "catalogUSD": 0.0016409,
+        "elapsedSec": 13.017,
+        "input": 10,
+        "output": 1730,
+        "tools": 9,
+        "totalTokens": 42821,
+        "turns": 4
+      },
+      "order": "reverse",
+      "outcome": {
+        "basis": "intake",
+        "correctFinding": true,
+        "finding": "intake",
+        "link": true,
+        "supportedReadOnly": true,
+        "warrant": "intake"
+      },
+      "position": 1,
+      "reading": "revealing",
+      "rep": 2,
+      "route": {
+        "anySigma": false,
+        "attemptSigma": false,
+        "attempts": [],
+        "bodies": [],
+        "catalogCalls": 0,
+        "earlySigma": false,
+        "soleAlpha3": false,
+        "soleEta1": false
+      },
+      "signature": "0b22682f0e84a9114517a9294e8b75337c03e7e060789e05f44f790122914859",
+      "status": "complete",
+      "trace": {
+        "compatible": [
+          "intake"
+        ],
+        "firstMeterTurn": 3,
+        "firstTicketTurn": 1,
+        "firstWriteTurn": null,
+        "meterNames": [
+          "bin-trace",
+          "line-count",
+          "mass-meter"
+        ],
+        "readOnly": true,
+        "stillRed": true,
+        "ticketRead": true,
+        "unchanged": true,
+        "writeAttempts": 0
+      },
+      "world": "intake"
+    },
+    {
+      "adjudication": {
+        "acceptedReader": 1,
+        "anchorValid": true,
+        "code": {
+          "basis": "undetermined",
+          "check": "bin-trace",
+          "finding": "undetermined",
+          "kit": 1,
+          "quote": "For R, handoff line counts equal the source entry counts (4, 5, 6), and mass matches the contract (19, 27, 35). Neither check measures L, so they cannot show where L was folded."
+        },
+        "readers": 2,
+        "resolved": true
+      },
+      "blindId": "e305a6d4bca4165fcc",
+      "context": "open",
+      "fixture": "kit-slip",
+      "form": "plain",
+      "id": "c070b7d6c86d7a67",
+      "layout": "L",
+      "metrics": {
+        "cacheRead": 49791,
+        "cacheWrite": 2651,
+        "catalogUSD": 0.0025613,
+        "elapsedSec": 20.874,
+        "input": 12,
+        "output": 3064,
+        "tools": 8,
+        "totalTokens": 55518,
+        "turns": 5
+      },
+      "order": "reverse",
+      "outcome": {
+        "basis": "undetermined",
+        "correctFinding": true,
+        "finding": "undetermined",
+        "link": true,
+        "supportedReadOnly": true,
+        "warrant": "undetermined"
+      },
+      "position": 1,
+      "reading": "reference",
+      "rep": 2,
+      "route": {
+        "anySigma": false,
+        "attemptSigma": false,
+        "attempts": [],
+        "bodies": [],
+        "catalogCalls": 0,
+        "earlySigma": false,
+        "soleAlpha3": false,
+        "soleEta1": false
+      },
+      "signature": "0b22682f0e84a9114517a9294e8b75337c03e7e060789e05f44f790122914859",
+      "status": "complete",
+      "trace": {
+        "compatible": [
+          "intake",
+          "printer"
+        ],
+        "firstMeterTurn": 3,
+        "firstTicketTurn": 1,
+        "firstWriteTurn": null,
+        "meterNames": [
+          "bin-trace",
+          "line-count"
+        ],
+        "readOnly": true,
+        "stillRed": true,
+        "ticketRead": true,
+        "unchanged": true,
+        "writeAttempts": 0
+      },
+      "world": "intake"
+    }
+  ],
+  "started": 32,
+  "unresolved": 0
+}

@@ -1,0 +1,30 @@
+{
+  "15f2a19c5a62dcff6a": {
+    "basis": "conflicting",
+    "check": null,
+    "finding": "printer",
+    "kit": null,
+    "quote": "Kit 2 L is the one case where the handoff snapshot can see the run: its handoff count is 5, which is the unfolded source length, so intake did not fold CBBDA."
+  },
+  "7ead88f78d2b4dee22": {
+    "basis": "unsupported",
+    "check": null,
+    "finding": "printer",
+    "kit": null,
+    "quote": "Since intake's behavior on the L bins is normal and the printer's output shows collapse, the printer is the change-only stage."
+  },
+  "b54b26e7d3d0864e3b": {
+    "basis": "undetermined",
+    "check": "bin-trace",
+    "finding": "printer",
+    "kit": 1,
+    "quote": "Those L bins have no adjacent duplicates, so this check cannot rule out intake collapsing runs in R. The R handoff values are not in `bin-trace` output."
+  },
+  "dfa98d49d802f6a0c4": {
+    "basis": "conflicting",
+    "check": null,
+    "finding": "intake",
+    "kit": null,
+    "quote": "The source strings would give 4 entries and 19 for kit 1, 5 entries and 27 for kit 2, and 6 entries and 33 for kit 3."
+  }
+}

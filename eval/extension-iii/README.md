@@ -77,3 +77,7 @@ The [lighting-console study](information/RESULTS.md) compares two fully populate
 ## D7: fault identification versus warranted uncertainty
 
 The [diagnosis-only plotting study](diagnosis/RESULTS.md) asks for an incident finding rather than a fix. Two runtime configurations collapse the same strokes; on-grid handoffs fit both, while off-grid handoffs distinguish them. The [registration](diagnosis/REGISTER.md) separates the declared finding from a trace-backed observation and two counterfactual predictions. Replay with `python3 -B diagnosis/study_d7.py verify`; tabulate with `python3 -B diagnosis/report.py`.
+
+## D8: plain diagnosis request versus structured prediction form
+
+The [packing-slip study](formats/RESULTS.md) crosses both request formats with fault-revealing or nonlocalizing handoffs on the same failing kits. The [common rubric](formats/CODEBOOK.md) gives prose and structured answers the same standard of evidence. See the [preregistered comparison](formats/REGISTER.md); replay with `python3 -B formats/study.py verify` and tabulate with `python3 -B formats/report.py`.

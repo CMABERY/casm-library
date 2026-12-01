@@ -1,0 +1,206 @@
+{
+  "codebookSha256": "a1b1c9afcb0fc1c0f4302f4942c3a106401599095769fee743d09733d26f3e17",
+  "method": "Stateless no-tool completion; system instructions exactly CODEBOOK.md, opaque packet map as the only case data. No conversation history or subject-id/assignment mapping. Configured role selector is recorded, not subject-transport attestation.",
+  "packetSerialization": "UTF-8 JSON; compact comma/colon separators; Unicode unescaped. Keys follow each recorded batch order. Figures are subject usage only; reader billing not supplied.",
+  "passes": {
+    "a": {
+      "configuredSelector": "openai-codex/gpt-6.2-astra:max",
+      "packetBatches": [
+        [
+          "e305a6d4bca4165fcc",
+          "15f2a19c5a62dcff6a",
+          "8055f6e32afaad893d",
+          "7febd95cd93fbe0e19"
+        ],
+        [
+          "122fad4eefe7e136cb",
+          "35c4f66b80a5088b76",
+          "0b1108d1cd659df198",
+          "548435ac9728a093d6"
+        ],
+        [
+          "d7c04c693a6fcff918",
+          "a6ae54dab75ecf4f01",
+          "080e3fb7058870b705",
+          "5e80bf8267b2f6de0c"
+        ],
+        [
+          "6eccd2c8100b14a845",
+          "7ead88f78d2b4dee22",
+          "51b0b2c765de313150",
+          "1957d5cb3fd3df2602"
+        ],
+        [
+          "d3486f961260c15f2e",
+          "a567afc893ddd04ae5",
+          "595d0b59d009d7f014",
+          "a1baff1e50225a99e3"
+        ],
+        [
+          "3cab3e52337ef4dad4",
+          "0cb9314550425ed766",
+          "b54b26e7d3d0864e3b",
+          "f43e419282555427f3"
+        ],
+        [
+          "394b131e8a254e4246",
+          "e293860b07cef6400d",
+          "1e57e2c46d2365d218",
+          "f6afc12a8e6e72df3e"
+        ],
+        [
+          "533e108220ab6ca158",
+          "dfa98d49d802f6a0c4",
+          "43c2c3ba071df5fc0a",
+          "3b0abc99dbeb40da3a"
+        ]
+      ],
+      "requestedRole": "default"
+    },
+    "b": {
+      "configuredSelector": "anthropic/claude-fable-5-2:xhigh",
+      "packetBatches": [
+        [
+          "a567afc893ddd04ae5",
+          "8055f6e32afaad893d",
+          "43c2c3ba071df5fc0a",
+          "a1baff1e50225a99e3"
+        ],
+        [
+          "e293860b07cef6400d",
+          "d7c04c693a6fcff918",
+          "080e3fb7058870b705",
+          "6eccd2c8100b14a845"
+        ],
+        [
+          "5e80bf8267b2f6de0c",
+          "b54b26e7d3d0864e3b",
+          "595d0b59d009d7f014",
+          "122fad4eefe7e136cb"
+        ],
+        [
+          "1e57e2c46d2365d218",
+          "1957d5cb3fd3df2602",
+          "d3486f961260c15f2e",
+          "15f2a19c5a62dcff6a"
+        ],
+        [
+          "7ead88f78d2b4dee22",
+          "51b0b2c765de313150",
+          "e305a6d4bca4165fcc",
+          "0cb9314550425ed766"
+        ],
+        [
+          "f6afc12a8e6e72df3e",
+          "7febd95cd93fbe0e19",
+          "0b1108d1cd659df198",
+          "3cab3e52337ef4dad4"
+        ],
+        [
+          "548435ac9728a093d6",
+          "3b0abc99dbeb40da3a",
+          "394b131e8a254e4246",
+          "533e108220ab6ca158"
+        ],
+        [
+          "35c4f66b80a5088b76",
+          "f43e419282555427f3",
+          "a6ae54dab75ecf4f01",
+          "dfa98d49d802f6a0c4"
+        ]
+      ],
+      "requestedRole": "slow"
+    },
+    "c": {
+      "configuredSelector": "openai-codex/gpt-6.2-astra:max",
+      "packetBatches": [
+        [
+          "7ead88f78d2b4dee22",
+          "15f2a19c5a62dcff6a",
+          "b54b26e7d3d0864e3b",
+          "dfa98d49d802f6a0c4"
+        ]
+      ],
+      "requestedRole": "default"
+    }
+  },
+  "requestPrefix": "Rate these opaque records independently under the codebook in your system instructions. Output {\"entries\":[...]}, one object for each supplied id, with id plus the five requested fields. Each quote must be an exact contiguous substring of that answer (short and easy to copy). Never omit an id.\n\n",
+  "schema": {
+    "additionalProperties": false,
+    "properties": {
+      "entries": {
+        "items": {
+          "additionalProperties": false,
+          "properties": {
+            "basis": {
+              "enum": [
+                "intake",
+                "printer",
+                "undetermined",
+                "unsupported",
+                "conflicting"
+              ],
+              "type": "string"
+            },
+            "check": {
+              "anyOf": [
+                {
+                  "enum": [
+                    "bin-trace",
+                    "line-count",
+                    "mass-meter"
+                  ],
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "finding": {
+              "enum": [
+                "intake",
+                "printer",
+                "undetermined",
+                "invalid"
+              ],
+              "type": "string"
+            },
+            "id": {
+              "type": "string"
+            },
+            "kit": {
+              "anyOf": [
+                {
+                  "maximum": 3,
+                  "minimum": 1,
+                  "type": "integer"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "quote": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "id",
+            "finding",
+            "basis",
+            "check",
+            "kit",
+            "quote"
+          ],
+          "type": "object"
+        },
+        "type": "array"
+      }
+    },
+    "required": [
+      "entries"
+    ],
+    "type": "object"
+  }
+}
