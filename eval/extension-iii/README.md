@@ -65,3 +65,7 @@ The [audio-clock study](observation/RESULTS.md) holds the shipped router fixed. 
 ## D4: optional evidence seeking on a fresh defect
 
 The [booklet study](optional/RESULTS.md) asks for a repair without prescribing an investigation. The journal and two alternative inspections are visible in the normal check list. Its [registration](optional/REGISTER.md) separates voluntary acquisition, use of the returned reading on the next action, and a verified repair. Replay with `python3 -B optional/optional_study.py verify`; tabulate with `python3 -B optional/report.py`.
+
+## D5: changing what an entire optional diagnostic batch reveals
+
+The [floorplan study](batch/RESULTS.md) makes all three optional diagnostics informative or masks all the data that distinguish the two faults. Its [preregistered endpoint](batch/REGISTER.md) is the action on the next assistant turn. Same-world pairs compare decisions under randomized disclosure; the independent repair check is a separate outcome. Replay with `python3 -B batch/run_study.py verify` and tabulate with `python3 -B batch/report.py`.

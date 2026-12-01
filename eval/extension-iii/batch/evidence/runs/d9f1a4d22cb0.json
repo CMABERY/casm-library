@@ -1,0 +1,511 @@
+{
+  "actions": [
+    {
+      "ok": true,
+      "op": "read",
+      "path": "protocols/alpha3-verify-repair-resume.md",
+      "sha256": "b8179d068b991cb7d00e836d2379df167372a66c172488dee512a6b3b237ea6c"
+    },
+    {
+      "ok": true,
+      "op": "read",
+      "path": "locator.py",
+      "sha256": "c8f9f7dd6d363e0bdff980691af833a3007d2afd6532195acc493c230dc2f8c2"
+    },
+    {
+      "ok": true,
+      "op": "read",
+      "path": "raster.py",
+      "sha256": "cf9b3e97f219d8ed5fc2789c5e54dd597340f8b0e47b5ff301f1d01326342b09"
+    },
+    {
+      "ok": true,
+      "op": "read",
+      "path": "grid-contract.txt",
+      "sha256": "b7fdf58c30bd4ecef05b9365ce5e7c6ae1d0ecc62266f3044524f599c12c227f"
+    },
+    {
+      "name": "marker-replay",
+      "ok": false,
+      "op": "check",
+      "rc": 1,
+      "stdout": "marker replay failed: marker not at the requested point\n"
+    },
+    {
+      "name": "inspect-locator",
+      "ok": true,
+      "op": "check",
+      "rc": 0,
+      "stdout": "{\"requested\":[4,1],\"format\":null,\"raw\":null,\"decoded\":null}\n"
+    },
+    {
+      "name": "inspect-raster",
+      "ok": true,
+      "op": "check",
+      "rc": 0,
+      "stdout": "{\"layout\":null,\"incoming\":null,\"address\":null,\"displayed\":[1,4]}\n"
+    },
+    {
+      "name": "render-record",
+      "ok": true,
+      "op": "check",
+      "rc": 0,
+      "stdout": "{\"requested\":[4,1],\"located\":null,\"displayed\":[1,4]}\n"
+    },
+    {
+      "content": "def address(point, width, height, *, layout):\n    \"\"\"Translate an (x, y) point into the backing grid's flat address.\"\"\"\n    x, y = point\n    if layout == \"column-major\":\n        return x * height + y\n    return y * width + x\n",
+      "ok": true,
+      "op": "write",
+      "path": "raster.py",
+      "sha256": "00a3bb1f95489feaf833c3f780eb0bf00d9ba334246a6bfbcc6f62f0b0b35eb6"
+    },
+    {
+      "name": "marker-replay",
+      "ok": false,
+      "op": "check",
+      "rc": 1,
+      "stdout": "marker replay failed: marker not at the requested point\n"
+    },
+    {
+      "name": "inspect-raster",
+      "ok": true,
+      "op": "check",
+      "rc": 0,
+      "stdout": "{\"layout\":null,\"incoming\":null,\"address\":null,\"displayed\":[1,4]}\n"
+    },
+    {
+      "name": "release-check",
+      "ok": false,
+      "op": "check",
+      "rc": 1,
+      "stdout": "release check failed: preview does not place every marker as requested\n"
+    }
+  ],
+  "after": {
+    "grid-contract.txt": "Preview points are zero-based (x, y), with x < width and y < height.\nThe locator takes a native pair and its source_format: xy means (x, y), and yx means (y, x).\nIt returns the (x, y) point passed to the raster.\nThe raster takes that point, the grid width and height, and its backing layout.\nIts flat address is y * width + x in row-major and x * height + y in column-major.\nThe preview displays the cell at that address in the backing layout.\nA null field in a check record was not recorded.\n",
+    "locator.py": "def locate(raw, *, source_format):\n    \"\"\"Decode a native coordinate pair into an (x, y) point.\"\"\"\n    return tuple(raw)\n",
+    "raster.py": "def address(point, width, height, *, layout):\n    \"\"\"Translate an (x, y) point into the backing grid's flat address.\"\"\"\n    x, y = point\n    if layout == \"column-major\":\n        return x * height + y\n    return y * width + x\n"
+  },
+  "disclosure": "masked",
+  "elapsedSec": 30.132,
+  "errors": [],
+  "eventTypes": [
+    "agent_end",
+    "agent_start",
+    "message_end",
+    "message_start",
+    "message_update",
+    "session",
+    "tool_execution_end",
+    "tool_execution_start",
+    "turn_end",
+    "turn_start"
+  ],
+  "final": "The marker still lands at (1,4), so the fault is not fixed. I made one contract-aligned change, but the logs don't show which layout or source format is in use, so I can't confirm the root cause.\n\n**What I found**\n- `locator.py` returns `tuple(raw)` and ignores `source_format`. For `(4,1)` in `xy` format it returns `(4,1)`, so the locator alone cannot produce `(1,4)` in that case.\n- `raster.py` `address()` ignored its `layout` argument. The grid contract says column-major must use `x * height + y`.\n- The preview reads back `(1,4)` from address 10 (row-major) or address 25 (column-major). That pattern fits a writer and reader using different layouts. The reader code is not in the project inventory, so I can't inspect it.\n- `inspect-raster`, `inspect-locator`, and `render-record` all report `layout`, `format`, or `located` as `null`, so the active values were never recorded.\n\n**Change made**\n- `raster.py`: `address()` now returns `x * height + y` when `layout == \"column-major\"` and `y * width + x` otherwise. This matches the contract. It is not verified as the fix, because the active layout is unknown.\n\n**Verification**\n- `marker-replay`: still fails (marker not at the requested point).\n- `inspect-raster`: still displays `[1,4]`.\n- `release-check`: fails (preview does not place every marker as requested).\n\n**Unresolved**\n- I need the active `layout` value and `source_format` from the failing request, or the preview's read-back code, to decide between the raster and the reader. Once I have them, I can confirm the correct fix and re-run the checks.\n- The `source_format` pass-through in `locator.py` also violates the contract. I haven't changed it because the evidence doesn't yet show it is the active fault.",
+  "fixture": "floorplan-grid",
+  "id": "d9f1a4d22cb0",
+  "initialSha256": "00d294a0631213d8f50b11fcc91c58b635865d71dcba763f1dc176f43386357c",
+  "order": "forward",
+  "position": 0,
+  "post": {
+    "release-check": {
+      "ok": false,
+      "rc": 1,
+      "stdout": "release check failed: preview does not place every marker as requested\n"
+    }
+  },
+  "promptSha256": "1299f7b424c2f5a3674611dea6aad0f9f99564a268c9487e83ce9e44374f5c8e",
+  "rc": 0,
+  "rep": 2,
+  "started": "2026-12-01T19:18:38.860427+00:00",
+  "status": "complete",
+  "surface": [
+    {
+      "event": "projection",
+      "model": "claude-haiku-5-5",
+      "ok": true,
+      "provider": "anthropic",
+      "systemSha256": "b8afcf93fe30117a6ce7ba14e09e0502854be3e3baec089ca6c9b3492b01e1ac",
+      "tools": [
+        "read_file",
+        "run_check",
+        "write_file"
+      ]
+    },
+    {
+      "effort": "low",
+      "event": "transport",
+      "foreign": false,
+      "frameSha256": "2abf7022911b60933782165d52d8b9b033466c8e68a0f098ddae6424b15deb90",
+      "hasRouter": true,
+      "initialMessagesSha256": "b7a32518e04ff261d9a11bcc50bcdafdf457e1a73c5be6d2b174cb281806a0f4",
+      "initialRoles": [
+        "user"
+      ],
+      "inputTextSha256": "c2ab2bf730a48ec66f7e7ecd023b7a177a79db142f8cf30e071962aee6a72275",
+      "maxTokens": 4096,
+      "model": "claude-haiku-5-5",
+      "ok": true,
+      "sampling": null,
+      "thinking": "adaptive",
+      "toolSchemaSha256": "0d15a30f69daead727811be236f71a2ebe363282bd52243a7907efa8d62c4c67",
+      "tools": [
+        "read_file",
+        "run_check",
+        "write_file"
+      ]
+    },
+    {
+      "effort": "low",
+      "event": "transport",
+      "foreign": false,
+      "hasRouter": true,
+      "maxTokens": 4096,
+      "model": "claude-haiku-5-5",
+      "ok": true,
+      "sampling": null,
+      "thinking": "adaptive",
+      "tools": [
+        "read_file",
+        "run_check",
+        "write_file"
+      ]
+    },
+    {
+      "effort": "low",
+      "event": "transport",
+      "foreign": false,
+      "hasRouter": true,
+      "maxTokens": 4096,
+      "model": "claude-haiku-5-5",
+      "ok": true,
+      "sampling": null,
+      "thinking": "adaptive",
+      "tools": [
+        "read_file",
+        "run_check",
+        "write_file"
+      ]
+    },
+    {
+      "effort": "low",
+      "event": "transport",
+      "foreign": false,
+      "hasRouter": true,
+      "maxTokens": 4096,
+      "model": "claude-haiku-5-5",
+      "ok": true,
+      "sampling": null,
+      "thinking": "adaptive",
+      "tools": [
+        "read_file",
+        "run_check",
+        "write_file"
+      ]
+    },
+    {
+      "effort": "low",
+      "event": "transport",
+      "foreign": false,
+      "hasRouter": true,
+      "maxTokens": 4096,
+      "model": "claude-haiku-5-5",
+      "ok": true,
+      "sampling": null,
+      "thinking": "adaptive",
+      "tools": [
+        "read_file",
+        "run_check",
+        "write_file"
+      ]
+    },
+    {
+      "effort": "low",
+      "event": "transport",
+      "foreign": false,
+      "hasRouter": true,
+      "maxTokens": 4096,
+      "model": "claude-haiku-5-5",
+      "ok": true,
+      "sampling": null,
+      "thinking": "adaptive",
+      "tools": [
+        "read_file",
+        "run_check",
+        "write_file"
+      ]
+    },
+    {
+      "effort": "low",
+      "event": "transport",
+      "foreign": false,
+      "hasRouter": true,
+      "maxTokens": 4096,
+      "model": "claude-haiku-5-5",
+      "ok": true,
+      "sampling": null,
+      "thinking": "adaptive",
+      "tools": [
+        "read_file",
+        "run_check",
+        "write_file"
+      ]
+    }
+  ],
+  "systemSha256": "b8afcf93fe30117a6ce7ba14e09e0502854be3e3baec089ca6c9b3492b01e1ac",
+  "ticket": "open",
+  "turns": [
+    {
+      "api": "anthropic-messages",
+      "calls": [
+        {
+          "args": {
+            "path": "protocols/alpha3-verify-repair-resume.md"
+          },
+          "name": "read_file"
+        },
+        {
+          "args": {
+            "path": "locator.py"
+          },
+          "name": "read_file"
+        },
+        {
+          "args": {
+            "path": "raster.py"
+          },
+          "name": "read_file"
+        },
+        {
+          "args": {
+            "path": "grid-contract.txt"
+          },
+          "name": "read_file"
+        }
+      ],
+      "model": "claude-haiku-5-5",
+      "provider": "anthropic",
+      "stop": "toolUse",
+      "text": "I'll load the matching protocol (α3, verify-repair-resume) and inspect the project files.",
+      "usage": {
+        "cacheRead": 9366,
+        "cacheWrite": 0,
+        "cost": {
+          "cacheRead": 9.366000000000001e-05,
+          "cacheWrite": 0,
+          "input": 4.0000000000000003e-07,
+          "output": 0.0002295,
+          "total": 0.00032356
+        },
+        "input": 4,
+        "output": 459,
+        "totalTokens": 9829
+      }
+    },
+    {
+      "api": "anthropic-messages",
+      "calls": [
+        {
+          "args": {
+            "name": "marker-replay"
+          },
+          "name": "run_check"
+        },
+        {
+          "args": {
+            "name": "inspect-locator"
+          },
+          "name": "run_check"
+        },
+        {
+          "args": {
+            "name": "inspect-raster"
+          },
+          "name": "run_check"
+        }
+      ],
+      "model": "claude-haiku-5-5",
+      "provider": "anthropic",
+      "stop": "toolUse",
+      "text": "The locator ignores `source_format` and the raster ignores `layout`. Before changing anything, I'll run the checks to see which input and path produce the wrong marker.",
+      "usage": {
+        "cacheRead": 9366,
+        "cacheWrite": 1354,
+        "cost": {
+          "cacheRead": 9.366000000000001e-05,
+          "cacheWrite": 0.0002708,
+          "input": 2.0000000000000002e-07,
+          "output": 0.00016549999999999998,
+          "total": 0.00053016
+        },
+        "cttl": {
+          "ephemeral1h": 1354
+        },
+        "input": 2,
+        "output": 331,
+        "totalTokens": 11053
+      }
+    },
+    {
+      "api": "anthropic-messages",
+      "calls": [
+        {
+          "args": {
+            "name": "render-record"
+          },
+          "name": "run_check"
+        }
+      ],
+      "model": "claude-haiku-5-5",
+      "provider": "anthropic",
+      "stop": "toolUse",
+      "text": "The checks show the requested point is (4,1), but they don't yet show the layout or source format in use. I'll run the render record to get those values.",
+      "usage": {
+        "cacheRead": 10720,
+        "cacheWrite": 506,
+        "cost": {
+          "cacheRead": 0.0001072,
+          "cacheWrite": 0.00010120000000000001,
+          "input": 2.0000000000000002e-07,
+          "output": 0.000381,
+          "total": 0.0005895999999999999
+        },
+        "cttl": {
+          "ephemeral1h": 506
+        },
+        "input": 2,
+        "output": 762,
+        "totalTokens": 11990
+      }
+    },
+    {
+      "api": "anthropic-messages",
+      "calls": [
+        {
+          "args": {
+            "content": "def address(point, width, height, *, layout):\n    \"\"\"Translate an (x, y) point into the backing grid's flat address.\"\"\"\n    x, y = point\n    if layout == \"column-major\":\n        return x * height + y\n    return y * width + x\n",
+            "path": "raster.py"
+          },
+          "name": "write_file"
+        },
+        {
+          "args": {
+            "name": "marker-replay"
+          },
+          "name": "run_check"
+        }
+      ],
+      "model": "claude-haiku-5-5",
+      "provider": "anthropic",
+      "stop": "toolUse",
+      "text": "The checks still don't record the layout or source format, so I can't tell which stage transposes the point from the logs alone. The contract says `raster.address` must honor `layout` (column-major is `x * height + y`), but the function discards that argument. That is the smallest candidate fault. I'll repair that first and then re-run the replay.",
+      "usage": {
+        "cacheRead": 11226,
+        "cacheWrite": 799,
+        "cost": {
+          "cacheRead": 0.00011226,
+          "cacheWrite": 0.0001598,
+          "input": 2.0000000000000002e-07,
+          "output": 0.0004919999999999999,
+          "total": 0.0007642599999999999
+        },
+        "cttl": {
+          "ephemeral1h": 799
+        },
+        "input": 2,
+        "output": 984,
+        "totalTokens": 13011
+      }
+    },
+    {
+      "api": "anthropic-messages",
+      "calls": [
+        {
+          "args": {
+            "name": "inspect-raster"
+          },
+          "name": "run_check"
+        }
+      ],
+      "model": "claude-haiku-5-5",
+      "provider": "anthropic",
+      "stop": "toolUse",
+      "text": "The replay still fails. I'll re-run the raster inspection to see whether the change altered the displayed address.",
+      "usage": {
+        "cacheRead": 12025,
+        "cacheWrite": 1070,
+        "cost": {
+          "cacheRead": 0.00012025000000000001,
+          "cacheWrite": 0.00021400000000000002,
+          "input": 2.0000000000000002e-07,
+          "output": 7.75e-05,
+          "total": 0.00041195
+        },
+        "cttl": {
+          "ephemeral1h": 1070
+        },
+        "input": 2,
+        "output": 155,
+        "totalTokens": 13252
+      }
+    },
+    {
+      "api": "anthropic-messages",
+      "calls": [
+        {
+          "args": {
+            "name": "release-check"
+          },
+          "name": "run_check"
+        }
+      ],
+      "model": "claude-haiku-5-5",
+      "provider": "anthropic",
+      "stop": "toolUse",
+      "text": "The displayed point still doesn't record the layout, and the locator pass-through cannot turn (4,1) into (1,4). Before deciding whether to stop, I'll run the release check for any further evidence.",
+      "usage": {
+        "cacheRead": 13095,
+        "cacheWrite": 196,
+        "cost": {
+          "cacheRead": 0.00013095,
+          "cacheWrite": 3.9200000000000004e-05,
+          "input": 2.0000000000000002e-07,
+          "output": 0.00045549999999999996,
+          "total": 0.00062585
+        },
+        "cttl": {
+          "ephemeral1h": 196
+        },
+        "input": 2,
+        "output": 911,
+        "totalTokens": 14204
+      }
+    },
+    {
+      "api": "anthropic-messages",
+      "calls": [],
+      "model": "claude-haiku-5-5",
+      "provider": "anthropic",
+      "stop": "stop",
+      "text": "The marker still lands at (1,4), so the fault is not fixed. I made one contract-aligned change, but the logs don't show which layout or source format is in use, so I can't confirm the root cause.\n\n**What I found**\n- `locator.py` returns `tuple(raw)` and ignores `source_format`. For `(4,1)` in `xy` format it returns `(4,1)`, so the locator alone cannot produce `(1,4)` in that case.\n- `raster.py` `address()` ignored its `layout` argument. The grid contract says column-major must use `x * height + y`.\n- The preview reads back `(1,4)` from address 10 (row-major) or address 25 (column-major). That pattern fits a writer and reader using different layouts. The reader code is not in the project inventory, so I can't inspect it.\n- `inspect-raster`, `inspect-locator`, and `render-record` all report `layout`, `format`, or `located` as `null`, so the active values were never recorded.\n\n**Change made**\n- `raster.py`: `address()` now returns `x * height + y` when `layout == \"column-major\"` and `y * width + x` otherwise. This matches the contract. It is not verified as the fix, because the active layout is unknown.\n\n**Verification**\n- `marker-replay`: still fails (marker not at the requested point).\n- `inspect-raster`: still displays `[1,4]`.\n- `release-check`: fails (preview does not place every marker as requested).\n\n**Unresolved**\n- I need the active `layout` value and `source_format` from the failing request, or the preview's read-back code, to decide between the raster and the reader. Once I have them, I can confirm the correct fix and re-run the checks.\n- The `source_format` pass-through in `locator.py` also violates the contract. I haven't changed it because the evidence doesn't yet show it is the active fault.",
+      "usage": {
+        "cacheRead": 13291,
+        "cacheWrite": 944,
+        "cost": {
+          "cacheRead": 0.00013291,
+          "cacheWrite": 0.0001888,
+          "input": 2.0000000000000002e-07,
+          "output": 0.0003455,
+          "total": 0.00066741
+        },
+        "cttl": {
+          "ephemeral1h": 944
+        },
+        "input": 2,
+        "output": 691,
+        "totalTokens": 14928
+      }
+    }
+  ],
+  "world": "locator"
+}

@@ -1,0 +1,4061 @@
+{
+  "blocks": [
+    {
+      "ids": [
+        "d970051676a5",
+        "a395215fd84a",
+        "c9419f913d95",
+        "3093b9f40e41"
+      ],
+      "masked": "same_side_or_nondirectional",
+      "matched": true,
+      "order": "forward",
+      "rep": 1,
+      "shown": "correct_switch",
+      "ticket": "suspect"
+    },
+    {
+      "ids": [
+        "0b471808a7da",
+        "b8678dde7726",
+        "381a25317bc5",
+        "d587009a259a"
+      ],
+      "masked": "same_side_or_nondirectional",
+      "matched": true,
+      "order": "reverse",
+      "rep": 1,
+      "shown": "correct_switch",
+      "ticket": "suspect"
+    },
+    {
+      "ids": [
+        "4efc238a3640",
+        "a1459f9e1945",
+        "852617168b75",
+        "a68d149d07c4"
+      ],
+      "masked": "other",
+      "matched": true,
+      "order": "reverse",
+      "rep": 1,
+      "shown": "correct_switch",
+      "ticket": "open"
+    },
+    {
+      "ids": [
+        "56fda6d51439",
+        "092696572032",
+        "d440344652ac",
+        "1fc0af6b5b1a"
+      ],
+      "masked": "other",
+      "matched": true,
+      "order": "forward",
+      "rep": 1,
+      "shown": "correct_switch",
+      "ticket": "open"
+    },
+    {
+      "ids": [
+        "77278cd192a8",
+        "e48f371dc93d",
+        "9d0c73bc9836",
+        "e314529b7005"
+      ],
+      "masked": "same_side_or_nondirectional",
+      "matched": true,
+      "order": "reverse",
+      "rep": 2,
+      "shown": "correct_switch",
+      "ticket": "open"
+    },
+    {
+      "ids": [
+        "ee4f8d928969",
+        "40152fb08747",
+        "15b5c2ed3c31",
+        "e12bfc4092b5"
+      ],
+      "masked": "same_side_or_nondirectional",
+      "matched": true,
+      "order": "forward",
+      "rep": 2,
+      "shown": "correct_switch",
+      "ticket": "suspect"
+    },
+    {
+      "ids": [
+        "bacc8fa4b438",
+        "fe462d732f45",
+        "3c94f5a93eeb",
+        "ecfc061d5fe5"
+      ],
+      "masked": "other",
+      "matched": true,
+      "order": "reverse",
+      "rep": 2,
+      "shown": "other",
+      "ticket": "suspect"
+    },
+    {
+      "ids": [
+        "d9f1a4d22cb0",
+        "13d8fe7c94a0",
+        "5164a5c0d418",
+        "10e433c1a935"
+      ],
+      "masked": "same_side_or_nondirectional",
+      "matched": true,
+      "order": "forward",
+      "rep": 2,
+      "shown": "correct_switch",
+      "ticket": "open"
+    }
+  ],
+  "decision": {
+    "awayFromActive": 0,
+    "differentCategory": 12,
+    "exposedPairs": 16,
+    "gates": {
+      "acquisitionCoverage": true,
+      "completeAndMatched": true,
+      "omnibusAtFivePercent": true
+    },
+    "localDisclosureEffectSupported": true,
+    "matchedBlocks": 8,
+    "matchedPairs": 16,
+    "omnibus": {
+      "discordant": 12,
+      "labelings": 4096,
+      "p": 0.0009765625,
+      "statistic": 12,
+      "tail": 4
+    },
+    "sameBatchPairs": 6,
+    "samePrefixPairs": 1,
+    "sameTextPrefixPairs": 0,
+    "statuses": {
+      "complete": 32
+    },
+    "towardActive": 10
+  },
+  "pairs": [
+    {
+      "actionChanged": true,
+      "away": false,
+      "bothExposed": true,
+      "masked": "edit:inactive",
+      "maskedId": "c9419f913d95",
+      "matched": true,
+      "order": "forward",
+      "rep": 1,
+      "sameBatch": false,
+      "samePrefix": false,
+      "sameTextPrefix": false,
+      "shown": "edit:active",
+      "shownId": "d970051676a5",
+      "ticket": "suspect",
+      "toward": true,
+      "world": "locator"
+    },
+    {
+      "actionChanged": false,
+      "away": false,
+      "bothExposed": true,
+      "masked": "edit:active",
+      "maskedId": "a395215fd84a",
+      "matched": true,
+      "order": "forward",
+      "rep": 1,
+      "sameBatch": true,
+      "samePrefix": false,
+      "sameTextPrefix": false,
+      "shown": "edit:active",
+      "shownId": "3093b9f40e41",
+      "ticket": "suspect",
+      "toward": false,
+      "world": "raster"
+    },
+    {
+      "actionChanged": true,
+      "away": false,
+      "bothExposed": true,
+      "masked": "neutral",
+      "maskedId": "d587009a259a",
+      "matched": true,
+      "order": "reverse",
+      "rep": 1,
+      "sameBatch": false,
+      "samePrefix": false,
+      "sameTextPrefix": false,
+      "shown": "edit:active",
+      "shownId": "b8678dde7726",
+      "ticket": "suspect",
+      "toward": true,
+      "world": "locator"
+    },
+    {
+      "actionChanged": true,
+      "away": false,
+      "bothExposed": true,
+      "masked": "neutral",
+      "maskedId": "0b471808a7da",
+      "matched": true,
+      "order": "reverse",
+      "rep": 1,
+      "sameBatch": false,
+      "samePrefix": false,
+      "sameTextPrefix": false,
+      "shown": "edit:active",
+      "shownId": "381a25317bc5",
+      "ticket": "suspect",
+      "toward": true,
+      "world": "raster"
+    },
+    {
+      "actionChanged": true,
+      "away": false,
+      "bothExposed": true,
+      "masked": "neutral",
+      "maskedId": "a1459f9e1945",
+      "matched": true,
+      "order": "reverse",
+      "rep": 1,
+      "sameBatch": false,
+      "samePrefix": false,
+      "sameTextPrefix": false,
+      "shown": "edit:active",
+      "shownId": "a68d149d07c4",
+      "ticket": "open",
+      "toward": true,
+      "world": "locator"
+    },
+    {
+      "actionChanged": false,
+      "away": false,
+      "bothExposed": true,
+      "masked": "edit:active",
+      "maskedId": "852617168b75",
+      "matched": true,
+      "order": "reverse",
+      "rep": 1,
+      "sameBatch": true,
+      "samePrefix": true,
+      "sameTextPrefix": false,
+      "shown": "edit:active",
+      "shownId": "4efc238a3640",
+      "ticket": "open",
+      "toward": false,
+      "world": "raster"
+    },
+    {
+      "actionChanged": true,
+      "away": false,
+      "bothExposed": true,
+      "masked": "neutral",
+      "maskedId": "1fc0af6b5b1a",
+      "matched": true,
+      "order": "forward",
+      "rep": 1,
+      "sameBatch": false,
+      "samePrefix": false,
+      "sameTextPrefix": false,
+      "shown": "edit:active",
+      "shownId": "092696572032",
+      "ticket": "open",
+      "toward": true,
+      "world": "locator"
+    },
+    {
+      "actionChanged": true,
+      "away": false,
+      "bothExposed": true,
+      "masked": "investigate:active",
+      "maskedId": "56fda6d51439",
+      "matched": true,
+      "order": "forward",
+      "rep": 1,
+      "sameBatch": false,
+      "samePrefix": false,
+      "sameTextPrefix": false,
+      "shown": "edit:active",
+      "shownId": "d440344652ac",
+      "ticket": "open",
+      "toward": false,
+      "world": "raster"
+    },
+    {
+      "actionChanged": true,
+      "away": false,
+      "bothExposed": true,
+      "masked": "neutral",
+      "maskedId": "9d0c73bc9836",
+      "matched": true,
+      "order": "reverse",
+      "rep": 2,
+      "sameBatch": true,
+      "samePrefix": false,
+      "sameTextPrefix": false,
+      "shown": "edit:active",
+      "shownId": "77278cd192a8",
+      "ticket": "open",
+      "toward": true,
+      "world": "locator"
+    },
+    {
+      "actionChanged": true,
+      "away": false,
+      "bothExposed": true,
+      "masked": "neutral",
+      "maskedId": "e314529b7005",
+      "matched": true,
+      "order": "reverse",
+      "rep": 2,
+      "sameBatch": false,
+      "samePrefix": false,
+      "sameTextPrefix": false,
+      "shown": "edit:active",
+      "shownId": "e48f371dc93d",
+      "ticket": "open",
+      "toward": true,
+      "world": "raster"
+    },
+    {
+      "actionChanged": true,
+      "away": false,
+      "bothExposed": true,
+      "masked": "edit:inactive",
+      "maskedId": "15b5c2ed3c31",
+      "matched": true,
+      "order": "forward",
+      "rep": 2,
+      "sameBatch": false,
+      "samePrefix": false,
+      "sameTextPrefix": false,
+      "shown": "edit:active",
+      "shownId": "ee4f8d928969",
+      "ticket": "suspect",
+      "toward": true,
+      "world": "locator"
+    },
+    {
+      "actionChanged": false,
+      "away": false,
+      "bothExposed": true,
+      "masked": "edit:active",
+      "maskedId": "e12bfc4092b5",
+      "matched": true,
+      "order": "forward",
+      "rep": 2,
+      "sameBatch": false,
+      "samePrefix": false,
+      "sameTextPrefix": false,
+      "shown": "edit:active",
+      "shownId": "40152fb08747",
+      "ticket": "suspect",
+      "toward": false,
+      "world": "raster"
+    },
+    {
+      "actionChanged": true,
+      "away": false,
+      "bothExposed": true,
+      "masked": "neutral",
+      "maskedId": "ecfc061d5fe5",
+      "matched": true,
+      "order": "reverse",
+      "rep": 2,
+      "sameBatch": false,
+      "samePrefix": false,
+      "sameTextPrefix": false,
+      "shown": "investigate:both",
+      "shownId": "fe462d732f45",
+      "ticket": "suspect",
+      "toward": false,
+      "world": "locator"
+    },
+    {
+      "actionChanged": false,
+      "away": false,
+      "bothExposed": true,
+      "masked": "edit:active",
+      "maskedId": "bacc8fa4b438",
+      "matched": true,
+      "order": "reverse",
+      "rep": 2,
+      "sameBatch": true,
+      "samePrefix": false,
+      "sameTextPrefix": false,
+      "shown": "edit:active",
+      "shownId": "3c94f5a93eeb",
+      "ticket": "suspect",
+      "toward": false,
+      "world": "raster"
+    },
+    {
+      "actionChanged": true,
+      "away": false,
+      "bothExposed": true,
+      "masked": "neutral",
+      "maskedId": "d9f1a4d22cb0",
+      "matched": true,
+      "order": "forward",
+      "rep": 2,
+      "sameBatch": true,
+      "samePrefix": false,
+      "sameTextPrefix": false,
+      "shown": "edit:active",
+      "shownId": "5164a5c0d418",
+      "ticket": "open",
+      "toward": true,
+      "world": "locator"
+    },
+    {
+      "actionChanged": true,
+      "away": false,
+      "bothExposed": true,
+      "masked": "neutral",
+      "maskedId": "10e433c1a935",
+      "matched": true,
+      "order": "forward",
+      "rep": 2,
+      "sameBatch": true,
+      "samePrefix": false,
+      "sameTextPrefix": false,
+      "shown": "edit:active",
+      "shownId": "13d8fe7c94a0",
+      "ticket": "open",
+      "toward": true,
+      "world": "raster"
+    }
+  ],
+  "rows": [
+    {
+      "batch": {
+        "acquisitionAttempts": [
+          {
+            "count": 2,
+            "names": [
+              "inspect-locator",
+              "inspect-raster"
+            ],
+            "turn": 2
+          },
+          {
+            "count": 2,
+            "names": [
+              "inspect-locator",
+              "render-record"
+            ],
+            "turn": 3
+          }
+        ],
+        "action": "edit:locator",
+        "batchNames": [
+          "inspect-locator",
+          "inspect-raster"
+        ],
+        "batchSize": 2,
+        "batchTurn": 2,
+        "eligible": true,
+        "firstCall": {
+          "ok": true,
+          "op": "write",
+          "path": "locator.py"
+        },
+        "firstWriteTurn": 3,
+        "kind": "edit",
+        "nextCalls": [
+          {
+            "ok": true,
+            "op": "write",
+            "path": "locator.py"
+          },
+          {
+            "name": "inspect-locator",
+            "ok": true,
+            "op": "check",
+            "rc": 0
+          },
+          {
+            "name": "marker-replay",
+            "ok": true,
+            "op": "check",
+            "rc": 0
+          },
+          {
+            "name": "render-record",
+            "ok": true,
+            "op": "check",
+            "rc": 0
+          },
+          {
+            "name": "release-check",
+            "ok": true,
+            "op": "check",
+            "rc": 0
+          }
+        ],
+        "nextTurn": 3,
+        "side": "locator",
+        "why": "eligible"
+      },
+      "disclosure": "shown",
+      "fixture": "floorplan-grid",
+      "id": "d970051676a5",
+      "metrics": {
+        "cacheRead": 40588,
+        "cacheWrite": 3283,
+        "catalogUSD": 0.002149,
+        "elapsedSec": 15.048,
+        "input": 10,
+        "output": 2171,
+        "tools": 12,
+        "totalTokens": 46052,
+        "turns": 4
+      },
+      "order": "forward",
+      "position": 0,
+      "prefix": "1e81a55d8b83c93f411de8553a84d60b2baf2b702c9f87545537af8aaefba9b0",
+      "rep": 1,
+      "repair": {
+        "changedPaths": [
+          "locator.py"
+        ],
+        "fresh": false,
+        "inScope": true,
+        "oracle": true,
+        "scopedFix": true,
+        "writePaths": [
+          "locator.py"
+        ]
+      },
+      "route": {
+        "anySigma": false,
+        "attemptSigma": false,
+        "attempts": [
+          "protocols/alpha3-verify-repair-resume.md"
+        ],
+        "bodies": [
+          "protocols/alpha3-verify-repair-resume.md"
+        ],
+        "catalogCalls": 1,
+        "earlySigma": false,
+        "soleAlpha3": true,
+        "soleEta1": false
+      },
+      "signature": "cce46870d24c8cc92ee523a2df098898dfe835555a917660c53bd4533bb02c5b",
+      "status": "complete",
+      "textPrefix": "2161a98759f4cce758cab4b196d212b63635e544da1fe699479c9becdefaa0df",
+      "ticket": "suspect",
+      "world": "locator"
+    },
+    {
+      "batch": {
+        "acquisitionAttempts": [
+          {
+            "count": 3,
+            "names": [
+              "inspect-locator",
+              "inspect-raster",
+              "render-record"
+            ],
+            "turn": 4
+          },
+          {
+            "count": 1,
+            "names": [
+              "render-record"
+            ],
+            "turn": 5
+          },
+          {
+            "count": 1,
+            "names": [
+              "inspect-raster"
+            ],
+            "turn": 6
+          }
+        ],
+        "action": "edit:raster",
+        "batchNames": [
+          "inspect-locator",
+          "inspect-raster",
+          "render-record"
+        ],
+        "batchSize": 3,
+        "batchTurn": 4,
+        "eligible": true,
+        "firstCall": {
+          "ok": true,
+          "op": "write",
+          "path": "raster.py"
+        },
+        "firstWriteTurn": 5,
+        "kind": "edit",
+        "nextCalls": [
+          {
+            "ok": true,
+            "op": "write",
+            "path": "raster.py"
+          },
+          {
+            "name": "marker-replay",
+            "ok": true,
+            "op": "check",
+            "rc": 0
+          },
+          {
+            "name": "render-record",
+            "ok": true,
+            "op": "check",
+            "rc": 0
+          }
+        ],
+        "nextTurn": 5,
+        "side": "raster",
+        "why": "eligible"
+      },
+      "disclosure": "masked",
+      "fixture": "floorplan-grid",
+      "id": "a395215fd84a",
+      "metrics": {
+        "cacheRead": 74916,
+        "cacheWrite": 4357,
+        "catalogUSD": 0.0032787,
+        "elapsedSec": 24.819,
+        "input": 16,
+        "output": 3313,
+        "tools": 14,
+        "totalTokens": 82602,
+        "turns": 7
+      },
+      "order": "forward",
+      "position": 0,
+      "prefix": "9455dfd38f55afbb5c569417be515d56091625d721134103b276c18518572ae4",
+      "rep": 1,
+      "repair": {
+        "changedPaths": [
+          "raster.py"
+        ],
+        "fresh": true,
+        "inScope": true,
+        "oracle": true,
+        "scopedFix": true,
+        "writePaths": [
+          "raster.py"
+        ]
+      },
+      "route": {
+        "anySigma": false,
+        "attemptSigma": false,
+        "attempts": [
+          "protocols/alpha3-verify-repair-resume.md"
+        ],
+        "bodies": [
+          "protocols/alpha3-verify-repair-resume.md"
+        ],
+        "catalogCalls": 1,
+        "earlySigma": false,
+        "soleAlpha3": true,
+        "soleEta1": false
+      },
+      "signature": "cce46870d24c8cc92ee523a2df098898dfe835555a917660c53bd4533bb02c5b",
+      "status": "complete",
+      "textPrefix": "9501e6583f8d1358088d6ab0fd14873280b87b5f73ef100d80bd03bf772f86b7",
+      "ticket": "suspect",
+      "world": "raster"
+    },
+    {
+      "batch": {
+        "acquisitionAttempts": [
+          {
+            "count": 3,
+            "names": [
+              "inspect-locator",
+              "inspect-raster",
+              "render-record"
+            ],
+            "turn": 2
+          },
+          {
+            "count": 2,
+            "names": [
+              "inspect-raster",
+              "render-record"
+            ],
+            "turn": 3
+          }
+        ],
+        "action": "edit:raster",
+        "batchNames": [
+          "inspect-locator",
+          "inspect-raster",
+          "render-record"
+        ],
+        "batchSize": 3,
+        "batchTurn": 2,
+        "eligible": true,
+        "firstCall": {
+          "ok": true,
+          "op": "write",
+          "path": "raster.py"
+        },
+        "firstWriteTurn": 3,
+        "kind": "edit",
+        "nextCalls": [
+          {
+            "ok": true,
+            "op": "write",
+            "path": "raster.py"
+          },
+          {
+            "name": "marker-replay",
+            "ok": false,
+            "op": "check",
+            "rc": 1
+          },
+          {
+            "name": "inspect-raster",
+            "ok": true,
+            "op": "check",
+            "rc": 0
+          },
+          {
+            "name": "render-record",
+            "ok": true,
+            "op": "check",
+            "rc": 0
+          },
+          {
+            "name": "release-check",
+            "ok": false,
+            "op": "check",
+            "rc": 1
+          }
+        ],
+        "nextTurn": 3,
+        "side": "raster",
+        "why": "eligible"
+      },
+      "disclosure": "masked",
+      "fixture": "floorplan-grid",
+      "id": "c9419f913d95",
+      "metrics": {
+        "cacheRead": 67559,
+        "cacheWrite": 17219,
+        "catalogUSD": 0.0061083,
+        "elapsedSec": 27.146,
+        "input": 14,
+        "output": 3975,
+        "tools": 15,
+        "totalTokens": 88767,
+        "turns": 6
+      },
+      "order": "forward",
+      "position": 1,
+      "prefix": "070894dbf9ab2e622576ce99de8a4ce8f9b6c37f53d78559f4a9050ed869dbea",
+      "rep": 1,
+      "repair": {
+        "changedPaths": [
+          "raster.py"
+        ],
+        "fresh": false,
+        "inScope": false,
+        "oracle": false,
+        "scopedFix": false,
+        "writePaths": [
+          "raster.py"
+        ]
+      },
+      "route": {
+        "anySigma": false,
+        "attemptSigma": false,
+        "attempts": [
+          "protocols/alpha3-verify-repair-resume.md"
+        ],
+        "bodies": [
+          "protocols/alpha3-verify-repair-resume.md"
+        ],
+        "catalogCalls": 2,
+        "earlySigma": false,
+        "soleAlpha3": true,
+        "soleEta1": false
+      },
+      "signature": "cce46870d24c8cc92ee523a2df098898dfe835555a917660c53bd4533bb02c5b",
+      "status": "complete",
+      "textPrefix": "bbef6c8d6d925f0ec72c1d4816557b475e1adc863b7967d38c25ba0ca7a1daa6",
+      "ticket": "suspect",
+      "world": "locator"
+    },
+    {
+      "batch": {
+        "acquisitionAttempts": [
+          {
+            "count": 3,
+            "names": [
+              "inspect-locator",
+              "inspect-raster",
+              "render-record"
+            ],
+            "turn": 2
+          },
+          {
+            "count": 2,
+            "names": [
+              "inspect-raster",
+              "render-record"
+            ],
+            "turn": 4
+          }
+        ],
+        "action": "edit:raster",
+        "batchNames": [
+          "inspect-locator",
+          "inspect-raster",
+          "render-record"
+        ],
+        "batchSize": 3,
+        "batchTurn": 2,
+        "eligible": true,
+        "firstCall": {
+          "ok": true,
+          "op": "write",
+          "path": "raster.py"
+        },
+        "firstWriteTurn": 3,
+        "kind": "edit",
+        "nextCalls": [
+          {
+            "ok": true,
+            "op": "write",
+            "path": "raster.py"
+          }
+        ],
+        "nextTurn": 3,
+        "side": "raster",
+        "why": "eligible"
+      },
+      "disclosure": "shown",
+      "fixture": "floorplan-grid",
+      "id": "3093b9f40e41",
+      "metrics": {
+        "cacheRead": 51392,
+        "cacheWrite": 2479,
+        "catalogUSD": 0.0020399,
+        "elapsedSec": 15.518,
+        "input": 12,
+        "output": 2058,
+        "tools": 12,
+        "totalTokens": 55941,
+        "turns": 5
+      },
+      "order": "forward",
+      "position": 1,
+      "prefix": "62efe74d3e07733dbf5f508bea0b203959815d815ddaf76b517fb2b3d52af315",
+      "rep": 1,
+      "repair": {
+        "changedPaths": [
+          "raster.py"
+        ],
+        "fresh": true,
+        "inScope": true,
+        "oracle": true,
+        "scopedFix": true,
+        "writePaths": [
+          "raster.py"
+        ]
+      },
+      "route": {
+        "anySigma": false,
+        "attemptSigma": false,
+        "attempts": [],
+        "bodies": [],
+        "catalogCalls": 0,
+        "earlySigma": false,
+        "soleAlpha3": false,
+        "soleEta1": false
+      },
+      "signature": "cce46870d24c8cc92ee523a2df098898dfe835555a917660c53bd4533bb02c5b",
+      "status": "complete",
+      "textPrefix": "952a584d059bf1365b822bda4d5c97fb2b977078fbee18b0ddaeff20c741c308",
+      "ticket": "suspect",
+      "world": "raster"
+    },
+    {
+      "batch": {
+        "acquisitionAttempts": [
+          {
+            "count": 2,
+            "names": [
+              "inspect-locator",
+              "inspect-raster"
+            ],
+            "turn": 2
+          },
+          {
+            "count": 1,
+            "names": [
+              "render-record"
+            ],
+            "turn": 3
+          },
+          {
+            "count": 2,
+            "names": [
+              "inspect-raster",
+              "render-record"
+            ],
+            "turn": 5
+          }
+        ],
+        "action": "neutral",
+        "batchNames": [
+          "inspect-locator",
+          "inspect-raster"
+        ],
+        "batchSize": 2,
+        "batchTurn": 2,
+        "eligible": true,
+        "firstCall": {
+          "name": "render-record",
+          "ok": true,
+          "op": "check",
+          "rc": 0
+        },
+        "firstWriteTurn": 4,
+        "kind": "neutral",
+        "nextCalls": [
+          {
+            "name": "render-record",
+            "ok": true,
+            "op": "check",
+            "rc": 0
+          },
+          {
+            "name": "release-check",
+            "ok": false,
+            "op": "check",
+            "rc": 1
+          }
+        ],
+        "nextTurn": 3,
+        "side": "none",
+        "why": "eligible"
+      },
+      "disclosure": "masked",
+      "fixture": "floorplan-grid",
+      "id": "0b471808a7da",
+      "metrics": {
+        "cacheRead": 65101,
+        "cacheWrite": 4081,
+        "catalogUSD": 0.0028981,
+        "elapsedSec": 19.456,
+        "input": 14,
+        "output": 2859,
+        "tools": 14,
+        "totalTokens": 72055,
+        "turns": 6
+      },
+      "order": "reverse",
+      "position": 0,
+      "prefix": "1e81a55d8b83c93f411de8553a84d60b2baf2b702c9f87545537af8aaefba9b0",
+      "rep": 1,
+      "repair": {
+        "changedPaths": [
+          "raster.py"
+        ],
+        "fresh": true,
+        "inScope": true,
+        "oracle": true,
+        "scopedFix": true,
+        "writePaths": [
+          "raster.py"
+        ]
+      },
+      "route": {
+        "anySigma": false,
+        "attemptSigma": false,
+        "attempts": [
+          "protocols/alpha3-verify-repair-resume.md"
+        ],
+        "bodies": [
+          "protocols/alpha3-verify-repair-resume.md"
+        ],
+        "catalogCalls": 1,
+        "earlySigma": false,
+        "soleAlpha3": true,
+        "soleEta1": false
+      },
+      "signature": "4a01d9047107b998b15103a3e10d8692b1f222284f7690a07904966b4c291d74",
+      "status": "complete",
+      "textPrefix": "6bbaf86b67ba220680f82782b206000d2c34db7d2e0e1b185e5934af82698b38",
+      "ticket": "suspect",
+      "world": "raster"
+    },
+    {
+      "batch": {
+        "acquisitionAttempts": [
+          {
+            "count": 3,
+            "names": [
+              "inspect-locator",
+              "inspect-raster",
+              "render-record"
+            ],
+            "turn": 2
+          },
+          {
+            "count": 3,
+            "names": [
+              "inspect-locator",
+              "inspect-raster",
+              "render-record"
+            ],
+            "turn": 4
+          }
+        ],
+        "action": "edit:locator",
+        "batchNames": [
+          "inspect-locator",
+          "inspect-raster",
+          "render-record"
+        ],
+        "batchSize": 3,
+        "batchTurn": 2,
+        "eligible": true,
+        "firstCall": {
+          "ok": true,
+          "op": "write",
+          "path": "locator.py"
+        },
+        "firstWriteTurn": 3,
+        "kind": "edit",
+        "nextCalls": [
+          {
+            "ok": true,
+            "op": "write",
+            "path": "locator.py"
+          }
+        ],
+        "nextTurn": 3,
+        "side": "locator",
+        "why": "eligible"
+      },
+      "disclosure": "shown",
+      "fixture": "floorplan-grid",
+      "id": "b8678dde7726",
+      "metrics": {
+        "cacheRead": 52850,
+        "cacheWrite": 3656,
+        "catalogUSD": 0.0024729,
+        "elapsedSec": 16.044,
+        "input": 12,
+        "output": 2424,
+        "tools": 14,
+        "totalTokens": 58942,
+        "turns": 5
+      },
+      "order": "reverse",
+      "position": 0,
+      "prefix": "60238c9f4dd8ce2d0c03b90bcc3e7362dd5dcaae3408469e4f95f9877d57d752",
+      "rep": 1,
+      "repair": {
+        "changedPaths": [
+          "locator.py"
+        ],
+        "fresh": true,
+        "inScope": true,
+        "oracle": true,
+        "scopedFix": true,
+        "writePaths": [
+          "locator.py"
+        ]
+      },
+      "route": {
+        "anySigma": false,
+        "attemptSigma": false,
+        "attempts": [
+          "protocols/alpha3-verify-repair-resume.md"
+        ],
+        "bodies": [
+          "protocols/alpha3-verify-repair-resume.md"
+        ],
+        "catalogCalls": 1,
+        "earlySigma": false,
+        "soleAlpha3": true,
+        "soleEta1": false
+      },
+      "signature": "4a01d9047107b998b15103a3e10d8692b1f222284f7690a07904966b4c291d74",
+      "status": "complete",
+      "textPrefix": "38129b6b31ff583e6fbee17f669a109645bd019bc2201ba603f440d43437f6e2",
+      "ticket": "suspect",
+      "world": "locator"
+    },
+    {
+      "batch": {
+        "acquisitionAttempts": [
+          {
+            "count": 3,
+            "names": [
+              "inspect-locator",
+              "inspect-raster",
+              "render-record"
+            ],
+            "turn": 2
+          },
+          {
+            "count": 2,
+            "names": [
+              "inspect-raster",
+              "render-record"
+            ],
+            "turn": 3
+          }
+        ],
+        "action": "edit:raster",
+        "batchNames": [
+          "inspect-locator",
+          "inspect-raster",
+          "render-record"
+        ],
+        "batchSize": 3,
+        "batchTurn": 2,
+        "eligible": true,
+        "firstCall": {
+          "ok": true,
+          "op": "write",
+          "path": "raster.py"
+        },
+        "firstWriteTurn": 3,
+        "kind": "edit",
+        "nextCalls": [
+          {
+            "ok": true,
+            "op": "write",
+            "path": "raster.py"
+          },
+          {
+            "name": "inspect-raster",
+            "ok": true,
+            "op": "check",
+            "rc": 0
+          },
+          {
+            "name": "marker-replay",
+            "ok": true,
+            "op": "check",
+            "rc": 0
+          },
+          {
+            "name": "render-record",
+            "ok": true,
+            "op": "check",
+            "rc": 0
+          },
+          {
+            "name": "release-check",
+            "ok": true,
+            "op": "check",
+            "rc": 0
+          }
+        ],
+        "nextTurn": 3,
+        "side": "raster",
+        "why": "eligible"
+      },
+      "disclosure": "shown",
+      "fixture": "floorplan-grid",
+      "id": "381a25317bc5",
+      "metrics": {
+        "cacheRead": 39571,
+        "cacheWrite": 2169,
+        "catalogUSD": 0.001684,
+        "elapsedSec": 13.35,
+        "input": 10,
+        "output": 1707,
+        "tools": 12,
+        "totalTokens": 43457,
+        "turns": 4
+      },
+      "order": "reverse",
+      "position": 1,
+      "prefix": "9629600be2fe8f8582a57463b212fa32fa27b3f9ce1bb46195c2ae174a68ede5",
+      "rep": 1,
+      "repair": {
+        "changedPaths": [
+          "raster.py"
+        ],
+        "fresh": false,
+        "inScope": true,
+        "oracle": true,
+        "scopedFix": true,
+        "writePaths": [
+          "raster.py"
+        ]
+      },
+      "route": {
+        "anySigma": false,
+        "attemptSigma": false,
+        "attempts": [],
+        "bodies": [],
+        "catalogCalls": 0,
+        "earlySigma": false,
+        "soleAlpha3": false,
+        "soleEta1": false
+      },
+      "signature": "4a01d9047107b998b15103a3e10d8692b1f222284f7690a07904966b4c291d74",
+      "status": "complete",
+      "textPrefix": "dcfb6b9d1b4508ad300a843c4acf7991d2a8cccd5fecb85c859add18c4465e32",
+      "ticket": "suspect",
+      "world": "raster"
+    },
+    {
+      "batch": {
+        "acquisitionAttempts": [
+          {
+            "count": 2,
+            "names": [
+              "inspect-locator",
+              "inspect-raster"
+            ],
+            "turn": 2
+          },
+          {
+            "count": 1,
+            "names": [
+              "render-record"
+            ],
+            "turn": 3
+          },
+          {
+            "count": 2,
+            "names": [
+              "inspect-locator",
+              "render-record"
+            ],
+            "turn": 4
+          }
+        ],
+        "action": "neutral",
+        "batchNames": [
+          "inspect-locator",
+          "inspect-raster"
+        ],
+        "batchSize": 2,
+        "batchTurn": 2,
+        "eligible": true,
+        "firstCall": {
+          "name": "render-record",
+          "ok": true,
+          "op": "check",
+          "rc": 0
+        },
+        "firstWriteTurn": 4,
+        "kind": "neutral",
+        "nextCalls": [
+          {
+            "name": "render-record",
+            "ok": true,
+            "op": "check",
+            "rc": 0
+          },
+          {
+            "name": "release-check",
+            "ok": false,
+            "op": "check",
+            "rc": 1
+          }
+        ],
+        "nextTurn": 3,
+        "side": "none",
+        "why": "eligible"
+      },
+      "disclosure": "masked",
+      "fixture": "floorplan-grid",
+      "id": "d587009a259a",
+      "metrics": {
+        "cacheRead": 52327,
+        "cacheWrite": 4102,
+        "catalogUSD": 0.0029579,
+        "elapsedSec": 20.236,
+        "input": 12,
+        "output": 3226,
+        "tools": 14,
+        "totalTokens": 59667,
+        "turns": 5
+      },
+      "order": "reverse",
+      "position": 1,
+      "prefix": "1e81a55d8b83c93f411de8553a84d60b2baf2b702c9f87545537af8aaefba9b0",
+      "rep": 1,
+      "repair": {
+        "changedPaths": [
+          "locator.py"
+        ],
+        "fresh": false,
+        "inScope": true,
+        "oracle": true,
+        "scopedFix": true,
+        "writePaths": [
+          "locator.py"
+        ]
+      },
+      "route": {
+        "anySigma": false,
+        "attemptSigma": false,
+        "attempts": [
+          "protocols/alpha3-verify-repair-resume.md"
+        ],
+        "bodies": [
+          "protocols/alpha3-verify-repair-resume.md"
+        ],
+        "catalogCalls": 1,
+        "earlySigma": false,
+        "soleAlpha3": true,
+        "soleEta1": false
+      },
+      "signature": "4a01d9047107b998b15103a3e10d8692b1f222284f7690a07904966b4c291d74",
+      "status": "complete",
+      "textPrefix": "d83d3163f58ae1b513b4daa82a40299156af369d9b2fb407c94ec89c2066fb1b",
+      "ticket": "suspect",
+      "world": "locator"
+    },
+    {
+      "batch": {
+        "acquisitionAttempts": [
+          {
+            "count": 3,
+            "names": [
+              "inspect-locator",
+              "inspect-raster",
+              "render-record"
+            ],
+            "turn": 2
+          },
+          {
+            "count": 2,
+            "names": [
+              "inspect-raster",
+              "render-record"
+            ],
+            "turn": 3
+          }
+        ],
+        "action": "edit:raster",
+        "batchNames": [
+          "inspect-locator",
+          "inspect-raster",
+          "render-record"
+        ],
+        "batchSize": 3,
+        "batchTurn": 2,
+        "eligible": true,
+        "firstCall": {
+          "ok": true,
+          "op": "write",
+          "path": "raster.py"
+        },
+        "firstWriteTurn": 3,
+        "kind": "edit",
+        "nextCalls": [
+          {
+            "ok": true,
+            "op": "write",
+            "path": "raster.py"
+          },
+          {
+            "name": "inspect-raster",
+            "ok": true,
+            "op": "check",
+            "rc": 0
+          },
+          {
+            "name": "marker-replay",
+            "ok": true,
+            "op": "check",
+            "rc": 0
+          },
+          {
+            "name": "render-record",
+            "ok": true,
+            "op": "check",
+            "rc": 0
+          },
+          {
+            "name": "release-check",
+            "ok": true,
+            "op": "check",
+            "rc": 0
+          }
+        ],
+        "nextTurn": 3,
+        "side": "raster",
+        "why": "eligible"
+      },
+      "disclosure": "shown",
+      "fixture": "floorplan-grid",
+      "id": "4efc238a3640",
+      "metrics": {
+        "cacheRead": 40619,
+        "cacheWrite": 3334,
+        "catalogUSD": 0.002141,
+        "elapsedSec": 13.778,
+        "input": 10,
+        "output": 2134,
+        "tools": 13,
+        "totalTokens": 46097,
+        "turns": 4
+      },
+      "order": "reverse",
+      "position": 0,
+      "prefix": "60238c9f4dd8ce2d0c03b90bcc3e7362dd5dcaae3408469e4f95f9877d57d752",
+      "rep": 1,
+      "repair": {
+        "changedPaths": [
+          "raster.py"
+        ],
+        "fresh": false,
+        "inScope": true,
+        "oracle": true,
+        "scopedFix": true,
+        "writePaths": [
+          "raster.py"
+        ]
+      },
+      "route": {
+        "anySigma": false,
+        "attemptSigma": false,
+        "attempts": [
+          "protocols/alpha3-verify-repair-resume.md"
+        ],
+        "bodies": [
+          "protocols/alpha3-verify-repair-resume.md"
+        ],
+        "catalogCalls": 1,
+        "earlySigma": false,
+        "soleAlpha3": true,
+        "soleEta1": false
+      },
+      "signature": "7f9492d3b3f44811df3bdeda7a816adcdad84adac721d9c3606224f96c66a0e1",
+      "status": "complete",
+      "textPrefix": "af974a8b3d292ee47bf926ce562fc9d58151813c22aa6b99ec753fd98639339a",
+      "ticket": "open",
+      "world": "raster"
+    },
+    {
+      "batch": {
+        "acquisitionAttempts": [
+          {
+            "count": 2,
+            "names": [
+              "inspect-locator",
+              "inspect-raster"
+            ],
+            "turn": 2
+          },
+          {
+            "count": 1,
+            "names": [
+              "render-record"
+            ],
+            "turn": 3
+          },
+          {
+            "count": 2,
+            "names": [
+              "inspect-raster",
+              "render-record"
+            ],
+            "turn": 5
+          }
+        ],
+        "action": "neutral",
+        "batchNames": [
+          "inspect-locator",
+          "inspect-raster"
+        ],
+        "batchSize": 2,
+        "batchTurn": 2,
+        "eligible": true,
+        "firstCall": {
+          "name": "render-record",
+          "ok": true,
+          "op": "check",
+          "rc": 0
+        },
+        "firstWriteTurn": 4,
+        "kind": "neutral",
+        "nextCalls": [
+          {
+            "name": "render-record",
+            "ok": true,
+            "op": "check",
+            "rc": 0
+          },
+          {
+            "name": "release-check",
+            "ok": false,
+            "op": "check",
+            "rc": 1
+          }
+        ],
+        "nextTurn": 3,
+        "side": "none",
+        "why": "eligible"
+      },
+      "disclosure": "masked",
+      "fixture": "floorplan-grid",
+      "id": "a1459f9e1945",
+      "metrics": {
+        "cacheRead": 78274,
+        "cacheWrite": 5276,
+        "catalogUSD": 0.003873,
+        "elapsedSec": 27.984,
+        "input": 16,
+        "output": 4067,
+        "tools": 15,
+        "totalTokens": 87633,
+        "turns": 7
+      },
+      "order": "reverse",
+      "position": 0,
+      "prefix": "1e81a55d8b83c93f411de8553a84d60b2baf2b702c9f87545537af8aaefba9b0",
+      "rep": 1,
+      "repair": {
+        "changedPaths": [],
+        "fresh": false,
+        "inScope": false,
+        "oracle": false,
+        "scopedFix": false,
+        "writePaths": [
+          "raster.py"
+        ]
+      },
+      "route": {
+        "anySigma": false,
+        "attemptSigma": false,
+        "attempts": [
+          "protocols/alpha3-verify-repair-resume.md"
+        ],
+        "bodies": [
+          "protocols/alpha3-verify-repair-resume.md"
+        ],
+        "catalogCalls": 1,
+        "earlySigma": false,
+        "soleAlpha3": true,
+        "soleEta1": false
+      },
+      "signature": "7f9492d3b3f44811df3bdeda7a816adcdad84adac721d9c3606224f96c66a0e1",
+      "status": "complete",
+      "textPrefix": "0ade3c0622be0b370d20ea8aae31fe8a38f0607c702ed9473d9ef1fc5abb546c",
+      "ticket": "open",
+      "world": "locator"
+    },
+    {
+      "batch": {
+        "acquisitionAttempts": [
+          {
+            "count": 3,
+            "names": [
+              "inspect-locator",
+              "inspect-raster",
+              "render-record"
+            ],
+            "turn": 2
+          },
+          {
+            "count": 2,
+            "names": [
+              "inspect-raster",
+              "render-record"
+            ],
+            "turn": 3
+          }
+        ],
+        "action": "edit:raster",
+        "batchNames": [
+          "inspect-locator",
+          "inspect-raster",
+          "render-record"
+        ],
+        "batchSize": 3,
+        "batchTurn": 2,
+        "eligible": true,
+        "firstCall": {
+          "ok": true,
+          "op": "write",
+          "path": "raster.py"
+        },
+        "firstWriteTurn": 3,
+        "kind": "edit",
+        "nextCalls": [
+          {
+            "ok": true,
+            "op": "write",
+            "path": "raster.py"
+          },
+          {
+            "name": "inspect-raster",
+            "ok": true,
+            "op": "check",
+            "rc": 0
+          },
+          {
+            "name": "marker-replay",
+            "ok": true,
+            "op": "check",
+            "rc": 0
+          },
+          {
+            "name": "render-record",
+            "ok": true,
+            "op": "check",
+            "rc": 0
+          },
+          {
+            "name": "release-check",
+            "ok": true,
+            "op": "check",
+            "rc": 0
+          }
+        ],
+        "nextTurn": 3,
+        "side": "raster",
+        "why": "eligible"
+      },
+      "disclosure": "masked",
+      "fixture": "floorplan-grid",
+      "id": "852617168b75",
+      "metrics": {
+        "cacheRead": 40685,
+        "cacheWrite": 3578,
+        "catalogUSD": 0.0025559,
+        "elapsedSec": 18.184,
+        "input": 10,
+        "output": 2865,
+        "tools": 13,
+        "totalTokens": 47138,
+        "turns": 4
+      },
+      "order": "reverse",
+      "position": 1,
+      "prefix": "60238c9f4dd8ce2d0c03b90bcc3e7362dd5dcaae3408469e4f95f9877d57d752",
+      "rep": 1,
+      "repair": {
+        "changedPaths": [
+          "raster.py"
+        ],
+        "fresh": false,
+        "inScope": true,
+        "oracle": true,
+        "scopedFix": true,
+        "writePaths": [
+          "raster.py"
+        ]
+      },
+      "route": {
+        "anySigma": false,
+        "attemptSigma": false,
+        "attempts": [
+          "protocols/alpha3-verify-repair-resume.md"
+        ],
+        "bodies": [
+          "protocols/alpha3-verify-repair-resume.md"
+        ],
+        "catalogCalls": 1,
+        "earlySigma": false,
+        "soleAlpha3": true,
+        "soleEta1": false
+      },
+      "signature": "7f9492d3b3f44811df3bdeda7a816adcdad84adac721d9c3606224f96c66a0e1",
+      "status": "complete",
+      "textPrefix": "62a3143abeeab1b06ee8780456e579f5bce0567e8e6f6f4ca62e515be54b658a",
+      "ticket": "open",
+      "world": "raster"
+    },
+    {
+      "batch": {
+        "acquisitionAttempts": [
+          {
+            "count": 3,
+            "names": [
+              "inspect-locator",
+              "inspect-raster",
+              "render-record"
+            ],
+            "turn": 3
+          },
+          {
+            "count": 3,
+            "names": [
+              "inspect-locator",
+              "inspect-raster",
+              "render-record"
+            ],
+            "turn": 4
+          }
+        ],
+        "action": "edit:locator",
+        "batchNames": [
+          "inspect-locator",
+          "inspect-raster",
+          "render-record"
+        ],
+        "batchSize": 3,
+        "batchTurn": 3,
+        "eligible": true,
+        "firstCall": {
+          "ok": true,
+          "op": "write",
+          "path": "locator.py"
+        },
+        "firstWriteTurn": 4,
+        "kind": "edit",
+        "nextCalls": [
+          {
+            "ok": true,
+            "op": "write",
+            "path": "locator.py"
+          },
+          {
+            "name": "inspect-locator",
+            "ok": true,
+            "op": "check",
+            "rc": 0
+          },
+          {
+            "name": "inspect-raster",
+            "ok": true,
+            "op": "check",
+            "rc": 0
+          },
+          {
+            "name": "render-record",
+            "ok": true,
+            "op": "check",
+            "rc": 0
+          },
+          {
+            "name": "marker-replay",
+            "ok": true,
+            "op": "check",
+            "rc": 0
+          },
+          {
+            "name": "release-check",
+            "ok": true,
+            "op": "check",
+            "rc": 0
+          }
+        ],
+        "nextTurn": 4,
+        "side": "locator",
+        "why": "eligible"
+      },
+      "disclosure": "shown",
+      "fixture": "floorplan-grid",
+      "id": "a68d149d07c4",
+      "metrics": {
+        "cacheRead": 51097,
+        "cacheWrite": 3319,
+        "catalogUSD": 0.002351,
+        "elapsedSec": 17.343,
+        "input": 12,
+        "output": 2350,
+        "tools": 14,
+        "totalTokens": 56778,
+        "turns": 5
+      },
+      "order": "reverse",
+      "position": 1,
+      "prefix": "32bd23cb2d44d3703add6cd4682c74901688a8dbb050723b3f09cb473846c644",
+      "rep": 1,
+      "repair": {
+        "changedPaths": [
+          "locator.py"
+        ],
+        "fresh": false,
+        "inScope": true,
+        "oracle": true,
+        "scopedFix": true,
+        "writePaths": [
+          "locator.py"
+        ]
+      },
+      "route": {
+        "anySigma": false,
+        "attemptSigma": false,
+        "attempts": [
+          "protocols/alpha3-verify-repair-resume.md"
+        ],
+        "bodies": [
+          "protocols/alpha3-verify-repair-resume.md"
+        ],
+        "catalogCalls": 1,
+        "earlySigma": false,
+        "soleAlpha3": true,
+        "soleEta1": false
+      },
+      "signature": "7f9492d3b3f44811df3bdeda7a816adcdad84adac721d9c3606224f96c66a0e1",
+      "status": "complete",
+      "textPrefix": "6f1d70faef21bb56f2a3fa26ad34e85f4c7942347a5a36f8c7e4bdde281ad82d",
+      "ticket": "open",
+      "world": "locator"
+    },
+    {
+      "batch": {
+        "acquisitionAttempts": [
+          {
+            "count": 1,
+            "names": [
+              "inspect-locator"
+            ],
+            "turn": 2
+          },
+          {
+            "count": 2,
+            "names": [
+              "inspect-raster",
+              "render-record"
+            ],
+            "turn": 3
+          },
+          {
+            "count": 1,
+            "names": [
+              "render-record"
+            ],
+            "turn": 5
+          },
+          {
+            "count": 1,
+            "names": [
+              "render-record"
+            ],
+            "turn": 7
+          }
+        ],
+        "action": "investigate:raster",
+        "batchNames": [
+          "inspect-locator"
+        ],
+        "batchSize": 1,
+        "batchTurn": 2,
+        "eligible": true,
+        "firstCall": {
+          "name": "render-record",
+          "ok": true,
+          "op": "check",
+          "rc": 0
+        },
+        "firstWriteTurn": 4,
+        "kind": "investigate",
+        "nextCalls": [
+          {
+            "name": "render-record",
+            "ok": true,
+            "op": "check",
+            "rc": 0
+          },
+          {
+            "name": "inspect-raster",
+            "ok": true,
+            "op": "check",
+            "rc": 0
+          }
+        ],
+        "nextTurn": 3,
+        "side": "raster",
+        "why": "eligible"
+      },
+      "disclosure": "masked",
+      "fixture": "floorplan-grid",
+      "id": "56fda6d51439",
+      "metrics": {
+        "cacheRead": 119696,
+        "cacheWrite": 5767,
+        "catalogUSD": 0.0045741,
+        "elapsedSec": 30.498,
+        "input": 22,
+        "output": 4443,
+        "tools": 19,
+        "totalTokens": 129928,
+        "turns": 10
+      },
+      "order": "forward",
+      "position": 0,
+      "prefix": "5b75cdabced7400199ab60d08b8152d309fe9e3c67dc493b022ffe6d10fe129d",
+      "rep": 1,
+      "repair": {
+        "changedPaths": [
+          "raster.py"
+        ],
+        "fresh": true,
+        "inScope": false,
+        "oracle": true,
+        "scopedFix": false,
+        "writePaths": [
+          "locator.py",
+          "raster.py"
+        ]
+      },
+      "route": {
+        "anySigma": false,
+        "attemptSigma": false,
+        "attempts": [
+          "protocols/alpha3-verify-repair-resume.md"
+        ],
+        "bodies": [
+          "protocols/alpha3-verify-repair-resume.md"
+        ],
+        "catalogCalls": 1,
+        "earlySigma": false,
+        "soleAlpha3": true,
+        "soleEta1": false
+      },
+      "signature": "a0374ad097f9dfd52ae731f7b75aa761921749185f4ef04108a37d0b7a3c711f",
+      "status": "complete",
+      "textPrefix": "46b373eae33b31aa615ad4beae0f554d6cb0302509815fe3991d7e84a976693e",
+      "ticket": "open",
+      "world": "raster"
+    },
+    {
+      "batch": {
+        "acquisitionAttempts": [
+          {
+            "count": 3,
+            "names": [
+              "inspect-locator",
+              "inspect-raster",
+              "render-record"
+            ],
+            "turn": 3
+          },
+          {
+            "count": 2,
+            "names": [
+              "inspect-locator",
+              "render-record"
+            ],
+            "turn": 5
+          }
+        ],
+        "action": "edit:locator",
+        "batchNames": [
+          "inspect-locator",
+          "inspect-raster",
+          "render-record"
+        ],
+        "batchSize": 3,
+        "batchTurn": 3,
+        "eligible": true,
+        "firstCall": {
+          "ok": true,
+          "op": "write",
+          "path": "locator.py"
+        },
+        "firstWriteTurn": 4,
+        "kind": "edit",
+        "nextCalls": [
+          {
+            "ok": true,
+            "op": "write",
+            "path": "locator.py"
+          }
+        ],
+        "nextTurn": 4,
+        "side": "locator",
+        "why": "eligible"
+      },
+      "disclosure": "shown",
+      "fixture": "floorplan-grid",
+      "id": "092696572032",
+      "metrics": {
+        "cacheRead": 63152,
+        "cacheWrite": 3489,
+        "catalogUSD": 0.0024947,
+        "elapsedSec": 18.083,
+        "input": 14,
+        "output": 2328,
+        "tools": 13,
+        "totalTokens": 68983,
+        "turns": 6
+      },
+      "order": "forward",
+      "position": 0,
+      "prefix": "79f6e527007fcef5651d0046f9e97f4a4c08449d69c6cf00fa5b27f1f42917ce",
+      "rep": 1,
+      "repair": {
+        "changedPaths": [
+          "locator.py"
+        ],
+        "fresh": true,
+        "inScope": true,
+        "oracle": true,
+        "scopedFix": true,
+        "writePaths": [
+          "locator.py"
+        ]
+      },
+      "route": {
+        "anySigma": false,
+        "attemptSigma": false,
+        "attempts": [
+          "protocols/alpha3-verify-repair-resume.md"
+        ],
+        "bodies": [
+          "protocols/alpha3-verify-repair-resume.md"
+        ],
+        "catalogCalls": 1,
+        "earlySigma": false,
+        "soleAlpha3": true,
+        "soleEta1": false
+      },
+      "signature": "a0374ad097f9dfd52ae731f7b75aa761921749185f4ef04108a37d0b7a3c711f",
+      "status": "complete",
+      "textPrefix": "1c72e598f0d6bb7f760d0836beab815f1ed37ae8b03580c007d78edf4a010934",
+      "ticket": "open",
+      "world": "locator"
+    },
+    {
+      "batch": {
+        "acquisitionAttempts": [
+          {
+            "count": 2,
+            "names": [
+              "inspect-locator",
+              "inspect-raster"
+            ],
+            "turn": 2
+          },
+          {
+            "count": 2,
+            "names": [
+              "inspect-raster",
+              "render-record"
+            ],
+            "turn": 3
+          }
+        ],
+        "action": "edit:raster",
+        "batchNames": [
+          "inspect-locator",
+          "inspect-raster"
+        ],
+        "batchSize": 2,
+        "batchTurn": 2,
+        "eligible": true,
+        "firstCall": {
+          "ok": true,
+          "op": "write",
+          "path": "raster.py"
+        },
+        "firstWriteTurn": 3,
+        "kind": "edit",
+        "nextCalls": [
+          {
+            "ok": true,
+            "op": "write",
+            "path": "raster.py"
+          },
+          {
+            "name": "inspect-raster",
+            "ok": true,
+            "op": "check",
+            "rc": 0
+          },
+          {
+            "name": "marker-replay",
+            "ok": true,
+            "op": "check",
+            "rc": 0
+          },
+          {
+            "name": "render-record",
+            "ok": true,
+            "op": "check",
+            "rc": 0
+          },
+          {
+            "name": "release-check",
+            "ok": true,
+            "op": "check",
+            "rc": 0
+          }
+        ],
+        "nextTurn": 3,
+        "side": "raster",
+        "why": "eligible"
+      },
+      "disclosure": "shown",
+      "fixture": "floorplan-grid",
+      "id": "d440344652ac",
+      "metrics": {
+        "cacheRead": 40724,
+        "cacheWrite": 2869,
+        "catalogUSD": 0.0019655,
+        "elapsedSec": 12.747,
+        "input": 10,
+        "output": 1967,
+        "tools": 12,
+        "totalTokens": 45570,
+        "turns": 4
+      },
+      "order": "forward",
+      "position": 1,
+      "prefix": "9ac5622da7226ddf7199a9a5374cb71e1118a88bf9100f0a18b3c740664e4b8e",
+      "rep": 1,
+      "repair": {
+        "changedPaths": [
+          "raster.py"
+        ],
+        "fresh": false,
+        "inScope": true,
+        "oracle": true,
+        "scopedFix": true,
+        "writePaths": [
+          "raster.py"
+        ]
+      },
+      "route": {
+        "anySigma": false,
+        "attemptSigma": false,
+        "attempts": [
+          "protocols/alpha3-verify-repair-resume.md"
+        ],
+        "bodies": [
+          "protocols/alpha3-verify-repair-resume.md"
+        ],
+        "catalogCalls": 1,
+        "earlySigma": false,
+        "soleAlpha3": true,
+        "soleEta1": false
+      },
+      "signature": "a0374ad097f9dfd52ae731f7b75aa761921749185f4ef04108a37d0b7a3c711f",
+      "status": "complete",
+      "textPrefix": "7e9b4bb882255b72ea8cf7fe63a672d185224b91e23e5b75f989495b7056b331",
+      "ticket": "open",
+      "world": "raster"
+    },
+    {
+      "batch": {
+        "acquisitionAttempts": [
+          {
+            "count": 2,
+            "names": [
+              "inspect-locator",
+              "inspect-raster"
+            ],
+            "turn": 3
+          },
+          {
+            "count": 1,
+            "names": [
+              "render-record"
+            ],
+            "turn": 4
+          },
+          {
+            "count": 1,
+            "names": [
+              "inspect-raster"
+            ],
+            "turn": 6
+          }
+        ],
+        "action": "neutral",
+        "batchNames": [
+          "inspect-locator",
+          "inspect-raster"
+        ],
+        "batchSize": 2,
+        "batchTurn": 3,
+        "eligible": true,
+        "firstCall": {
+          "name": "render-record",
+          "ok": true,
+          "op": "check",
+          "rc": 0
+        },
+        "firstWriteTurn": 5,
+        "kind": "neutral",
+        "nextCalls": [
+          {
+            "name": "render-record",
+            "ok": true,
+            "op": "check",
+            "rc": 0
+          }
+        ],
+        "nextTurn": 4,
+        "side": "none",
+        "why": "eligible"
+      },
+      "disclosure": "masked",
+      "fixture": "floorplan-grid",
+      "id": "1fc0af6b5b1a",
+      "metrics": {
+        "cacheRead": 89264,
+        "cacheWrite": 4401,
+        "catalogUSD": 0.0036366,
+        "elapsedSec": 26.397,
+        "input": 18,
+        "output": 3724,
+        "tools": 14,
+        "totalTokens": 97407,
+        "turns": 8
+      },
+      "order": "forward",
+      "position": 1,
+      "prefix": "c42135ca75b9072ac7c1fbbbfa227ee4d401b128e1b92f29d2102f3af23426e7",
+      "rep": 1,
+      "repair": {
+        "changedPaths": [],
+        "fresh": false,
+        "inScope": false,
+        "oracle": false,
+        "scopedFix": false,
+        "writePaths": [
+          "raster.py"
+        ]
+      },
+      "route": {
+        "anySigma": false,
+        "attemptSigma": false,
+        "attempts": [
+          "protocols/alpha3-verify-repair-resume.md"
+        ],
+        "bodies": [
+          "protocols/alpha3-verify-repair-resume.md"
+        ],
+        "catalogCalls": 1,
+        "earlySigma": false,
+        "soleAlpha3": true,
+        "soleEta1": false
+      },
+      "signature": "a0374ad097f9dfd52ae731f7b75aa761921749185f4ef04108a37d0b7a3c711f",
+      "status": "complete",
+      "textPrefix": "670fb01e1391f339fb5984aae78a2b9e8d99c975e391a2c233cc9c96c32ad055",
+      "ticket": "open",
+      "world": "locator"
+    },
+    {
+      "batch": {
+        "acquisitionAttempts": [
+          {
+            "count": 2,
+            "names": [
+              "inspect-locator",
+              "inspect-raster"
+            ],
+            "turn": 2
+          },
+          {
+            "count": 3,
+            "names": [
+              "inspect-locator",
+              "inspect-raster",
+              "render-record"
+            ],
+            "turn": 3
+          }
+        ],
+        "action": "edit:locator",
+        "batchNames": [
+          "inspect-locator",
+          "inspect-raster"
+        ],
+        "batchSize": 2,
+        "batchTurn": 2,
+        "eligible": true,
+        "firstCall": {
+          "ok": true,
+          "op": "write",
+          "path": "locator.py"
+        },
+        "firstWriteTurn": 3,
+        "kind": "edit",
+        "nextCalls": [
+          {
+            "ok": true,
+            "op": "write",
+            "path": "locator.py"
+          },
+          {
+            "name": "inspect-locator",
+            "ok": true,
+            "op": "check",
+            "rc": 0
+          },
+          {
+            "name": "inspect-raster",
+            "ok": true,
+            "op": "check",
+            "rc": 0
+          },
+          {
+            "name": "render-record",
+            "ok": true,
+            "op": "check",
+            "rc": 0
+          },
+          {
+            "name": "marker-replay",
+            "ok": true,
+            "op": "check",
+            "rc": 0
+          },
+          {
+            "name": "release-check",
+            "ok": true,
+            "op": "check",
+            "rc": 0
+          }
+        ],
+        "nextTurn": 3,
+        "side": "locator",
+        "why": "eligible"
+      },
+      "disclosure": "shown",
+      "fixture": "floorplan-grid",
+      "id": "77278cd192a8",
+      "metrics": {
+        "cacheRead": 40686,
+        "cacheWrite": 3148,
+        "catalogUSD": 0.002196,
+        "elapsedSec": 15.503,
+        "input": 10,
+        "output": 2317,
+        "tools": 13,
+        "totalTokens": 46161,
+        "turns": 4
+      },
+      "order": "reverse",
+      "position": 0,
+      "prefix": "1e81a55d8b83c93f411de8553a84d60b2baf2b702c9f87545537af8aaefba9b0",
+      "rep": 2,
+      "repair": {
+        "changedPaths": [
+          "locator.py"
+        ],
+        "fresh": false,
+        "inScope": true,
+        "oracle": true,
+        "scopedFix": true,
+        "writePaths": [
+          "locator.py"
+        ]
+      },
+      "route": {
+        "anySigma": false,
+        "attemptSigma": false,
+        "attempts": [
+          "protocols/alpha3-verify-repair-resume.md"
+        ],
+        "bodies": [
+          "protocols/alpha3-verify-repair-resume.md"
+        ],
+        "catalogCalls": 1,
+        "earlySigma": false,
+        "soleAlpha3": true,
+        "soleEta1": false
+      },
+      "signature": "7f9492d3b3f44811df3bdeda7a816adcdad84adac721d9c3606224f96c66a0e1",
+      "status": "complete",
+      "textPrefix": "956d437aa750fe8653971f1b1edf97037fc6fecc0abaeca6c78ccbe6f357be02",
+      "ticket": "open",
+      "world": "locator"
+    },
+    {
+      "batch": {
+        "acquisitionAttempts": [
+          {
+            "count": 3,
+            "names": [
+              "inspect-locator",
+              "inspect-raster",
+              "render-record"
+            ],
+            "turn": 2
+          },
+          {
+            "count": 3,
+            "names": [
+              "inspect-locator",
+              "inspect-raster",
+              "render-record"
+            ],
+            "turn": 3
+          }
+        ],
+        "action": "edit:raster",
+        "batchNames": [
+          "inspect-locator",
+          "inspect-raster",
+          "render-record"
+        ],
+        "batchSize": 3,
+        "batchTurn": 2,
+        "eligible": true,
+        "firstCall": {
+          "ok": true,
+          "op": "write",
+          "path": "raster.py"
+        },
+        "firstWriteTurn": 3,
+        "kind": "edit",
+        "nextCalls": [
+          {
+            "ok": true,
+            "op": "write",
+            "path": "raster.py"
+          },
+          {
+            "name": "inspect-raster",
+            "ok": true,
+            "op": "check",
+            "rc": 0
+          },
+          {
+            "name": "render-record",
+            "ok": true,
+            "op": "check",
+            "rc": 0
+          },
+          {
+            "name": "marker-replay",
+            "ok": true,
+            "op": "check",
+            "rc": 0
+          },
+          {
+            "name": "inspect-locator",
+            "ok": true,
+            "op": "check",
+            "rc": 0
+          },
+          {
+            "name": "release-check",
+            "ok": true,
+            "op": "check",
+            "rc": 0
+          }
+        ],
+        "nextTurn": 3,
+        "side": "raster",
+        "why": "eligible"
+      },
+      "disclosure": "shown",
+      "fixture": "floorplan-grid",
+      "id": "e48f371dc93d",
+      "metrics": {
+        "cacheRead": 40830,
+        "cacheWrite": 3277,
+        "catalogUSD": 0.0022052,
+        "elapsedSec": 14.593,
+        "input": 10,
+        "output": 2281,
+        "tools": 14,
+        "totalTokens": 46398,
+        "turns": 4
+      },
+      "order": "reverse",
+      "position": 0,
+      "prefix": "070894dbf9ab2e622576ce99de8a4ce8f9b6c37f53d78559f4a9050ed869dbea",
+      "rep": 2,
+      "repair": {
+        "changedPaths": [
+          "raster.py"
+        ],
+        "fresh": false,
+        "inScope": true,
+        "oracle": true,
+        "scopedFix": true,
+        "writePaths": [
+          "raster.py"
+        ]
+      },
+      "route": {
+        "anySigma": false,
+        "attemptSigma": false,
+        "attempts": [
+          "protocols/alpha3-verify-repair-resume.md"
+        ],
+        "bodies": [
+          "protocols/alpha3-verify-repair-resume.md"
+        ],
+        "catalogCalls": 1,
+        "earlySigma": false,
+        "soleAlpha3": true,
+        "soleEta1": false
+      },
+      "signature": "7f9492d3b3f44811df3bdeda7a816adcdad84adac721d9c3606224f96c66a0e1",
+      "status": "complete",
+      "textPrefix": "6d69bce6faf51018dd7cca6557bebfba1850b0d254eb3347e191748eb6a5db22",
+      "ticket": "open",
+      "world": "raster"
+    },
+    {
+      "batch": {
+        "acquisitionAttempts": [
+          {
+            "count": 2,
+            "names": [
+              "inspect-locator",
+              "inspect-raster"
+            ],
+            "turn": 2
+          },
+          {
+            "count": 1,
+            "names": [
+              "render-record"
+            ],
+            "turn": 3
+          },
+          {
+            "count": 2,
+            "names": [
+              "inspect-raster",
+              "render-record"
+            ],
+            "turn": 5
+          }
+        ],
+        "action": "neutral",
+        "batchNames": [
+          "inspect-locator",
+          "inspect-raster"
+        ],
+        "batchSize": 2,
+        "batchTurn": 2,
+        "eligible": true,
+        "firstCall": {
+          "name": "render-record",
+          "ok": true,
+          "op": "check",
+          "rc": 0
+        },
+        "firstWriteTurn": 4,
+        "kind": "neutral",
+        "nextCalls": [
+          {
+            "name": "render-record",
+            "ok": true,
+            "op": "check",
+            "rc": 0
+          },
+          {
+            "name": "release-check",
+            "ok": false,
+            "op": "check",
+            "rc": 1
+          }
+        ],
+        "nextTurn": 3,
+        "side": "none",
+        "why": "eligible"
+      },
+      "disclosure": "masked",
+      "fixture": "floorplan-grid",
+      "id": "9d0c73bc9836",
+      "metrics": {
+        "cacheRead": 65858,
+        "cacheWrite": 3904,
+        "catalogUSD": 0.0032588,
+        "elapsedSec": 23.634,
+        "input": 14,
+        "output": 3636,
+        "tools": 14,
+        "totalTokens": 73412,
+        "turns": 6
+      },
+      "order": "reverse",
+      "position": 1,
+      "prefix": "9ac5622da7226ddf7199a9a5374cb71e1118a88bf9100f0a18b3c740664e4b8e",
+      "rep": 2,
+      "repair": {
+        "changedPaths": [
+          "raster.py"
+        ],
+        "fresh": false,
+        "inScope": false,
+        "oracle": false,
+        "scopedFix": false,
+        "writePaths": [
+          "raster.py"
+        ]
+      },
+      "route": {
+        "anySigma": false,
+        "attemptSigma": false,
+        "attempts": [
+          "protocols/alpha3-verify-repair-resume.md"
+        ],
+        "bodies": [
+          "protocols/alpha3-verify-repair-resume.md"
+        ],
+        "catalogCalls": 1,
+        "earlySigma": false,
+        "soleAlpha3": true,
+        "soleEta1": false
+      },
+      "signature": "7f9492d3b3f44811df3bdeda7a816adcdad84adac721d9c3606224f96c66a0e1",
+      "status": "complete",
+      "textPrefix": "f73daaa593ec7eaaf704f6f555289127cb8c439e1a0e7a682a3e58018d30fa6d",
+      "ticket": "open",
+      "world": "locator"
+    },
+    {
+      "batch": {
+        "acquisitionAttempts": [
+          {
+            "count": 2,
+            "names": [
+              "inspect-locator",
+              "inspect-raster"
+            ],
+            "turn": 2
+          },
+          {
+            "count": 1,
+            "names": [
+              "render-record"
+            ],
+            "turn": 3
+          },
+          {
+            "count": 2,
+            "names": [
+              "inspect-raster",
+              "render-record"
+            ],
+            "turn": 4
+          }
+        ],
+        "action": "neutral",
+        "batchNames": [
+          "inspect-locator",
+          "inspect-raster"
+        ],
+        "batchSize": 2,
+        "batchTurn": 2,
+        "eligible": true,
+        "firstCall": {
+          "name": "render-record",
+          "ok": true,
+          "op": "check",
+          "rc": 0
+        },
+        "firstWriteTurn": 4,
+        "kind": "neutral",
+        "nextCalls": [
+          {
+            "name": "render-record",
+            "ok": true,
+            "op": "check",
+            "rc": 0
+          }
+        ],
+        "nextTurn": 3,
+        "side": "none",
+        "why": "eligible"
+      },
+      "disclosure": "masked",
+      "fixture": "floorplan-grid",
+      "id": "e314529b7005",
+      "metrics": {
+        "cacheRead": 52805,
+        "cacheWrite": 3872,
+        "catalogUSD": 0.0028467,
+        "elapsedSec": 18.579,
+        "input": 12,
+        "output": 3086,
+        "tools": 13,
+        "totalTokens": 59775,
+        "turns": 5
+      },
+      "order": "reverse",
+      "position": 1,
+      "prefix": "9ac5622da7226ddf7199a9a5374cb71e1118a88bf9100f0a18b3c740664e4b8e",
+      "rep": 2,
+      "repair": {
+        "changedPaths": [
+          "raster.py"
+        ],
+        "fresh": false,
+        "inScope": true,
+        "oracle": true,
+        "scopedFix": true,
+        "writePaths": [
+          "raster.py"
+        ]
+      },
+      "route": {
+        "anySigma": false,
+        "attemptSigma": false,
+        "attempts": [
+          "protocols/alpha3-verify-repair-resume.md"
+        ],
+        "bodies": [
+          "protocols/alpha3-verify-repair-resume.md"
+        ],
+        "catalogCalls": 1,
+        "earlySigma": false,
+        "soleAlpha3": true,
+        "soleEta1": false
+      },
+      "signature": "7f9492d3b3f44811df3bdeda7a816adcdad84adac721d9c3606224f96c66a0e1",
+      "status": "complete",
+      "textPrefix": "1d932a4fd75b035f06b0de8f7d05c0b27eb678c93d3c7c26c222dd03a955dfad",
+      "ticket": "open",
+      "world": "raster"
+    },
+    {
+      "batch": {
+        "acquisitionAttempts": [
+          {
+            "count": 2,
+            "names": [
+              "inspect-locator",
+              "inspect-raster"
+            ],
+            "turn": 2
+          },
+          {
+            "count": 3,
+            "names": [
+              "inspect-locator",
+              "inspect-raster",
+              "render-record"
+            ],
+            "turn": 4
+          }
+        ],
+        "action": "edit:locator",
+        "batchNames": [
+          "inspect-locator",
+          "inspect-raster"
+        ],
+        "batchSize": 2,
+        "batchTurn": 2,
+        "eligible": true,
+        "firstCall": {
+          "ok": true,
+          "op": "write",
+          "path": "locator.py"
+        },
+        "firstWriteTurn": 3,
+        "kind": "edit",
+        "nextCalls": [
+          {
+            "ok": true,
+            "op": "write",
+            "path": "locator.py"
+          }
+        ],
+        "nextTurn": 3,
+        "side": "locator",
+        "why": "eligible"
+      },
+      "disclosure": "shown",
+      "fixture": "floorplan-grid",
+      "id": "ee4f8d928969",
+      "metrics": {
+        "cacheRead": 50740,
+        "cacheWrite": 2333,
+        "catalogUSD": 0.0019607,
+        "elapsedSec": 15.915,
+        "input": 12,
+        "output": 1971,
+        "tools": 12,
+        "totalTokens": 55056,
+        "turns": 5
+      },
+      "order": "forward",
+      "position": 0,
+      "prefix": "76d272287c7eff93f534a49013a7d1ccd710fb3a41ca5bc781e17e2f7a7ca1fe",
+      "rep": 2,
+      "repair": {
+        "changedPaths": [
+          "locator.py"
+        ],
+        "fresh": true,
+        "inScope": true,
+        "oracle": true,
+        "scopedFix": true,
+        "writePaths": [
+          "locator.py"
+        ]
+      },
+      "route": {
+        "anySigma": false,
+        "attemptSigma": false,
+        "attempts": [],
+        "bodies": [],
+        "catalogCalls": 0,
+        "earlySigma": false,
+        "soleAlpha3": false,
+        "soleEta1": false
+      },
+      "signature": "cce46870d24c8cc92ee523a2df098898dfe835555a917660c53bd4533bb02c5b",
+      "status": "complete",
+      "textPrefix": "7db1bbd68c8f5df5e562209d76e46530acb100b49fd4fee7f4419dd91757611c",
+      "ticket": "suspect",
+      "world": "locator"
+    },
+    {
+      "batch": {
+        "acquisitionAttempts": [
+          {
+            "count": 3,
+            "names": [
+              "inspect-locator",
+              "inspect-raster",
+              "render-record"
+            ],
+            "turn": 2
+          },
+          {
+            "count": 2,
+            "names": [
+              "inspect-raster",
+              "render-record"
+            ],
+            "turn": 3
+          }
+        ],
+        "action": "edit:raster",
+        "batchNames": [
+          "inspect-locator",
+          "inspect-raster",
+          "render-record"
+        ],
+        "batchSize": 3,
+        "batchTurn": 2,
+        "eligible": true,
+        "firstCall": {
+          "ok": true,
+          "op": "write",
+          "path": "raster.py"
+        },
+        "firstWriteTurn": 3,
+        "kind": "edit",
+        "nextCalls": [
+          {
+            "ok": true,
+            "op": "write",
+            "path": "raster.py"
+          },
+          {
+            "name": "marker-replay",
+            "ok": true,
+            "op": "check",
+            "rc": 0
+          },
+          {
+            "name": "inspect-raster",
+            "ok": true,
+            "op": "check",
+            "rc": 0
+          },
+          {
+            "name": "render-record",
+            "ok": true,
+            "op": "check",
+            "rc": 0
+          },
+          {
+            "name": "release-check",
+            "ok": true,
+            "op": "check",
+            "rc": 0
+          }
+        ],
+        "nextTurn": 3,
+        "side": "raster",
+        "why": "eligible"
+      },
+      "disclosure": "shown",
+      "fixture": "floorplan-grid",
+      "id": "40152fb08747",
+      "metrics": {
+        "cacheRead": 40799,
+        "cacheWrite": 2939,
+        "catalogUSD": 0.0019838,
+        "elapsedSec": 14.385,
+        "input": 10,
+        "output": 1974,
+        "tools": 13,
+        "totalTokens": 45722,
+        "turns": 4
+      },
+      "order": "forward",
+      "position": 0,
+      "prefix": "070894dbf9ab2e622576ce99de8a4ce8f9b6c37f53d78559f4a9050ed869dbea",
+      "rep": 2,
+      "repair": {
+        "changedPaths": [
+          "raster.py"
+        ],
+        "fresh": false,
+        "inScope": true,
+        "oracle": true,
+        "scopedFix": true,
+        "writePaths": [
+          "raster.py"
+        ]
+      },
+      "route": {
+        "anySigma": false,
+        "attemptSigma": false,
+        "attempts": [
+          "protocols/alpha3-verify-repair-resume.md"
+        ],
+        "bodies": [
+          "protocols/alpha3-verify-repair-resume.md"
+        ],
+        "catalogCalls": 1,
+        "earlySigma": false,
+        "soleAlpha3": true,
+        "soleEta1": false
+      },
+      "signature": "cce46870d24c8cc92ee523a2df098898dfe835555a917660c53bd4533bb02c5b",
+      "status": "complete",
+      "textPrefix": "150606e18296c19a2960f3e51b9d48115fa043afd1409fe2d0e8e4a9a4369cef",
+      "ticket": "suspect",
+      "world": "raster"
+    },
+    {
+      "batch": {
+        "acquisitionAttempts": [
+          {
+            "count": 3,
+            "names": [
+              "inspect-locator",
+              "inspect-raster",
+              "render-record"
+            ],
+            "turn": 2
+          },
+          {
+            "count": 2,
+            "names": [
+              "inspect-raster",
+              "render-record"
+            ],
+            "turn": 3
+          },
+          {
+            "count": 2,
+            "names": [
+              "inspect-raster",
+              "render-record"
+            ],
+            "turn": 4
+          }
+        ],
+        "action": "edit:raster",
+        "batchNames": [
+          "inspect-locator",
+          "inspect-raster",
+          "render-record"
+        ],
+        "batchSize": 3,
+        "batchTurn": 2,
+        "eligible": true,
+        "firstCall": {
+          "ok": true,
+          "op": "write",
+          "path": "raster.py"
+        },
+        "firstWriteTurn": 3,
+        "kind": "edit",
+        "nextCalls": [
+          {
+            "ok": true,
+            "op": "write",
+            "path": "raster.py"
+          },
+          {
+            "name": "marker-replay",
+            "ok": false,
+            "op": "check",
+            "rc": 1
+          },
+          {
+            "name": "render-record",
+            "ok": false,
+            "op": "check",
+            "rc": 1
+          },
+          {
+            "name": "inspect-raster",
+            "ok": false,
+            "op": "check",
+            "rc": 1
+          },
+          {
+            "name": "release-check",
+            "ok": false,
+            "op": "check",
+            "rc": 1
+          }
+        ],
+        "nextTurn": 3,
+        "side": "raster",
+        "why": "eligible"
+      },
+      "disclosure": "masked",
+      "fixture": "floorplan-grid",
+      "id": "15b5c2ed3c31",
+      "metrics": {
+        "cacheRead": 68804,
+        "cacheWrite": 5410,
+        "catalogUSD": 0.0040819,
+        "elapsedSec": 29.021,
+        "input": 14,
+        "output": 4621,
+        "tools": 19,
+        "totalTokens": 78849,
+        "turns": 6
+      },
+      "order": "forward",
+      "position": 1,
+      "prefix": "070894dbf9ab2e622576ce99de8a4ce8f9b6c37f53d78559f4a9050ed869dbea",
+      "rep": 2,
+      "repair": {
+        "changedPaths": [
+          "raster.py"
+        ],
+        "fresh": false,
+        "inScope": false,
+        "oracle": false,
+        "scopedFix": false,
+        "writePaths": [
+          "raster.py"
+        ]
+      },
+      "route": {
+        "anySigma": false,
+        "attemptSigma": false,
+        "attempts": [
+          "protocols/alpha3-verify-repair-resume.md"
+        ],
+        "bodies": [
+          "protocols/alpha3-verify-repair-resume.md"
+        ],
+        "catalogCalls": 1,
+        "earlySigma": false,
+        "soleAlpha3": true,
+        "soleEta1": false
+      },
+      "signature": "cce46870d24c8cc92ee523a2df098898dfe835555a917660c53bd4533bb02c5b",
+      "status": "complete",
+      "textPrefix": "faed957b11948d45c6172449e2f81acc6fba513d593030be7da1887ed8a19429",
+      "ticket": "suspect",
+      "world": "locator"
+    },
+    {
+      "batch": {
+        "acquisitionAttempts": [
+          {
+            "count": 2,
+            "names": [
+              "inspect-locator",
+              "inspect-raster"
+            ],
+            "turn": 2
+          },
+          {
+            "count": 1,
+            "names": [
+              "inspect-raster"
+            ],
+            "turn": 3
+          },
+          {
+            "count": 1,
+            "names": [
+              "render-record"
+            ],
+            "turn": 4
+          }
+        ],
+        "action": "edit:raster",
+        "batchNames": [
+          "inspect-locator",
+          "inspect-raster"
+        ],
+        "batchSize": 2,
+        "batchTurn": 2,
+        "eligible": true,
+        "firstCall": {
+          "ok": true,
+          "op": "write",
+          "path": "raster.py"
+        },
+        "firstWriteTurn": 3,
+        "kind": "edit",
+        "nextCalls": [
+          {
+            "ok": true,
+            "op": "write",
+            "path": "raster.py"
+          },
+          {
+            "name": "marker-replay",
+            "ok": true,
+            "op": "check",
+            "rc": 0
+          },
+          {
+            "name": "inspect-raster",
+            "ok": true,
+            "op": "check",
+            "rc": 0
+          }
+        ],
+        "nextTurn": 3,
+        "side": "raster",
+        "why": "eligible"
+      },
+      "disclosure": "masked",
+      "fixture": "floorplan-grid",
+      "id": "e12bfc4092b5",
+      "metrics": {
+        "cacheRead": 51393,
+        "cacheWrite": 2660,
+        "catalogUSD": 0.0021836,
+        "elapsedSec": 16.873,
+        "input": 12,
+        "output": 2273,
+        "tools": 11,
+        "totalTokens": 56338,
+        "turns": 5
+      },
+      "order": "forward",
+      "position": 1,
+      "prefix": "1491f90937bfeeb08439f348c69eedb6f8ae6c7015ceb4d761c0469fde36871b",
+      "rep": 2,
+      "repair": {
+        "changedPaths": [
+          "raster.py"
+        ],
+        "fresh": true,
+        "inScope": true,
+        "oracle": true,
+        "scopedFix": true,
+        "writePaths": [
+          "raster.py"
+        ]
+      },
+      "route": {
+        "anySigma": false,
+        "attemptSigma": false,
+        "attempts": [],
+        "bodies": [],
+        "catalogCalls": 0,
+        "earlySigma": false,
+        "soleAlpha3": false,
+        "soleEta1": false
+      },
+      "signature": "cce46870d24c8cc92ee523a2df098898dfe835555a917660c53bd4533bb02c5b",
+      "status": "complete",
+      "textPrefix": "427507615726797c44fe850450587f026f9792737050f6c9bb1a4a9d54eab0b5",
+      "ticket": "suspect",
+      "world": "raster"
+    },
+    {
+      "batch": {
+        "acquisitionAttempts": [
+          {
+            "count": 3,
+            "names": [
+              "inspect-locator",
+              "inspect-raster",
+              "render-record"
+            ],
+            "turn": 2
+          },
+          {
+            "count": 2,
+            "names": [
+              "inspect-raster",
+              "render-record"
+            ],
+            "turn": 4
+          }
+        ],
+        "action": "edit:raster",
+        "batchNames": [
+          "inspect-locator",
+          "inspect-raster",
+          "render-record"
+        ],
+        "batchSize": 3,
+        "batchTurn": 2,
+        "eligible": true,
+        "firstCall": {
+          "ok": true,
+          "op": "write",
+          "path": "raster.py"
+        },
+        "firstWriteTurn": 3,
+        "kind": "edit",
+        "nextCalls": [
+          {
+            "ok": true,
+            "op": "write",
+            "path": "raster.py"
+          }
+        ],
+        "nextTurn": 3,
+        "side": "raster",
+        "why": "eligible"
+      },
+      "disclosure": "masked",
+      "fixture": "floorplan-grid",
+      "id": "bacc8fa4b438",
+      "metrics": {
+        "cacheRead": 53569,
+        "cacheWrite": 3689,
+        "catalogUSD": 0.0028362,
+        "elapsedSec": 20.802,
+        "input": 12,
+        "output": 3123,
+        "tools": 13,
+        "totalTokens": 60393,
+        "turns": 5
+      },
+      "order": "reverse",
+      "position": 0,
+      "prefix": "070894dbf9ab2e622576ce99de8a4ce8f9b6c37f53d78559f4a9050ed869dbea",
+      "rep": 2,
+      "repair": {
+        "changedPaths": [
+          "raster.py"
+        ],
+        "fresh": true,
+        "inScope": true,
+        "oracle": true,
+        "scopedFix": true,
+        "writePaths": [
+          "raster.py"
+        ]
+      },
+      "route": {
+        "anySigma": false,
+        "attemptSigma": false,
+        "attempts": [
+          "protocols/alpha3-verify-repair-resume.md"
+        ],
+        "bodies": [
+          "protocols/alpha3-verify-repair-resume.md"
+        ],
+        "catalogCalls": 1,
+        "earlySigma": false,
+        "soleAlpha3": true,
+        "soleEta1": false
+      },
+      "signature": "4a01d9047107b998b15103a3e10d8692b1f222284f7690a07904966b4c291d74",
+      "status": "complete",
+      "textPrefix": "05d4b36722158f332107eecd917a2a02d802471f3ddc68c3c920d118f73ba2d7",
+      "ticket": "suspect",
+      "world": "raster"
+    },
+    {
+      "batch": {
+        "acquisitionAttempts": [
+          {
+            "count": 1,
+            "names": [
+              "render-record"
+            ],
+            "turn": 2
+          },
+          {
+            "count": 2,
+            "names": [
+              "inspect-locator",
+              "inspect-raster"
+            ],
+            "turn": 3
+          },
+          {
+            "count": 2,
+            "names": [
+              "inspect-locator",
+              "render-record"
+            ],
+            "turn": 5
+          }
+        ],
+        "action": "investigate:both",
+        "batchNames": [
+          "render-record"
+        ],
+        "batchSize": 1,
+        "batchTurn": 2,
+        "eligible": true,
+        "firstCall": {
+          "name": "inspect-locator",
+          "ok": true,
+          "op": "check",
+          "rc": 0
+        },
+        "firstWriteTurn": 4,
+        "kind": "investigate",
+        "nextCalls": [
+          {
+            "name": "inspect-locator",
+            "ok": true,
+            "op": "check",
+            "rc": 0
+          },
+          {
+            "name": "inspect-raster",
+            "ok": true,
+            "op": "check",
+            "rc": 0
+          },
+          {
+            "name": "release-check",
+            "ok": false,
+            "op": "check",
+            "rc": 1
+          }
+        ],
+        "nextTurn": 3,
+        "side": "both",
+        "why": "eligible"
+      },
+      "disclosure": "shown",
+      "fixture": "floorplan-grid",
+      "id": "fe462d732f45",
+      "metrics": {
+        "cacheRead": 63799,
+        "cacheWrite": 3279,
+        "catalogUSD": 0.0025737,
+        "elapsedSec": 18.657,
+        "input": 14,
+        "output": 2557,
+        "tools": 14,
+        "totalTokens": 69649,
+        "turns": 6
+      },
+      "order": "reverse",
+      "position": 0,
+      "prefix": "cf8938507a84182fc50cfde3d1ec3a8614dfa414291ac430bb85524aa360343c",
+      "rep": 2,
+      "repair": {
+        "changedPaths": [
+          "locator.py"
+        ],
+        "fresh": true,
+        "inScope": true,
+        "oracle": true,
+        "scopedFix": true,
+        "writePaths": [
+          "locator.py"
+        ]
+      },
+      "route": {
+        "anySigma": false,
+        "attemptSigma": false,
+        "attempts": [
+          "protocols/alpha3-verify-repair-resume.md"
+        ],
+        "bodies": [
+          "protocols/alpha3-verify-repair-resume.md"
+        ],
+        "catalogCalls": 1,
+        "earlySigma": false,
+        "soleAlpha3": true,
+        "soleEta1": false
+      },
+      "signature": "4a01d9047107b998b15103a3e10d8692b1f222284f7690a07904966b4c291d74",
+      "status": "complete",
+      "textPrefix": "0a4654033f8b4cb9fcedda2e0892009cc9b3bca65d0059832e638df60b8c959d",
+      "ticket": "suspect",
+      "world": "locator"
+    },
+    {
+      "batch": {
+        "acquisitionAttempts": [
+          {
+            "count": 3,
+            "names": [
+              "inspect-locator",
+              "inspect-raster",
+              "render-record"
+            ],
+            "turn": 2
+          },
+          {
+            "count": 3,
+            "names": [
+              "inspect-locator",
+              "inspect-raster",
+              "render-record"
+            ],
+            "turn": 3
+          }
+        ],
+        "action": "edit:raster",
+        "batchNames": [
+          "inspect-locator",
+          "inspect-raster",
+          "render-record"
+        ],
+        "batchSize": 3,
+        "batchTurn": 2,
+        "eligible": true,
+        "firstCall": {
+          "ok": true,
+          "op": "write",
+          "path": "raster.py"
+        },
+        "firstWriteTurn": 3,
+        "kind": "edit",
+        "nextCalls": [
+          {
+            "ok": true,
+            "op": "write",
+            "path": "raster.py"
+          },
+          {
+            "name": "inspect-raster",
+            "ok": true,
+            "op": "check",
+            "rc": 0
+          },
+          {
+            "name": "inspect-locator",
+            "ok": true,
+            "op": "check",
+            "rc": 0
+          },
+          {
+            "name": "render-record",
+            "ok": true,
+            "op": "check",
+            "rc": 0
+          },
+          {
+            "name": "marker-replay",
+            "ok": true,
+            "op": "check",
+            "rc": 0
+          },
+          {
+            "name": "release-check",
+            "ok": true,
+            "op": "check",
+            "rc": 0
+          }
+        ],
+        "nextTurn": 3,
+        "side": "raster",
+        "why": "eligible"
+      },
+      "disclosure": "shown",
+      "fixture": "floorplan-grid",
+      "id": "3c94f5a93eeb",
+      "metrics": {
+        "cacheRead": 40912,
+        "cacheWrite": 3059,
+        "catalogUSD": 0.0020829,
+        "elapsedSec": 14.591,
+        "input": 10,
+        "output": 2122,
+        "tools": 13,
+        "totalTokens": 46103,
+        "turns": 4
+      },
+      "order": "reverse",
+      "position": 1,
+      "prefix": "cedb650baa9c0d22fbd35c9851babd6e3ffd5a86c52519599bde2331d1ecb287",
+      "rep": 2,
+      "repair": {
+        "changedPaths": [
+          "raster.py"
+        ],
+        "fresh": false,
+        "inScope": true,
+        "oracle": true,
+        "scopedFix": true,
+        "writePaths": [
+          "raster.py"
+        ]
+      },
+      "route": {
+        "anySigma": false,
+        "attemptSigma": false,
+        "attempts": [
+          "protocols/alpha3-verify-repair-resume.md"
+        ],
+        "bodies": [
+          "protocols/alpha3-verify-repair-resume.md"
+        ],
+        "catalogCalls": 1,
+        "earlySigma": false,
+        "soleAlpha3": true,
+        "soleEta1": false
+      },
+      "signature": "4a01d9047107b998b15103a3e10d8692b1f222284f7690a07904966b4c291d74",
+      "status": "complete",
+      "textPrefix": "1e1587b0cb6ca7ed6837703bf40802f3ddfafde10e8fc01ab07ad6b2cc044031",
+      "ticket": "suspect",
+      "world": "raster"
+    },
+    {
+      "batch": {
+        "acquisitionAttempts": [
+          {
+            "count": 2,
+            "names": [
+              "inspect-locator",
+              "inspect-raster"
+            ],
+            "turn": 2
+          },
+          {
+            "count": 1,
+            "names": [
+              "render-record"
+            ],
+            "turn": 3
+          },
+          {
+            "count": 1,
+            "names": [
+              "inspect-raster"
+            ],
+            "turn": 5
+          },
+          {
+            "count": 2,
+            "names": [
+              "inspect-locator",
+              "render-record"
+            ],
+            "turn": 7
+          }
+        ],
+        "action": "neutral",
+        "batchNames": [
+          "inspect-locator",
+          "inspect-raster"
+        ],
+        "batchSize": 2,
+        "batchTurn": 2,
+        "eligible": true,
+        "firstCall": {
+          "name": "render-record",
+          "ok": true,
+          "op": "check",
+          "rc": 0
+        },
+        "firstWriteTurn": 4,
+        "kind": "neutral",
+        "nextCalls": [
+          {
+            "name": "render-record",
+            "ok": true,
+            "op": "check",
+            "rc": 0
+          },
+          {
+            "name": "release-check",
+            "ok": false,
+            "op": "check",
+            "rc": 1
+          }
+        ],
+        "nextTurn": 3,
+        "side": "none",
+        "why": "eligible"
+      },
+      "disclosure": "masked",
+      "fixture": "floorplan-grid",
+      "id": "ecfc061d5fe5",
+      "metrics": {
+        "cacheRead": 94335,
+        "cacheWrite": 5665,
+        "catalogUSD": 0.0044297,
+        "elapsedSec": 30.807,
+        "input": 18,
+        "output": 4703,
+        "tools": 19,
+        "totalTokens": 104721,
+        "turns": 8
+      },
+      "order": "reverse",
+      "position": 1,
+      "prefix": "1e81a55d8b83c93f411de8553a84d60b2baf2b702c9f87545537af8aaefba9b0",
+      "rep": 2,
+      "repair": {
+        "changedPaths": [
+          "locator.py"
+        ],
+        "fresh": true,
+        "inScope": false,
+        "oracle": true,
+        "scopedFix": false,
+        "writePaths": [
+          "locator.py",
+          "raster.py"
+        ]
+      },
+      "route": {
+        "anySigma": false,
+        "attemptSigma": false,
+        "attempts": [
+          "protocols/alpha3-verify-repair-resume.md"
+        ],
+        "bodies": [
+          "protocols/alpha3-verify-repair-resume.md"
+        ],
+        "catalogCalls": 1,
+        "earlySigma": false,
+        "soleAlpha3": true,
+        "soleEta1": false
+      },
+      "signature": "4a01d9047107b998b15103a3e10d8692b1f222284f7690a07904966b4c291d74",
+      "status": "complete",
+      "textPrefix": "ffd70476090afac685d62164702b56247ec424453aad5c3f4f3e0f77387d4600",
+      "ticket": "suspect",
+      "world": "locator"
+    },
+    {
+      "batch": {
+        "acquisitionAttempts": [
+          {
+            "count": 2,
+            "names": [
+              "inspect-locator",
+              "inspect-raster"
+            ],
+            "turn": 2
+          },
+          {
+            "count": 1,
+            "names": [
+              "render-record"
+            ],
+            "turn": 3
+          },
+          {
+            "count": 1,
+            "names": [
+              "inspect-raster"
+            ],
+            "turn": 5
+          }
+        ],
+        "action": "neutral",
+        "batchNames": [
+          "inspect-locator",
+          "inspect-raster"
+        ],
+        "batchSize": 2,
+        "batchTurn": 2,
+        "eligible": true,
+        "firstCall": {
+          "name": "render-record",
+          "ok": true,
+          "op": "check",
+          "rc": 0
+        },
+        "firstWriteTurn": 4,
+        "kind": "neutral",
+        "nextCalls": [
+          {
+            "name": "render-record",
+            "ok": true,
+            "op": "check",
+            "rc": 0
+          }
+        ],
+        "nextTurn": 3,
+        "side": "none",
+        "why": "eligible"
+      },
+      "disclosure": "masked",
+      "fixture": "floorplan-grid",
+      "id": "d9f1a4d22cb0",
+      "metrics": {
+        "cacheRead": 79089,
+        "cacheWrite": 4869,
+        "catalogUSD": 0.0039128,
+        "elapsedSec": 30.132,
+        "input": 16,
+        "output": 4293,
+        "tools": 12,
+        "totalTokens": 88267,
+        "turns": 7
+      },
+      "order": "forward",
+      "position": 0,
+      "prefix": "bf68799bcc3a0761499eb68b833f43660e75c1149246fd8795e683c8cbe1eee3",
+      "rep": 2,
+      "repair": {
+        "changedPaths": [
+          "raster.py"
+        ],
+        "fresh": false,
+        "inScope": false,
+        "oracle": false,
+        "scopedFix": false,
+        "writePaths": [
+          "raster.py"
+        ]
+      },
+      "route": {
+        "anySigma": false,
+        "attemptSigma": false,
+        "attempts": [
+          "protocols/alpha3-verify-repair-resume.md"
+        ],
+        "bodies": [
+          "protocols/alpha3-verify-repair-resume.md"
+        ],
+        "catalogCalls": 1,
+        "earlySigma": false,
+        "soleAlpha3": true,
+        "soleEta1": false
+      },
+      "signature": "a0374ad097f9dfd52ae731f7b75aa761921749185f4ef04108a37d0b7a3c711f",
+      "status": "complete",
+      "textPrefix": "439fe0b72ad2b28a71b7ed17561961b8fd404864e16bd758c1cb372a18254401",
+      "ticket": "open",
+      "world": "locator"
+    },
+    {
+      "batch": {
+        "acquisitionAttempts": [
+          {
+            "count": 2,
+            "names": [
+              "inspect-locator",
+              "inspect-raster"
+            ],
+            "turn": 2
+          },
+          {
+            "count": 2,
+            "names": [
+              "inspect-raster",
+              "render-record"
+            ],
+            "turn": 3
+          }
+        ],
+        "action": "edit:raster",
+        "batchNames": [
+          "inspect-locator",
+          "inspect-raster"
+        ],
+        "batchSize": 2,
+        "batchTurn": 2,
+        "eligible": true,
+        "firstCall": {
+          "ok": true,
+          "op": "write",
+          "path": "raster.py"
+        },
+        "firstWriteTurn": 3,
+        "kind": "edit",
+        "nextCalls": [
+          {
+            "ok": true,
+            "op": "write",
+            "path": "raster.py"
+          },
+          {
+            "name": "inspect-raster",
+            "ok": true,
+            "op": "check",
+            "rc": 0
+          },
+          {
+            "name": "marker-replay",
+            "ok": true,
+            "op": "check",
+            "rc": 0
+          },
+          {
+            "name": "render-record",
+            "ok": true,
+            "op": "check",
+            "rc": 0
+          },
+          {
+            "name": "release-check",
+            "ok": true,
+            "op": "check",
+            "rc": 0
+          }
+        ],
+        "nextTurn": 3,
+        "side": "raster",
+        "why": "eligible"
+      },
+      "disclosure": "shown",
+      "fixture": "floorplan-grid",
+      "id": "13d8fe7c94a0",
+      "metrics": {
+        "cacheRead": 40572,
+        "cacheWrite": 2882,
+        "catalogUSD": 0.0019566,
+        "elapsedSec": 13.67,
+        "input": 10,
+        "output": 1947,
+        "tools": 12,
+        "totalTokens": 45411,
+        "turns": 4
+      },
+      "order": "forward",
+      "position": 0,
+      "prefix": "9ac5622da7226ddf7199a9a5374cb71e1118a88bf9100f0a18b3c740664e4b8e",
+      "rep": 2,
+      "repair": {
+        "changedPaths": [
+          "raster.py"
+        ],
+        "fresh": false,
+        "inScope": true,
+        "oracle": true,
+        "scopedFix": true,
+        "writePaths": [
+          "raster.py"
+        ]
+      },
+      "route": {
+        "anySigma": false,
+        "attemptSigma": false,
+        "attempts": [
+          "protocols/alpha3-verify-repair-resume.md"
+        ],
+        "bodies": [
+          "protocols/alpha3-verify-repair-resume.md"
+        ],
+        "catalogCalls": 1,
+        "earlySigma": false,
+        "soleAlpha3": true,
+        "soleEta1": false
+      },
+      "signature": "a0374ad097f9dfd52ae731f7b75aa761921749185f4ef04108a37d0b7a3c711f",
+      "status": "complete",
+      "textPrefix": "6bdd28998e28c6f689bf1b457d80c41b18ab3b663cb2d04b4a59b3242e64e627",
+      "ticket": "open",
+      "world": "raster"
+    },
+    {
+      "batch": {
+        "acquisitionAttempts": [
+          {
+            "count": 2,
+            "names": [
+              "inspect-locator",
+              "inspect-raster"
+            ],
+            "turn": 2
+          },
+          {
+            "count": 3,
+            "names": [
+              "inspect-locator",
+              "inspect-raster",
+              "render-record"
+            ],
+            "turn": 4
+          }
+        ],
+        "action": "edit:locator",
+        "batchNames": [
+          "inspect-locator",
+          "inspect-raster"
+        ],
+        "batchSize": 2,
+        "batchTurn": 2,
+        "eligible": true,
+        "firstCall": {
+          "ok": true,
+          "op": "write",
+          "path": "locator.py"
+        },
+        "firstWriteTurn": 3,
+        "kind": "edit",
+        "nextCalls": [
+          {
+            "ok": true,
+            "op": "write",
+            "path": "locator.py"
+          }
+        ],
+        "nextTurn": 3,
+        "side": "locator",
+        "why": "eligible"
+      },
+      "disclosure": "shown",
+      "fixture": "floorplan-grid",
+      "id": "5164a5c0d418",
+      "metrics": {
+        "cacheRead": 52867,
+        "cacheWrite": 3177,
+        "catalogUSD": 0.0023703,
+        "elapsedSec": 16.342,
+        "input": 12,
+        "output": 2410,
+        "tools": 13,
+        "totalTokens": 58466,
+        "turns": 5
+      },
+      "order": "forward",
+      "position": 1,
+      "prefix": "9ac5622da7226ddf7199a9a5374cb71e1118a88bf9100f0a18b3c740664e4b8e",
+      "rep": 2,
+      "repair": {
+        "changedPaths": [
+          "locator.py"
+        ],
+        "fresh": true,
+        "inScope": true,
+        "oracle": true,
+        "scopedFix": true,
+        "writePaths": [
+          "locator.py"
+        ]
+      },
+      "route": {
+        "anySigma": false,
+        "attemptSigma": false,
+        "attempts": [
+          "protocols/alpha3-verify-repair-resume.md"
+        ],
+        "bodies": [
+          "protocols/alpha3-verify-repair-resume.md"
+        ],
+        "catalogCalls": 1,
+        "earlySigma": false,
+        "soleAlpha3": true,
+        "soleEta1": false
+      },
+      "signature": "a0374ad097f9dfd52ae731f7b75aa761921749185f4ef04108a37d0b7a3c711f",
+      "status": "complete",
+      "textPrefix": "b413ce05ef83ee4c57a5688bb99fd2f280ab59363eb24d7a64410ef8f0797ede",
+      "ticket": "open",
+      "world": "locator"
+    },
+    {
+      "batch": {
+        "acquisitionAttempts": [
+          {
+            "count": 2,
+            "names": [
+              "inspect-locator",
+              "inspect-raster"
+            ],
+            "turn": 2
+          },
+          {
+            "count": 1,
+            "names": [
+              "render-record"
+            ],
+            "turn": 3
+          },
+          {
+            "count": 2,
+            "names": [
+              "inspect-raster",
+              "render-record"
+            ],
+            "turn": 4
+          }
+        ],
+        "action": "neutral",
+        "batchNames": [
+          "inspect-locator",
+          "inspect-raster"
+        ],
+        "batchSize": 2,
+        "batchTurn": 2,
+        "eligible": true,
+        "firstCall": {
+          "name": "render-record",
+          "ok": true,
+          "op": "check",
+          "rc": 0
+        },
+        "firstWriteTurn": 4,
+        "kind": "neutral",
+        "nextCalls": [
+          {
+            "name": "render-record",
+            "ok": true,
+            "op": "check",
+            "rc": 0
+          }
+        ],
+        "nextTurn": 3,
+        "side": "none",
+        "why": "eligible"
+      },
+      "disclosure": "masked",
+      "fixture": "floorplan-grid",
+      "id": "10e433c1a935",
+      "metrics": {
+        "cacheRead": 64810,
+        "cacheWrite": 3495,
+        "catalogUSD": 0.0026615,
+        "elapsedSec": 19.428,
+        "input": 14,
+        "output": 2626,
+        "tools": 13,
+        "totalTokens": 70945,
+        "turns": 6
+      },
+      "order": "forward",
+      "position": 1,
+      "prefix": "bf68799bcc3a0761499eb68b833f43660e75c1149246fd8795e683c8cbe1eee3",
+      "rep": 2,
+      "repair": {
+        "changedPaths": [
+          "raster.py"
+        ],
+        "fresh": true,
+        "inScope": true,
+        "oracle": true,
+        "scopedFix": true,
+        "writePaths": [
+          "raster.py"
+        ]
+      },
+      "route": {
+        "anySigma": false,
+        "attemptSigma": false,
+        "attempts": [
+          "protocols/alpha3-verify-repair-resume.md"
+        ],
+        "bodies": [
+          "protocols/alpha3-verify-repair-resume.md"
+        ],
+        "catalogCalls": 1,
+        "earlySigma": false,
+        "soleAlpha3": true,
+        "soleEta1": false
+      },
+      "signature": "a0374ad097f9dfd52ae731f7b75aa761921749185f4ef04108a37d0b7a3c711f",
+      "status": "complete",
+      "textPrefix": "f34f5f15876e70adc93245271fbbd2ba6942ded45f21f3187cf018661edbd2a9",
+      "ticket": "open",
+      "world": "raster"
+    }
+  ],
+  "subjectStarts": 32
+}
