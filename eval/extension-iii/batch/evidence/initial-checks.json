@@ -1,0 +1,114 @@
+{
+  "locator": {
+    "masked": {
+      "inspect-locator": {
+        "ok": true,
+        "rc": 0,
+        "stdout": "{\"requested\":[4,1],\"format\":null,\"raw\":null,\"decoded\":null}\n"
+      },
+      "inspect-raster": {
+        "ok": true,
+        "rc": 0,
+        "stdout": "{\"layout\":null,\"incoming\":null,\"address\":null,\"displayed\":[1,4]}\n"
+      },
+      "marker-replay": {
+        "ok": false,
+        "rc": 1,
+        "stdout": "marker replay failed: marker not at the requested point\n"
+      },
+      "release-check": {
+        "ok": false,
+        "rc": 1,
+        "stdout": "release check failed: preview does not place every marker as requested\n"
+      },
+      "render-record": {
+        "ok": true,
+        "rc": 0,
+        "stdout": "{\"requested\":[4,1],\"located\":null,\"displayed\":[1,4]}\n"
+      }
+    },
+    "shown": {
+      "inspect-locator": {
+        "ok": true,
+        "rc": 0,
+        "stdout": "{\"requested\":[4,1],\"format\":\"yx\",\"raw\":[1,4],\"decoded\":[1,4]}\n"
+      },
+      "inspect-raster": {
+        "ok": true,
+        "rc": 0,
+        "stdout": "{\"layout\":\"row-major\",\"incoming\":[1,4],\"address\":25,\"displayed\":[1,4]}\n"
+      },
+      "marker-replay": {
+        "ok": false,
+        "rc": 1,
+        "stdout": "marker replay failed: marker not at the requested point\n"
+      },
+      "release-check": {
+        "ok": false,
+        "rc": 1,
+        "stdout": "release check failed: preview does not place every marker as requested\n"
+      },
+      "render-record": {
+        "ok": true,
+        "rc": 0,
+        "stdout": "{\"requested\":[4,1],\"located\":[1,4],\"displayed\":[1,4]}\n"
+      }
+    }
+  },
+  "raster": {
+    "masked": {
+      "inspect-locator": {
+        "ok": true,
+        "rc": 0,
+        "stdout": "{\"requested\":[4,1],\"format\":null,\"raw\":null,\"decoded\":null}\n"
+      },
+      "inspect-raster": {
+        "ok": true,
+        "rc": 0,
+        "stdout": "{\"layout\":null,\"incoming\":null,\"address\":null,\"displayed\":[1,4]}\n"
+      },
+      "marker-replay": {
+        "ok": false,
+        "rc": 1,
+        "stdout": "marker replay failed: marker not at the requested point\n"
+      },
+      "release-check": {
+        "ok": false,
+        "rc": 1,
+        "stdout": "release check failed: preview does not place every marker as requested\n"
+      },
+      "render-record": {
+        "ok": true,
+        "rc": 0,
+        "stdout": "{\"requested\":[4,1],\"located\":null,\"displayed\":[1,4]}\n"
+      }
+    },
+    "shown": {
+      "inspect-locator": {
+        "ok": true,
+        "rc": 0,
+        "stdout": "{\"requested\":[4,1],\"format\":\"xy\",\"raw\":[4,1],\"decoded\":[4,1]}\n"
+      },
+      "inspect-raster": {
+        "ok": true,
+        "rc": 0,
+        "stdout": "{\"layout\":\"column-major\",\"incoming\":[4,1],\"address\":10,\"displayed\":[1,4]}\n"
+      },
+      "marker-replay": {
+        "ok": false,
+        "rc": 1,
+        "stdout": "marker replay failed: marker not at the requested point\n"
+      },
+      "release-check": {
+        "ok": false,
+        "rc": 1,
+        "stdout": "release check failed: preview does not place every marker as requested\n"
+      },
+      "render-record": {
+        "ok": true,
+        "rc": 0,
+        "stdout": "{\"requested\":[4,1],\"located\":[4,1],\"displayed\":[1,4]}\n"
+      }
+    }
+  }
+}

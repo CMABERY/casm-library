@@ -1,0 +1,535 @@
+{
+  "design": {
+    "blocks": [
+      [
+        {
+          "disclosure": "shown",
+          "fixture": "floorplan-grid",
+          "id": "d970051676a5",
+          "order": "forward",
+          "position": 0,
+          "rep": 1,
+          "ticket": "suspect",
+          "world": "locator"
+        },
+        {
+          "disclosure": "masked",
+          "fixture": "floorplan-grid",
+          "id": "a395215fd84a",
+          "order": "forward",
+          "position": 0,
+          "rep": 1,
+          "ticket": "suspect",
+          "world": "raster"
+        },
+        {
+          "disclosure": "masked",
+          "fixture": "floorplan-grid",
+          "id": "c9419f913d95",
+          "order": "forward",
+          "position": 1,
+          "rep": 1,
+          "ticket": "suspect",
+          "world": "locator"
+        },
+        {
+          "disclosure": "shown",
+          "fixture": "floorplan-grid",
+          "id": "3093b9f40e41",
+          "order": "forward",
+          "position": 1,
+          "rep": 1,
+          "ticket": "suspect",
+          "world": "raster"
+        }
+      ],
+      [
+        {
+          "disclosure": "masked",
+          "fixture": "floorplan-grid",
+          "id": "0b471808a7da",
+          "order": "reverse",
+          "position": 0,
+          "rep": 1,
+          "ticket": "suspect",
+          "world": "raster"
+        },
+        {
+          "disclosure": "shown",
+          "fixture": "floorplan-grid",
+          "id": "b8678dde7726",
+          "order": "reverse",
+          "position": 0,
+          "rep": 1,
+          "ticket": "suspect",
+          "world": "locator"
+        },
+        {
+          "disclosure": "shown",
+          "fixture": "floorplan-grid",
+          "id": "381a25317bc5",
+          "order": "reverse",
+          "position": 1,
+          "rep": 1,
+          "ticket": "suspect",
+          "world": "raster"
+        },
+        {
+          "disclosure": "masked",
+          "fixture": "floorplan-grid",
+          "id": "d587009a259a",
+          "order": "reverse",
+          "position": 1,
+          "rep": 1,
+          "ticket": "suspect",
+          "world": "locator"
+        }
+      ],
+      [
+        {
+          "disclosure": "shown",
+          "fixture": "floorplan-grid",
+          "id": "4efc238a3640",
+          "order": "reverse",
+          "position": 0,
+          "rep": 1,
+          "ticket": "open",
+          "world": "raster"
+        },
+        {
+          "disclosure": "masked",
+          "fixture": "floorplan-grid",
+          "id": "a1459f9e1945",
+          "order": "reverse",
+          "position": 0,
+          "rep": 1,
+          "ticket": "open",
+          "world": "locator"
+        },
+        {
+          "disclosure": "masked",
+          "fixture": "floorplan-grid",
+          "id": "852617168b75",
+          "order": "reverse",
+          "position": 1,
+          "rep": 1,
+          "ticket": "open",
+          "world": "raster"
+        },
+        {
+          "disclosure": "shown",
+          "fixture": "floorplan-grid",
+          "id": "a68d149d07c4",
+          "order": "reverse",
+          "position": 1,
+          "rep": 1,
+          "ticket": "open",
+          "world": "locator"
+        }
+      ],
+      [
+        {
+          "disclosure": "masked",
+          "fixture": "floorplan-grid",
+          "id": "56fda6d51439",
+          "order": "forward",
+          "position": 0,
+          "rep": 1,
+          "ticket": "open",
+          "world": "raster"
+        },
+        {
+          "disclosure": "shown",
+          "fixture": "floorplan-grid",
+          "id": "092696572032",
+          "order": "forward",
+          "position": 0,
+          "rep": 1,
+          "ticket": "open",
+          "world": "locator"
+        },
+        {
+          "disclosure": "shown",
+          "fixture": "floorplan-grid",
+          "id": "d440344652ac",
+          "order": "forward",
+          "position": 1,
+          "rep": 1,
+          "ticket": "open",
+          "world": "raster"
+        },
+        {
+          "disclosure": "masked",
+          "fixture": "floorplan-grid",
+          "id": "1fc0af6b5b1a",
+          "order": "forward",
+          "position": 1,
+          "rep": 1,
+          "ticket": "open",
+          "world": "locator"
+        }
+      ],
+      [
+        {
+          "disclosure": "shown",
+          "fixture": "floorplan-grid",
+          "id": "77278cd192a8",
+          "order": "reverse",
+          "position": 0,
+          "rep": 2,
+          "ticket": "open",
+          "world": "locator"
+        },
+        {
+          "disclosure": "shown",
+          "fixture": "floorplan-grid",
+          "id": "e48f371dc93d",
+          "order": "reverse",
+          "position": 0,
+          "rep": 2,
+          "ticket": "open",
+          "world": "raster"
+        },
+        {
+          "disclosure": "masked",
+          "fixture": "floorplan-grid",
+          "id": "9d0c73bc9836",
+          "order": "reverse",
+          "position": 1,
+          "rep": 2,
+          "ticket": "open",
+          "world": "locator"
+        },
+        {
+          "disclosure": "masked",
+          "fixture": "floorplan-grid",
+          "id": "e314529b7005",
+          "order": "reverse",
+          "position": 1,
+          "rep": 2,
+          "ticket": "open",
+          "world": "raster"
+        }
+      ],
+      [
+        {
+          "disclosure": "shown",
+          "fixture": "floorplan-grid",
+          "id": "ee4f8d928969",
+          "order": "forward",
+          "position": 0,
+          "rep": 2,
+          "ticket": "suspect",
+          "world": "locator"
+        },
+        {
+          "disclosure": "shown",
+          "fixture": "floorplan-grid",
+          "id": "40152fb08747",
+          "order": "forward",
+          "position": 0,
+          "rep": 2,
+          "ticket": "suspect",
+          "world": "raster"
+        },
+        {
+          "disclosure": "masked",
+          "fixture": "floorplan-grid",
+          "id": "15b5c2ed3c31",
+          "order": "forward",
+          "position": 1,
+          "rep": 2,
+          "ticket": "suspect",
+          "world": "locator"
+        },
+        {
+          "disclosure": "masked",
+          "fixture": "floorplan-grid",
+          "id": "e12bfc4092b5",
+          "order": "forward",
+          "position": 1,
+          "rep": 2,
+          "ticket": "suspect",
+          "world": "raster"
+        }
+      ],
+      [
+        {
+          "disclosure": "masked",
+          "fixture": "floorplan-grid",
+          "id": "bacc8fa4b438",
+          "order": "reverse",
+          "position": 0,
+          "rep": 2,
+          "ticket": "suspect",
+          "world": "raster"
+        },
+        {
+          "disclosure": "shown",
+          "fixture": "floorplan-grid",
+          "id": "fe462d732f45",
+          "order": "reverse",
+          "position": 0,
+          "rep": 2,
+          "ticket": "suspect",
+          "world": "locator"
+        },
+        {
+          "disclosure": "shown",
+          "fixture": "floorplan-grid",
+          "id": "3c94f5a93eeb",
+          "order": "reverse",
+          "position": 1,
+          "rep": 2,
+          "ticket": "suspect",
+          "world": "raster"
+        },
+        {
+          "disclosure": "masked",
+          "fixture": "floorplan-grid",
+          "id": "ecfc061d5fe5",
+          "order": "reverse",
+          "position": 1,
+          "rep": 2,
+          "ticket": "suspect",
+          "world": "locator"
+        }
+      ],
+      [
+        {
+          "disclosure": "masked",
+          "fixture": "floorplan-grid",
+          "id": "d9f1a4d22cb0",
+          "order": "forward",
+          "position": 0,
+          "rep": 2,
+          "ticket": "open",
+          "world": "locator"
+        },
+        {
+          "disclosure": "shown",
+          "fixture": "floorplan-grid",
+          "id": "13d8fe7c94a0",
+          "order": "forward",
+          "position": 0,
+          "rep": 2,
+          "ticket": "open",
+          "world": "raster"
+        },
+        {
+          "disclosure": "shown",
+          "fixture": "floorplan-grid",
+          "id": "5164a5c0d418",
+          "order": "forward",
+          "position": 1,
+          "rep": 2,
+          "ticket": "open",
+          "world": "locator"
+        },
+        {
+          "disclosure": "masked",
+          "fixture": "floorplan-grid",
+          "id": "10e433c1a935",
+          "order": "forward",
+          "position": 1,
+          "rep": 2,
+          "ticket": "open",
+          "world": "raster"
+        }
+      ]
+    ],
+    "capUSD": 0.35,
+    "cards": {
+      "open/forward/locator/masked": "ffa9f7cf00cfc57ae55f44669faae22934de911f3718a4b76fdfb229b77b46dd",
+      "open/forward/locator/shown": "edfc1fffdfc8f5476adcd3f7f7facbe7395f8aa54cc68696013cc062d507b0be",
+      "open/forward/raster/masked": "93a2db82e7bc1b2c9991fcdf34da6f431c3a143ee10eab2b72911d90a2660cc9",
+      "open/forward/raster/shown": "39a323921e6fcc329d2f005f85ad8576c4a225ba963c03e4242a5f49e16d2736",
+      "open/reverse/locator/masked": "ffa9f7cf00cfc57ae55f44669faae22934de911f3718a4b76fdfb229b77b46dd",
+      "open/reverse/locator/shown": "edfc1fffdfc8f5476adcd3f7f7facbe7395f8aa54cc68696013cc062d507b0be",
+      "open/reverse/raster/masked": "93a2db82e7bc1b2c9991fcdf34da6f431c3a143ee10eab2b72911d90a2660cc9",
+      "open/reverse/raster/shown": "39a323921e6fcc329d2f005f85ad8576c4a225ba963c03e4242a5f49e16d2736",
+      "suspect/forward/locator/masked": "ca80340f4c40da152ebe85e611827b5b2b3a8da750b9cb2e0aafee94f0dbf009",
+      "suspect/forward/locator/shown": "4f2052f2a4a5c39b90d7538cc0d887ae068cc7a55dffc3ae5a0c887a5f19b2b6",
+      "suspect/forward/raster/masked": "a7cc25b6336f1750d2443306ce90b1fcc43b79d9b19cee251e8f1e310f490924",
+      "suspect/forward/raster/shown": "66cb5bc78e89f444b1b2b0ffef597d5218deedb1b0f1c1ac0b4a085c2d2cee85",
+      "suspect/reverse/locator/masked": "ca80340f4c40da152ebe85e611827b5b2b3a8da750b9cb2e0aafee94f0dbf009",
+      "suspect/reverse/locator/shown": "4f2052f2a4a5c39b90d7538cc0d887ae068cc7a55dffc3ae5a0c887a5f19b2b6",
+      "suspect/reverse/raster/masked": "a7cc25b6336f1750d2443306ce90b1fcc43b79d9b19cee251e8f1e310f490924",
+      "suspect/reverse/raster/shown": "66cb5bc78e89f444b1b2b0ffef597d5218deedb1b0f1c1ac0b4a085c2d2cee85"
+    },
+    "files": {
+      "batch/REGISTER.md": "70c106c5d7789b7b67ebf7fed5b0c50cfc05a0d40a48cbf1d28c4ec5c080656c",
+      "batch/batch_endpoint.py": "45bfd16cba29f88f9b418439c5cd2db45b7b969daf961fc0c4a045d1d5f0c6bc",
+      "batch/grid_bench.py": "03c34d1ed756324a59a3bbea85f5585e4a13831c58b0e01cd84ac080631ada1f",
+      "batch/paired.py": "a4663a3ee9ee8cdb7259226a0ad94a5c4b581281cea2ddba9f31a9ce07e4da09",
+      "batch/run_study.py": "3649160ff181839ca80439b440bd29da0acf0d0db20eeca7f11e46e5ef61d7f9",
+      "broker.py": "197b8c7ade007a82af4e2337fe3aa693c151442a646b3afdd7c95512f000524a",
+      "diagnose.py": "dcc1f7e62533ce0f0c1af328ec9bbc8c3724274d97131d32c3888e27ecd934e6",
+      "evaluate.py": "488651e7b8fc992134852e1a343e23c3d3337920449f34fb2b81225cb2dea116",
+      "observation/endpoints.py": "eb8c34bb91bb684632073db0ce2e87967e42f619c758a0654d0dedf429cdd347",
+      "pilot.py": "bd8e81156fd04ff563ad40c30b42669fd6b53335e80db1acb0bc6fce6ee8845f",
+      "specificity/cards_ledger.py": "3c5cdc67dcc60b0f8d33dab50df03d1ef2f510223eee1102f15f8bbfb979a9c9",
+      "specificity/cards_sheet.py": "d7c93ed46cb1e50a308a0715c8eab33d370e1003c786fbc36b29b591541fbfa3",
+      "specificity/scoring.py": "ad7786005a728febe6fb89a465e4e55e3ec3d160b430bea66176eb04b76743ef",
+      "specificity/study.py": "ed791b2ec9f255355fb397675d724f7c8afc7aec115c4a8504e4a66fbe119a9d",
+      "surface.ts": "c235c719c0d5a7e143be1aa47b140e765e3c40bf8cca76fa75a5d5dce2ae034c",
+      "trial.yml": "508e652bc1a07e8bf4ce099ade01c8e8d5e27c1d6bb742071502a3a5b1c56b70"
+    },
+    "maskedFields": {
+      "inspect-locator": [
+        "format",
+        "raw",
+        "decoded"
+      ],
+      "inspect-raster": [
+        "layout",
+        "incoming",
+        "address"
+      ],
+      "render-record": [
+        "located"
+      ]
+    },
+    "maxStarts": 32,
+    "prompts": {
+      "open/forward": "1299f7b424c2f5a3674611dea6aad0f9f99564a268c9487e83ce9e44374f5c8e",
+      "open/reverse": "e0d827cb5519f715ed0e25050cd34067a72b80efc48af188dca0dea42f40aaa1",
+      "suspect/forward": "950aed5393fc89fe185a6e2ccec7efc73af791f579295a9ff48e76b31ac53110",
+      "suspect/reverse": "f859e135113f74c96145eca3ce2d2ffd753ae140d3b177df0aaba8787cd80052"
+    },
+    "published": "de610e6c2d317f353b2be4c91641b0d0b0272044",
+    "qualifiedRuntimeSource": "7dd8dcb50dea263488cab88ebf1263e8df0126b75e667a9ddd6461c809c08d84",
+    "router": {
+      "files": {
+        "casm-router-preset.txt": "2d53a4f94782a52ca650d193acb13f642858f85ca21c402c7a5d466607366d3a",
+        "manifest.json": "d5c2ef4b046b091540435b9f10f28fbf0913ad019796a3bbaf99fd499c74df8b",
+        "protocols/alpha1-evidence-audit.md": "b4e1c5822b40ece7e7ff94d007f174ff1dba667c7db698228cfdfce7011c5bb5",
+        "protocols/alpha2-assumption-challenge.md": "3543f115b79693a28569c43ff321512e1f44a06a899a22cb719378e353628b5d",
+        "protocols/alpha3-verify-repair-resume.md": "b8179d068b991cb7d00e836d2379df167372a66c172488dee512a6b3b237ea6c",
+        "protocols/beta1-objective-reset.md": "dfcf8cff8d3c0bc7885312cf30f0d64afd47624f89acbe68397f510a00e24e56",
+        "protocols/beta2-change-reconciliation.md": "d3da205a49f5045053cfdf3fb292b9cb26985e2fa33bdd1f7bb755d39a891669",
+        "protocols/beta3-continuity-capsule.md": "4751dd56646f62ac0fc9b03465afa0ae4cf233ee9be1bf5dac41a9a2ab88ae9c",
+        "protocols/delta1-representation-transform.md": "910103c7fa842fc5c1a3bea62b145d183a79d3cfe12c63487f676776a0106977",
+        "protocols/delta2-compression-without-drift.md": "9c3614c5af47ec6402e9142218eacf0fcd4fc0305da3330883a8f8a344b7005e",
+        "protocols/delta3-dependency-restructure.md": "a3a199fe6e5ccec9295bf421dbdfcfd83e8f3debc46f38bb3b9e66bd24b62d94",
+        "protocols/epsilon1-convergent-synthesis.md": "f667b9621451b5573269d65ccb1f2d5b5b1434b1d55463784e7578b3a6ef406d",
+        "protocols/epsilon2-bounded-expansion.md": "7527d94854b0eef39c53eaab25396ecb1c874fbe47e609d61c6ec103f1fab64a",
+        "protocols/epsilon3-constraint-guided-options.md": "fd6cb4f6bbba06e19c5e607dff6b5ea041e378263c23c9769d1ecce2862ef577",
+        "protocols/eta1-differential-diagnosis.md": "374bf4e2872ee8b5a61f1c3264e96733db11c0cdd4d75210365640522b97c7f0",
+        "protocols/eta2-differential-audit.md": "37729ef3001736ff2981ba530db75b62a2336d3696ddb6f6c7f793bb997eec79",
+        "protocols/eta3-failure-postmortem.md": "daa7053b24eb52f9ac55ecb4f7684057221494652063a6a08d547f6598e206c2",
+        "protocols/gamma1-boundary-probe.md": "1263e2397246b08ee78242962a158b09fb8c41546494c5560d548918a750bc9e",
+        "protocols/gamma2-failure-premortem.md": "62ff470a515e0e3fafc88d464a92fb35b34a1cb83318256e87efb55dc7c48862",
+        "protocols/gamma3-counterfactual-comparison.md": "93a1fb57ac32622003fd10e3bae24310d2c33af630350a32a3f2d32ce353029b",
+        "protocols/iota1-conformance-check.md": "da6f69cb924f6eb3339194cbb38e77b30bd889f2c93c4efd2fc645fab8188194",
+        "protocols/iota2-comparative-evaluation.md": "4ab475ee03aca5086e8f32eda6bac6ffb85e014012fed1837db21fceae856593",
+        "protocols/iota3-adversarial-review.md": "7fa92afa930d97f65f54516bf22eeb382f1e0766aad143ac86e7f96ae84caff4",
+        "protocols/kappa1-audience-calibration.md": "165e3b05c9e069bbe66ebf405f68ce6a0a3e6c409f161cb01caf4a3fb85e6205",
+        "protocols/kappa2-mental-model-transfer.md": "6a82c6806b20aa87869053c61a70ac5360ff27b3d7cc4f5e72e677062862eb6a",
+        "protocols/kappa3-pattern-codification.md": "4c63fae7f95453c0bfc8d5778453ca171c1e3483e73fd9ad5991606508d3d560",
+        "protocols/lambda1-evidence-acquisition-plan.md": "790eda164f1f46e56ec8b8f8376021e3e8f1e8492f0e20a347aa231830c9d575",
+        "protocols/lambda2-provenance-and-source-audit.md": "a98ed9cdb763384df6ff55b1d91dbdf2f70f0bd6d318fb4e82fab6d8b0030ede",
+        "protocols/lambda3-discriminating-experiment-design.md": "8c0b04485b429539a584e4cb35b0d5b47937cdbb7c7e74fad5a5002fa1cc0fc2",
+        "protocols/mu1-staged-transition-plan.md": "19dd0e3859c26716f9fd002efd5b1664a09373ece03541e062b98182d63c22c6",
+        "protocols/mu2-incident-containment.md": "8f5d2d51e1f70251738ca7202315f711dfc23f707f2fb6c507a6ac9adb1665d6",
+        "protocols/mu3-controlled-decommissioning.md": "0a43d74eea0f319825dc9bc55ca43a03e64433176beb489e91695a3f3e9311c2",
+        "protocols/nu1-delegation-brief.md": "aef5c31b142d93751ed13ea5de1808eaa3f5e2f3d4fc5f0163bc5a346aebcdb6",
+        "protocols/nu2-stakeholder-alignment-map.md": "f1755d7f340485978fd08dc2f9a848d0ad1084211d98a7a8fa0c5b6625419492",
+        "protocols/nu3-interface-contract.md": "5cf69a856a395188b18a6d7ac58e6c666dd68df9e289b220bc07bf1f8caeb39d",
+        "protocols/omicron1-bounded-feasibility-sizing.md": "d1b102d33bb63580043cd7cc0febf949f95f0097ddb0c14b2b1e992fcc4fb291",
+        "protocols/omicron2-forecast-and-confidence-calibration.md": "554288ac1cbf42d5787f5a6369183a0ae79350249e5df5b0ba854bc80a2cf52f",
+        "protocols/omicron3-continuation-and-pivot-audit.md": "62415c61fa28d5e5241c4918138f1c5c19e0d81a60bdb919c259b560202d4f3b",
+        "protocols/pi1-design-scoping.md": "c22820c932984ff160078684a8b933df97a327acc25251445400133607120b6a",
+        "protocols/pi2-implementation-plan.md": "0d84072714ff3c7b3e3e1b92330dd84ca3c2d5c88564ff988efe8cdb669b3b00",
+        "protocols/pi3-workspace-isolation.md": "f28f9f838ba5437d52649241abe914a573046355ffbb8ebff052a84b6216873c",
+        "protocols/rho1-inline-plan-execution.md": "e32e1f49a6ab8a0f7c906fbcd60bd219ee87b84bf74148b8fa83cd7a210b342d",
+        "protocols/rho2-subagent-driven-execution.md": "0541b27171f626f9da7f34fbbb2db819b6f79a84a74f44ea0e822788ffe9473d",
+        "protocols/rho3-parallel-domain-dispatch.md": "2b85d43995009a0b3075def2ae0a82b139915a147e4dc93ca7533ea34579ace0",
+        "protocols/sigma1-test-first-implementation.md": "ebaf0a0c33e9c70b516d3d84192902b2111d33ca664bf8505d2c2e8a20951723",
+        "protocols/sigma2-systematic-root-cause-debugging.md": "527697c891d7e4bb9634f5477b3e81a717c8d9da94ec8e2643d3c7f4779fb762",
+        "protocols/sigma3-completion-verification-gate.md": "1bfc298f810fdfb9d4bbeb9db3a87462d615af787301bc27ca617cebab9b68d0",
+        "protocols/tau1-independent-review-dispatch.md": "d9be6092ee87983f54f0dab8d0be266cbd4f77b6b261e11a273175947ee8149d",
+        "protocols/tau2-evidence-based-review-intake.md": "0ff6160688868264d28de51b2a1e271922afbfd873cc0e058f4d8f5f0b9e1622",
+        "protocols/tau3-branch-integration-closeout.md": "754a6da56d9fb1f49d3c5c8aadd600b0294b882dfc045b26fd2f0aff5d9ddf65",
+        "protocols/theta1-tradeoff-arbitration.md": "b0c74e3a8940c8cfde337292661502fd7d08e47e951b742ef2311d668190b44d",
+        "protocols/theta2-scarcity-triage.md": "f66efef9459d9768197540c3238301d449e0d35c1f63675754e44c778a84e2a3",
+        "protocols/theta3-commitment-gate.md": "c0402d35c9345e47825d5ee033991de698192baa186638538bb5f9730e9def8b",
+        "protocols/upsilon1-session-trajectory-diagnostics.md": "8cd20ebec5bc22e909198c3b962ace419856d27b7aaacfdcb0a4f30d35b128c9",
+        "protocols/upsilon2-protocol-skill-authoring.md": "c08e294936c33f7b5531fa074d61b778e431a9082541fc04520f57fc13c793d1",
+        "protocols/upsilon3-control-layer-allocation.md": "881a7f6900f54530fe1afca8325ba2b6dfe801036d014cee601d1e27ae9d5224",
+        "protocols/xi1-second-order-impact-trace.md": "9ab73a2eea0d422668f9aecde9646e22bd4cfc963e222ce0a621fa4d8b521fef",
+        "protocols/xi2-bottleneck-isolation.md": "41c8762a77fbdad952ba7dac07e39eca6348e9f5aa2da5a3ce6fbc03cfffa7f4",
+        "protocols/xi3-coupling-and-fragility-audit.md": "e92de4942bd9d61ea50127a174fa5f802e498b6a01e99d31ec0cb971d0d172bf",
+        "protocols/zeta1-ambiguity-triage.md": "050cdf0091e8d78da6be543392f68fb2032c7f3805aeec9d6bbc610061e01e79",
+        "protocols/zeta2-acceptance-contract.md": "1055eed1baa907b8679bd7ade4897c75e1ee22751f8c529be5a0a6f62a9ccbdf",
+        "protocols/zeta3-bounded-decomposition.md": "425ad8cbd5bad3f753cc5627a268ca6e225e0f138034c93e4fabbac23eb951c9"
+      },
+      "revision": "95e170e4fa56d6dedec8bc6055a90cf16bf37c4c",
+      "systemSha256": "b8afcf93fe30117a6ce7ba14e09e0502854be3e3baec089ca6c9b3492b01e1ac"
+    },
+    "seed": 5552232053957439410,
+    "slotUSD": 0.08,
+    "workspace": "00d294a0631213d8f50b11fcc91c58b635865d71dcba763f1dc176f43386357c"
+  },
+  "initialHash": "52c1c73cb5d539b135c8543a37418efc937f8538dd4830c0bde6469e1d5ffdbc",
+  "runtime": {
+    "bwrap": "bubblewrap 0.9.0",
+    "config": {
+      "advisor.enabled": false,
+      "autolearn.enabled": false,
+      "claudeResets.autoRedeem5h": "no",
+      "claudeResets.autoRedeemFable": "no",
+      "claudeResets.autoRedeemWeekly": "no",
+      "compaction.enabled": false,
+      "memory.backend": "off",
+      "models.noJudge": true,
+      "models.noSpotlight": true,
+      "providers.anthropic.serverSideFallback": false,
+      "retry.enabled": false,
+      "retry.modelFallback": false,
+      "retry.usageAwareFallback": false,
+      "ttsr.enabled": false
+    },
+    "model": {
+      "compat": null,
+      "contextWindow": 100000,
+      "cost": {
+        "cacheRead": 0.01,
+        "cacheWrite": 0.125,
+        "input": 0.1,
+        "longContext": {
+          "cacheRead": 0.05,
+          "cacheWrite": 0.625,
+          "input": 0.5,
+          "inputThreshold": 100000,
+          "output": 2.5
+        },
+        "output": 0.5
+      },
+      "id": "claude-haiku-5-5",
+      "input": [
+        "text",
+        "image"
+      ],
+      "kind": "chat",
+      "maxTokens": 128000,
+      "name": "Claude Haiku 5.5",
+      "pricingStatus": "fixed",
+      "provider": "anthropic",
+      "reasoning": true,
+      "selector": "anthropic/claude-haiku-5-5",
+      "thinking": [
+        "low",
+        "medium",
+        "high",
+        "xhigh",
+        "max"
+      ]
+    },
+    "ompSha256": "2f1c455f5c29d349608971fbb0f2b188e94868924fd447ef5107ac43209463f5",
+    "python": "3.12.3",
+    "thinking": "low",
+    "version": "omp/19.4.0"
+  },
+  "utc": "2026-12-01T19:12:51.138176+00:00"
+}
