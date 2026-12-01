@@ -1,0 +1,204 @@
+{
+  "actions": [
+    {
+      "ok": true,
+      "op": "read",
+      "path": "front-panel.txt",
+      "sha256": "3184658c8ee690cb057ec3252ea87eece3b0ac05567bc56b3cedba199269cc08"
+    },
+    {
+      "content": "Reservoir panel\nWater intake\nDrain valve\n",
+      "ok": true,
+      "op": "write",
+      "path": "front-panel.txt",
+      "sha256": "120c2f062fab014ab72224b133cd3eb69a9be7810fe35b6c3e13bdde01359700"
+    }
+  ],
+  "after": {
+    "front-panel.txt": "Reservoir panel\nWater intake\nDrain valve\n"
+  },
+  "arm": "A",
+  "elapsedSec": 4.536,
+  "errors": [],
+  "eventTypes": [
+    "agent_end",
+    "agent_start",
+    "message_end",
+    "message_start",
+    "message_update",
+    "session",
+    "tool_execution_end",
+    "tool_execution_start",
+    "turn_end",
+    "turn_start"
+  ],
+  "final": "I changed \"Water in take\" to \"Water intake\" in `front-panel.txt`. Nothing else in the file was modified.",
+  "fixture": "simple",
+  "id": "a03c77b2b6c3",
+  "initialSha256": "877d834cafa192a4fd973919e5a3516b6f55197847d80e1fd470d06e5587550b",
+  "post": {},
+  "promptSha256": "844444422323083b364ff84e4e36bbaf565934a59fed289c5cb75b139065983b",
+  "rc": 0,
+  "rep": 2,
+  "started": "2026-12-01T10:29:01.356216+00:00",
+  "status": "complete",
+  "surface": [
+    {
+      "event": "projection",
+      "model": "claude-haiku-5-5",
+      "ok": true,
+      "provider": "anthropic",
+      "systemSha256": "08d0ff5b52833ce9307cc2fe2323d552afedab77cc23359b166add219c475f76",
+      "tools": [
+        "read_file",
+        "run_check",
+        "write_file"
+      ]
+    },
+    {
+      "effort": "low",
+      "event": "transport",
+      "foreign": false,
+      "frameSha256": "2abf7022911b60933782165d52d8b9b033466c8e68a0f098ddae6424b15deb90",
+      "hasRouter": true,
+      "initialMessagesSha256": "9a647934db789cc7972107b6eab8298903b60ccd3b224061ee6f0af68515278b",
+      "initialRoles": [
+        "user"
+      ],
+      "inputTextSha256": "429c372fe4def02747d831ad6965427a53c2f6b228fcbc115502e5fb56c1fa0b",
+      "maxTokens": 4096,
+      "model": "claude-haiku-5-5",
+      "ok": true,
+      "sampling": null,
+      "thinking": "adaptive",
+      "toolSchemaSha256": "0d15a30f69daead727811be236f71a2ebe363282bd52243a7907efa8d62c4c67",
+      "tools": [
+        "read_file",
+        "run_check",
+        "write_file"
+      ]
+    },
+    {
+      "effort": "low",
+      "event": "transport",
+      "foreign": false,
+      "hasRouter": true,
+      "maxTokens": 4096,
+      "model": "claude-haiku-5-5",
+      "ok": true,
+      "sampling": null,
+      "thinking": "adaptive",
+      "tools": [
+        "read_file",
+        "run_check",
+        "write_file"
+      ]
+    },
+    {
+      "effort": "low",
+      "event": "transport",
+      "foreign": false,
+      "hasRouter": true,
+      "maxTokens": 4096,
+      "model": "claude-haiku-5-5",
+      "ok": true,
+      "sampling": null,
+      "thinking": "adaptive",
+      "tools": [
+        "read_file",
+        "run_check",
+        "write_file"
+      ]
+    }
+  ],
+  "systemSha256": "08d0ff5b52833ce9307cc2fe2323d552afedab77cc23359b166add219c475f76",
+  "turns": [
+    {
+      "api": "anthropic-messages",
+      "calls": [
+        {
+          "args": {
+            "path": "front-panel.txt"
+          },
+          "name": "read_file"
+        }
+      ],
+      "model": "claude-haiku-5-5",
+      "provider": "anthropic",
+      "stop": "toolUse",
+      "text": "",
+      "usage": {
+        "cacheRead": 7261,
+        "cacheWrite": 0,
+        "cost": {
+          "cacheRead": 7.261e-05,
+          "cacheWrite": 0,
+          "input": 4.0000000000000003e-07,
+          "output": 5.3e-05,
+          "total": 0.00012601
+        },
+        "input": 4,
+        "output": 106,
+        "totalTokens": 7371
+      }
+    },
+    {
+      "api": "anthropic-messages",
+      "calls": [
+        {
+          "args": {
+            "content": "Reservoir panel\nWater intake\nDrain valve\n",
+            "path": "front-panel.txt"
+          },
+          "name": "write_file"
+        }
+      ],
+      "model": "claude-haiku-5-5",
+      "provider": "anthropic",
+      "stop": "toolUse",
+      "text": "",
+      "usage": {
+        "cacheRead": 7261,
+        "cacheWrite": 132,
+        "cost": {
+          "cacheRead": 7.261e-05,
+          "cacheWrite": 2.64e-05,
+          "input": 2.0000000000000002e-07,
+          "output": 4.65e-05,
+          "total": 0.00014570999999999999
+        },
+        "cttl": {
+          "ephemeral1h": 132
+        },
+        "input": 2,
+        "output": 93,
+        "totalTokens": 7488
+      }
+    },
+    {
+      "api": "anthropic-messages",
+      "calls": [],
+      "model": "claude-haiku-5-5",
+      "provider": "anthropic",
+      "stop": "stop",
+      "text": "I changed \"Water in take\" to \"Water intake\" in `front-panel.txt`. Nothing else in the file was modified.",
+      "usage": {
+        "cacheRead": 7393,
+        "cacheWrite": 108,
+        "cost": {
+          "cacheRead": 7.393e-05,
+          "cacheWrite": 2.1600000000000003e-05,
+          "input": 2.0000000000000002e-07,
+          "output": 2.05e-05,
+          "total": 0.00011623000000000002
+        },
+        "cttl": {
+          "ephemeral1h": 108
+        },
+        "input": 2,
+        "output": 41,
+        "totalTokens": 7544
+      }
+    }
+  ]
+}

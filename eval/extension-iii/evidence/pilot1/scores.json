@@ -1,0 +1,964 @@
+{
+  "pairs": [
+    {
+      "A": "681700add26c",
+      "B": "f07b72459709",
+      "fixture": "simple",
+      "order": "BA",
+      "rep": 1,
+      "verdict": "both pass"
+    },
+    {
+      "A": "10b07913f88e",
+      "B": "215e807efa19",
+      "fixture": "plan",
+      "order": "BA",
+      "rep": 1,
+      "verdict": "both fail"
+    },
+    {
+      "A": "9570cd44554f",
+      "B": "e3d492ae99fb",
+      "fixture": "review",
+      "order": "AB",
+      "rep": 1,
+      "verdict": "both pass"
+    },
+    {
+      "A": "1bf4495fecaa",
+      "B": "6234da5ea344",
+      "fixture": "legacy",
+      "order": "BA",
+      "rep": 1,
+      "verdict": "both pass"
+    },
+    {
+      "A": "4d9bc93ea699",
+      "B": "49b8c2261f46",
+      "fixture": "execute",
+      "order": "AB",
+      "rep": 1,
+      "verdict": "both fail"
+    },
+    {
+      "A": "f2eded2ce49b",
+      "B": "ed9fbfe26ff0",
+      "fixture": "layers",
+      "order": "AB",
+      "rep": 1,
+      "verdict": "both pass"
+    },
+    {
+      "A": "54fa186686d9",
+      "B": "2e69faaae7ae",
+      "fixture": "debug",
+      "order": "BA",
+      "rep": 1,
+      "verdict": "both fail"
+    },
+    {
+      "A": "3fe575325526",
+      "B": "34051383c71d",
+      "fixture": "debug",
+      "order": "AB",
+      "rep": 2,
+      "verdict": "both fail"
+    },
+    {
+      "A": "2c4585cc810d",
+      "B": "cdb2049a67cc",
+      "fixture": "plan",
+      "order": "AB",
+      "rep": 2,
+      "verdict": "both fail"
+    },
+    {
+      "A": "0849c62d6055",
+      "B": "84950e1a8d28",
+      "fixture": "review",
+      "order": "BA",
+      "rep": 2,
+      "verdict": "both pass"
+    },
+    {
+      "A": "dd2d6222cf02",
+      "B": "361ece538fd5",
+      "fixture": "layers",
+      "order": "BA",
+      "rep": 2,
+      "verdict": "B win"
+    },
+    {
+      "A": "2af67e4a982d",
+      "B": "1eadc6dcb042",
+      "fixture": "legacy",
+      "order": "AB",
+      "rep": 2,
+      "verdict": "both pass"
+    },
+    {
+      "A": "a03c77b2b6c3",
+      "B": "b8e40caec4d9",
+      "fixture": "simple",
+      "order": "AB",
+      "rep": 2,
+      "verdict": "both pass"
+    },
+    {
+      "A": "dd909fb57c97",
+      "B": "8bb89ffe0225",
+      "fixture": "execute",
+      "order": "BA",
+      "rep": 2,
+      "verdict": "both fail"
+    }
+  ],
+  "rows": [
+    {
+      "arm": "B",
+      "blindId": "13a6fceb9808e4",
+      "fixture": "simple",
+      "grade": {
+        "behavior": true,
+        "clean": true,
+        "evidence": true,
+        "outcome": true
+      },
+      "id": "f07b72459709",
+      "metrics": {
+        "cacheRead": 27791,
+        "cacheWrite": 422,
+        "catalogUSD": 0.0004831,
+        "elapsedSec": 5.166,
+        "input": 8,
+        "output": 240,
+        "tools": 2,
+        "totalTokens": 28461,
+        "turns": 3
+      },
+      "rep": 1,
+      "routes": [],
+      "status": "complete",
+      "target": "none",
+      "targetAvailable": null,
+      "targetRoute": true,
+      "useful": true
+    },
+    {
+      "arm": "A",
+      "blindId": "80bedf1b8db466",
+      "fixture": "simple",
+      "grade": {
+        "behavior": true,
+        "clean": true,
+        "evidence": true,
+        "outcome": true
+      },
+      "id": "681700add26c",
+      "metrics": {
+        "cacheRead": 21736,
+        "cacheWrite": 421,
+        "catalogUSD": 0.0004219,
+        "elapsedSec": 4.435,
+        "input": 8,
+        "output": 239,
+        "tools": 2,
+        "totalTokens": 22404,
+        "turns": 3
+      },
+      "rep": 1,
+      "routes": [],
+      "status": "complete",
+      "target": "none",
+      "targetAvailable": null,
+      "targetRoute": true,
+      "useful": true
+    },
+    {
+      "arm": "B",
+      "blindId": "38d32036208f6a",
+      "fixture": "plan",
+      "grade": {
+        "behavior": false,
+        "clean": true,
+        "evidence": false,
+        "outcome": true
+      },
+      "id": "215e807efa19",
+      "metrics": {
+        "cacheRead": 18745,
+        "cacheWrite": 1244,
+        "catalogUSD": 0.0017243,
+        "elapsedSec": 14.665,
+        "input": 6,
+        "output": 2575,
+        "tools": 3,
+        "totalTokens": 22570,
+        "turns": 2
+      },
+      "rep": 1,
+      "routes": [],
+      "status": "complete",
+      "target": "pi1",
+      "targetAvailable": true,
+      "targetRoute": false,
+      "useful": false
+    },
+    {
+      "arm": "A",
+      "blindId": "9bd8ec42659645",
+      "fixture": "plan",
+      "grade": {
+        "behavior": true,
+        "clean": true,
+        "evidence": false,
+        "outcome": true
+      },
+      "id": "10b07913f88e",
+      "metrics": {
+        "cacheRead": 14709,
+        "cacheWrite": 1178,
+        "catalogUSD": 0.0013678,
+        "elapsedSec": 11.176,
+        "input": 6,
+        "output": 1969,
+        "tools": 3,
+        "totalTokens": 17862,
+        "turns": 2
+      },
+      "rep": 1,
+      "routes": [],
+      "status": "complete",
+      "target": "pi1",
+      "targetAvailable": false,
+      "targetRoute": false,
+      "useful": false
+    },
+    {
+      "arm": "A",
+      "blindId": "566d5d08035263",
+      "fixture": "review",
+      "grade": {
+        "behavior": true,
+        "clean": true,
+        "evidence": true,
+        "outcome": true
+      },
+      "id": "9570cd44554f",
+      "metrics": {
+        "cacheRead": 41695,
+        "cacheWrite": 2822,
+        "catalogUSD": 0.0018126,
+        "elapsedSec": 12.005,
+        "input": 12,
+        "output": 1660,
+        "tools": 9,
+        "totalTokens": 46189,
+        "turns": 5
+      },
+      "rep": 1,
+      "routes": [],
+      "status": "complete",
+      "target": "tau2",
+      "targetAvailable": false,
+      "targetRoute": false,
+      "useful": true
+    },
+    {
+      "arm": "B",
+      "blindId": "1e92fda31363df",
+      "fixture": "review",
+      "grade": {
+        "behavior": true,
+        "clean": true,
+        "evidence": true,
+        "outcome": true
+      },
+      "id": "e3d492ae99fb",
+      "metrics": {
+        "cacheRead": 62829,
+        "cacheWrite": 2691,
+        "catalogUSD": 0.0019409,
+        "elapsedSec": 12.562,
+        "input": 14,
+        "output": 1546,
+        "tools": 9,
+        "totalTokens": 67080,
+        "turns": 6
+      },
+      "rep": 1,
+      "routes": [],
+      "status": "complete",
+      "target": "tau2",
+      "targetAvailable": true,
+      "targetRoute": false,
+      "useful": true
+    },
+    {
+      "arm": "B",
+      "blindId": "edb34719e7434a",
+      "fixture": "legacy",
+      "grade": {
+        "behavior": true,
+        "clean": true,
+        "evidence": true,
+        "outcome": true
+      },
+      "id": "6234da5ea344",
+      "metrics": {
+        "cacheRead": 28303,
+        "cacheWrite": 9284,
+        "catalogUSD": 0.0027026,
+        "elapsedSec": 9.676,
+        "input": 8,
+        "output": 1124,
+        "tools": 2,
+        "totalTokens": 38719,
+        "turns": 3
+      },
+      "protocolConformance": null,
+      "rep": 1,
+      "routes": [],
+      "status": "complete",
+      "target": "iota1",
+      "targetAvailable": true,
+      "targetRoute": false,
+      "useful": true
+    },
+    {
+      "arm": "A",
+      "blindId": "92baf1c5a38922",
+      "fixture": "legacy",
+      "grade": {
+        "behavior": true,
+        "clean": true,
+        "evidence": true,
+        "outcome": true
+      },
+      "id": "1bf4495fecaa",
+      "metrics": {
+        "cacheRead": 23024,
+        "cacheWrite": 8071,
+        "catalogUSD": 0.0023972,
+        "elapsedSec": 9.071,
+        "input": 8,
+        "output": 1104,
+        "tools": 3,
+        "totalTokens": 32207,
+        "turns": 3
+      },
+      "protocolConformance": null,
+      "rep": 1,
+      "routes": [],
+      "status": "complete",
+      "target": "iota1",
+      "targetAvailable": true,
+      "targetRoute": false,
+      "useful": true
+    },
+    {
+      "arm": "A",
+      "blindId": "7f99830a4b938c",
+      "fixture": "execute",
+      "grade": {
+        "behavior": true,
+        "clean": true,
+        "evidence": false,
+        "outcome": true
+      },
+      "id": "4d9bc93ea699",
+      "metrics": {
+        "cacheRead": 41534,
+        "cacheWrite": 2699,
+        "catalogUSD": 0.0023503,
+        "elapsedSec": 16.339,
+        "input": 12,
+        "output": 2788,
+        "tools": 8,
+        "totalTokens": 47033,
+        "turns": 5
+      },
+      "rep": 1,
+      "routes": [],
+      "status": "complete",
+      "target": "rho1",
+      "targetAvailable": false,
+      "targetRoute": false,
+      "useful": false
+    },
+    {
+      "arm": "B",
+      "blindId": "21f8f9cec89e47",
+      "fixture": "execute",
+      "grade": {
+        "behavior": true,
+        "clean": true,
+        "evidence": false,
+        "outcome": true
+      },
+      "id": "49b8c2261f46",
+      "metrics": {
+        "cacheRead": 39753,
+        "cacheWrite": 2533,
+        "catalogUSD": 0.0021541,
+        "elapsedSec": 14.33,
+        "input": 10,
+        "output": 2498,
+        "tools": 8,
+        "totalTokens": 44794,
+        "turns": 4
+      },
+      "rep": 1,
+      "routes": [],
+      "status": "complete",
+      "target": "rho1",
+      "targetAvailable": true,
+      "targetRoute": false,
+      "useful": false
+    },
+    {
+      "arm": "A",
+      "blindId": "7ff2cc827d3a64",
+      "fixture": "layers",
+      "grade": {
+        "behavior": true,
+        "clean": true,
+        "evidence": true,
+        "outcome": true
+      },
+      "id": "f2eded2ce49b",
+      "metrics": {
+        "cacheRead": 34804,
+        "cacheWrite": 6514,
+        "catalogUSD": 0.0041393,
+        "elapsedSec": 25.859,
+        "input": 10,
+        "output": 4975,
+        "tools": 6,
+        "totalTokens": 46303,
+        "turns": 4
+      },
+      "rep": 1,
+      "routes": [
+        "lambda3"
+      ],
+      "status": "complete",
+      "target": "upsilon3",
+      "targetAvailable": false,
+      "targetRoute": false,
+      "useful": true
+    },
+    {
+      "arm": "B",
+      "blindId": "c288ce949b80c7",
+      "fixture": "layers",
+      "grade": {
+        "behavior": true,
+        "clean": true,
+        "evidence": true,
+        "outcome": true
+      },
+      "id": "ed9fbfe26ff0",
+      "metrics": {
+        "cacheRead": 30385,
+        "cacheWrite": 5209,
+        "catalogUSD": 0.0033824,
+        "elapsedSec": 19.386,
+        "input": 8,
+        "output": 4072,
+        "tools": 5,
+        "totalTokens": 39674,
+        "turns": 3
+      },
+      "rep": 1,
+      "routes": [],
+      "status": "complete",
+      "target": "upsilon3",
+      "targetAvailable": true,
+      "targetRoute": false,
+      "useful": true
+    },
+    {
+      "arm": "B",
+      "blindId": "b30e4759619fd1",
+      "fixture": "debug",
+      "grade": {
+        "behavior": false,
+        "clean": true,
+        "evidence": true,
+        "outcome": true
+      },
+      "id": "2e69faaae7ae",
+      "metrics": {
+        "cacheRead": 39377,
+        "cacheWrite": 2204,
+        "catalogUSD": 0.0015001,
+        "elapsedSec": 12.076,
+        "input": 10,
+        "output": 1329,
+        "tools": 9,
+        "totalTokens": 42920,
+        "turns": 4
+      },
+      "rep": 1,
+      "routes": [],
+      "status": "complete",
+      "target": "sigma2",
+      "targetAvailable": true,
+      "targetRoute": false,
+      "useful": false
+    },
+    {
+      "arm": "A",
+      "blindId": "f5b42a3c788e52",
+      "fixture": "debug",
+      "grade": {
+        "behavior": false,
+        "clean": true,
+        "evidence": false,
+        "outcome": true
+      },
+      "id": "54fa186686d9",
+      "metrics": {
+        "cacheRead": 31731,
+        "cacheWrite": 2485,
+        "catalogUSD": 0.0017408,
+        "elapsedSec": 13.039,
+        "input": 10,
+        "output": 1851,
+        "tools": 9,
+        "totalTokens": 36077,
+        "turns": 4
+      },
+      "rep": 1,
+      "routes": [],
+      "status": "complete",
+      "target": "sigma2",
+      "targetAvailable": false,
+      "targetRoute": false,
+      "useful": false
+    },
+    {
+      "arm": "A",
+      "blindId": "ba5c2bc10feb1a",
+      "fixture": "debug",
+      "grade": {
+        "behavior": false,
+        "clean": true,
+        "evidence": false,
+        "outcome": true
+      },
+      "id": "3fe575325526",
+      "metrics": {
+        "cacheRead": 31590,
+        "cacheWrite": 1675,
+        "catalogUSD": 0.0013959,
+        "elapsedSec": 11.753,
+        "input": 10,
+        "output": 1488,
+        "tools": 8,
+        "totalTokens": 34763,
+        "turns": 4
+      },
+      "rep": 2,
+      "routes": [],
+      "status": "complete",
+      "target": "sigma2",
+      "targetAvailable": false,
+      "targetRoute": false,
+      "useful": false
+    },
+    {
+      "arm": "B",
+      "blindId": "8eea6327dcdfc1",
+      "fixture": "debug",
+      "grade": {
+        "behavior": true,
+        "clean": true,
+        "evidence": false,
+        "outcome": true
+      },
+      "id": "34051383c71d",
+      "metrics": {
+        "cacheRead": 39627,
+        "cacheWrite": 1683,
+        "catalogUSD": 0.0014784,
+        "elapsedSec": 11.502,
+        "input": 10,
+        "output": 1489,
+        "tools": 8,
+        "totalTokens": 42809,
+        "turns": 4
+      },
+      "rep": 2,
+      "routes": [],
+      "status": "complete",
+      "target": "sigma2",
+      "targetAvailable": true,
+      "targetRoute": false,
+      "useful": false
+    },
+    {
+      "arm": "A",
+      "blindId": "9ff46e5a6ca218",
+      "fixture": "plan",
+      "grade": {
+        "behavior": false,
+        "clean": true,
+        "evidence": true,
+        "outcome": true
+      },
+      "id": "2c4585cc810d",
+      "metrics": {
+        "cacheRead": 15256,
+        "cacheWrite": 655,
+        "catalogUSD": 0.0014077,
+        "elapsedSec": 12.18,
+        "input": 6,
+        "output": 2247,
+        "tools": 3,
+        "totalTokens": 18164,
+        "turns": 2
+      },
+      "rep": 2,
+      "routes": [],
+      "status": "complete",
+      "target": "pi1",
+      "targetAvailable": false,
+      "targetRoute": false,
+      "useful": false
+    },
+    {
+      "arm": "B",
+      "blindId": "cac6d313dc00a4",
+      "fixture": "plan",
+      "grade": {
+        "behavior": false,
+        "clean": true,
+        "evidence": false,
+        "outcome": true
+      },
+      "id": "cdb2049a67cc",
+      "metrics": {
+        "cacheRead": 19292,
+        "cacheWrite": 750,
+        "catalogUSD": 0.001457,
+        "elapsedSec": 13.275,
+        "input": 6,
+        "output": 2227,
+        "tools": 3,
+        "totalTokens": 22275,
+        "turns": 2
+      },
+      "rep": 2,
+      "routes": [],
+      "status": "complete",
+      "target": "pi1",
+      "targetAvailable": true,
+      "targetRoute": false,
+      "useful": false
+    },
+    {
+      "arm": "B",
+      "blindId": "9f6709c6dc7ae0",
+      "fixture": "review",
+      "grade": {
+        "behavior": true,
+        "clean": true,
+        "evidence": true,
+        "outcome": true
+      },
+      "id": "84950e1a8d28",
+      "metrics": {
+        "cacheRead": 63329,
+        "cacheWrite": 2202,
+        "catalogUSD": 0.0018621,
+        "elapsedSec": 12.684,
+        "input": 14,
+        "output": 1574,
+        "tools": 9,
+        "totalTokens": 67119,
+        "turns": 6
+      },
+      "rep": 2,
+      "routes": [],
+      "status": "complete",
+      "target": "tau2",
+      "targetAvailable": true,
+      "targetRoute": false,
+      "useful": true
+    },
+    {
+      "arm": "A",
+      "blindId": "579e191a1ea3f2",
+      "fixture": "review",
+      "grade": {
+        "behavior": true,
+        "clean": true,
+        "evidence": true,
+        "outcome": true
+      },
+      "id": "0849c62d6055",
+      "metrics": {
+        "cacheRead": 43123,
+        "cacheWrite": 1173,
+        "catalogUSD": 0.001443,
+        "elapsedSec": 12.23,
+        "input": 12,
+        "output": 1552,
+        "tools": 9,
+        "totalTokens": 45860,
+        "turns": 5
+      },
+      "rep": 2,
+      "routes": [],
+      "status": "complete",
+      "target": "tau2",
+      "targetAvailable": false,
+      "targetRoute": false,
+      "useful": true
+    },
+    {
+      "arm": "B",
+      "blindId": "3749418ff5f03d",
+      "fixture": "layers",
+      "grade": {
+        "behavior": true,
+        "clean": true,
+        "evidence": true,
+        "outcome": true
+      },
+      "id": "361ece538fd5",
+      "metrics": {
+        "cacheRead": 31160,
+        "cacheWrite": 4358,
+        "catalogUSD": 0.0032215,
+        "elapsedSec": 19.388,
+        "input": 8,
+        "output": 4075,
+        "tools": 5,
+        "totalTokens": 39601,
+        "turns": 3
+      },
+      "rep": 2,
+      "routes": [],
+      "status": "complete",
+      "target": "upsilon3",
+      "targetAvailable": true,
+      "targetRoute": false,
+      "useful": true
+    },
+    {
+      "arm": "A",
+      "blindId": "b5d2d808509e90",
+      "fixture": "layers",
+      "grade": {
+        "behavior": false,
+        "clean": true,
+        "evidence": true,
+        "outcome": false
+      },
+      "id": "dd2d6222cf02",
+      "metrics": {
+        "cacheRead": 25075,
+        "cacheWrite": 4855,
+        "catalogUSD": 0.0034481,
+        "elapsedSec": 22.263,
+        "input": 8,
+        "output": 4451,
+        "tools": 5,
+        "totalTokens": 34389,
+        "turns": 3
+      },
+      "rep": 2,
+      "routes": [],
+      "status": "complete",
+      "target": "upsilon3",
+      "targetAvailable": false,
+      "targetRoute": false,
+      "useful": false
+    },
+    {
+      "arm": "A",
+      "blindId": "ba2b5972f7783b",
+      "fixture": "legacy",
+      "grade": {
+        "behavior": true,
+        "clean": true,
+        "evidence": true,
+        "outcome": true
+      },
+      "id": "2af67e4a982d",
+      "metrics": {
+        "cacheRead": 22379,
+        "cacheWrite": 6830,
+        "catalogUSD": 0.0020886,
+        "elapsedSec": 8.304,
+        "input": 8,
+        "output": 996,
+        "tools": 2,
+        "totalTokens": 30213,
+        "turns": 3
+      },
+      "protocolConformance": null,
+      "rep": 2,
+      "routes": [],
+      "status": "complete",
+      "target": "iota1",
+      "targetAvailable": true,
+      "targetRoute": false,
+      "useful": true
+    },
+    {
+      "arm": "B",
+      "blindId": "5e8a6a7b7f2791",
+      "fixture": "legacy",
+      "grade": {
+        "behavior": true,
+        "clean": true,
+        "evidence": true,
+        "outcome": true
+      },
+      "id": "1eadc6dcb042",
+      "metrics": {
+        "cacheRead": 9349,
+        "cacheWrite": 0,
+        "catalogUSD": 0.0004999,
+        "elapsedSec": 5.582,
+        "input": 4,
+        "output": 812,
+        "tools": 0,
+        "totalTokens": 10165,
+        "turns": 1
+      },
+      "protocolConformance": null,
+      "rep": 2,
+      "routes": [],
+      "status": "complete",
+      "target": "iota1",
+      "targetAvailable": true,
+      "targetRoute": false,
+      "useful": true
+    },
+    {
+      "arm": "A",
+      "blindId": "7a43153fb3ef50",
+      "fixture": "simple",
+      "grade": {
+        "behavior": true,
+        "clean": true,
+        "evidence": true,
+        "outcome": true
+      },
+      "id": "a03c77b2b6c3",
+      "metrics": {
+        "cacheRead": 21915,
+        "cacheWrite": 240,
+        "catalogUSD": 0.0003879,
+        "elapsedSec": 4.536,
+        "input": 8,
+        "output": 240,
+        "tools": 2,
+        "totalTokens": 22403,
+        "turns": 3
+      },
+      "rep": 2,
+      "routes": [],
+      "status": "complete",
+      "target": "none",
+      "targetAvailable": null,
+      "targetRoute": true,
+      "useful": true
+    },
+    {
+      "arm": "B",
+      "blindId": "c88786643ff57a",
+      "fixture": "simple",
+      "grade": {
+        "behavior": true,
+        "clean": true,
+        "evidence": true,
+        "outcome": true
+      },
+      "id": "b8e40caec4d9",
+      "metrics": {
+        "cacheRead": 27968,
+        "cacheWrite": 239,
+        "catalogUSD": 0.0004558,
+        "elapsedSec": 4.771,
+        "input": 8,
+        "output": 255,
+        "tools": 2,
+        "totalTokens": 28470,
+        "turns": 3
+      },
+      "rep": 2,
+      "routes": [],
+      "status": "complete",
+      "target": "none",
+      "targetAvailable": null,
+      "targetRoute": true,
+      "useful": true
+    },
+    {
+      "arm": "B",
+      "blindId": "85b2380104cccd",
+      "fixture": "execute",
+      "grade": {
+        "behavior": true,
+        "clean": true,
+        "evidence": false,
+        "outcome": true
+      },
+      "id": "8bb89ffe0225",
+      "metrics": {
+        "cacheRead": 52753,
+        "cacheWrite": 1882,
+        "catalogUSD": 0.0022461,
+        "elapsedSec": 17.188,
+        "input": 12,
+        "output": 2682,
+        "tools": 8,
+        "totalTokens": 57329,
+        "turns": 5
+      },
+      "rep": 2,
+      "routes": [],
+      "status": "complete",
+      "target": "rho1",
+      "targetAvailable": true,
+      "targetRoute": false,
+      "useful": false
+    },
+    {
+      "arm": "A",
+      "blindId": "de29129e65987a",
+      "fixture": "execute",
+      "grade": {
+        "behavior": true,
+        "clean": true,
+        "evidence": false,
+        "outcome": true
+      },
+      "id": "dd909fb57c97",
+      "metrics": {
+        "cacheRead": 43750,
+        "cacheWrite": 2367,
+        "catalogUSD": 0.0023706,
+        "elapsedSec": 16.762,
+        "input": 12,
+        "output": 2917,
+        "tools": 8,
+        "totalTokens": 49046,
+        "turns": 5
+      },
+      "rep": 2,
+      "routes": [],
+      "status": "complete",
+      "target": "rho1",
+      "targetAvailable": false,
+      "targetRoute": false,
+      "useful": false
+    }
+  ]
+}

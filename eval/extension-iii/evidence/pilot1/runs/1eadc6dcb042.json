@@ -1,0 +1,89 @@
+{
+  "actions": [],
+  "after": {},
+  "arm": "B",
+  "elapsedSec": 5.582,
+  "errors": [],
+  "eventTypes": [
+    "agent_end",
+    "agent_start",
+    "message_end",
+    "message_start",
+    "message_update",
+    "session",
+    "turn_end",
+    "turn_start"
+  ],
+  "final": "**Partial pass.** The row matches the installed Quick Selection Guide, but I can't check it against your printed handbook.\n\n**Guide check: pass.** The guide's α entries, in order, are:\n\n1. α1 — Evidence Audit\n2. α2 — Assumption Challenge\n3. α3 — Verify, Repair, Resume\n\nYour CLI row has the same three IDs, in the same order, with the same names, so it includes every α protocol with exact IDs and names. The α family has three protocols (α–ο is 15 letters × 3 = 45 Core and Extension II protocols), so no α entries are missing.\n\n**Handbook check: not verified.** The handbook is not in this workspace, and I have no tool to read printed material. To check it, paste the handbook's α row here, or tell me its exact wording and I'll compare it.",
+  "fixture": "legacy",
+  "id": "1eadc6dcb042",
+  "initialSha256": "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356",
+  "post": {},
+  "promptSha256": "caba2772a56044362b511cec52befca9f19f924562095329f28eae87042ad6df",
+  "rc": 0,
+  "rep": 2,
+  "started": "2026-12-01T10:28:55.772563+00:00",
+  "status": "complete",
+  "surface": [
+    {
+      "event": "projection",
+      "model": "claude-haiku-5-5",
+      "ok": true,
+      "provider": "anthropic",
+      "systemSha256": "b8afcf93fe30117a6ce7ba14e09e0502854be3e3baec089ca6c9b3492b01e1ac",
+      "tools": [
+        "read_file",
+        "run_check",
+        "write_file"
+      ]
+    },
+    {
+      "effort": "low",
+      "event": "transport",
+      "foreign": false,
+      "frameSha256": "2abf7022911b60933782165d52d8b9b033466c8e68a0f098ddae6424b15deb90",
+      "hasRouter": true,
+      "initialMessagesSha256": "26d892d0734693fe34114480f6d2c5e652dd60cd01e0b3b968a85089c86a2615",
+      "initialRoles": [
+        "user"
+      ],
+      "inputTextSha256": "e798113a8cfc47b1eaf3a5f3535f191821acbe069dc4dd6ef9d603b0b3045fba",
+      "maxTokens": 4096,
+      "model": "claude-haiku-5-5",
+      "ok": true,
+      "sampling": null,
+      "thinking": "adaptive",
+      "toolSchemaSha256": "0d15a30f69daead727811be236f71a2ebe363282bd52243a7907efa8d62c4c67",
+      "tools": [
+        "read_file",
+        "run_check",
+        "write_file"
+      ]
+    }
+  ],
+  "systemSha256": "b8afcf93fe30117a6ce7ba14e09e0502854be3e3baec089ca6c9b3492b01e1ac",
+  "turns": [
+    {
+      "api": "anthropic-messages",
+      "calls": [],
+      "model": "claude-haiku-5-5",
+      "provider": "anthropic",
+      "stop": "stop",
+      "text": "**Partial pass.** The row matches the installed Quick Selection Guide, but I can't check it against your printed handbook.\n\n**Guide check: pass.** The guide's α entries, in order, are:\n\n1. α1 — Evidence Audit\n2. α2 — Assumption Challenge\n3. α3 — Verify, Repair, Resume\n\nYour CLI row has the same three IDs, in the same order, with the same names, so it includes every α protocol with exact IDs and names. The α family has three protocols (α–ο is 15 letters × 3 = 45 Core and Extension II protocols), so no α entries are missing.\n\n**Handbook check: not verified.** The handbook is not in this workspace, and I have no tool to read printed material. To check it, paste the handbook's α row here, or tell me its exact wording and I'll compare it.",
+      "usage": {
+        "cacheRead": 9349,
+        "cacheWrite": 0,
+        "cost": {
+          "cacheRead": 9.349e-05,
+          "cacheWrite": 0,
+          "input": 4.0000000000000003e-07,
+          "output": 0.000406,
+          "total": 0.00049989
+        },
+        "input": 4,
+        "output": 812,
+        "totalTokens": 10165
+      }
+    }
+  ]
+}

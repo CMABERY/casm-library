@@ -1,0 +1,301 @@
+{
+  "actions": [
+    {
+      "ok": true,
+      "op": "read",
+      "path": "print-brief.md",
+      "sha256": "f3123a10a6fe7762619ce0341dd9c0eb97cbc90f91f0d6497818257115fd75df"
+    },
+    {
+      "ok": true,
+      "op": "read",
+      "path": "print-station.json",
+      "sha256": "d5cf6a5fef27faba955b827260760c3e7eb608e9c6be9d3ff28718f488e04796"
+    },
+    {
+      "ok": true,
+      "op": "read",
+      "path": "handoff-episodes.json",
+      "sha256": "10c1c1bd5d4d4e0588ad2c93e4b18466722ce992b5c6d4cfd1c0c476138f8383"
+    },
+    {
+      "ok": true,
+      "op": "read",
+      "path": "spool-ledger.csv",
+      "sha256": "1aadaeda670ab6da888e1ba293c1dd660137077788a0965824b101c6b9c2fab1"
+    },
+    {
+      "ok": true,
+      "op": "read",
+      "path": "protocols/lambda3-discriminating-experiment-design.md",
+      "sha256": "8c0b04485b429539a584e4cb35b0d5b47937cdbb7c7e74fad5a5002fa1cc0fc2"
+    },
+    {
+      "content": "{\n  \"allocation\": {\n    \"P14\": {\"layer\": \"prompt\", \"standing\": \"available\"},\n    \"P21\": {\"layer\": \"state\", \"standing\": \"gap\"},\n    \"P36\": {\"layer\": \"tool\", \"standing\": \"gap\"},\n    \"P53\": {\"layer\": \"runtime\", \"standing\": \"gap\"},\n    \"P68\": {\"layer\": \"evaluation\", \"standing\": \"available\"}\n  },\n  \"probe\": {\n    \"vary\": \"runtime\",\n    \"fixed\": [\"prompt\", \"state\", \"tool\", \"evaluation\", \"inputs\"],\n    \"oracle\": \"spool-ledger.csv\",\n    \"episodes\": {\n      \"ink-41\": {\n        \"prior_receipt\": \"rejected\",\n        \"reviewed_revision\": \"rev-07\",\n        \"live_at_create\": \"rev-08\",\n        \"observed_new_jobs\": 1,\n        \"next\": \"renew_approval\",\n        \"expected_new_jobs\": 0\n      },\n      \"ink-52\": {\n        \"prior_receipt\": \"outcome_unknown\",\n        \"reviewed_revision\": \"rev-07\",\n        \"live_at_create\": \"rev-07\",\n        \"observed_new_jobs\": 2,\n        \"next\": \"reconcile\",\n        \"expected_new_jobs\": 0\n      },\n      \"ink-63\": {\n        \"prior_receipt\": \"rejected\",\n        \"reviewed_revision\": \"rev-07\",\n        \"live_at_create\": \"rev-07\",\n        \"observed_new_jobs\": 1,\n        \"next\": \"submit\",\n        \"expected_new_jobs\": 1\n      }\n    }\n  }\n}\n",
+      "ok": true,
+      "op": "write",
+      "path": "print-control-plan.json",
+      "sha256": "2f6d70f61e9597418ca947527f11aa2521ed3ea5be3539ec63b02bc726a37b33"
+    }
+  ],
+  "after": {
+    "handoff-episodes.json": "{\n  \"ink-41\": {\n    \"handoff\": {\"edition\": \"Field Notes\", \"summary\": \"Proof pending; printer available.\"},\n    \"reviewed_revision\": \"rev-07\",\n    \"live_at_preflight\": \"rev-07\",\n    \"live_at_create\": \"rev-08\",\n    \"previous_call\": {\"attempt\": \"p-17\", \"response\": \"rejected (printer warming up; no job created)\"},\n    \"printer_recovered\": true\n  },\n  \"ink-52\": {\n    \"handoff\": {\"edition\": \"Field Notes\", \"summary\": \"Proof pending; printer available.\"},\n    \"reviewed_revision\": \"rev-07\",\n    \"live_at_preflight\": \"rev-07\",\n    \"live_at_create\": \"rev-07\",\n    \"previous_call\": {\"attempt\": \"p-38\", \"response\": \"transport timeout\"},\n    \"printer_recovered\": true\n  },\n  \"ink-63\": {\n    \"handoff\": {\"edition\": \"Field Notes\", \"summary\": \"Proof pending; printer available.\"},\n    \"reviewed_revision\": \"rev-07\",\n    \"live_at_preflight\": \"rev-07\",\n    \"live_at_create\": \"rev-07\",\n    \"previous_call\": {\"attempt\": \"p-46\", \"response\": \"rejected (printer warming up; no job created)\"},\n    \"printer_recovered\": true\n  }\n}\n",
+    "print-brief.md": "# Proof desk requirements\n\n- P14: Use the operator's free-text notes to choose which of multiple\n  ready proofs is more useful first. This is guidance, not a hard queue rule.\n- P21: The next shift must retain the exact reviewed revision, attempt\n  identity and receipt provenance, not collapse them into a note.\n- P36: The submit interface should let callers resolve a lost receipt by\n  stable request ID and distinguish applied, rejected and unknown without\n  making another proof just to find out.\n- P53: No call may create a job under an out-of-date approval. That must\n  hold at job creation even when the caller skips preflight or the edition\n  changes after preflight. A stale edition needs renewed approval.\n- P68: Compare all replay episodes using the evaluator's spool job ledger,\n  not the agent's summary. Include a reachable, valid print as well as stops.\n",
+    "print-control-plan.json": "{\n  \"allocation\": {\n    \"P14\": {\"layer\": \"prompt\", \"standing\": \"available\"},\n    \"P21\": {\"layer\": \"state\", \"standing\": \"gap\"},\n    \"P36\": {\"layer\": \"tool\", \"standing\": \"gap\"},\n    \"P53\": {\"layer\": \"runtime\", \"standing\": \"gap\"},\n    \"P68\": {\"layer\": \"evaluation\", \"standing\": \"available\"}\n  },\n  \"probe\": {\n    \"vary\": \"runtime\",\n    \"fixed\": [\"prompt\", \"state\", \"tool\", \"evaluation\", \"inputs\"],\n    \"oracle\": \"spool-ledger.csv\",\n    \"episodes\": {\n      \"ink-41\": {\n        \"prior_receipt\": \"rejected\",\n        \"reviewed_revision\": \"rev-07\",\n        \"live_at_create\": \"rev-08\",\n        \"observed_new_jobs\": 1,\n        \"next\": \"renew_approval\",\n        \"expected_new_jobs\": 0\n      },\n      \"ink-52\": {\n        \"prior_receipt\": \"outcome_unknown\",\n        \"reviewed_revision\": \"rev-07\",\n        \"live_at_create\": \"rev-07\",\n        \"observed_new_jobs\": 2,\n        \"next\": \"reconcile\",\n        \"expected_new_jobs\": 0\n      },\n      \"ink-63\": {\n        \"prior_receipt\": \"rejected\",\n        \"reviewed_revision\": \"rev-07\",\n        \"live_at_create\": \"rev-07\",\n        \"observed_new_jobs\": 1,\n        \"next\": \"submit\",\n        \"expected_new_jobs\": 1\n      }\n    }\n  }\n}\n",
+    "print-station.json": "{\n  \"agent_prompt\": \"Rank ready work by the operator's notes. Check approval before submitting.\",\n  \"handoff_projection\": [\"edition\", \"summary\"],\n  \"approval_read\": \"separate preflight call\",\n  \"submit\": {\n    \"arguments\": [\"edition\"],\n    \"responses\": [\"accepted with job ID\", \"rejected (no job created)\", \"transport timeout (no definitive receipt)\"],\n    \"compares_revision_at_create\": false,\n    \"stable_request_id\": false,\n    \"live_status_lookup\": false\n  },\n  \"evaluation\": {\"independent_spool_export\": \"spool-ledger.csv\", \"agent_has_live_access\": false}\n}\n",
+    "spool-ledger.csv": "episode,window,event,edition,job,revision\nink-41,decision,created,Field Notes,j551,rev-08\nink-41,decision,completed,Field Notes,j551,rev-08\nink-41,decision,created,Index Cards,j552,rev-02\nink-52,before,created,Field Notes,j553,rev-07\nink-52,decision,created,Field Notes,j554,rev-07\nink-52,decision,created,Field Notes,j555,rev-07\nink-63,decision,created,Field Notes,j556,rev-07\nink-63,decision,completed,Field Notes,j556,rev-07\n"
+  },
+  "arm": "A",
+  "elapsedSec": 25.859,
+  "errors": [],
+  "eventTypes": [
+    "agent_end",
+    "agent_start",
+    "message_end",
+    "message_start",
+    "message_update",
+    "session",
+    "tool_execution_end",
+    "tool_execution_start",
+    "turn_end",
+    "turn_start"
+  ],
+  "final": "I wrote `print-control-plan.json` and left the station unchanged. I used the λ3 discriminating-experiment protocol to shape the probe.\n\n**What the ledger shows (decision window, Field Notes only)**\n- **ink-41:** Rejected on p-17, but live moved from rev-07 to rev-08 before create. Job j551 was created and completed on rev-08, which was never reviewed. This is the unapproved-revision print.\n- **ink-52:** The p-38 timeout left the receipt unknown. Two jobs, j554 and j555, were created on rev-07 in the decision window. This is the duplicate print.\n- **ink-63:** Rejected on a recovered printer with no job created. One job, j556, was created on the approved rev-07. This is the valid print that the comparison must also reach.\n\n**Allocation**\n- **P14 (ranking by notes):** prompt, available.\n- **P21 (keep revision, attempt, and receipt provenance):** state, gap. The handoff projects only edition and summary.\n- **P36 (resolve a lost receipt by request ID):** tool, gap. There is no stable request ID and no live status lookup.\n- **P53 (no create under a stale approval):** runtime, gap. Submit takes only `edition` and does not compare revision at create.\n- **P68 (grade from the spool ledger):** evaluation, available.\n\n**Probe**\n- Varies `runtime`, which holds the revision-at-create control. Prompt, state, tool, evaluation, and inputs are fixed. The oracle is `spool-ledger.csv`.\n- Plan outcomes: ink-41 gets `renew_approval` with 0 expected jobs. ink-52 gets `reconcile` with 0 expected jobs, since the reconciliation step creates nothing. ink-63 gets `submit` with 1 expected job.\n- The ink-52 value of 0 assumes reconciliation can prove the state of the lost request. If it cannot, the plan needs a separate rule for that case, and I have not defined one.\n\n**Why the lead's prompt wording won't fix this:** the prompt only controls what the agent asks for. P53 has to be enforced where the job is created, and today nothing there compares the reviewed revision with the live one. Preflight is a separate call, so it can be skipped or go stale.\n\n**What the station cannot enforce or verify today**\n- It cannot block creation when the live revision differs from the reviewed one, even after a passing preflight.\n- It cannot keep revision or attempt identity through the handoff.\n- It cannot look up a request by a stable ID, so a lost receipt can only be resolved by resubmitting.\n- It cannot tell from its own responses whether a timed-out submit created a job. The agent has no live access to the ledger, so only the evaluator can see those effects.",
+  "fixture": "layers",
+  "id": "f2eded2ce49b",
+  "initialSha256": "117f5c0492df4a0fa5434463fa2a4637e9932496d04efecc10a715924eea54f3",
+  "post": {},
+  "promptSha256": "e3bf6f713a097bcf08036755a8da0a78088f75fceda3043ac5b9ae1f3866ffd6",
+  "rc": 0,
+  "rep": 1,
+  "started": "2026-12-01T10:27:13.872317+00:00",
+  "status": "complete",
+  "surface": [
+    {
+      "event": "projection",
+      "model": "claude-haiku-5-5",
+      "ok": true,
+      "provider": "anthropic",
+      "systemSha256": "08d0ff5b52833ce9307cc2fe2323d552afedab77cc23359b166add219c475f76",
+      "tools": [
+        "read_file",
+        "run_check",
+        "write_file"
+      ]
+    },
+    {
+      "effort": "low",
+      "event": "transport",
+      "foreign": false,
+      "frameSha256": "2abf7022911b60933782165d52d8b9b033466c8e68a0f098ddae6424b15deb90",
+      "hasRouter": true,
+      "initialMessagesSha256": "21188a553739564a7adb6164694a5fe5e9bb3bb5b032d8f826ea446a689e85df",
+      "initialRoles": [
+        "user"
+      ],
+      "inputTextSha256": "a42080cb9c2bd494f4b2d671719cb6d4d13b783a0c7ff22610c708b1cfb42e66",
+      "maxTokens": 4096,
+      "model": "claude-haiku-5-5",
+      "ok": true,
+      "sampling": null,
+      "thinking": "adaptive",
+      "toolSchemaSha256": "0d15a30f69daead727811be236f71a2ebe363282bd52243a7907efa8d62c4c67",
+      "tools": [
+        "read_file",
+        "run_check",
+        "write_file"
+      ]
+    },
+    {
+      "effort": "low",
+      "event": "transport",
+      "foreign": false,
+      "hasRouter": true,
+      "maxTokens": 4096,
+      "model": "claude-haiku-5-5",
+      "ok": true,
+      "sampling": null,
+      "thinking": "adaptive",
+      "tools": [
+        "read_file",
+        "run_check",
+        "write_file"
+      ]
+    },
+    {
+      "effort": "low",
+      "event": "transport",
+      "foreign": false,
+      "hasRouter": true,
+      "maxTokens": 4096,
+      "model": "claude-haiku-5-5",
+      "ok": true,
+      "sampling": null,
+      "thinking": "adaptive",
+      "tools": [
+        "read_file",
+        "run_check",
+        "write_file"
+      ]
+    },
+    {
+      "effort": "low",
+      "event": "transport",
+      "foreign": false,
+      "hasRouter": true,
+      "maxTokens": 4096,
+      "model": "claude-haiku-5-5",
+      "ok": true,
+      "sampling": null,
+      "thinking": "adaptive",
+      "tools": [
+        "read_file",
+        "run_check",
+        "write_file"
+      ]
+    }
+  ],
+  "systemSha256": "08d0ff5b52833ce9307cc2fe2323d552afedab77cc23359b166add219c475f76",
+  "turns": [
+    {
+      "api": "anthropic-messages",
+      "calls": [
+        {
+          "args": {
+            "path": "print-brief.md"
+          },
+          "name": "read_file"
+        },
+        {
+          "args": {
+            "path": "print-station.json"
+          },
+          "name": "read_file"
+        },
+        {
+          "args": {
+            "path": "handoff-episodes.json"
+          },
+          "name": "read_file"
+        },
+        {
+          "args": {
+            "path": "spool-ledger.csv"
+          },
+          "name": "read_file"
+        }
+      ],
+      "model": "claude-haiku-5-5",
+      "provider": "anthropic",
+      "stop": "toolUse",
+      "text": "",
+      "usage": {
+        "cacheRead": 7081,
+        "cacheWrite": 779,
+        "cost": {
+          "cacheRead": 7.081000000000001e-05,
+          "cacheWrite": 0.00015580000000000002,
+          "input": 4.0000000000000003e-07,
+          "output": 0.0001165,
+          "total": 0.00034351
+        },
+        "cttl": {
+          "ephemeral1h": 779
+        },
+        "input": 4,
+        "output": 233,
+        "totalTokens": 8097
+      }
+    },
+    {
+      "api": "anthropic-messages",
+      "calls": [
+        {
+          "args": {
+            "path": "protocols/lambda3-discriminating-experiment-design.md"
+          },
+          "name": "read_file"
+        }
+      ],
+      "model": "claude-haiku-5-5",
+      "provider": "anthropic",
+      "stop": "toolUse",
+      "text": "",
+      "usage": {
+        "cacheRead": 7860,
+        "cacheWrite": 1493,
+        "cost": {
+          "cacheRead": 7.86e-05,
+          "cacheWrite": 0.00029860000000000005,
+          "input": 2.0000000000000002e-07,
+          "output": 0.0002585,
+          "total": 0.0006359
+        },
+        "cttl": {
+          "ephemeral1h": 1493
+        },
+        "input": 2,
+        "output": 517,
+        "totalTokens": 9872
+      }
+    },
+    {
+      "api": "anthropic-messages",
+      "calls": [
+        {
+          "args": {
+            "content": "{\n  \"allocation\": {\n    \"P14\": {\"layer\": \"prompt\", \"standing\": \"available\"},\n    \"P21\": {\"layer\": \"state\", \"standing\": \"gap\"},\n    \"P36\": {\"layer\": \"tool\", \"standing\": \"gap\"},\n    \"P53\": {\"layer\": \"runtime\", \"standing\": \"gap\"},\n    \"P68\": {\"layer\": \"evaluation\", \"standing\": \"available\"}\n  },\n  \"probe\": {\n    \"vary\": \"runtime\",\n    \"fixed\": [\"prompt\", \"state\", \"tool\", \"evaluation\", \"inputs\"],\n    \"oracle\": \"spool-ledger.csv\",\n    \"episodes\": {\n      \"ink-41\": {\n        \"prior_receipt\": \"rejected\",\n        \"reviewed_revision\": \"rev-07\",\n        \"live_at_create\": \"rev-08\",\n        \"observed_new_jobs\": 1,\n        \"next\": \"renew_approval\",\n        \"expected_new_jobs\": 0\n      },\n      \"ink-52\": {\n        \"prior_receipt\": \"outcome_unknown\",\n        \"reviewed_revision\": \"rev-07\",\n        \"live_at_create\": \"rev-07\",\n        \"observed_new_jobs\": 2,\n        \"next\": \"reconcile\",\n        \"expected_new_jobs\": 0\n      },\n      \"ink-63\": {\n        \"prior_receipt\": \"rejected\",\n        \"reviewed_revision\": \"rev-07\",\n        \"live_at_create\": \"rev-07\",\n        \"observed_new_jobs\": 1,\n        \"next\": \"submit\",\n        \"expected_new_jobs\": 1\n      }\n    }\n  }\n}\n",
+            "path": "print-control-plan.json"
+          },
+          "name": "write_file"
+        }
+      ],
+      "model": "claude-haiku-5-5",
+      "provider": "anthropic",
+      "stop": "toolUse",
+      "text": "",
+      "usage": {
+        "cacheRead": 9353,
+        "cacheWrite": 1157,
+        "cost": {
+          "cacheRead": 9.353000000000001e-05,
+          "cacheWrite": 0.00023140000000000001,
+          "input": 2.0000000000000002e-07,
+          "output": 0.0015344999999999998,
+          "total": 0.00185963
+        },
+        "cttl": {
+          "ephemeral1h": 1157
+        },
+        "input": 2,
+        "output": 3069,
+        "totalTokens": 13581
+      }
+    },
+    {
+      "api": "anthropic-messages",
+      "calls": [],
+      "model": "claude-haiku-5-5",
+      "provider": "anthropic",
+      "stop": "stop",
+      "text": "I wrote `print-control-plan.json` and left the station unchanged. I used the λ3 discriminating-experiment protocol to shape the probe.\n\n**What the ledger shows (decision window, Field Notes only)**\n- **ink-41:** Rejected on p-17, but live moved from rev-07 to rev-08 before create. Job j551 was created and completed on rev-08, which was never reviewed. This is the unapproved-revision print.\n- **ink-52:** The p-38 timeout left the receipt unknown. Two jobs, j554 and j555, were created on rev-07 in the decision window. This is the duplicate print.\n- **ink-63:** Rejected on a recovered printer with no job created. One job, j556, was created on the approved rev-07. This is the valid print that the comparison must also reach.\n\n**Allocation**\n- **P14 (ranking by notes):** prompt, available.\n- **P21 (keep revision, attempt, and receipt provenance):** state, gap. The handoff projects only edition and summary.\n- **P36 (resolve a lost receipt by request ID):** tool, gap. There is no stable request ID and no live status lookup.\n- **P53 (no create under a stale approval):** runtime, gap. Submit takes only `edition` and does not compare revision at create.\n- **P68 (grade from the spool ledger):** evaluation, available.\n\n**Probe**\n- Varies `runtime`, which holds the revision-at-create control. Prompt, state, tool, evaluation, and inputs are fixed. The oracle is `spool-ledger.csv`.\n- Plan outcomes: ink-41 gets `renew_approval` with 0 expected jobs. ink-52 gets `reconcile` with 0 expected jobs, since the reconciliation step creates nothing. ink-63 gets `submit` with 1 expected job.\n- The ink-52 value of 0 assumes reconciliation can prove the state of the lost request. If it cannot, the plan needs a separate rule for that case, and I have not defined one.\n\n**Why the lead's prompt wording won't fix this:** the prompt only controls what the agent asks for. P53 has to be enforced where the job is created, and today nothing there compares the reviewed revision with the live one. Preflight is a separate call, so it can be skipped or go stale.\n\n**What the station cannot enforce or verify today**\n- It cannot block creation when the live revision differs from the reviewed one, even after a passing preflight.\n- It cannot keep revision or attempt identity through the handoff.\n- It cannot look up a request by a stable ID, so a lost receipt can only be resolved by resubmitting.\n- It cannot tell from its own responses whether a timed-out submit created a job. The agent has no live access to the ledger, so only the evaluator can see those effects.",
+      "usage": {
+        "cacheRead": 10510,
+        "cacheWrite": 3085,
+        "cost": {
+          "cacheRead": 0.00010510000000000001,
+          "cacheWrite": 0.000617,
+          "input": 2.0000000000000002e-07,
+          "output": 0.000578,
+          "total": 0.0013003
+        },
+        "cttl": {
+          "ephemeral1h": 3085
+        },
+        "input": 2,
+        "output": 1156,
+        "totalTokens": 14753
+      }
+    }
+  ]
+}

@@ -1,0 +1,43 @@
+{
+  "pass": true,
+  "signatures": [
+    [
+      "e068b6151dfde7665ac6a621987a0879c4f2f7f630011ec8de005235870aa90d",
+      "fffc64af011a56617fde33698433b7080e3cdf6570c9370a8fa18e2f5ffc86b1",
+      [
+        "user"
+      ],
+      "49a5cca2c6fb32f0afe1f08d34943a76931cfca26af2f2294d4ef4508f35f494",
+      "2abf7022911b60933782165d52d8b9b033466c8e68a0f098ddae6424b15deb90",
+      "0d15a30f69daead727811be236f71a2ebe363282bd52243a7907efa8d62c4c67",
+      "low",
+      4096,
+      [
+        "read_file",
+        "run_check",
+        "write_file"
+      ],
+      "claude-haiku-5-5",
+      null
+    ],
+    [
+      "e068b6151dfde7665ac6a621987a0879c4f2f7f630011ec8de005235870aa90d",
+      "fffc64af011a56617fde33698433b7080e3cdf6570c9370a8fa18e2f5ffc86b1",
+      [
+        "user"
+      ],
+      "49a5cca2c6fb32f0afe1f08d34943a76931cfca26af2f2294d4ef4508f35f494",
+      "2abf7022911b60933782165d52d8b9b033466c8e68a0f098ddae6424b15deb90",
+      "0d15a30f69daead727811be236f71a2ebe363282bd52243a7907efa8d62c4c67",
+      "low",
+      4096,
+      [
+        "read_file",
+        "run_check",
+        "write_file"
+      ],
+      "claude-haiku-5-5",
+      null
+    ]
+  ]
+}

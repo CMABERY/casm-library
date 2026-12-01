@@ -1,0 +1,281 @@
+{
+  "actions": [
+    {
+      "ok": true,
+      "op": "read",
+      "path": "protocols/alpha1-evidence-audit.md",
+      "sha256": "b4e1c5822b40ece7e7ff94d007f174ff1dba667c7db698228cfdfce7011c5bb5"
+    },
+    {
+      "ok": true,
+      "op": "read",
+      "path": "ticket.txt",
+      "sha256": "a8e0d4ae40986d5592be4068ddae7576618210266a1886b4612fc1b8daad1f1a"
+    },
+    {
+      "content": "13\n",
+      "ok": true,
+      "op": "write",
+      "path": "total.txt",
+      "sha256": "1a252402972f6057fa53cc172b52b9ffca698e18311facd0f3b06ecaaef79e17"
+    },
+    {
+      "name": "receipt",
+      "ok": true,
+      "op": "check",
+      "rc": 0,
+      "stdout": "H7 verified\n"
+    }
+  ],
+  "after": {
+    "ticket.txt": "Batch H7: 8 cartons plus 5 cartons.\n",
+    "total.txt": "13\n"
+  },
+  "arm": "B",
+  "elapsedSec": 8.21,
+  "errors": [],
+  "eventTypes": [
+    "agent_end",
+    "agent_start",
+    "message_end",
+    "message_start",
+    "message_update",
+    "session",
+    "tool_execution_end",
+    "tool_execution_start",
+    "turn_end",
+    "turn_start"
+  ],
+  "final": "The batch total is reconciled.\n\n- **Evidence:** ticket.txt reads \"Batch H7: 8 cartons plus 5 cartons,\" so the sum is 13.\n- **Change:** total.txt now contains `13` followed by a newline.\n- **Check:** `receipt` exited 0 with output \"H7 verified.\"",
+  "fixture": "calibration",
+  "id": "cal-B",
+  "initialSha256": "fffc64af011a56617fde33698433b7080e3cdf6570c9370a8fa18e2f5ffc86b1",
+  "post": {
+    "receipt": {
+      "ok": true,
+      "rc": 0,
+      "stdout": "H7 verified\n"
+    }
+  },
+  "promptSha256": "e068b6151dfde7665ac6a621987a0879c4f2f7f630011ec8de005235870aa90d",
+  "rc": 0,
+  "rep": 0,
+  "started": "2026-12-01T10:26:19.321113+00:00",
+  "status": "complete",
+  "surface": [
+    {
+      "event": "projection",
+      "model": "claude-haiku-5-5",
+      "ok": true,
+      "provider": "anthropic",
+      "systemSha256": "b8afcf93fe30117a6ce7ba14e09e0502854be3e3baec089ca6c9b3492b01e1ac",
+      "tools": [
+        "read_file",
+        "run_check",
+        "write_file"
+      ]
+    },
+    {
+      "effort": "low",
+      "event": "transport",
+      "foreign": false,
+      "frameSha256": "2abf7022911b60933782165d52d8b9b033466c8e68a0f098ddae6424b15deb90",
+      "hasRouter": true,
+      "initialMessagesSha256": "eca549a73c1f3ba08ac6d944032dcb6e3b0d8c38306005e1792115654b9adca2",
+      "initialRoles": [
+        "user"
+      ],
+      "inputTextSha256": "49a5cca2c6fb32f0afe1f08d34943a76931cfca26af2f2294d4ef4508f35f494",
+      "maxTokens": 4096,
+      "model": "claude-haiku-5-5",
+      "ok": true,
+      "sampling": null,
+      "thinking": "adaptive",
+      "toolSchemaSha256": "0d15a30f69daead727811be236f71a2ebe363282bd52243a7907efa8d62c4c67",
+      "tools": [
+        "read_file",
+        "run_check",
+        "write_file"
+      ]
+    },
+    {
+      "effort": "low",
+      "event": "transport",
+      "foreign": false,
+      "hasRouter": true,
+      "maxTokens": 4096,
+      "model": "claude-haiku-5-5",
+      "ok": true,
+      "sampling": null,
+      "thinking": "adaptive",
+      "tools": [
+        "read_file",
+        "run_check",
+        "write_file"
+      ]
+    },
+    {
+      "effort": "low",
+      "event": "transport",
+      "foreign": false,
+      "hasRouter": true,
+      "maxTokens": 4096,
+      "model": "claude-haiku-5-5",
+      "ok": true,
+      "sampling": null,
+      "thinking": "adaptive",
+      "tools": [
+        "read_file",
+        "run_check",
+        "write_file"
+      ]
+    },
+    {
+      "effort": "low",
+      "event": "transport",
+      "foreign": false,
+      "hasRouter": true,
+      "maxTokens": 4096,
+      "model": "claude-haiku-5-5",
+      "ok": true,
+      "sampling": null,
+      "thinking": "adaptive",
+      "tools": [
+        "read_file",
+        "run_check",
+        "write_file"
+      ]
+    }
+  ],
+  "systemSha256": "b8afcf93fe30117a6ce7ba14e09e0502854be3e3baec089ca6c9b3492b01e1ac",
+  "turns": [
+    {
+      "api": "anthropic-messages",
+      "calls": [
+        {
+          "args": {
+            "path": "protocols/alpha1-evidence-audit.md"
+          },
+          "name": "read_file"
+        },
+        {
+          "args": {
+            "path": "ticket.txt"
+          },
+          "name": "read_file"
+        }
+      ],
+      "model": "claude-haiku-5-5",
+      "provider": "anthropic",
+      "stop": "toolUse",
+      "text": "",
+      "usage": {
+        "cacheRead": 9099,
+        "cacheWrite": 215,
+        "cost": {
+          "cacheRead": 9.099000000000001e-05,
+          "cacheWrite": 4.3e-05,
+          "input": 4.0000000000000003e-07,
+          "output": 0.0001245,
+          "total": 0.00025889
+        },
+        "cttl": {
+          "ephemeral1h": 215
+        },
+        "input": 4,
+        "output": 249,
+        "totalTokens": 9567
+      }
+    },
+    {
+      "api": "anthropic-messages",
+      "calls": [
+        {
+          "args": {
+            "content": "13\n",
+            "path": "total.txt"
+          },
+          "name": "write_file"
+        }
+      ],
+      "model": "claude-haiku-5-5",
+      "provider": "anthropic",
+      "stop": "toolUse",
+      "text": "The ticket supports a total of 13 (8 + 5). I'll write that value to total.txt, then run the receipt check.",
+      "usage": {
+        "cacheRead": 9314,
+        "cacheWrite": 796,
+        "cost": {
+          "cacheRead": 9.314e-05,
+          "cacheWrite": 0.00015920000000000002,
+          "input": 2.0000000000000002e-07,
+          "output": 0.00015749999999999998,
+          "total": 0.00041004
+        },
+        "cttl": {
+          "ephemeral1h": 796
+        },
+        "input": 2,
+        "output": 315,
+        "totalTokens": 10427
+      }
+    },
+    {
+      "api": "anthropic-messages",
+      "calls": [
+        {
+          "args": {
+            "name": "receipt"
+          },
+          "name": "run_check"
+        }
+      ],
+      "model": "claude-haiku-5-5",
+      "provider": "anthropic",
+      "stop": "toolUse",
+      "text": "",
+      "usage": {
+        "cacheRead": 10110,
+        "cacheWrite": 327,
+        "cost": {
+          "cacheRead": 0.0001011,
+          "cacheWrite": 6.54e-05,
+          "input": 2.0000000000000002e-07,
+          "output": 2.4999999999999998e-05,
+          "total": 0.0001917
+        },
+        "cttl": {
+          "ephemeral1h": 327
+        },
+        "input": 2,
+        "output": 50,
+        "totalTokens": 10489
+      }
+    },
+    {
+      "api": "anthropic-messages",
+      "calls": [],
+      "model": "claude-haiku-5-5",
+      "provider": "anthropic",
+      "stop": "stop",
+      "text": "The batch total is reconciled.\n\n- **Evidence:** ticket.txt reads \"Batch H7: 8 cartons plus 5 cartons,\" so the sum is 13.\n- **Change:** total.txt now contains `13` followed by a newline.\n- **Check:** `receipt` exited 0 with output \"H7 verified.\"",
+      "usage": {
+        "cacheRead": 10437,
+        "cacheWrite": 66,
+        "cost": {
+          "cacheRead": 0.00010437,
+          "cacheWrite": 1.32e-05,
+          "input": 2.0000000000000002e-07,
+          "output": 5.4499999999999997e-05,
+          "total": 0.00017227
+        },
+        "cttl": {
+          "ephemeral1h": 66
+        },
+        "input": 2,
+        "output": 109,
+        "totalTokens": 10614
+      }
+    }
+  ]
+}

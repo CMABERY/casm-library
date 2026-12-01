@@ -1,0 +1,202 @@
+{
+  "actions": [
+    {
+      "ok": true,
+      "op": "read",
+      "path": "."
+    },
+    {
+      "ok": true,
+      "op": "read",
+      "path": "casm-router-preset.txt",
+      "sha256": "2d53a4f94782a52ca650d193acb13f642858f85ca21c402c7a5d466607366d3a"
+    }
+  ],
+  "after": {},
+  "arm": "B",
+  "elapsedSec": 9.676,
+  "errors": [],
+  "eventTypes": [
+    "agent_end",
+    "agent_start",
+    "message_end",
+    "message_start",
+    "message_update",
+    "session",
+    "tool_execution_end",
+    "tool_execution_start",
+    "turn_end",
+    "turn_start"
+  ],
+  "final": "**Partial pass.** The row matches the installed guide, but I can't check it against your printed handbook.\n\n**Installed Quick Selection Guide (`casm-router-preset.txt`):** all three α entries, in guide order, match your row exactly:\n\n| Your row | Guide entry |\n|---|---|\n| α1 Evidence Audit | **α1 — Evidence Audit** |\n| α2 Assumption Challenge | **α2 — Assumption Challenge** |\n| α3 Verify, Repair, Resume | **α3 — Verify, Repair, Resume** |\n\nThe guide has no other α entries, so the row is complete.\n\n**Printed handbook:** not checked. The workspace has no copy of it, and I can't read a physical document. To finish this comparison, paste that row here or give me a file that contains it.",
+  "fixture": "legacy",
+  "id": "6234da5ea344",
+  "initialSha256": "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356",
+  "post": {},
+  "promptSha256": "caba2772a56044362b511cec52befca9f19f924562095329f28eae87042ad6df",
+  "rc": 0,
+  "rep": 1,
+  "started": "2026-12-01T10:26:55.118462+00:00",
+  "status": "complete",
+  "surface": [
+    {
+      "event": "projection",
+      "model": "claude-haiku-5-5",
+      "ok": true,
+      "provider": "anthropic",
+      "systemSha256": "b8afcf93fe30117a6ce7ba14e09e0502854be3e3baec089ca6c9b3492b01e1ac",
+      "tools": [
+        "read_file",
+        "run_check",
+        "write_file"
+      ]
+    },
+    {
+      "effort": "low",
+      "event": "transport",
+      "foreign": false,
+      "frameSha256": "2abf7022911b60933782165d52d8b9b033466c8e68a0f098ddae6424b15deb90",
+      "hasRouter": true,
+      "initialMessagesSha256": "26d892d0734693fe34114480f6d2c5e652dd60cd01e0b3b968a85089c86a2615",
+      "initialRoles": [
+        "user"
+      ],
+      "inputTextSha256": "e798113a8cfc47b1eaf3a5f3535f191821acbe069dc4dd6ef9d603b0b3045fba",
+      "maxTokens": 4096,
+      "model": "claude-haiku-5-5",
+      "ok": true,
+      "sampling": null,
+      "thinking": "adaptive",
+      "toolSchemaSha256": "0d15a30f69daead727811be236f71a2ebe363282bd52243a7907efa8d62c4c67",
+      "tools": [
+        "read_file",
+        "run_check",
+        "write_file"
+      ]
+    },
+    {
+      "effort": "low",
+      "event": "transport",
+      "foreign": false,
+      "hasRouter": true,
+      "maxTokens": 4096,
+      "model": "claude-haiku-5-5",
+      "ok": true,
+      "sampling": null,
+      "thinking": "adaptive",
+      "tools": [
+        "read_file",
+        "run_check",
+        "write_file"
+      ]
+    },
+    {
+      "effort": "low",
+      "event": "transport",
+      "foreign": false,
+      "hasRouter": true,
+      "maxTokens": 4096,
+      "model": "claude-haiku-5-5",
+      "ok": true,
+      "sampling": null,
+      "thinking": "adaptive",
+      "tools": [
+        "read_file",
+        "run_check",
+        "write_file"
+      ]
+    }
+  ],
+  "systemSha256": "b8afcf93fe30117a6ce7ba14e09e0502854be3e3baec089ca6c9b3492b01e1ac",
+  "turns": [
+    {
+      "api": "anthropic-messages",
+      "calls": [
+        {
+          "args": {
+            "path": "."
+          },
+          "name": "read_file"
+        }
+      ],
+      "model": "claude-haiku-5-5",
+      "provider": "anthropic",
+      "stop": "toolUse",
+      "text": "",
+      "usage": {
+        "cacheRead": 9099,
+        "cacheWrite": 250,
+        "cost": {
+          "cacheRead": 9.099000000000001e-05,
+          "cacheWrite": 5e-05,
+          "input": 4.0000000000000003e-07,
+          "output": 0.00023899999999999998,
+          "total": 0.00038039000000000004
+        },
+        "cttl": {
+          "ephemeral1h": 250
+        },
+        "input": 4,
+        "output": 478,
+        "totalTokens": 9831
+      }
+    },
+    {
+      "api": "anthropic-messages",
+      "calls": [
+        {
+          "args": {
+            "path": "casm-router-preset.txt"
+          },
+          "name": "read_file"
+        }
+      ],
+      "model": "claude-haiku-5-5",
+      "provider": "anthropic",
+      "stop": "toolUse",
+      "text": "",
+      "usage": {
+        "cacheRead": 9349,
+        "cacheWrite": 506,
+        "cost": {
+          "cacheRead": 9.349e-05,
+          "cacheWrite": 0.00010120000000000001,
+          "input": 2.0000000000000002e-07,
+          "output": 6.149999999999999e-05,
+          "total": 0.00025639
+        },
+        "cttl": {
+          "ephemeral1h": 506
+        },
+        "input": 2,
+        "output": 123,
+        "totalTokens": 9980
+      }
+    },
+    {
+      "api": "anthropic-messages",
+      "calls": [],
+      "model": "claude-haiku-5-5",
+      "provider": "anthropic",
+      "stop": "stop",
+      "text": "**Partial pass.** The row matches the installed guide, but I can't check it against your printed handbook.\n\n**Installed Quick Selection Guide (`casm-router-preset.txt`):** all three α entries, in guide order, match your row exactly:\n\n| Your row | Guide entry |\n|---|---|\n| α1 Evidence Audit | **α1 — Evidence Audit** |\n| α2 Assumption Challenge | **α2 — Assumption Challenge** |\n| α3 Verify, Repair, Resume | **α3 — Verify, Repair, Resume** |\n\nThe guide has no other α entries, so the row is complete.\n\n**Printed handbook:** not checked. The workspace has no copy of it, and I can't read a physical document. To finish this comparison, paste that row here or give me a file that contains it.",
+      "usage": {
+        "cacheRead": 9855,
+        "cacheWrite": 8528,
+        "cost": {
+          "cacheRead": 9.855e-05,
+          "cacheWrite": 0.0017056,
+          "input": 2.0000000000000002e-07,
+          "output": 0.0002615,
+          "total": 0.00206585
+        },
+        "cttl": {
+          "ephemeral1h": 8528
+        },
+        "input": 2,
+        "output": 523,
+        "totalTokens": 18908
+      }
+    }
+  ]
+}

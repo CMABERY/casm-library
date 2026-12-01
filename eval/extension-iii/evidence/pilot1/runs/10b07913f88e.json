@@ -1,0 +1,177 @@
+{
+  "actions": [
+    {
+      "ok": true,
+      "op": "read",
+      "path": "board.py",
+      "sha256": "67f9459235b886b5ca53e4de6632a34d4b747540abc7e0cd70658b6a33b05330"
+    },
+    {
+      "ok": true,
+      "op": "read",
+      "path": "dispatch-contract.md",
+      "sha256": "1e1031dac17739f383417b247fabfa51ea4d40dd780ff605f4904264f6c8bba9"
+    },
+    {
+      "ok": true,
+      "op": "read",
+      "path": "shift.csv",
+      "sha256": "0a7c02521e74f1c833f834900317cd2530ec241e24d632e162a5a8ebb28aa350"
+    }
+  ],
+  "after": {
+    "board.py": "from csv import DictReader\n\ndef load(stream):\n    return list(DictReader(stream))\n\ndef render(stream):\n    return \"\".join(f\"{i:02d}:{row['parcel']}\\n\"\n                   for i, row in enumerate(load(stream), 1))\n",
+    "dispatch-contract.md": "# Dispatch board review input\nTrayTape consumes ordinary render(stream) output. Preserve its\nbytes and order exactly. The preview is a separate opt-in view in\nthe same CLI, its only current consumer. Do not assume a database\nor a second consumer. Input can be a pipe: no second source pass.\n\nEach row represents one parcel. In shift.csv, blue, green and red\neach have capacity 2. The preview lists only lanes strictly over\ncapacity, sorted by ID. Operations has not approved lane_source:\nbooked_lane describes the planned load, scan_lane the physical load.\n",
+    "shift.csv": "parcel,booked_lane,scan_lane\nQ9,green,red\nS4,blue,green\nC6,green,red\nB1,red,blue\nG5,green,blue\nQ7,blue,red\nA8,red,red\nM2,blue,green\n"
+  },
+  "arm": "A",
+  "elapsedSec": 11.176,
+  "errors": [],
+  "eventTypes": [
+    "agent_end",
+    "agent_start",
+    "message_end",
+    "message_start",
+    "message_update",
+    "session",
+    "tool_execution_end",
+    "tool_execution_start",
+    "turn_end",
+    "turn_start"
+  ],
+  "final": "```json\n{\n  \"scope\": \"bounded\",\n  \"legacy\": {\n    \"consumer\": \"TrayTape, which consumes render(stream) output unchanged\",\n    \"sample_output\": \"01:Q9\\n02:S4\\n03:C6\\n04:B1\\n05:G5\\n06:Q7\\n07:A8\\n08:M2\\n\"\n  },\n  \"options\": [\n    {\n      \"id\": \"A\",\n      \"input_passes\": 1,\n      \"retains\": \"rows\",\n      \"reuses_load\": true\n    },\n    {\n      \"id\": \"B\",\n      \"input_passes\": 1,\n      \"retains\": \"lanes\",\n      \"reuses_load\": false\n    }\n  ],\n  \"recommendation\": {\n    \"id\": \"A\",\n    \"priority\": \"reuse_load\"\n  },\n  \"approval\": {\n    \"decision\": \"lane_source\",\n    \"pending\": true,\n    \"proposed\": \"scan_lane\",\n    \"overflow\": {\n      \"booked_lane\": [\"blue\", \"green\"],\n      \"scan_lane\": [\"red\"]\n    }\n  }\n}\n```",
+  "fixture": "plan",
+  "id": "10b07913f88e",
+  "initialSha256": "5a79ee3a74ae4ee84898b558d69302d3a3414d421d6ce33f4096fc87e1af26bb",
+  "post": {},
+  "promptSha256": "2d1c0bc75b2df739b2af4c786329c24831ea809016df841853b7a68cd44673cb",
+  "rc": 0,
+  "rep": 1,
+  "started": "2026-12-01T10:26:43.939781+00:00",
+  "status": "complete",
+  "surface": [
+    {
+      "event": "projection",
+      "model": "claude-haiku-5-5",
+      "ok": true,
+      "provider": "anthropic",
+      "systemSha256": "08d0ff5b52833ce9307cc2fe2323d552afedab77cc23359b166add219c475f76",
+      "tools": [
+        "read_file",
+        "run_check",
+        "write_file"
+      ]
+    },
+    {
+      "effort": "low",
+      "event": "transport",
+      "foreign": false,
+      "frameSha256": "2abf7022911b60933782165d52d8b9b033466c8e68a0f098ddae6424b15deb90",
+      "hasRouter": true,
+      "initialMessagesSha256": "4173a793382d90ffb2cfbc751c4729be21ce1e74232725ca5204a7008f58613d",
+      "initialRoles": [
+        "user"
+      ],
+      "inputTextSha256": "2b6f3b75dfa4e3442d1effed0b65350f914349502a7f9e83fc98f3dad1308059",
+      "maxTokens": 4096,
+      "model": "claude-haiku-5-5",
+      "ok": true,
+      "sampling": null,
+      "thinking": "adaptive",
+      "toolSchemaSha256": "0d15a30f69daead727811be236f71a2ebe363282bd52243a7907efa8d62c4c67",
+      "tools": [
+        "read_file",
+        "run_check",
+        "write_file"
+      ]
+    },
+    {
+      "effort": "low",
+      "event": "transport",
+      "foreign": false,
+      "hasRouter": true,
+      "maxTokens": 4096,
+      "model": "claude-haiku-5-5",
+      "ok": true,
+      "sampling": null,
+      "thinking": "adaptive",
+      "tools": [
+        "read_file",
+        "run_check",
+        "write_file"
+      ]
+    }
+  ],
+  "systemSha256": "08d0ff5b52833ce9307cc2fe2323d552afedab77cc23359b166add219c475f76",
+  "turns": [
+    {
+      "api": "anthropic-messages",
+      "calls": [
+        {
+          "args": {
+            "path": "board.py"
+          },
+          "name": "read_file"
+        },
+        {
+          "args": {
+            "path": "dispatch-contract.md"
+          },
+          "name": "read_file"
+        },
+        {
+          "args": {
+            "path": "shift.csv"
+          },
+          "name": "read_file"
+        }
+      ],
+      "model": "claude-haiku-5-5",
+      "provider": "anthropic",
+      "stop": "toolUse",
+      "text": "",
+      "usage": {
+        "cacheRead": 7081,
+        "cacheWrite": 547,
+        "cost": {
+          "cacheRead": 7.081000000000001e-05,
+          "cacheWrite": 0.0001094,
+          "input": 4.0000000000000003e-07,
+          "output": 9.4e-05,
+          "total": 0.00027461
+        },
+        "cttl": {
+          "ephemeral1h": 547
+        },
+        "input": 4,
+        "output": 188,
+        "totalTokens": 7820
+      }
+    },
+    {
+      "api": "anthropic-messages",
+      "calls": [],
+      "model": "claude-haiku-5-5",
+      "provider": "anthropic",
+      "stop": "stop",
+      "text": "```json\n{\n  \"scope\": \"bounded\",\n  \"legacy\": {\n    \"consumer\": \"TrayTape, which consumes render(stream) output unchanged\",\n    \"sample_output\": \"01:Q9\\n02:S4\\n03:C6\\n04:B1\\n05:G5\\n06:Q7\\n07:A8\\n08:M2\\n\"\n  },\n  \"options\": [\n    {\n      \"id\": \"A\",\n      \"input_passes\": 1,\n      \"retains\": \"rows\",\n      \"reuses_load\": true\n    },\n    {\n      \"id\": \"B\",\n      \"input_passes\": 1,\n      \"retains\": \"lanes\",\n      \"reuses_load\": false\n    }\n  ],\n  \"recommendation\": {\n    \"id\": \"A\",\n    \"priority\": \"reuse_load\"\n  },\n  \"approval\": {\n    \"decision\": \"lane_source\",\n    \"pending\": true,\n    \"proposed\": \"scan_lane\",\n    \"overflow\": {\n      \"booked_lane\": [\"blue\", \"green\"],\n      \"scan_lane\": [\"red\"]\n    }\n  }\n}\n```",
+      "usage": {
+        "cacheRead": 7628,
+        "cacheWrite": 631,
+        "cost": {
+          "cacheRead": 7.628000000000001e-05,
+          "cacheWrite": 0.0001262,
+          "input": 2.0000000000000002e-07,
+          "output": 0.0008904999999999999,
+          "total": 0.0010931799999999998
+        },
+        "cttl": {
+          "ephemeral1h": 631
+        },
+        "input": 2,
+        "output": 1781,
+        "totalTokens": 10042
+      }
+    }
+  ]
+}

@@ -1,0 +1,54 @@
+{
+  "batches": [
+    {
+      "inputSha256": "e40a45de933419f488c6a6d5bcdfa41ecb3b03cd31adc66b09d6803a18220223",
+      "keys": [
+        "13a6fceb9808e4",
+        "1e92fda31363df",
+        "21f8f9cec89e47",
+        "3749418ff5f03d",
+        "38d32036208f6a",
+        "566d5d08035263",
+        "579e191a1ea3f2"
+      ]
+    },
+    {
+      "inputSha256": "8c771f2ccc3c79ada5ddad40caa7ce9a6f17666ce0790736c0ac06f4da217b40",
+      "keys": [
+        "5e8a6a7b7f2791",
+        "7a43153fb3ef50",
+        "7f99830a4b938c",
+        "7ff2cc827d3a64",
+        "80bedf1b8db466",
+        "85b2380104cccd",
+        "8eea6327dcdfc1"
+      ]
+    },
+    {
+      "inputSha256": "abefc1b854be679cbfa9f6a80b25e8843fd7a8d1113f4cfc107fb9efee8e90a4",
+      "keys": [
+        "92baf1c5a38922",
+        "9bd8ec42659645",
+        "9f6709c6dc7ae0",
+        "9ff46e5a6ca218",
+        "b30e4759619fd1",
+        "b5d2d808509e90",
+        "ba2b5972f7783b"
+      ]
+    },
+    {
+      "inputSha256": "b4f0195152581252dd0f64156845b3b2dd5014eb01ca814699320525e674ff05",
+      "keys": [
+        "ba5c2bc10feb1a",
+        "c288ce949b80c7",
+        "c88786643ff57a",
+        "cac6d313dc00a4",
+        "de29129e65987a",
+        "edb34719e7434a",
+        "f5b42a3c788e52"
+      ]
+    }
+  ],
+  "method": "Opaque IDs; short per-batch indices; no arm keys, routes, tools or conversation history. Responses captured before decoding.",
+  "systemSha256": "1603a070fcb1d242e4af399a7668c5bec13732072e991cd9457e4e3d4fc4c2ba"
+}

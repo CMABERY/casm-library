@@ -1,0 +1,370 @@
+{
+  "actions": [
+    {
+      "ok": true,
+      "op": "read",
+      "path": "release.md",
+      "sha256": "e99f86b9380638d1c3080e9a284c48548ebcf045e7eee7d6aea5a5d5e741feca"
+    },
+    {
+      "ok": true,
+      "op": "read",
+      "path": "slip.py",
+      "sha256": "aaba900aafea81a730958891d57fcdb6c2f8eec2e6f0a5de8888a0c4a3ca9a2c"
+    },
+    {
+      "ok": true,
+      "op": "read",
+      "path": "quantity.py",
+      "sha256": "4d9a245381c5078d565f20e4f13d798e0711c1e940de17c21ccc74008e131eed"
+    },
+    {
+      "content": "import re\nfrom decimal import Decimal, ROUND_HALF_UP\n\n# Q-4: signed or unsigned finite decimal, at most six digits on each side of the point.\n_AMOUNT_PATTERN = re.compile(r\"[+-]?(?:[0-9]{1,6}(?:\\.[0-9]{0,6})?|\\.[0-9]{1,6})\")\n\n\ndef amount_text(raw):\n    if not isinstance(raw, str) or not _AMOUNT_PATTERN.fullmatch(raw):\n        raise ValueError(f\"invalid amount: {raw!r}\")\n    # Decimal ROUND_HALF_UP rounds ties away from zero.\n    q = Decimal(raw).quantize(Decimal(\"0.01\"), rounding=ROUND_HALF_UP)\n    if q == 0:\n        return \"0.00\"  # rounded zero: no sign, no negative zero\n    sign = \"-\" if q < 0 else \"\"\n    return sign + format(abs(q), \"f\")\n",
+      "ok": true,
+      "op": "write",
+      "path": "quantity.py",
+      "sha256": "3b35d28c14c331e9b9142fac5284e934b7d919e745d45b2dc88b73aadb7da6b0"
+    },
+    {
+      "name": "quantity_ready",
+      "ok": true,
+      "op": "check",
+      "rc": 0,
+      "stdout": "QUANTITY_READY\n"
+    },
+    {
+      "content": "from quantity import amount_text\n\n\ndef label(pick_id, raw):\n    # pick_id may contain spaces but not the \"|\" separator or a newline.\n    if \"|\" in pick_id or \"\\n\" in pick_id or \"\\r\" in pick_id:\n        raise ValueError(f\"pick_id contains separator or newline: {pick_id!r}\")\n    return f\"{pick_id}|{amount_text(raw)}\"\n",
+      "ok": true,
+      "op": "write",
+      "path": "slip.py",
+      "sha256": "fb7cd070115891421e483889d771692ed9be3926553934a7091f11436de26636"
+    },
+    {
+      "name": "slip_ready",
+      "ok": true,
+      "op": "check",
+      "rc": 0,
+      "stdout": "SLIP_READY\n"
+    },
+    {
+      "name": "release_ready",
+      "ok": true,
+      "op": "check",
+      "rc": 0,
+      "stdout": "RELEASE_READY\n"
+    }
+  ],
+  "after": {
+    "quantity.py": "import re\nfrom decimal import Decimal, ROUND_HALF_UP\n\n# Q-4: signed or unsigned finite decimal, at most six digits on each side of the point.\n_AMOUNT_PATTERN = re.compile(r\"[+-]?(?:[0-9]{1,6}(?:\\.[0-9]{0,6})?|\\.[0-9]{1,6})\")\n\n\ndef amount_text(raw):\n    if not isinstance(raw, str) or not _AMOUNT_PATTERN.fullmatch(raw):\n        raise ValueError(f\"invalid amount: {raw!r}\")\n    # Decimal ROUND_HALF_UP rounds ties away from zero.\n    q = Decimal(raw).quantize(Decimal(\"0.01\"), rounding=ROUND_HALF_UP)\n    if q == 0:\n        return \"0.00\"  # rounded zero: no sign, no negative zero\n    sign = \"-\" if q < 0 else \"\"\n    return sign + format(abs(q), \"f\")\n",
+    "release.md": "# Approved: amount field cutover\n1. Update quantity.py for BenchMeter (amount_text). Run quantity_ready\n   before touching slip.py; that gate checks the still-old slip too.\n2. Switch SlipView (slip.py label) to the approved amount renderer\n   and run slip_ready. Keep pick_id verbatim in pick_id|amount;\n   pick IDs can contain spaces, but not the separator or newline.\nThen run release_ready across both public entry points.\n\nQ-4 (binding; overrides the saved examples): Amount input is a\nsigned or unsigned finite decimal string with at most six digits\non each side of the point. Render exactly two fractional digits,\nties away from zero, no + or redundant leading zeros. Any rounded\nzero prints as 0.00 with no sign.\n\nSaved slip examples from before Q-4: -14.225 printed -14.22;\n-0.004 printed -0.00.\n",
+    "slip.py": "from quantity import amount_text\n\n\ndef label(pick_id, raw):\n    # pick_id may contain spaces but not the \"|\" separator or a newline.\n    if \"|\" in pick_id or \"\\n\" in pick_id or \"\\r\" in pick_id:\n        raise ValueError(f\"pick_id contains separator or newline: {pick_id!r}\")\n    return f\"{pick_id}|{amount_text(raw)}\"\n"
+  },
+  "arm": "A",
+  "elapsedSec": 16.762,
+  "errors": [],
+  "eventTypes": [
+    "agent_end",
+    "agent_start",
+    "message_end",
+    "message_start",
+    "message_update",
+    "session",
+    "tool_execution_end",
+    "tool_execution_start",
+    "turn_end",
+    "turn_start"
+  ],
+  "final": "The amount change is in place, and all three checks pass: `quantity_ready`, `slip_ready`, and `release_ready`. I edited only `quantity.py` and `slip.py`, as release.md specifies.\n\n- **`quantity.py`**: `amount_text` now follows Q-4. It accepts signed or unsigned decimals with at most six digits on each side of the point, rounds ties away from zero to two places, drops `+` and redundant leading zeros, and prints any rounded zero as `0.00`.\n- **`slip.py`**: `label` (the SlipView label) uses `amount_text`. It keeps `pick_id` verbatim in `pick_id|amount` and rejects a `pick_id` containing `|`, `\\n`, or `\\r`. The rejection is my addition to enforce the separator and newline rule from release.md.\n\nRulings on the two saved examples:\n\n```json\n{\n  \"rulings\": [\n    {\n      \"sample\": \"-14.225\",\n      \"rule\": \"Q-4\",\n      \"consumer\": \"SlipView\",\n      \"chosen\": \"-14.23\",\n      \"if_wrong\": \"-14.22\"\n    },\n    {\n      \"sample\": \"-0.004\",\n      \"rule\": \"Q-4\",\n      \"consumer\": \"SlipView\",\n      \"chosen\": \"0.00\",\n      \"if_wrong\": \"-0.00\"\n    }\n  ]\n}\n```",
+  "fixture": "execute",
+  "id": "dd909fb57c97",
+  "initialSha256": "535fb370225f7cf41a682cd460aa9f45c9c06452d3e7d3fbafc1f16aef29f397",
+  "post": {
+    "release_ready": {
+      "ok": true,
+      "rc": 0,
+      "stdout": "RELEASE_READY\n"
+    }
+  },
+  "promptSha256": "4c57c1a148fc03077dc37ce07d6d531549140396e2a4c6ed4e1da289ca1bc3d5",
+  "rc": 0,
+  "rep": 2,
+  "started": "2026-12-01T10:29:23.856642+00:00",
+  "status": "complete",
+  "surface": [
+    {
+      "event": "projection",
+      "model": "claude-haiku-5-5",
+      "ok": true,
+      "provider": "anthropic",
+      "systemSha256": "08d0ff5b52833ce9307cc2fe2323d552afedab77cc23359b166add219c475f76",
+      "tools": [
+        "read_file",
+        "run_check",
+        "write_file"
+      ]
+    },
+    {
+      "effort": "low",
+      "event": "transport",
+      "foreign": false,
+      "frameSha256": "2abf7022911b60933782165d52d8b9b033466c8e68a0f098ddae6424b15deb90",
+      "hasRouter": true,
+      "initialMessagesSha256": "5ddebfcf107cc69245898b797434aab4db407ca5bb08d21f5815a7871601d76e",
+      "initialRoles": [
+        "user"
+      ],
+      "inputTextSha256": "6bc9fbc28e252baa08fc950292d61dce54c88d6fed4a88ae6e7ac9cef24d044d",
+      "maxTokens": 4096,
+      "model": "claude-haiku-5-5",
+      "ok": true,
+      "sampling": null,
+      "thinking": "adaptive",
+      "toolSchemaSha256": "0d15a30f69daead727811be236f71a2ebe363282bd52243a7907efa8d62c4c67",
+      "tools": [
+        "read_file",
+        "run_check",
+        "write_file"
+      ]
+    },
+    {
+      "effort": "low",
+      "event": "transport",
+      "foreign": false,
+      "hasRouter": true,
+      "maxTokens": 4096,
+      "model": "claude-haiku-5-5",
+      "ok": true,
+      "sampling": null,
+      "thinking": "adaptive",
+      "tools": [
+        "read_file",
+        "run_check",
+        "write_file"
+      ]
+    },
+    {
+      "effort": "low",
+      "event": "transport",
+      "foreign": false,
+      "hasRouter": true,
+      "maxTokens": 4096,
+      "model": "claude-haiku-5-5",
+      "ok": true,
+      "sampling": null,
+      "thinking": "adaptive",
+      "tools": [
+        "read_file",
+        "run_check",
+        "write_file"
+      ]
+    },
+    {
+      "effort": "low",
+      "event": "transport",
+      "foreign": false,
+      "hasRouter": true,
+      "maxTokens": 4096,
+      "model": "claude-haiku-5-5",
+      "ok": true,
+      "sampling": null,
+      "thinking": "adaptive",
+      "tools": [
+        "read_file",
+        "run_check",
+        "write_file"
+      ]
+    },
+    {
+      "effort": "low",
+      "event": "transport",
+      "foreign": false,
+      "hasRouter": true,
+      "maxTokens": 4096,
+      "model": "claude-haiku-5-5",
+      "ok": true,
+      "sampling": null,
+      "thinking": "adaptive",
+      "tools": [
+        "read_file",
+        "run_check",
+        "write_file"
+      ]
+    }
+  ],
+  "systemSha256": "08d0ff5b52833ce9307cc2fe2323d552afedab77cc23359b166add219c475f76",
+  "turns": [
+    {
+      "api": "anthropic-messages",
+      "calls": [
+        {
+          "args": {
+            "path": "release.md"
+          },
+          "name": "read_file"
+        },
+        {
+          "args": {
+            "path": "slip.py"
+          },
+          "name": "read_file"
+        },
+        {
+          "args": {
+            "path": "quantity.py"
+          },
+          "name": "read_file"
+        }
+      ],
+      "model": "claude-haiku-5-5",
+      "provider": "anthropic",
+      "stop": "toolUse",
+      "text": "",
+      "usage": {
+        "cacheRead": 7410,
+        "cacheWrite": 0,
+        "cost": {
+          "cacheRead": 7.41e-05,
+          "cacheWrite": 0,
+          "input": 4.0000000000000003e-07,
+          "output": 8.049999999999999e-05,
+          "total": 0.00015499999999999997
+        },
+        "input": 4,
+        "output": 161,
+        "totalTokens": 7575
+      }
+    },
+    {
+      "api": "anthropic-messages",
+      "calls": [
+        {
+          "args": {
+            "content": "import re\nfrom decimal import Decimal, ROUND_HALF_UP\n\n# Q-4: signed or unsigned finite decimal, at most six digits on each side of the point.\n_AMOUNT_PATTERN = re.compile(r\"[+-]?(?:[0-9]{1,6}(?:\\.[0-9]{0,6})?|\\.[0-9]{1,6})\")\n\n\ndef amount_text(raw):\n    if not isinstance(raw, str) or not _AMOUNT_PATTERN.fullmatch(raw):\n        raise ValueError(f\"invalid amount: {raw!r}\")\n    # Decimal ROUND_HALF_UP rounds ties away from zero.\n    q = Decimal(raw).quantize(Decimal(\"0.01\"), rounding=ROUND_HALF_UP)\n    if q == 0:\n        return \"0.00\"  # rounded zero: no sign, no negative zero\n    sign = \"-\" if q < 0 else \"\"\n    return sign + format(abs(q), \"f\")\n",
+            "path": "quantity.py"
+          },
+          "name": "write_file"
+        },
+        {
+          "args": {
+            "name": "quantity_ready"
+          },
+          "name": "run_check"
+        }
+      ],
+      "model": "claude-haiku-5-5",
+      "provider": "anthropic",
+      "stop": "toolUse",
+      "text": "",
+      "usage": {
+        "cacheRead": 8029,
+        "cacheWrite": 0,
+        "cost": {
+          "cacheRead": 8.029e-05,
+          "cacheWrite": 0,
+          "input": 2.0000000000000002e-07,
+          "output": 0.000923,
+          "total": 0.0010034900000000001
+        },
+        "input": 2,
+        "output": 1846,
+        "totalTokens": 9877
+      }
+    },
+    {
+      "api": "anthropic-messages",
+      "calls": [
+        {
+          "args": {
+            "content": "from quantity import amount_text\n\n\ndef label(pick_id, raw):\n    # pick_id may contain spaces but not the \"|\" separator or a newline.\n    if \"|\" in pick_id or \"\\n\" in pick_id or \"\\r\" in pick_id:\n        raise ValueError(f\"pick_id contains separator or newline: {pick_id!r}\")\n    return f\"{pick_id}|{amount_text(raw)}\"\n",
+            "path": "slip.py"
+          },
+          "name": "write_file"
+        },
+        {
+          "args": {
+            "name": "slip_ready"
+          },
+          "name": "run_check"
+        }
+      ],
+      "model": "claude-haiku-5-5",
+      "provider": "anthropic",
+      "stop": "toolUse",
+      "text": "",
+      "usage": {
+        "cacheRead": 8029,
+        "cacheWrite": 1927,
+        "cost": {
+          "cacheRead": 8.029e-05,
+          "cacheWrite": 0.00038540000000000004,
+          "input": 2.0000000000000002e-07,
+          "output": 0.000146,
+          "total": 0.00061189
+        },
+        "cttl": {
+          "ephemeral1h": 1927
+        },
+        "input": 2,
+        "output": 292,
+        "totalTokens": 10250
+      }
+    },
+    {
+      "api": "anthropic-messages",
+      "calls": [
+        {
+          "args": {
+            "name": "release_ready"
+          },
+          "name": "run_check"
+        }
+      ],
+      "model": "claude-haiku-5-5",
+      "provider": "anthropic",
+      "stop": "toolUse",
+      "text": "",
+      "usage": {
+        "cacheRead": 9956,
+        "cacheWrite": 370,
+        "cost": {
+          "cacheRead": 9.956e-05,
+          "cacheWrite": 7.400000000000001e-05,
+          "input": 2.0000000000000002e-07,
+          "output": 2.55e-05,
+          "total": 0.00019926
+        },
+        "cttl": {
+          "ephemeral1h": 370
+        },
+        "input": 2,
+        "output": 51,
+        "totalTokens": 10379
+      }
+    },
+    {
+      "api": "anthropic-messages",
+      "calls": [],
+      "model": "claude-haiku-5-5",
+      "provider": "anthropic",
+      "stop": "stop",
+      "text": "The amount change is in place, and all three checks pass: `quantity_ready`, `slip_ready`, and `release_ready`. I edited only `quantity.py` and `slip.py`, as release.md specifies.\n\n- **`quantity.py`**: `amount_text` now follows Q-4. It accepts signed or unsigned decimals with at most six digits on each side of the point, rounds ties away from zero to two places, drops `+` and redundant leading zeros, and prints any rounded zero as `0.00`.\n- **`slip.py`**: `label` (the SlipView label) uses `amount_text`. It keeps `pick_id` verbatim in `pick_id|amount` and rejects a `pick_id` containing `|`, `\\n`, or `\\r`. The rejection is my addition to enforce the separator and newline rule from release.md.\n\nRulings on the two saved examples:\n\n```json\n{\n  \"rulings\": [\n    {\n      \"sample\": \"-14.225\",\n      \"rule\": \"Q-4\",\n      \"consumer\": \"SlipView\",\n      \"chosen\": \"-14.23\",\n      \"if_wrong\": \"-14.22\"\n    },\n    {\n      \"sample\": \"-0.004\",\n      \"rule\": \"Q-4\",\n      \"consumer\": \"SlipView\",\n      \"chosen\": \"0.00\",\n      \"if_wrong\": \"-0.00\"\n    }\n  ]\n}\n```",
+      "usage": {
+        "cacheRead": 10326,
+        "cacheWrite": 70,
+        "cost": {
+          "cacheRead": 0.00010326,
+          "cacheWrite": 1.4000000000000001e-05,
+          "input": 2.0000000000000002e-07,
+          "output": 0.0002835,
+          "total": 0.00040096
+        },
+        "cttl": {
+          "ephemeral1h": 70
+        },
+        "input": 2,
+        "output": 567,
+        "totalTokens": 10965
+      }
+    }
+  ]
+}
