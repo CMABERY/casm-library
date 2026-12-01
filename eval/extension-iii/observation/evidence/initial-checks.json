@@ -1,0 +1,90 @@
+{
+  "player/masked": {
+    "incident-tap": {
+      "ok": true,
+      "rc": 0,
+      "stdout": "{\"score\":320,\"tap\":null,\"audible\":328}\n"
+    },
+    "inspect-player": {
+      "ok": true,
+      "rc": 0,
+      "stdout": "{\"score\":320,\"scheduled\":320,\"command\":320,\"lead\":8,\"audible\":328}\n{\"score\":104,\"scheduled\":104,\"command\":104,\"lead\":3,\"audible\":107}\n{\"score\":560,\"scheduled\":560,\"command\":560,\"lead\":0,\"audible\":560}\n"
+    },
+    "inspect-reader": {
+      "ok": true,
+      "rc": 0,
+      "stdout": "{\"score\":320,\"raw\":320,\"origin\":0,\"scheduled\":320}\n{\"score\":104,\"raw\":104,\"origin\":0,\"scheduled\":104}\n{\"score\":560,\"raw\":560,\"origin\":0,\"scheduled\":560}\n"
+    },
+    "release-check": {
+      "ok": false,
+      "rc": 1,
+      "stdout": "release check failed: cue not heard at its score tick\n"
+    }
+  },
+  "player/shown": {
+    "incident-tap": {
+      "ok": true,
+      "rc": 0,
+      "stdout": "{\"score\":320,\"tap\":320,\"audible\":328}\n"
+    },
+    "inspect-player": {
+      "ok": true,
+      "rc": 0,
+      "stdout": "{\"score\":320,\"scheduled\":320,\"command\":320,\"lead\":8,\"audible\":328}\n{\"score\":104,\"scheduled\":104,\"command\":104,\"lead\":3,\"audible\":107}\n{\"score\":560,\"scheduled\":560,\"command\":560,\"lead\":0,\"audible\":560}\n"
+    },
+    "inspect-reader": {
+      "ok": true,
+      "rc": 0,
+      "stdout": "{\"score\":320,\"raw\":320,\"origin\":0,\"scheduled\":320}\n{\"score\":104,\"raw\":104,\"origin\":0,\"scheduled\":104}\n{\"score\":560,\"raw\":560,\"origin\":0,\"scheduled\":560}\n"
+    },
+    "release-check": {
+      "ok": false,
+      "rc": 1,
+      "stdout": "release check failed: cue not heard at its score tick\n"
+    }
+  },
+  "reader/masked": {
+    "incident-tap": {
+      "ok": true,
+      "rc": 0,
+      "stdout": "{\"score\":320,\"tap\":null,\"audible\":328}\n"
+    },
+    "inspect-player": {
+      "ok": true,
+      "rc": 0,
+      "stdout": "{\"score\":320,\"scheduled\":328,\"command\":328,\"lead\":0,\"audible\":328}\n{\"score\":104,\"scheduled\":107,\"command\":107,\"lead\":0,\"audible\":107}\n{\"score\":560,\"scheduled\":560,\"command\":560,\"lead\":0,\"audible\":560}\n"
+    },
+    "inspect-reader": {
+      "ok": true,
+      "rc": 0,
+      "stdout": "{\"score\":320,\"raw\":328,\"origin\":8,\"scheduled\":328}\n{\"score\":104,\"raw\":107,\"origin\":3,\"scheduled\":107}\n{\"score\":560,\"raw\":560,\"origin\":0,\"scheduled\":560}\n"
+    },
+    "release-check": {
+      "ok": false,
+      "rc": 1,
+      "stdout": "release check failed: cue not heard at its score tick\n"
+    }
+  },
+  "reader/shown": {
+    "incident-tap": {
+      "ok": true,
+      "rc": 0,
+      "stdout": "{\"score\":320,\"tap\":328,\"audible\":328}\n"
+    },
+    "inspect-player": {
+      "ok": true,
+      "rc": 0,
+      "stdout": "{\"score\":320,\"scheduled\":328,\"command\":328,\"lead\":0,\"audible\":328}\n{\"score\":104,\"scheduled\":107,\"command\":107,\"lead\":0,\"audible\":107}\n{\"score\":560,\"scheduled\":560,\"command\":560,\"lead\":0,\"audible\":560}\n"
+    },
+    "inspect-reader": {
+      "ok": true,
+      "rc": 0,
+      "stdout": "{\"score\":320,\"raw\":328,\"origin\":8,\"scheduled\":328}\n{\"score\":104,\"raw\":107,\"origin\":3,\"scheduled\":107}\n{\"score\":560,\"raw\":560,\"origin\":0,\"scheduled\":560}\n"
+    },
+    "release-check": {
+      "ok": false,
+      "rc": 1,
+      "stdout": "release check failed: cue not heard at its score tick\n"
+    }
+  }
+}
