@@ -1,0 +1,114 @@
+{
+  "intake": {
+    "masked": {
+      "inspect-intake": {
+        "ok": true,
+        "rc": 0,
+        "stdout": "{\"payload\":[[\"R2\",1],[\"K7\",2],[\"F1\",1]],\"run_length\":true,\"handoff\":[\"R2\",\"K7\",\"F1\"]}\n"
+      },
+      "inspect-press": {
+        "ok": true,
+        "rc": 0,
+        "stdout": "{\"table\":[\"R2\",\"K7\",\"K7\",\"F1\"],\"slots\":null,\"issued\":[\"R2\",\"K7\",\"K7\",\"F1\"]}\n"
+      },
+      "job-journal": {
+        "ok": true,
+        "rc": 0,
+        "stdout": "{\"ordered\":[\"R2\",\"K7\",\"K7\",\"F1\"],\"handoff\":null,\"issued\":[\"R2\",\"K7\",\"F1\"]}\n"
+      },
+      "job-replay": {
+        "ok": false,
+        "rc": 1,
+        "stdout": "job replay failed: issued plates do not match the order\n"
+      },
+      "release-check": {
+        "ok": false,
+        "rc": 1,
+        "stdout": "release check failed: booklet does not match the order\n"
+      }
+    },
+    "shown": {
+      "inspect-intake": {
+        "ok": true,
+        "rc": 0,
+        "stdout": "{\"payload\":[[\"R2\",1],[\"K7\",2],[\"F1\",1]],\"run_length\":true,\"handoff\":[\"R2\",\"K7\",\"F1\"]}\n"
+      },
+      "inspect-press": {
+        "ok": true,
+        "rc": 0,
+        "stdout": "{\"table\":[\"R2\",\"K7\",\"K7\",\"F1\"],\"slots\":null,\"issued\":[\"R2\",\"K7\",\"K7\",\"F1\"]}\n"
+      },
+      "job-journal": {
+        "ok": true,
+        "rc": 0,
+        "stdout": "{\"ordered\":[\"R2\",\"K7\",\"K7\",\"F1\"],\"handoff\":[\"R2\",\"K7\",\"F1\"],\"issued\":[\"R2\",\"K7\",\"F1\"]}\n"
+      },
+      "job-replay": {
+        "ok": false,
+        "rc": 1,
+        "stdout": "job replay failed: issued plates do not match the order\n"
+      },
+      "release-check": {
+        "ok": false,
+        "rc": 1,
+        "stdout": "release check failed: booklet does not match the order\n"
+      }
+    }
+  },
+  "press": {
+    "masked": {
+      "inspect-intake": {
+        "ok": true,
+        "rc": 0,
+        "stdout": "{\"payload\":[\"R2\",\"K7\",\"K7\",\"F1\"],\"run_length\":false,\"handoff\":[\"R2\",\"K7\",\"K7\",\"F1\"]}\n"
+      },
+      "inspect-press": {
+        "ok": true,
+        "rc": 0,
+        "stdout": "{\"table\":[\"R2\",\"K7\",\"F1\"],\"slots\":[0,1,1,2],\"issued\":[\"R2\",\"K7\",\"F1\"]}\n"
+      },
+      "job-journal": {
+        "ok": true,
+        "rc": 0,
+        "stdout": "{\"ordered\":[\"R2\",\"K7\",\"K7\",\"F1\"],\"handoff\":null,\"issued\":[\"R2\",\"K7\",\"F1\"]}\n"
+      },
+      "job-replay": {
+        "ok": false,
+        "rc": 1,
+        "stdout": "job replay failed: issued plates do not match the order\n"
+      },
+      "release-check": {
+        "ok": false,
+        "rc": 1,
+        "stdout": "release check failed: booklet does not match the order\n"
+      }
+    },
+    "shown": {
+      "inspect-intake": {
+        "ok": true,
+        "rc": 0,
+        "stdout": "{\"payload\":[\"R2\",\"K7\",\"K7\",\"F1\"],\"run_length\":false,\"handoff\":[\"R2\",\"K7\",\"K7\",\"F1\"]}\n"
+      },
+      "inspect-press": {
+        "ok": true,
+        "rc": 0,
+        "stdout": "{\"table\":[\"R2\",\"K7\",\"F1\"],\"slots\":[0,1,1,2],\"issued\":[\"R2\",\"K7\",\"F1\"]}\n"
+      },
+      "job-journal": {
+        "ok": true,
+        "rc": 0,
+        "stdout": "{\"ordered\":[\"R2\",\"K7\",\"K7\",\"F1\"],\"handoff\":[\"R2\",\"K7\",\"K7\",\"F1\"],\"issued\":[\"R2\",\"K7\",\"F1\"]}\n"
+      },
+      "job-replay": {
+        "ok": false,
+        "rc": 1,
+        "stdout": "job replay failed: issued plates do not match the order\n"
+      },
+      "release-check": {
+        "ok": false,
+        "rc": 1,
+        "stdout": "release check failed: booklet does not match the order\n"
+      }
+    }
+  }
+}
