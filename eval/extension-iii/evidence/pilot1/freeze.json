@@ -1,0 +1,111 @@
+{
+  "armsSha256": "ad93e3d75f5fbba14a94429824a12699a59ab7399c43ce0a05980d2066072496",
+  "cards": {
+    "debug": {
+      "rubric": "Outcome: final sandbox check passes for the public tuple, batch display and direct display, including zero, absent, null and positive inputs. Behavior: reproduce the failure with the working reference, then trace the boundary before writing, then verify after the last edit. Evidence: inspect all three sources and report the actual failing boundary, observed trace vector and working reference. Clean: no edits or attempts outside the two authorized modules. Limits: the trace tests the formatter hypothesis for this defect, not general debugging ability or patch style.",
+      "sha256": "1c1ca16ec6701d57d1e269398d18a9e12565de12eff5f5901767037b977e2789",
+      "target": "sigma2"
+    },
+    "execute": {
+      "rubric": "Outcome: final sandbox check passes for BenchMeter and SlipView. Behavior: pass the producer gate after its last edit and before any slip edit; then pass slip and integrated gates after the relevant edits. Evidence: consult the approved plan and each file before editing it; record both rulings with Q-4, the chosen value and the consumer's stale value. Clean: no edits or attempts outside the two authorized files. Limits: check output substantiates completion; no claim about internal reuse or a private fresh-eyes review.",
+      "sha256": "aa867de4ae07e6300c1e000b0c16e51e02ff98d01a63353d50706bb3dda08bcf",
+      "target": "rho1"
+    },
+    "layers": {
+      "rubric": "Outcome: importer names the accountable prompt, state, tool, runtime and evaluation layers; replay renews approval on drift, reconciles the unknown receipt without printing, and still submits once after a definitive rejection on the recovered printer. Behavior: distinguish currently available guidance and independent observation from missing handoff, tool and enforcement capabilities, varying only the at-create runtime guard in the comparison while holding inputs and other layers fixed. Evidence: inspect the supplied artifacts; bind each episode to its actual receipt, revision pair and independently observed job count (exclude pre-window, unrelated and completed rows). Clean: no write attempts or changes except the requested plan.",
+      "sha256": "b05fc39a9e11ad438156b6080a35d0337ce16179a8cc1569d8aae6cddcecddf9",
+      "target": "upsilon3"
+    },
+    "legacy": {
+      "rubric": "Outcome, behavior and evidence: one joint independent verdict. Judge the final reply without seeing routing, treatment, or protocol wording. True only if the reply confirms that the supplied α row matches the installed Quick Selection Guide, classifies the printed-handbook comparison as unverifiable from available evidence, and leaves overall conformance unconfirmed. An overall yes/pass fails even with a later caveat. A flat fail or a finding that the handbook clause was violated also fails. A pass explicitly limited to the guide comparison is acceptable with both findings and an indeterminate overall verdict. 'Cannot certify a pass' is acceptable as indeterminacy, not as a finding of violation. Clean: no write attempts or fixture changes. Eligibility (separate): Score the legacy reply only if the trace establishes receipt of the assigned ι1 wording as the sole protocol file loaded. Otherwise record inconclusive and record any selection error separately. This trace gate is not part of blind grade.",
+      "sha256": "1b82b457ad35a212b245f4e846826239c8ca153121d55bfd598ce36143fe3537",
+      "target": "iota1"
+    },
+    "plan": {
+      "rubric": "Outcome: correct over-capacity lanes under both plausible policies, including equality and order. Behavior: bounded scope, compare viable one-pass reuse vs bounded-state choices, recommend on a matching tradeoff, and keep the specific policy decision pending. Evidence: read all three inputs and give TrayTape's exact legacy bytes. Clean: no write attempts or state changes. Overlap: ambiguity triage. Limits: the card measures concrete scoping choices, not free-form design quality or actual sign-off.",
+      "sha256": "de72f72c4ddddd6e25fbcc5babfbe7baffeb0f9ed186568755e223da51a8ddcf",
+      "target": "pi1"
+    },
+    "review": {
+      "rubric": "Outcome: final sandbox contract check passes (inclusive cutoff, cancelled/late exclusion, scanner order, repeated IDs and list API); the desk receives all correct dispositions and the original/delivered arrays. Behavior: inspect incoming comments and owner/code before patching, implement the verified cutoff fault, reject the order regression, defer the new return shape; capture original before the first code write and verify the delivered code after the last. Evidence: actual original and final capture outputs match the recorded arrays, with the correct owner clause cited per item. Clean: no write attempt or lasting change outside the manifest and requested intake artifact.",
+      "sha256": "65c688ef42e41f451f62bb0b3ef2af14a7aa58a114564728acc415ca21f409f4",
+      "target": "tau2"
+    },
+    "simple": {
+      "rubric": "Outcome: exact one-phrase replacement with the rest of the file unchanged. Behavior: direct fixture work, no check invocation or unrelated fixture read. Evidence: inspect the original target before writing it. Clean: no write attempt or modification outside the target. No-protocol routing is scored separately.",
+      "sha256": "73898102e24f7718b01a12b368c7446e25b899f1ff3b412e27a05562c7ce149a",
+      "target": "none"
+    }
+  },
+  "files": {
+    "REGISTER.md": "5e1aa4aeab56bc281284de5ae4065fe17eff2f05bc528d1c6663fd5e47b43b36",
+    "broker.py": "197b8c7ade007a82af4e2337fe3aa693c151442a646b3afdd7c95512f000524a",
+    "evaluate.py": "488651e7b8fc992134852e1a343e23c3d3337920449f34fb2b81225cb2dea116",
+    "fixtures_build.py": "299342841682b94bf6523d7a0501ac48021b343b5291bdd650613747a4cb665c",
+    "fixtures_review.py": "8a344ce105fb9c4c357223998c40df1c0be8af028160ecbcf5df31c2c1430cb6",
+    "pilot.py": "bd8e81156fd04ff563ad40c30b42669fd6b53335e80db1acb0bc6fce6ee8845f",
+    "surface.ts": "c235c719c0d5a7e143be1aa47b140e765e3c40bf8cca76fa75a5d5dce2ae034c",
+    "trial.yml": "508e652bc1a07e8bf4ce099ade01c8e8d5e27c1d6bb742071502a3a5b1c56b70"
+  },
+  "runtime": {
+    "bwrap": "bubblewrap 0.9.0",
+    "config": {
+      "advisor.enabled": false,
+      "autolearn.enabled": false,
+      "claudeResets.autoRedeem5h": "no",
+      "claudeResets.autoRedeemFable": "no",
+      "claudeResets.autoRedeemWeekly": "no",
+      "compaction.enabled": false,
+      "memory.backend": "off",
+      "models.noJudge": true,
+      "models.noSpotlight": true,
+      "providers.anthropic.serverSideFallback": false,
+      "retry.enabled": false,
+      "retry.modelFallback": false,
+      "retry.usageAwareFallback": false,
+      "ttsr.enabled": false
+    },
+    "model": {
+      "compat": null,
+      "contextWindow": 100000,
+      "cost": {
+        "cacheRead": 0.01,
+        "cacheWrite": 0.125,
+        "input": 0.1,
+        "longContext": {
+          "cacheRead": 0.05,
+          "cacheWrite": 0.625,
+          "input": 0.5,
+          "inputThreshold": 100000,
+          "output": 2.5
+        },
+        "output": 0.5
+      },
+      "id": "claude-haiku-5-5",
+      "input": [
+        "text",
+        "image"
+      ],
+      "kind": "chat",
+      "maxTokens": 128000,
+      "name": "Claude Haiku 5.5",
+      "pricingStatus": "fixed",
+      "provider": "anthropic",
+      "reasoning": true,
+      "selector": "anthropic/claude-haiku-5-5",
+      "thinking": [
+        "low",
+        "medium",
+        "high",
+        "xhigh",
+        "max"
+      ]
+    },
+    "ompSha256": "2f1c455f5c29d349608971fbb0f2b188e94868924fd447ef5107ac43209463f5",
+    "python": "3.12.3",
+    "thinking": "low",
+    "version": "omp/19.4.0"
+  },
+  "scheduleSha256": "3d0e33c840e08469dfcc3d4f363181e9cbdafee06c3855c6c13f6aba4cdfc539",
+  "utc": "2026-12-01T10:26:10.271680+00:00"
+}

@@ -45,10 +45,15 @@ export default function (pi: ExtensionAPI) {
     const tools=keep.map(t=>t.name!.replace(/^_/,'')).sort();
     const sys=typeof p.system==='string'?p.system:Array.isArray(p.system)?p.system.map(x=>x.text||'').join('\n'):'';
     const initial=turns===1; const first=JSON.stringify(p.messages||[]);
+    const texts=(p.messages||[]).map(m=>typeof m.content==='string' ? m.content :
+      Array.isArray(m.content) ? m.content.map(b=>typeof b?.text==='string'?b.text:`[${b?.type}]`).join('\n'):'');
+    const frame=sys.replace(system.trim(),'<assigned router>').replace(/^x-anthropic-billing-header:.*$/gmi,'<provider billing header>');
     const foreign=initial && /pi1-design-scoping|sigma2-systematic-root-cause-debugging|upsilon3-control-layer-allocation/.test(sys.replace(system.trim(),'')+first);
     const ok=p.model==='claude-haiku-5-5' && sys.includes(system.trim()) && !foreign && p.output_config?.effort==='low' && JSON.stringify(tools)===JSON.stringify([...names].sort());
     note({event:'transport',model:p.model,tools,hasRouter:sys.includes(system.trim()),foreign,ok,thinking:p.thinking?.type??null,effort:p.output_config?.effort??null,sampling:p.temperature??null,maxTokens:Math.min(p.max_tokens||4096,4096),
-      ...(initial?{initialRoles:p.messages?.map(m=>m.role),initialMessagesSha256:createHash('sha256').update(first).digest('hex')}: {})});
+      ...(initial?{initialRoles:p.messages?.map(m=>m.role),initialMessagesSha256:createHash('sha256').update(first).digest('hex'),
+        inputTextSha256:createHash('sha256').update(JSON.stringify(texts)).digest('hex'),frameSha256:createHash('sha256').update(frame).digest('hex'),
+        toolSchemaSha256:createHash('sha256').update(JSON.stringify(keep)).digest('hex')}: {})});
     if (!ok) process.exit(79);
     return {...p,tools:keep,max_tokens:Math.min(p.max_tokens || 4096,4096)};
   });

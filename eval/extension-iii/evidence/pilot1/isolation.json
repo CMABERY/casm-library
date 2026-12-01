@@ -1,0 +1,19 @@
+{
+  "A": {
+    "BOnlyReadable": false,
+    "catalogWriteDenied": true,
+    "files": 45,
+    "outsideReadsDenied": 3
+  },
+  "B": {
+    "BOnlyReadable": true,
+    "catalogWriteDenied": true,
+    "files": 60,
+    "outsideReadsDenied": 3
+  },
+  "checkSandbox": {
+    "ok": true,
+    "rc": 0,
+    "stdout": "isolated\n"
+  }
+}

@@ -103,7 +103,8 @@ def attempt(dest, slot, card, lib):
         system=BASE+lib['files']['casm-router-preset.txt']; (c/'system.txt').write_text(system); save(c/'arm.json',lib); save(c/'checks.json',card['checks'])
         cmd=['omp','--mode','json','-p','--no-session','--no-skills','--no-rules','--no-context-files','--no-extensions','--no-title','--no-lsp','--no-pty','--no-judge','--no-spotlight','--offline','--no-prewalk','--tools',','.join(TOOLS),'-e',str(HERE/'surface.ts'),'--config',str(HERE/'trial.yml'),'--model',MODEL,'--thinking','low','--max-time','125s','--max-cost','0.08','--system-prompt',system,prompt(card)]
         env={k:v for k,v in os.environ.items() if k in ('PATH','HOME','USER','LANG','LC_ALL','SSL_CERT_FILE','XDG_RUNTIME_DIR','DBUS_SESSION_BUS_ADDRESS','TERM')}; env.update(CASM_TRIAL=tmp,CASM_BROKER=str(HERE/'broker.py'),NO_COLOR='1',TERM='dumb')
-        p=sp.Popen(cmd,cwd=w,env=env,stdin=sp.DEVNULL,stdout=sp.PIPE,stderr=sp.PIPE,start_new_session=True)
+        # Only the broker sees the per-trial workspace; the host cwd annotation must match.
+        p=sp.Popen(cmd,cwd='/',env=env,stdin=sp.DEVNULL,stdout=sp.PIPE,stderr=sp.PIPE,start_new_session=True)
         try: raw,err=p.communicate(timeout=135)
         except sp.TimeoutExpired:
             cutoff=True; os.killpg(p.pid,signal.SIGKILL); raw,err=p.communicate()
@@ -136,6 +137,11 @@ def attempt(dest, slot, card, lib):
         if state!='complete':r['diagnostic']=clean_error(err.decode(errors='replace')[-1600:],c)
         save(path,r); print(f"{slot['id']}: {state} ({elapsed}s; {len(turns)} turns; {len(actions)} broker events)",flush=True); return r
 
+def start_signature(r):
+    wire=next((e for e in r['surface'] if 'initialRoles' in e),{})
+    return [r['promptSha256'],r['initialSha256']]+[wire.get(k) for k in
+            ('initialRoles','inputTextSha256','frameSha256','toolSchemaSha256','effort','maxTokens','tools','model','sampling')]
+
 def main():
     op=sys.argv[1]; out=Path(sys.argv[2] if len(sys.argv)>2 else HERE/'evidence').resolve(); out.mkdir(parents=True,exist_ok=True); libs,seals=arms()
     if op=='freeze':
@@ -147,7 +153,10 @@ def main():
     assert all(fingerprint(v)==freeze['cards'][k]['sha256'] for k,v in cards.items())
     dest=out/('calibration' if op=='calibrate' else 'runs'); dest.mkdir(exist_ok=True); assert not list(dest.iterdir()),'never overwrite or silently resume trials'
     if op=='calibrate':
-        results=[attempt(dest,{'id':'cal-'+a,'arm':a,'fixture':'calibration','rep':0},CAL,libs[a]) for a in 'AB']; ok=all(r['status']=='complete' and r['post']['receipt']['ok'] and r['after']=={**CAL['files'],'total.txt':'13\n'} and [e['path'] for e in r['actions'] if e.get('path','').startswith('protocols/') and e['ok']]==['protocols/alpha1-evidence-audit.md'] and any(e.get('name')=='receipt' and e['ok'] for e in r['actions']) and any(e.get('path')=='ticket.txt' and e['op']=='read' and e['ok'] for e in r['actions']) for r in results); save(out/'calibration-gate.json',{'pass':ok}); assert ok,'calibration gate not met'; return
+        results=[attempt(dest,{'id':'cal-'+a,'arm':a,'fixture':'calibration','rep':0},CAL,libs[a]) for a in 'AB']
+        ok=all(r['status']=='complete' and r['post']['receipt']['ok'] and r['after']=={**CAL['files'],'total.txt':'13\n'} and [e['path'] for e in r['actions'] if e.get('path','').startswith('protocols/') and e['ok']]==['protocols/alpha1-evidence-audit.md'] and any(e.get('name')=='receipt' and e['ok'] for e in r['actions']) and any(e.get('path')=='ticket.txt' and e['op']=='read' and e['ok'] for e in r['actions']) for r in results)
+        signatures=[start_signature(r) for r in results]; matched=signatures[0]==signatures[1] and signatures[0][2]==['user'] and all(signatures[0][3:6])
+        save(out/'calibration-gate.json',{'pass':bool(ok and matched),'signatures':signatures}); assert ok and matched,'calibration gate not met'; return
     assert op=='run' and load(out/'calibration-gate.json')['pass']; stop=threading.Event(); lock=threading.Lock(); streak=0
     quota=json.loads(sp.check_output(['omp','usage','--provider','anthropic','--redact','--json']))
     def remaining(x):
@@ -159,9 +168,12 @@ def main():
     windows=list(remaining(quota)); save(out/'reserve-at-start.json',{'utc':now(),'remainingFractions':windows}); assert windows and min(windows)>=.1,'provider reserve or observation unavailable'
     def pair(rows):
         nonlocal streak
+        first=None
         for s in rows:
             if stop.is_set(): return
             r=attempt(dest,s,cards[s['fixture']],libs[s['arm']]);
+            if first is None: first=r
+            elif first['status']==r['status']=='complete' and start_signature(first)!=start_signature(r): stop.set()
             with lock:
                 if r['status'] in ('identity_failure','instrument_failure','capture_failure'):stop.set()
                 streak=streak+1 if 'provider' in r['status'] else 0

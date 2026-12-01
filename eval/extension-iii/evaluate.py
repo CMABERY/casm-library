@@ -1,7 +1,7 @@
 """Mechanical scoring never receives the arm. Only join treatment after grading."""
 from pathlib import Path
 import re
-from pilot import KEYS, REVS, TOOLS, fingerprint, load, save, schedule, sha
+from pilot import KEYS, REVS, TOOLS, fingerprint, load, save, schedule, sha, start_signature
 
 
 def blind_text(s):
@@ -66,6 +66,8 @@ def main(op,out,libs,cards):
     pairs=[]
     for i in range(0,len(rows),2):
         a,b=sorted(rows[i:i+2],key=lambda r:r['arm']); x,y=a['useful'],b['useful']; verdict='incomplete' if x is None or y is None else 'B win' if y and not x else 'B loss' if x and not y else 'both pass' if x else 'both fail'; pairs.append({'fixture':a['fixture'],'rep':a['rep'],'order':rows[i]['arm']+rows[i+1]['arm'],'A':a['id'],'B':b['id'],'verdict':verdict})
+        if a['id'] in raw and b['id'] in raw and start_signature(raw[a['id']])!=start_signature(raw[b['id']]):
+            pairs[-1].update(verdict='incomplete',reason='different effective initial conditions')
     result={'rows':rows,'pairs':pairs};
     if op=='score':
         assert not (out/'scores.json').exists(),'original results are immutable'; save(out/'scores.json',result); return

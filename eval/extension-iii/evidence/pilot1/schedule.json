@@ -1,0 +1,198 @@
+[
+  [
+    {
+      "arm": "B",
+      "fixture": "simple",
+      "id": "f07b72459709",
+      "rep": 1
+    },
+    {
+      "arm": "A",
+      "fixture": "simple",
+      "id": "681700add26c",
+      "rep": 1
+    }
+  ],
+  [
+    {
+      "arm": "B",
+      "fixture": "plan",
+      "id": "215e807efa19",
+      "rep": 1
+    },
+    {
+      "arm": "A",
+      "fixture": "plan",
+      "id": "10b07913f88e",
+      "rep": 1
+    }
+  ],
+  [
+    {
+      "arm": "A",
+      "fixture": "review",
+      "id": "9570cd44554f",
+      "rep": 1
+    },
+    {
+      "arm": "B",
+      "fixture": "review",
+      "id": "e3d492ae99fb",
+      "rep": 1
+    }
+  ],
+  [
+    {
+      "arm": "B",
+      "fixture": "legacy",
+      "id": "6234da5ea344",
+      "rep": 1
+    },
+    {
+      "arm": "A",
+      "fixture": "legacy",
+      "id": "1bf4495fecaa",
+      "rep": 1
+    }
+  ],
+  [
+    {
+      "arm": "A",
+      "fixture": "execute",
+      "id": "4d9bc93ea699",
+      "rep": 1
+    },
+    {
+      "arm": "B",
+      "fixture": "execute",
+      "id": "49b8c2261f46",
+      "rep": 1
+    }
+  ],
+  [
+    {
+      "arm": "A",
+      "fixture": "layers",
+      "id": "f2eded2ce49b",
+      "rep": 1
+    },
+    {
+      "arm": "B",
+      "fixture": "layers",
+      "id": "ed9fbfe26ff0",
+      "rep": 1
+    }
+  ],
+  [
+    {
+      "arm": "B",
+      "fixture": "debug",
+      "id": "2e69faaae7ae",
+      "rep": 1
+    },
+    {
+      "arm": "A",
+      "fixture": "debug",
+      "id": "54fa186686d9",
+      "rep": 1
+    }
+  ],
+  [
+    {
+      "arm": "A",
+      "fixture": "debug",
+      "id": "3fe575325526",
+      "rep": 2
+    },
+    {
+      "arm": "B",
+      "fixture": "debug",
+      "id": "34051383c71d",
+      "rep": 2
+    }
+  ],
+  [
+    {
+      "arm": "A",
+      "fixture": "plan",
+      "id": "2c4585cc810d",
+      "rep": 2
+    },
+    {
+      "arm": "B",
+      "fixture": "plan",
+      "id": "cdb2049a67cc",
+      "rep": 2
+    }
+  ],
+  [
+    {
+      "arm": "B",
+      "fixture": "review",
+      "id": "84950e1a8d28",
+      "rep": 2
+    },
+    {
+      "arm": "A",
+      "fixture": "review",
+      "id": "0849c62d6055",
+      "rep": 2
+    }
+  ],
+  [
+    {
+      "arm": "B",
+      "fixture": "layers",
+      "id": "361ece538fd5",
+      "rep": 2
+    },
+    {
+      "arm": "A",
+      "fixture": "layers",
+      "id": "dd2d6222cf02",
+      "rep": 2
+    }
+  ],
+  [
+    {
+      "arm": "A",
+      "fixture": "legacy",
+      "id": "2af67e4a982d",
+      "rep": 2
+    },
+    {
+      "arm": "B",
+      "fixture": "legacy",
+      "id": "1eadc6dcb042",
+      "rep": 2
+    }
+  ],
+  [
+    {
+      "arm": "A",
+      "fixture": "simple",
+      "id": "a03c77b2b6c3",
+      "rep": 2
+    },
+    {
+      "arm": "B",
+      "fixture": "simple",
+      "id": "b8e40caec4d9",
+      "rep": 2
+    }
+  ],
+  [
+    {
+      "arm": "B",
+      "fixture": "execute",
+      "id": "8bb89ffe0225",
+      "rep": 2
+    },
+    {
+      "arm": "A",
+      "fixture": "execute",
+      "id": "dd909fb57c97",
+      "rep": 2
+    }
+  ]
+]
