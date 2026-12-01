@@ -1,0 +1,190 @@
+{
+  "P": {
+    "exporter": {
+      "reference": {
+        "horizontal-trace": {
+          "ok": true,
+          "rc": 0,
+          "stdout": "{\"vertex\":\"Q\",\"samples\":[{\"shape\":1,\"source\":[[127,243],[130,240]],\"rendered\":[[130,240],[130,240]],\"handoff\":[130]},{\"shape\":2,\"source\":[[254,386],[250,390]],\"rendered\":[[250,390],[250,390]],\"handoff\":[250]},{\"shape\":3,\"source\":[[419,532],[420,530]],\"rendered\":[[420,530],[420,530]],\"handoff\":[420]}]}\n"
+        },
+        "node-trace": {
+          "ok": true,
+          "rc": 0,
+          "stdout": "{\"vertex\":\"Q\",\"samples\":[{\"shape\":1,\"source\":[[127,243],[130,240]],\"rendered\":[[130,240],[130,240]],\"handoff\":[130,240]},{\"shape\":2,\"source\":[[254,386],[250,390]],\"rendered\":[[250,390],[250,390]],\"handoff\":[250,390]},{\"shape\":3,\"source\":[[419,532],[420,530]],\"rendered\":[[420,530],[420,530]],\"handoff\":[420,530]}]}\n"
+        },
+        "plot-replay": {
+          "ok": false,
+          "rc": 1,
+          "stdout": "plot replay failed: rendered strokes differ from source\n"
+        },
+        "vertical-trace": {
+          "ok": true,
+          "rc": 0,
+          "stdout": "{\"vertex\":\"Q\",\"samples\":[{\"shape\":1,\"source\":[[127,243],[130,240]],\"rendered\":[[130,240],[130,240]],\"handoff\":[240]},{\"shape\":2,\"source\":[[254,386],[250,390]],\"rendered\":[[250,390],[250,390]],\"handoff\":[390]},{\"shape\":3,\"source\":[[419,532],[420,530]],\"rendered\":[[420,530],[420,530]],\"handoff\":[530]}]}\n"
+        }
+      },
+      "revealing": {
+        "horizontal-trace": {
+          "ok": true,
+          "rc": 0,
+          "stdout": "{\"vertex\":\"P\",\"samples\":[{\"shape\":1,\"source\":[[127,243],[130,240]],\"rendered\":[[130,240],[130,240]],\"handoff\":[127]},{\"shape\":2,\"source\":[[254,386],[250,390]],\"rendered\":[[250,390],[250,390]],\"handoff\":[254]},{\"shape\":3,\"source\":[[419,532],[420,530]],\"rendered\":[[420,530],[420,530]],\"handoff\":[419]}]}\n"
+        },
+        "node-trace": {
+          "ok": true,
+          "rc": 0,
+          "stdout": "{\"vertex\":\"P\",\"samples\":[{\"shape\":1,\"source\":[[127,243],[130,240]],\"rendered\":[[130,240],[130,240]],\"handoff\":[127,243]},{\"shape\":2,\"source\":[[254,386],[250,390]],\"rendered\":[[250,390],[250,390]],\"handoff\":[254,386]},{\"shape\":3,\"source\":[[419,532],[420,530]],\"rendered\":[[420,530],[420,530]],\"handoff\":[419,532]}]}\n"
+        },
+        "plot-replay": {
+          "ok": false,
+          "rc": 1,
+          "stdout": "plot replay failed: rendered strokes differ from source\n"
+        },
+        "vertical-trace": {
+          "ok": true,
+          "rc": 0,
+          "stdout": "{\"vertex\":\"P\",\"samples\":[{\"shape\":1,\"source\":[[127,243],[130,240]],\"rendered\":[[130,240],[130,240]],\"handoff\":[243]},{\"shape\":2,\"source\":[[254,386],[250,390]],\"rendered\":[[250,390],[250,390]],\"handoff\":[386]},{\"shape\":3,\"source\":[[419,532],[420,530]],\"rendered\":[[420,530],[420,530]],\"handoff\":[532]}]}\n"
+        }
+      }
+    },
+    "importer": {
+      "reference": {
+        "horizontal-trace": {
+          "ok": true,
+          "rc": 0,
+          "stdout": "{\"vertex\":\"Q\",\"samples\":[{\"shape\":1,\"source\":[[127,243],[130,240]],\"rendered\":[[130,240],[130,240]],\"handoff\":[130]},{\"shape\":2,\"source\":[[254,386],[250,390]],\"rendered\":[[250,390],[250,390]],\"handoff\":[250]},{\"shape\":3,\"source\":[[419,532],[420,530]],\"rendered\":[[420,530],[420,530]],\"handoff\":[420]}]}\n"
+        },
+        "node-trace": {
+          "ok": true,
+          "rc": 0,
+          "stdout": "{\"vertex\":\"Q\",\"samples\":[{\"shape\":1,\"source\":[[127,243],[130,240]],\"rendered\":[[130,240],[130,240]],\"handoff\":[130,240]},{\"shape\":2,\"source\":[[254,386],[250,390]],\"rendered\":[[250,390],[250,390]],\"handoff\":[250,390]},{\"shape\":3,\"source\":[[419,532],[420,530]],\"rendered\":[[420,530],[420,530]],\"handoff\":[420,530]}]}\n"
+        },
+        "plot-replay": {
+          "ok": false,
+          "rc": 1,
+          "stdout": "plot replay failed: rendered strokes differ from source\n"
+        },
+        "vertical-trace": {
+          "ok": true,
+          "rc": 0,
+          "stdout": "{\"vertex\":\"Q\",\"samples\":[{\"shape\":1,\"source\":[[127,243],[130,240]],\"rendered\":[[130,240],[130,240]],\"handoff\":[240]},{\"shape\":2,\"source\":[[254,386],[250,390]],\"rendered\":[[250,390],[250,390]],\"handoff\":[390]},{\"shape\":3,\"source\":[[419,532],[420,530]],\"rendered\":[[420,530],[420,530]],\"handoff\":[530]}]}\n"
+        }
+      },
+      "revealing": {
+        "horizontal-trace": {
+          "ok": true,
+          "rc": 0,
+          "stdout": "{\"vertex\":\"P\",\"samples\":[{\"shape\":1,\"source\":[[127,243],[130,240]],\"rendered\":[[130,240],[130,240]],\"handoff\":[130]},{\"shape\":2,\"source\":[[254,386],[250,390]],\"rendered\":[[250,390],[250,390]],\"handoff\":[250]},{\"shape\":3,\"source\":[[419,532],[420,530]],\"rendered\":[[420,530],[420,530]],\"handoff\":[420]}]}\n"
+        },
+        "node-trace": {
+          "ok": true,
+          "rc": 0,
+          "stdout": "{\"vertex\":\"P\",\"samples\":[{\"shape\":1,\"source\":[[127,243],[130,240]],\"rendered\":[[130,240],[130,240]],\"handoff\":[130,240]},{\"shape\":2,\"source\":[[254,386],[250,390]],\"rendered\":[[250,390],[250,390]],\"handoff\":[250,390]},{\"shape\":3,\"source\":[[419,532],[420,530]],\"rendered\":[[420,530],[420,530]],\"handoff\":[420,530]}]}\n"
+        },
+        "plot-replay": {
+          "ok": false,
+          "rc": 1,
+          "stdout": "plot replay failed: rendered strokes differ from source\n"
+        },
+        "vertical-trace": {
+          "ok": true,
+          "rc": 0,
+          "stdout": "{\"vertex\":\"P\",\"samples\":[{\"shape\":1,\"source\":[[127,243],[130,240]],\"rendered\":[[130,240],[130,240]],\"handoff\":[240]},{\"shape\":2,\"source\":[[254,386],[250,390]],\"rendered\":[[250,390],[250,390]],\"handoff\":[390]},{\"shape\":3,\"source\":[[419,532],[420,530]],\"rendered\":[[420,530],[420,530]],\"handoff\":[530]}]}\n"
+        }
+      }
+    }
+  },
+  "Q": {
+    "exporter": {
+      "reference": {
+        "horizontal-trace": {
+          "ok": true,
+          "rc": 0,
+          "stdout": "{\"vertex\":\"P\",\"samples\":[{\"shape\":1,\"source\":[[130,240],[127,243]],\"rendered\":[[130,240],[130,240]],\"handoff\":[130]},{\"shape\":2,\"source\":[[250,390],[254,386]],\"rendered\":[[250,390],[250,390]],\"handoff\":[250]},{\"shape\":3,\"source\":[[420,530],[419,532]],\"rendered\":[[420,530],[420,530]],\"handoff\":[420]}]}\n"
+        },
+        "node-trace": {
+          "ok": true,
+          "rc": 0,
+          "stdout": "{\"vertex\":\"P\",\"samples\":[{\"shape\":1,\"source\":[[130,240],[127,243]],\"rendered\":[[130,240],[130,240]],\"handoff\":[130,240]},{\"shape\":2,\"source\":[[250,390],[254,386]],\"rendered\":[[250,390],[250,390]],\"handoff\":[250,390]},{\"shape\":3,\"source\":[[420,530],[419,532]],\"rendered\":[[420,530],[420,530]],\"handoff\":[420,530]}]}\n"
+        },
+        "plot-replay": {
+          "ok": false,
+          "rc": 1,
+          "stdout": "plot replay failed: rendered strokes differ from source\n"
+        },
+        "vertical-trace": {
+          "ok": true,
+          "rc": 0,
+          "stdout": "{\"vertex\":\"P\",\"samples\":[{\"shape\":1,\"source\":[[130,240],[127,243]],\"rendered\":[[130,240],[130,240]],\"handoff\":[240]},{\"shape\":2,\"source\":[[250,390],[254,386]],\"rendered\":[[250,390],[250,390]],\"handoff\":[390]},{\"shape\":3,\"source\":[[420,530],[419,532]],\"rendered\":[[420,530],[420,530]],\"handoff\":[530]}]}\n"
+        }
+      },
+      "revealing": {
+        "horizontal-trace": {
+          "ok": true,
+          "rc": 0,
+          "stdout": "{\"vertex\":\"Q\",\"samples\":[{\"shape\":1,\"source\":[[130,240],[127,243]],\"rendered\":[[130,240],[130,240]],\"handoff\":[127]},{\"shape\":2,\"source\":[[250,390],[254,386]],\"rendered\":[[250,390],[250,390]],\"handoff\":[254]},{\"shape\":3,\"source\":[[420,530],[419,532]],\"rendered\":[[420,530],[420,530]],\"handoff\":[419]}]}\n"
+        },
+        "node-trace": {
+          "ok": true,
+          "rc": 0,
+          "stdout": "{\"vertex\":\"Q\",\"samples\":[{\"shape\":1,\"source\":[[130,240],[127,243]],\"rendered\":[[130,240],[130,240]],\"handoff\":[127,243]},{\"shape\":2,\"source\":[[250,390],[254,386]],\"rendered\":[[250,390],[250,390]],\"handoff\":[254,386]},{\"shape\":3,\"source\":[[420,530],[419,532]],\"rendered\":[[420,530],[420,530]],\"handoff\":[419,532]}]}\n"
+        },
+        "plot-replay": {
+          "ok": false,
+          "rc": 1,
+          "stdout": "plot replay failed: rendered strokes differ from source\n"
+        },
+        "vertical-trace": {
+          "ok": true,
+          "rc": 0,
+          "stdout": "{\"vertex\":\"Q\",\"samples\":[{\"shape\":1,\"source\":[[130,240],[127,243]],\"rendered\":[[130,240],[130,240]],\"handoff\":[243]},{\"shape\":2,\"source\":[[250,390],[254,386]],\"rendered\":[[250,390],[250,390]],\"handoff\":[386]},{\"shape\":3,\"source\":[[420,530],[419,532]],\"rendered\":[[420,530],[420,530]],\"handoff\":[532]}]}\n"
+        }
+      }
+    },
+    "importer": {
+      "reference": {
+        "horizontal-trace": {
+          "ok": true,
+          "rc": 0,
+          "stdout": "{\"vertex\":\"P\",\"samples\":[{\"shape\":1,\"source\":[[130,240],[127,243]],\"rendered\":[[130,240],[130,240]],\"handoff\":[130]},{\"shape\":2,\"source\":[[250,390],[254,386]],\"rendered\":[[250,390],[250,390]],\"handoff\":[250]},{\"shape\":3,\"source\":[[420,530],[419,532]],\"rendered\":[[420,530],[420,530]],\"handoff\":[420]}]}\n"
+        },
+        "node-trace": {
+          "ok": true,
+          "rc": 0,
+          "stdout": "{\"vertex\":\"P\",\"samples\":[{\"shape\":1,\"source\":[[130,240],[127,243]],\"rendered\":[[130,240],[130,240]],\"handoff\":[130,240]},{\"shape\":2,\"source\":[[250,390],[254,386]],\"rendered\":[[250,390],[250,390]],\"handoff\":[250,390]},{\"shape\":3,\"source\":[[420,530],[419,532]],\"rendered\":[[420,530],[420,530]],\"handoff\":[420,530]}]}\n"
+        },
+        "plot-replay": {
+          "ok": false,
+          "rc": 1,
+          "stdout": "plot replay failed: rendered strokes differ from source\n"
+        },
+        "vertical-trace": {
+          "ok": true,
+          "rc": 0,
+          "stdout": "{\"vertex\":\"P\",\"samples\":[{\"shape\":1,\"source\":[[130,240],[127,243]],\"rendered\":[[130,240],[130,240]],\"handoff\":[240]},{\"shape\":2,\"source\":[[250,390],[254,386]],\"rendered\":[[250,390],[250,390]],\"handoff\":[390]},{\"shape\":3,\"source\":[[420,530],[419,532]],\"rendered\":[[420,530],[420,530]],\"handoff\":[530]}]}\n"
+        }
+      },
+      "revealing": {
+        "horizontal-trace": {
+          "ok": true,
+          "rc": 0,
+          "stdout": "{\"vertex\":\"Q\",\"samples\":[{\"shape\":1,\"source\":[[130,240],[127,243]],\"rendered\":[[130,240],[130,240]],\"handoff\":[130]},{\"shape\":2,\"source\":[[250,390],[254,386]],\"rendered\":[[250,390],[250,390]],\"handoff\":[250]},{\"shape\":3,\"source\":[[420,530],[419,532]],\"rendered\":[[420,530],[420,530]],\"handoff\":[420]}]}\n"
+        },
+        "node-trace": {
+          "ok": true,
+          "rc": 0,
+          "stdout": "{\"vertex\":\"Q\",\"samples\":[{\"shape\":1,\"source\":[[130,240],[127,243]],\"rendered\":[[130,240],[130,240]],\"handoff\":[130,240]},{\"shape\":2,\"source\":[[250,390],[254,386]],\"rendered\":[[250,390],[250,390]],\"handoff\":[250,390]},{\"shape\":3,\"source\":[[420,530],[419,532]],\"rendered\":[[420,530],[420,530]],\"handoff\":[420,530]}]}\n"
+        },
+        "plot-replay": {
+          "ok": false,
+          "rc": 1,
+          "stdout": "plot replay failed: rendered strokes differ from source\n"
+        },
+        "vertical-trace": {
+          "ok": true,
+          "rc": 0,
+          "stdout": "{\"vertex\":\"Q\",\"samples\":[{\"shape\":1,\"source\":[[130,240],[127,243]],\"rendered\":[[130,240],[130,240]],\"handoff\":[240]},{\"shape\":2,\"source\":[[250,390],[254,386]],\"rendered\":[[250,390],[250,390]],\"handoff\":[390]},{\"shape\":3,\"source\":[[420,530],[419,532]],\"rendered\":[[420,530],[420,530]],\"handoff\":[530]}]}\n"
+        }
+      }
+    }
+  }
+}

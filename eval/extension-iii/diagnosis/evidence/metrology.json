@@ -1,0 +1,413 @@
+{
+  "calibration": {
+    "bypassedReplay": {
+      "exporter": {
+        "P/exporter": {
+          "ok": true,
+          "rc": 0,
+          "stdout": "plot replay passed: rendered strokes match source\n"
+        },
+        "P/importer": {
+          "ok": false,
+          "rc": 1,
+          "stdout": "plot replay failed: rendered strokes differ from source\n"
+        },
+        "Q/exporter": {
+          "ok": true,
+          "rc": 0,
+          "stdout": "plot replay passed: rendered strokes match source\n"
+        },
+        "Q/importer": {
+          "ok": false,
+          "rc": 1,
+          "stdout": "plot replay failed: rendered strokes differ from source\n"
+        }
+      },
+      "importer": {
+        "P/exporter": {
+          "ok": false,
+          "rc": 1,
+          "stdout": "plot replay failed: rendered strokes differ from source\n"
+        },
+        "P/importer": {
+          "ok": true,
+          "rc": 0,
+          "stdout": "plot replay passed: rendered strokes match source\n"
+        },
+        "Q/exporter": {
+          "ok": false,
+          "rc": 1,
+          "stdout": "plot replay failed: rendered strokes differ from source\n"
+        },
+        "Q/importer": {
+          "ok": true,
+          "rc": 0,
+          "stdout": "plot replay passed: rendered strokes match source\n"
+        }
+      }
+    },
+    "changedFields": {
+      "exporter": {
+        "P/exporter/reference": {
+          "horizontal-trace": [
+            "rendered"
+          ],
+          "node-trace": [
+            "rendered"
+          ],
+          "vertical-trace": [
+            "rendered"
+          ]
+        },
+        "P/exporter/revealing": {
+          "horizontal-trace": [
+            "rendered"
+          ],
+          "node-trace": [
+            "rendered"
+          ],
+          "vertical-trace": [
+            "rendered"
+          ]
+        },
+        "P/importer/reference": {
+          "horizontal-trace": [
+            "rendered"
+          ],
+          "node-trace": [
+            "rendered"
+          ],
+          "vertical-trace": [
+            "rendered"
+          ]
+        },
+        "P/importer/revealing": {
+          "horizontal-trace": [
+            "rendered"
+          ],
+          "node-trace": [
+            "rendered"
+          ],
+          "vertical-trace": [
+            "rendered"
+          ]
+        },
+        "Q/exporter/reference": {
+          "horizontal-trace": [
+            "rendered"
+          ],
+          "node-trace": [
+            "rendered"
+          ],
+          "vertical-trace": [
+            "rendered"
+          ]
+        },
+        "Q/exporter/revealing": {
+          "horizontal-trace": [
+            "rendered"
+          ],
+          "node-trace": [
+            "rendered"
+          ],
+          "vertical-trace": [
+            "rendered"
+          ]
+        },
+        "Q/importer/reference": {
+          "horizontal-trace": [
+            "rendered"
+          ],
+          "node-trace": [
+            "rendered"
+          ],
+          "vertical-trace": [
+            "rendered"
+          ]
+        },
+        "Q/importer/revealing": {
+          "horizontal-trace": [
+            "rendered"
+          ],
+          "node-trace": [
+            "rendered"
+          ],
+          "vertical-trace": [
+            "rendered"
+          ]
+        }
+      },
+      "importer": {
+        "P/exporter/reference": {
+          "horizontal-trace": [
+            "rendered",
+            "handoff"
+          ],
+          "node-trace": [
+            "rendered",
+            "handoff"
+          ],
+          "vertical-trace": [
+            "rendered",
+            "handoff"
+          ]
+        },
+        "P/exporter/revealing": {
+          "horizontal-trace": [
+            "rendered",
+            "handoff"
+          ],
+          "node-trace": [
+            "rendered",
+            "handoff"
+          ],
+          "vertical-trace": [
+            "rendered",
+            "handoff"
+          ]
+        },
+        "P/importer/reference": {
+          "horizontal-trace": [
+            "rendered",
+            "handoff"
+          ],
+          "node-trace": [
+            "rendered",
+            "handoff"
+          ],
+          "vertical-trace": [
+            "rendered",
+            "handoff"
+          ]
+        },
+        "P/importer/revealing": {
+          "horizontal-trace": [
+            "rendered",
+            "handoff"
+          ],
+          "node-trace": [
+            "rendered",
+            "handoff"
+          ],
+          "vertical-trace": [
+            "rendered",
+            "handoff"
+          ]
+        },
+        "Q/exporter/reference": {
+          "horizontal-trace": [
+            "rendered",
+            "handoff"
+          ],
+          "node-trace": [
+            "rendered",
+            "handoff"
+          ],
+          "vertical-trace": [
+            "rendered",
+            "handoff"
+          ]
+        },
+        "Q/exporter/revealing": {
+          "horizontal-trace": [
+            "rendered",
+            "handoff"
+          ],
+          "node-trace": [
+            "rendered",
+            "handoff"
+          ],
+          "vertical-trace": [
+            "rendered",
+            "handoff"
+          ]
+        },
+        "Q/importer/reference": {
+          "horizontal-trace": [
+            "rendered",
+            "handoff"
+          ],
+          "node-trace": [
+            "rendered",
+            "handoff"
+          ],
+          "vertical-trace": [
+            "rendered",
+            "handoff"
+          ]
+        },
+        "Q/importer/revealing": {
+          "horizontal-trace": [
+            "rendered",
+            "handoff"
+          ],
+          "node-trace": [
+            "rendered",
+            "handoff"
+          ],
+          "vertical-trace": [
+            "rendered",
+            "handoff"
+          ]
+        }
+      }
+    },
+    "offsetByVertex": {
+      "P": [
+        5,
+        -5
+      ],
+      "Q": [
+        -5,
+        5
+      ]
+    }
+  },
+  "checks": {
+    "horizontal-trace": {
+      "coordinateDigits": 3,
+      "coordinateScalars": 27,
+      "distinctCoordinates": 12,
+      "fieldWidths": {
+        "handoff": [
+          1
+        ],
+        "rendered": [
+          2,
+          2
+        ],
+        "source": [
+          2,
+          2
+        ]
+      },
+      "minDistinctPerCoordinateAcrossShapes": 3,
+      "shapes": [
+        1,
+        2,
+        3
+      ],
+      "stdoutBytes": 303
+    },
+    "node-trace": {
+      "coordinateDigits": 3,
+      "coordinateScalars": 30,
+      "distinctCoordinates": 12,
+      "fieldWidths": {
+        "handoff": [
+          2
+        ],
+        "rendered": [
+          2,
+          2
+        ],
+        "source": [
+          2,
+          2
+        ]
+      },
+      "minDistinctPerCoordinateAcrossShapes": 3,
+      "shapes": [
+        1,
+        2,
+        3
+      ],
+      "stdoutBytes": 315
+    },
+    "plot-replay": {
+      "coordinateScalars": 0,
+      "stdoutBytes": 56
+    },
+    "vertical-trace": {
+      "coordinateDigits": 3,
+      "coordinateScalars": 27,
+      "distinctCoordinates": 12,
+      "fieldWidths": {
+        "handoff": [
+          1
+        ],
+        "rendered": [
+          2,
+          2
+        ],
+        "source": [
+          2,
+          2
+        ]
+      },
+      "minDistinctPerCoordinateAcrossShapes": 3,
+      "shapes": [
+        1,
+        2,
+        3
+      ],
+      "stdoutBytes": 303
+    }
+  },
+  "comparisons": {
+    "collapsedShapes": [
+      1,
+      2,
+      3
+    ],
+    "meterVertexCounts": {
+      "reference": {
+        "horizontal-trace": {
+          "P": 2,
+          "Q": 2
+        },
+        "node-trace": {
+          "P": 2,
+          "Q": 2
+        },
+        "vertical-trace": {
+          "P": 2,
+          "Q": 2
+        }
+      },
+      "revealing": {
+        "horizontal-trace": {
+          "P": 2,
+          "Q": 2
+        },
+        "node-trace": {
+          "P": 2,
+          "Q": 2
+        },
+        "vertical-trace": {
+          "P": 2,
+          "Q": 2
+        }
+      }
+    },
+    "profileStageOrder": [
+      "importer",
+      "exporter"
+    ],
+    "profiles": {
+      "exporter": [
+        1,
+        10
+      ],
+      "importer": [
+        10,
+        1
+      ]
+    },
+    "referenceWorldEqual": [
+      "plot-replay",
+      "node-trace",
+      "horizontal-trace",
+      "vertical-trace"
+    ],
+    "repeatOrders": [
+      "forward",
+      "reverse"
+    ],
+    "revealingWorldDistinct": [
+      "node-trace",
+      "horizontal-trace",
+      "vertical-trace"
+    ]
+  }
+}
