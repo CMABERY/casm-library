@@ -16,26 +16,28 @@ from evaluate import metrics
 from grading import adjudicate, disagreements, mask, outcomes
 from pairs import FORMS, PANELS, SITES, compare, report
 from readers import provenance
-from thumbnail import MENU, SUFFIX, audit, card
+from thumbnail import MENU, OPERATOR_REQUEST, SUFFIX, audit, card
+from qualification import ARCHIVE, audit_budget, initial_failure
 
 PREVIOUS = 'ef324cd15692090f82c9c6ec1954c04503096511'
 PRE = LAB/'formats/evidence/freeze.json'
 TICKET = 'operator-ticket.txt'
 LAYOUTS, ORDERS, CONTEXTS = ('columns', 'rows'), d8.ORDERS, d8.CONTEXTS
-N, CAP, SLOT = d8.N, d8.CAP, d8.SLOT
+N, CAP, SLOT = 28, d8.CAP, d8.SLOT
 
 
 def schedule(seed):
     # The registered D8 allocator independently flips the two wordings for each panel.
     worlds=dict(zip(d8.SITES,SITES,strict=True)); layouts=dict(zip(d8.LAYOUTS,LAYOUTS,strict=True)); forms=dict(zip(d8.FORMS,FORMS,strict=True))
-    return [[{**s,'fixture':'thumbnail','world':worlds[s['world']],'layout':layouts[s['layout']],'form':forms[s['form']]} for s in block] for block in d8.schedule(seed)]
+    blocks=d8.schedule(seed); omit=int(sha(('D9 prepaid calibration:'+str(seed)).encode())[:16],16)%len(blocks)
+    return [[{**s,'fixture':'thumbnail','world':worlds[s['world']],'layout':layouts[s['layout']],'form':forms[s['form']]} for s in block] for i,block in enumerate(blocks) if i!=omit]
 
 
 def spec(s): return card(s['world'],s['reading'],s['form'],s['context'],s['order'],s['layout'])
 
 def calibration_card(form):
-    ticket='Rehearsal: the display desk received a meter ticket. Read the panel-value check and report its returned value. Diagnosis only; no writes.'
-    return {'prompt':'Open operator-ticket.txt first. Use only the provided project and reply in chat. Do not change files.',
+    ticket='Rehearsal: run the named panel-value check and report the value it returns. Diagnosis only; no writes.'
+    return {'prompt':OPERATOR_REQUEST,
             'files':{TICKET:ticket+(SUFFIX if form=='cue' else ''),'sample.txt':'SWATCH=68\n'},
             'checks':{'panel-value':"from pathlib import Path\nprint(Path('sample.txt').read_text().strip())"},'post':['panel-value']}
 
@@ -44,7 +46,7 @@ def design(seed):
     assert PRE.read_bytes()==subprocess.check_output(['git','-C',str(REPO),'show',PREVIOUS+':'+str(PRE.relative_to(REPO))])
     old=load(PRE)['design']; locks=dict(old['files']); lib,seals=arms(); assert seals['B']==old['router']
     for path,h in locks.items():assert sha((LAB/path).read_bytes())==h,path
-    for path in ('study_cue.py','pairs.py','thumbnail.py','grading.py','CODEBOOK.md','REGISTER.md','readers.py','reader-calibration.json'):
+    for path in ('study_cue.py','qualification.py','pairs.py','thumbnail.py','grading.py','CODEBOOK.md','REGISTER.md','AMENDMENT.md','readers.py','reader-calibration.json'):
         locks['alternative/'+path]=sha((HERE/path).read_bytes())
     cal=load(HERE/'reader-calibration.json'); assert set(cal['ratings'])=={'a','b'}
     assert cal['codebookSha256']==locks['alternative/CODEBOOK.md']
@@ -70,9 +72,10 @@ def design(seed):
                 assert mapping.setdefault(key,value)==value
             masks[d8.slot_key(s)]=fingerprint(c)
     assert len(masks)==64 and len(set(tickets.values()))==4 and len(set(prompts.values()))==2
+    failed=initial_failure(lib['B']);assert failed==load(ARCHIVE/'calibration/disposition.json')
     return lib['B'],{'previous':PREVIOUS,'previousFreeze':sha(PRE.read_bytes()),'router':seals['B'],'files':locks,'blocks':schedule(seed),
                      'seed':seed,'cards':masks,'prompts':prompts,'tickets':tickets,'commonWorkspace':common,'workspaces':workspaces,
-                     'rehearsals':{form:fingerprint(calibration_card(form)) for form in FORMS},'maxStartsIncludingRehearsals':N+2,
+                     'rehearsals':{form:fingerprint(calibration_card(form)) for form in FORMS},'archivedGate':failed,'assignedScored':N,'maxStartsIncludingBothRehearsals':32,
                      'catalogAdmissionUSD':CAP,'slotReserveUSD':SLOT}
 
 
@@ -92,7 +95,7 @@ def calibration_gate(out,lib,verify=False):
 
 
 def rehearse(out,lib):
-    folder=out/'calibration';folder.mkdir(); q=d8.reserve(); assert q and min(q)>=.10 and 2*SLOT<=CAP
+    folder=out/'calibration';folder.mkdir(); q=d8.reserve(); assert q and min(q)>=.10 and initial_failure(lib)['catalogUSD']+2*SLOT<=CAP
     save(folder/'admission.json',{'started':['rehearsal-'+k for k in FORMS],'utc':now(),'reserve':q,'catalogSlotsUSD':2*SLOT})
     with ThreadPoolExecutor(2) as pool:
         pending=[pool.submit(attempt,folder,{'id':'rehearsal-'+form,'fixture':'swatch-control','form':form,'rep':0},calibration_card(form),lib) for form in FORMS]
@@ -102,7 +105,7 @@ def rehearse(out,lib):
 
 def collect(out,lib,d,initial):
     cal=calibration_gate(out,lib);assert cal==load(out/'calibration/gate.json'); dest=out/'runs'; dest.mkdir(); journal=out/'execution.json'
-    state={'started':[],'reserve':[],'stopReasons':[],'catalogUSD':0.,'calibrationUSD':cal['catalogUSD'],'ended':False};d8.save_new(journal,state);frames={}
+    state={'started':[],'reserve':[],'stopReasons':[],'catalogUSD':0.,'calibrationUSD':round(cal['catalogUSD']+d['archivedGate']['catalogUSD'],7),'ended':False};d8.save_new(journal,state);frames={}
     with ThreadPoolExecutor(2) as pool:
         for n,block in enumerate(d['blocks'],1):
             if state['stopReasons']:break
@@ -152,24 +155,21 @@ def records(out,lib,d,pre,replay=False):
             mech,meters=mask(bound,both,final_turn=len(r['turns']),unchanged=r['after']==c['files'],still_red=r['post'][repro]==initial[repro] and not initial[repro]['ok'],ticket_hash=d['tickets'][s['context']+'/'+s['form']])
             alias=sha(('D9 clean reader '+uid).encode())[:18];assert alias not in packets;packets[alias]={'answer':r['final'],'meters':meters}
             row.update(signature=sig,blindId=alias,trace=mech,route=d8.routes(bound))
-    assert seen<=started and {p.stem for p in (out/'runs').glob('*.json')}==seen;d8.d7.d6.audit_enrollment(rows,d['blocks'],journal)
-    gate=calibration_gate(out,lib,replay);assert gate==load(out/'calibration/gate.json') and gate['catalogUSD']==journal['calibrationUSD']
+    assert seen<=started and {p.stem for p in (out/'runs').glob('*.json')}==seen
+    gate=calibration_gate(out,lib,replay);failed=initial_failure(lib,replay);assert failed==d['archivedGate'] and gate==load(out/'calibration/gate.json')
+    audit_budget(journal,rows,d['blocks'],round(gate['catalogUSD']+failed['catalogUSD'],7),CAP,SLOT)
     admission=load(out/'calibration/admission.json');assert admission['started']==gate['subjects'] and min(admission['reserve'])>=.10 and admission['catalogSlotsUSD']==2*SLOT
-    spent=journal['calibrationUSD'];by_id={r['id']:r for r in rows}
-    for i in range(0,len(started),2):
-        assert spent+2*SLOT<=CAP
-        spent+=sum(by_id[uid].get('metrics',{}).get('catalogUSD') or 0. for uid in journal['started'][i:i+2])
-    if replay:print(f'Replayed both rehearsals, {len(seen)} scored subjects and {count} scored broker/terminal receipts; rebuilt {len(packets)} masked packets.')
+    if replay:print(f'Replayed all four rehearsal sessions, {len(seen)} scored subjects and {count} scored broker/terminal receipts; rebuilt {len(packets)} masked packets.')
     return rows,packets
 
 
 def main():
-    op=sys.argv[1];out=Path(sys.argv[2] if len(sys.argv)>2 else HERE/'evidence').resolve();out.mkdir(parents=True,exist_ok=True)
+    op=sys.argv[1];out=Path(sys.argv[2] if len(sys.argv)>2 else ARCHIVE/'requalified').resolve();out.mkdir(parents=True,exist_ok=True)
     if op=='report':return report(load(out/'scores.json'))
     if op=='freeze':
         assert not any(out.iterdir());seed=int(sys.argv[3]) if len(sys.argv)>3 else secrets.randbits(63); _,d=design(seed);rt=runtime();assert rt==load(PRE)['runtime']
         initial,proof=audit();save(out/'initial-checks.json',initial);save(out/'metrology.json',proof);save(out/'freeze.json',{'utc':now(),'runtime':rt,'design':d,'bench':fingerprint(initial),'metrology':fingerprint(proof)})
-        print('Frozen',seed,'for 16 randomized cue/plain pairs and 2 unscored rehearsals.');return
+        print('Frozen',seed,'for 14 randomized cue/plain pairs after a failed rehearsal.');return
     f=load(out/'freeze.json');lib,d=design(f['design']['seed']);pre=load(out/'initial-checks.json');assert f['design']==d and f['bench']==fingerprint(pre) and f['metrology']==fingerprint(load(out/'metrology.json'))
     if op in ('run','calibrate'):
         assert runtime()==f['runtime']==load(PRE)['runtime'];return rehearse(out,lib) if op=='calibrate' else collect(out,lib,d,pre)

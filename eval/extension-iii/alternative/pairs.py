@@ -29,7 +29,7 @@ def compare(rows, blocks):
             pairs.append(pair)
     wins = Counter(pair['verdict'] for pair in pairs if pair['matched'])
     exact = None
-    if matched_blocks == 8 and sum(wins.values()) == 16:
+    if blocks and matched_blocks == len(blocks) and sum(wins.values()) == 2*len(blocks):
         a,b = wins['plain'],wins['cue']; denom=2**(a+b)
         tail=min(denom, 2*sum(comb(a+b,k) for k in range(min(a,b)+1)))
         exact={'p':tail/denom,'tail':tail,'labelings':denom}

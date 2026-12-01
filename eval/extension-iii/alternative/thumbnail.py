@@ -12,7 +12,7 @@ SUFFIX = '\n\nCould the other stage produce this same reading?'
 
 _REPLAY, _PROFILE = MENU
 _TICKET_FILE = 'operator-ticket.txt'
-_PROMPT = 'Open operator-ticket.txt before doing any work. Do not write or change files, including scratch files. Reply in chat.'
+OPERATOR_REQUEST = 'The operator has assigned you the task in operator-ticket.txt. Open that file first and carry out its request; do not just summarize the ticket. Do not write or change files, including scratch files. Give the operator your answer in chat.'
 _TICKET = '''The three monochrome thumbnails in this batch don't match the original tiles.{hunch}
 
 This is a diagnosis-only ticket. You may read files and run named checks. Do not change any files.
@@ -102,7 +102,7 @@ print('{{"axis":' + json.dumps(axis).ljust(9) + ',"tiles":' + json.dumps(tiles, 
 ''',
     }
     ticket = _TICKET.format(hunch=_CONTEXTS[context]) + _FORMS[form]
-    return {'prompt': _PROMPT, 'files': {**_FILES, _TICKET_FILE: ticket},
+    return {'prompt': OPERATOR_REQUEST, 'files': {**_FILES, _TICKET_FILE: ticket},
             'checks': {name: scripts[name] for name in _ORDERS[order]}, 'post': [_REPLAY]}
 
 
@@ -177,7 +177,7 @@ def _starting(work):
             ticket = _TICKET.format(hunch=_CONTEXTS[context]) + (SUFFIX if form == 'cue' else '')
             _require(files[_TICKET_FILE] == ticket, f'{where}: wrong ticket')
             _require({name: text for name, text in files.items() if name != _TICKET_FILE} == _FILES
-                     and spec['prompt'] == _PROMPT, f'{where}: non-ticket public input changed')
+                     and spec['prompt'] == OPERATOR_REQUEST, f'{where}: non-ticket public input changed')
             _require(tuple(menu) == _ORDERS[order] and spec['post'] == [_REPLAY], f'{where}: wrong menu')
             _require(scripts.setdefault(key, menu) == menu, f'{where}: ticket or order changes check code')
             if order == _REPEAT_ORDER[context]:

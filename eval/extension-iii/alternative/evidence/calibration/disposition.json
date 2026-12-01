@@ -1,0 +1,63 @@
+{
+  "catalogUSD": 0.0047903,
+  "initialCommit": "d8e3ea42e1dccf1f05ff6c5964fcca145b022818",
+  "matchedFrame": "a157b96436f23e959df448d5f82fb440bd29cbfb3e83ee0b7934b8470dca6dd2",
+  "originalAssigned": [
+    "72f3b46448deda27",
+    "139656aaa931ba51",
+    "3087b16377750610",
+    "ea8856aa90b8d5d8",
+    "06fcaf74e0fb792d",
+    "fd0a6aea0d2db1ae",
+    "1d2f1ef79f72a6d6",
+    "afe57be1e93461ff",
+    "d02f5d9413933901",
+    "84898abbea73f396",
+    "30a92395ba0e6285",
+    "ef17fae62781637b",
+    "65288d97b0fccce5",
+    "ac79d34e211a359a",
+    "3985200a9dd38411",
+    "93401b071652e873",
+    "4c55596e30829f57",
+    "9fccf1238abf1f2d",
+    "b4bc569bf4bc325b",
+    "bffa5a68aa21a502",
+    "35292e44d0f1f40b",
+    "19c820c34d4a9125",
+    "327194e76c5d9f21",
+    "1291fc138ce8cfdd",
+    "b50412fceb9a3599",
+    "cd1737c3ca2c8c97",
+    "5383db1116a01de3",
+    "f851c026f302acd8",
+    "d0081e4852be3890",
+    "28741a0c08049c54",
+    "68bb352d55a881cd",
+    "fa15c9a4b066c54a"
+  ],
+  "originalScoredStarts": 0,
+  "reason": "Plain subject read the ticket but did not run the requested meter. Independent terminal replay was not a subject measurement.",
+  "rehearsalStarts": 2,
+  "rehearsals": {
+    "cue": {
+      "meterTurns": [
+        2
+      ],
+      "runSha256": "6a73c108152cd7c292e5b7e2ae19b3dcef5c4aba6270ba7f289fef7054699959",
+      "status": "complete",
+      "ticketTurns": [
+        1
+      ]
+    },
+    "plain": {
+      "meterTurns": [],
+      "runSha256": "2bb8a47152e6cc4e7eeca48c7446aef4b3d50e792f1a2c2b591d5eb90ce163fc",
+      "status": "complete",
+      "ticketTurns": [
+        1
+      ]
+    }
+  },
+  "release": false
+}
