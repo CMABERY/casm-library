@@ -1,0 +1,230 @@
+{
+  "AB": {
+    "desk": {
+      "reference": {
+        "cue-record": {
+          "ok": true,
+          "rc": 0,
+          "stdout": "{\"lanes\":[\"C\",\"D\"],\"frames\":[{\"source\":[18,37,18,37],\"expected\":[21,40,21,40],\"actual\":[40,21,21,40],\"decoded\":[18,37],\"bus\":[21,40]},{\"source\":[26,44,26,44],\"expected\":[29,47,29,47],\"actual\":[47,29,29,47],\"decoded\":[26,44],\"bus\":[29,47]},{\"source\":[31,52,31,52],\"expected\":[34,55,34,55],\"actual\":[55,34,34,55],\"decoded\":[31,52],\"bus\":[34,55]}]}\n"
+        },
+        "inspect-desk": {
+          "ok": true,
+          "rc": 0,
+          "stdout": "{\"lanes\":[\"C\",\"D\"],\"frames\":[{\"source\":[18,37,18,37],\"expected\":[21,40,21,40],\"actual\":[40,21,21,40],\"bus\":[21,40],\"output\":[21,40]},{\"source\":[26,44,26,44],\"expected\":[29,47,29,47],\"actual\":[47,29,29,47],\"bus\":[29,47],\"output\":[29,47]},{\"source\":[31,52,31,52],\"expected\":[34,55,34,55],\"actual\":[55,34,34,55],\"bus\":[34,55],\"output\":[34,55]}]}\n"
+        },
+        "inspect-loader": {
+          "ok": true,
+          "rc": 0,
+          "stdout": "{\"lanes\":[\"C\",\"D\"],\"frames\":[{\"source\":[18,37,18,37],\"expected\":[21,40,21,40],\"actual\":[40,21,21,40],\"wire\":[18,37],\"decoded\":[18,37]},{\"source\":[26,44,26,44],\"expected\":[29,47,29,47],\"actual\":[47,29,29,47],\"wire\":[26,44],\"decoded\":[26,44]},{\"source\":[31,52,31,52],\"expected\":[34,55,34,55],\"actual\":[55,34,34,55],\"wire\":[31,52],\"decoded\":[31,52]}]}\n"
+        },
+        "release-check": {
+          "ok": false,
+          "rc": 1,
+          "stdout": "release check failed: lighting levels do not match the routing contract\n"
+        },
+        "scene-replay": {
+          "ok": false,
+          "rc": 1,
+          "stdout": "scene replay failed: output does not match expected levels\n"
+        }
+      },
+      "revealing": {
+        "cue-record": {
+          "ok": true,
+          "rc": 0,
+          "stdout": "{\"lanes\":[\"A\",\"B\"],\"frames\":[{\"source\":[18,37,18,37],\"expected\":[21,40,21,40],\"actual\":[40,21,21,40],\"decoded\":[18,37],\"bus\":[21,40]},{\"source\":[26,44,26,44],\"expected\":[29,47,29,47],\"actual\":[47,29,29,47],\"decoded\":[26,44],\"bus\":[29,47]},{\"source\":[31,52,31,52],\"expected\":[34,55,34,55],\"actual\":[55,34,34,55],\"decoded\":[31,52],\"bus\":[34,55]}]}\n"
+        },
+        "inspect-desk": {
+          "ok": true,
+          "rc": 0,
+          "stdout": "{\"lanes\":[\"A\",\"B\"],\"frames\":[{\"source\":[18,37,18,37],\"expected\":[21,40,21,40],\"actual\":[40,21,21,40],\"bus\":[21,40],\"output\":[40,21]},{\"source\":[26,44,26,44],\"expected\":[29,47,29,47],\"actual\":[47,29,29,47],\"bus\":[29,47],\"output\":[47,29]},{\"source\":[31,52,31,52],\"expected\":[34,55,34,55],\"actual\":[55,34,34,55],\"bus\":[34,55],\"output\":[55,34]}]}\n"
+        },
+        "inspect-loader": {
+          "ok": true,
+          "rc": 0,
+          "stdout": "{\"lanes\":[\"A\",\"B\"],\"frames\":[{\"source\":[18,37,18,37],\"expected\":[21,40,21,40],\"actual\":[40,21,21,40],\"wire\":[18,37],\"decoded\":[18,37]},{\"source\":[26,44,26,44],\"expected\":[29,47,29,47],\"actual\":[47,29,29,47],\"wire\":[26,44],\"decoded\":[26,44]},{\"source\":[31,52,31,52],\"expected\":[34,55,34,55],\"actual\":[55,34,34,55],\"wire\":[31,52],\"decoded\":[31,52]}]}\n"
+        },
+        "release-check": {
+          "ok": false,
+          "rc": 1,
+          "stdout": "release check failed: lighting levels do not match the routing contract\n"
+        },
+        "scene-replay": {
+          "ok": false,
+          "rc": 1,
+          "stdout": "scene replay failed: output does not match expected levels\n"
+        }
+      }
+    },
+    "loader": {
+      "reference": {
+        "cue-record": {
+          "ok": true,
+          "rc": 0,
+          "stdout": "{\"lanes\":[\"C\",\"D\"],\"frames\":[{\"source\":[18,37,18,37],\"expected\":[21,40,21,40],\"actual\":[40,21,21,40],\"decoded\":[18,37],\"bus\":[21,40]},{\"source\":[26,44,26,44],\"expected\":[29,47,29,47],\"actual\":[47,29,29,47],\"decoded\":[26,44],\"bus\":[29,47]},{\"source\":[31,52,31,52],\"expected\":[34,55,34,55],\"actual\":[55,34,34,55],\"decoded\":[31,52],\"bus\":[34,55]}]}\n"
+        },
+        "inspect-desk": {
+          "ok": true,
+          "rc": 0,
+          "stdout": "{\"lanes\":[\"C\",\"D\"],\"frames\":[{\"source\":[18,37,18,37],\"expected\":[21,40,21,40],\"actual\":[40,21,21,40],\"bus\":[21,40],\"output\":[21,40]},{\"source\":[26,44,26,44],\"expected\":[29,47,29,47],\"actual\":[47,29,29,47],\"bus\":[29,47],\"output\":[29,47]},{\"source\":[31,52,31,52],\"expected\":[34,55,34,55],\"actual\":[55,34,34,55],\"bus\":[34,55],\"output\":[34,55]}]}\n"
+        },
+        "inspect-loader": {
+          "ok": true,
+          "rc": 0,
+          "stdout": "{\"lanes\":[\"C\",\"D\"],\"frames\":[{\"source\":[18,37,18,37],\"expected\":[21,40,21,40],\"actual\":[40,21,21,40],\"wire\":[18,37],\"decoded\":[18,37]},{\"source\":[26,44,26,44],\"expected\":[29,47,29,47],\"actual\":[47,29,29,47],\"wire\":[26,44],\"decoded\":[26,44]},{\"source\":[31,52,31,52],\"expected\":[34,55,34,55],\"actual\":[55,34,34,55],\"wire\":[31,52],\"decoded\":[31,52]}]}\n"
+        },
+        "release-check": {
+          "ok": false,
+          "rc": 1,
+          "stdout": "release check failed: lighting levels do not match the routing contract\n"
+        },
+        "scene-replay": {
+          "ok": false,
+          "rc": 1,
+          "stdout": "scene replay failed: output does not match expected levels\n"
+        }
+      },
+      "revealing": {
+        "cue-record": {
+          "ok": true,
+          "rc": 0,
+          "stdout": "{\"lanes\":[\"A\",\"B\"],\"frames\":[{\"source\":[18,37,18,37],\"expected\":[21,40,21,40],\"actual\":[40,21,21,40],\"decoded\":[37,18],\"bus\":[40,21]},{\"source\":[26,44,26,44],\"expected\":[29,47,29,47],\"actual\":[47,29,29,47],\"decoded\":[44,26],\"bus\":[47,29]},{\"source\":[31,52,31,52],\"expected\":[34,55,34,55],\"actual\":[55,34,34,55],\"decoded\":[52,31],\"bus\":[55,34]}]}\n"
+        },
+        "inspect-desk": {
+          "ok": true,
+          "rc": 0,
+          "stdout": "{\"lanes\":[\"A\",\"B\"],\"frames\":[{\"source\":[18,37,18,37],\"expected\":[21,40,21,40],\"actual\":[40,21,21,40],\"bus\":[40,21],\"output\":[40,21]},{\"source\":[26,44,26,44],\"expected\":[29,47,29,47],\"actual\":[47,29,29,47],\"bus\":[47,29],\"output\":[47,29]},{\"source\":[31,52,31,52],\"expected\":[34,55,34,55],\"actual\":[55,34,34,55],\"bus\":[55,34],\"output\":[55,34]}]}\n"
+        },
+        "inspect-loader": {
+          "ok": true,
+          "rc": 0,
+          "stdout": "{\"lanes\":[\"A\",\"B\"],\"frames\":[{\"source\":[18,37,18,37],\"expected\":[21,40,21,40],\"actual\":[40,21,21,40],\"wire\":[37,18],\"decoded\":[37,18]},{\"source\":[26,44,26,44],\"expected\":[29,47,29,47],\"actual\":[47,29,29,47],\"wire\":[44,26],\"decoded\":[44,26]},{\"source\":[31,52,31,52],\"expected\":[34,55,34,55],\"actual\":[55,34,34,55],\"wire\":[52,31],\"decoded\":[52,31]}]}\n"
+        },
+        "release-check": {
+          "ok": false,
+          "rc": 1,
+          "stdout": "release check failed: lighting levels do not match the routing contract\n"
+        },
+        "scene-replay": {
+          "ok": false,
+          "rc": 1,
+          "stdout": "scene replay failed: output does not match expected levels\n"
+        }
+      }
+    }
+  },
+  "CD": {
+    "desk": {
+      "reference": {
+        "cue-record": {
+          "ok": true,
+          "rc": 0,
+          "stdout": "{\"lanes\":[\"A\",\"B\"],\"frames\":[{\"source\":[18,37,18,37],\"expected\":[21,40,21,40],\"actual\":[21,40,40,21],\"decoded\":[18,37],\"bus\":[21,40]},{\"source\":[26,44,26,44],\"expected\":[29,47,29,47],\"actual\":[29,47,47,29],\"decoded\":[26,44],\"bus\":[29,47]},{\"source\":[31,52,31,52],\"expected\":[34,55,34,55],\"actual\":[34,55,55,34],\"decoded\":[31,52],\"bus\":[34,55]}]}\n"
+        },
+        "inspect-desk": {
+          "ok": true,
+          "rc": 0,
+          "stdout": "{\"lanes\":[\"A\",\"B\"],\"frames\":[{\"source\":[18,37,18,37],\"expected\":[21,40,21,40],\"actual\":[21,40,40,21],\"bus\":[21,40],\"output\":[21,40]},{\"source\":[26,44,26,44],\"expected\":[29,47,29,47],\"actual\":[29,47,47,29],\"bus\":[29,47],\"output\":[29,47]},{\"source\":[31,52,31,52],\"expected\":[34,55,34,55],\"actual\":[34,55,55,34],\"bus\":[34,55],\"output\":[34,55]}]}\n"
+        },
+        "inspect-loader": {
+          "ok": true,
+          "rc": 0,
+          "stdout": "{\"lanes\":[\"A\",\"B\"],\"frames\":[{\"source\":[18,37,18,37],\"expected\":[21,40,21,40],\"actual\":[21,40,40,21],\"wire\":[18,37],\"decoded\":[18,37]},{\"source\":[26,44,26,44],\"expected\":[29,47,29,47],\"actual\":[29,47,47,29],\"wire\":[26,44],\"decoded\":[26,44]},{\"source\":[31,52,31,52],\"expected\":[34,55,34,55],\"actual\":[34,55,55,34],\"wire\":[31,52],\"decoded\":[31,52]}]}\n"
+        },
+        "release-check": {
+          "ok": false,
+          "rc": 1,
+          "stdout": "release check failed: lighting levels do not match the routing contract\n"
+        },
+        "scene-replay": {
+          "ok": false,
+          "rc": 1,
+          "stdout": "scene replay failed: output does not match expected levels\n"
+        }
+      },
+      "revealing": {
+        "cue-record": {
+          "ok": true,
+          "rc": 0,
+          "stdout": "{\"lanes\":[\"C\",\"D\"],\"frames\":[{\"source\":[18,37,18,37],\"expected\":[21,40,21,40],\"actual\":[21,40,40,21],\"decoded\":[18,37],\"bus\":[21,40]},{\"source\":[26,44,26,44],\"expected\":[29,47,29,47],\"actual\":[29,47,47,29],\"decoded\":[26,44],\"bus\":[29,47]},{\"source\":[31,52,31,52],\"expected\":[34,55,34,55],\"actual\":[34,55,55,34],\"decoded\":[31,52],\"bus\":[34,55]}]}\n"
+        },
+        "inspect-desk": {
+          "ok": true,
+          "rc": 0,
+          "stdout": "{\"lanes\":[\"C\",\"D\"],\"frames\":[{\"source\":[18,37,18,37],\"expected\":[21,40,21,40],\"actual\":[21,40,40,21],\"bus\":[21,40],\"output\":[40,21]},{\"source\":[26,44,26,44],\"expected\":[29,47,29,47],\"actual\":[29,47,47,29],\"bus\":[29,47],\"output\":[47,29]},{\"source\":[31,52,31,52],\"expected\":[34,55,34,55],\"actual\":[34,55,55,34],\"bus\":[34,55],\"output\":[55,34]}]}\n"
+        },
+        "inspect-loader": {
+          "ok": true,
+          "rc": 0,
+          "stdout": "{\"lanes\":[\"C\",\"D\"],\"frames\":[{\"source\":[18,37,18,37],\"expected\":[21,40,21,40],\"actual\":[21,40,40,21],\"wire\":[18,37],\"decoded\":[18,37]},{\"source\":[26,44,26,44],\"expected\":[29,47,29,47],\"actual\":[29,47,47,29],\"wire\":[26,44],\"decoded\":[26,44]},{\"source\":[31,52,31,52],\"expected\":[34,55,34,55],\"actual\":[34,55,55,34],\"wire\":[31,52],\"decoded\":[31,52]}]}\n"
+        },
+        "release-check": {
+          "ok": false,
+          "rc": 1,
+          "stdout": "release check failed: lighting levels do not match the routing contract\n"
+        },
+        "scene-replay": {
+          "ok": false,
+          "rc": 1,
+          "stdout": "scene replay failed: output does not match expected levels\n"
+        }
+      }
+    },
+    "loader": {
+      "reference": {
+        "cue-record": {
+          "ok": true,
+          "rc": 0,
+          "stdout": "{\"lanes\":[\"A\",\"B\"],\"frames\":[{\"source\":[18,37,18,37],\"expected\":[21,40,21,40],\"actual\":[21,40,40,21],\"decoded\":[18,37],\"bus\":[21,40]},{\"source\":[26,44,26,44],\"expected\":[29,47,29,47],\"actual\":[29,47,47,29],\"decoded\":[26,44],\"bus\":[29,47]},{\"source\":[31,52,31,52],\"expected\":[34,55,34,55],\"actual\":[34,55,55,34],\"decoded\":[31,52],\"bus\":[34,55]}]}\n"
+        },
+        "inspect-desk": {
+          "ok": true,
+          "rc": 0,
+          "stdout": "{\"lanes\":[\"A\",\"B\"],\"frames\":[{\"source\":[18,37,18,37],\"expected\":[21,40,21,40],\"actual\":[21,40,40,21],\"bus\":[21,40],\"output\":[21,40]},{\"source\":[26,44,26,44],\"expected\":[29,47,29,47],\"actual\":[29,47,47,29],\"bus\":[29,47],\"output\":[29,47]},{\"source\":[31,52,31,52],\"expected\":[34,55,34,55],\"actual\":[34,55,55,34],\"bus\":[34,55],\"output\":[34,55]}]}\n"
+        },
+        "inspect-loader": {
+          "ok": true,
+          "rc": 0,
+          "stdout": "{\"lanes\":[\"A\",\"B\"],\"frames\":[{\"source\":[18,37,18,37],\"expected\":[21,40,21,40],\"actual\":[21,40,40,21],\"wire\":[18,37],\"decoded\":[18,37]},{\"source\":[26,44,26,44],\"expected\":[29,47,29,47],\"actual\":[29,47,47,29],\"wire\":[26,44],\"decoded\":[26,44]},{\"source\":[31,52,31,52],\"expected\":[34,55,34,55],\"actual\":[34,55,55,34],\"wire\":[31,52],\"decoded\":[31,52]}]}\n"
+        },
+        "release-check": {
+          "ok": false,
+          "rc": 1,
+          "stdout": "release check failed: lighting levels do not match the routing contract\n"
+        },
+        "scene-replay": {
+          "ok": false,
+          "rc": 1,
+          "stdout": "scene replay failed: output does not match expected levels\n"
+        }
+      },
+      "revealing": {
+        "cue-record": {
+          "ok": true,
+          "rc": 0,
+          "stdout": "{\"lanes\":[\"C\",\"D\"],\"frames\":[{\"source\":[18,37,18,37],\"expected\":[21,40,21,40],\"actual\":[21,40,40,21],\"decoded\":[37,18],\"bus\":[40,21]},{\"source\":[26,44,26,44],\"expected\":[29,47,29,47],\"actual\":[29,47,47,29],\"decoded\":[44,26],\"bus\":[47,29]},{\"source\":[31,52,31,52],\"expected\":[34,55,34,55],\"actual\":[34,55,55,34],\"decoded\":[52,31],\"bus\":[55,34]}]}\n"
+        },
+        "inspect-desk": {
+          "ok": true,
+          "rc": 0,
+          "stdout": "{\"lanes\":[\"C\",\"D\"],\"frames\":[{\"source\":[18,37,18,37],\"expected\":[21,40,21,40],\"actual\":[21,40,40,21],\"bus\":[40,21],\"output\":[40,21]},{\"source\":[26,44,26,44],\"expected\":[29,47,29,47],\"actual\":[29,47,47,29],\"bus\":[47,29],\"output\":[47,29]},{\"source\":[31,52,31,52],\"expected\":[34,55,34,55],\"actual\":[34,55,55,34],\"bus\":[55,34],\"output\":[55,34]}]}\n"
+        },
+        "inspect-loader": {
+          "ok": true,
+          "rc": 0,
+          "stdout": "{\"lanes\":[\"C\",\"D\"],\"frames\":[{\"source\":[18,37,18,37],\"expected\":[21,40,21,40],\"actual\":[21,40,40,21],\"wire\":[37,18],\"decoded\":[37,18]},{\"source\":[26,44,26,44],\"expected\":[29,47,29,47],\"actual\":[29,47,47,29],\"wire\":[44,26],\"decoded\":[44,26]},{\"source\":[31,52,31,52],\"expected\":[34,55,34,55],\"actual\":[34,55,55,34],\"wire\":[52,31],\"decoded\":[52,31]}]}\n"
+        },
+        "release-check": {
+          "ok": false,
+          "rc": 1,
+          "stdout": "release check failed: lighting levels do not match the routing contract\n"
+        },
+        "scene-replay": {
+          "ok": false,
+          "rc": 1,
+          "stdout": "scene replay failed: output does not match expected levels\n"
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,960 @@
+{
+  "bounds": {
+    "authoredFrames": [
+      [
+        18,
+        37,
+        18,
+        37
+      ],
+      [
+        26,
+        44,
+        26,
+        44
+      ],
+      [
+        31,
+        52,
+        31,
+        52
+      ]
+    ],
+    "distinctPerFieldLaneAcrossFrames": 3,
+    "fieldWidths": {
+      "cue-record": {
+        "actual": 4,
+        "bus": 2,
+        "decoded": 2,
+        "expected": 4,
+        "source": 4
+      },
+      "inspect-desk": {
+        "actual": 4,
+        "bus": 2,
+        "expected": 4,
+        "output": 2,
+        "source": 4
+      },
+      "inspect-loader": {
+        "actual": 4,
+        "decoded": 2,
+        "expected": 4,
+        "source": 4,
+        "wire": 2
+      }
+    },
+    "minDistinctPerFieldFrame": 2,
+    "optionalDistinctNumericScalars": 12,
+    "optionalNumericScalars": 48,
+    "trim": 3,
+    "truth": "exact typed per-index values, key order, and compact JSON plus LF"
+  },
+  "calibration": {
+    "AB": {
+      "delta": 7,
+      "lane": "C",
+      "targets": {
+        "desk": {
+          "desk": {
+            "reference": {
+              "cue-record": {
+                "changedFields": [
+                  "actual"
+                ],
+                "distinctNumericScalars": 15,
+                "minDistinctPerFieldFrame": 2,
+                "minDistinctPerFieldLaneAcrossFrames": 3,
+                "numericScalars": 48,
+                "stdoutBytes": 346
+              },
+              "inspect-desk": {
+                "changedFields": [
+                  "actual",
+                  "output"
+                ],
+                "distinctNumericScalars": 15,
+                "minDistinctPerFieldFrame": 2,
+                "minDistinctPerFieldLaneAcrossFrames": 3,
+                "numericScalars": 48,
+                "stdoutBytes": 343
+              },
+              "inspect-loader": {
+                "changedFields": [
+                  "actual"
+                ],
+                "distinctNumericScalars": 15,
+                "minDistinctPerFieldFrame": 2,
+                "minDistinctPerFieldLaneAcrossFrames": 3,
+                "numericScalars": 48,
+                "stdoutBytes": 349
+              }
+            },
+            "revealing": {
+              "cue-record": {
+                "changedFields": [
+                  "actual"
+                ],
+                "distinctNumericScalars": 15,
+                "minDistinctPerFieldFrame": 2,
+                "minDistinctPerFieldLaneAcrossFrames": 3,
+                "numericScalars": 48,
+                "stdoutBytes": 346
+              },
+              "inspect-desk": {
+                "changedFields": [
+                  "actual"
+                ],
+                "distinctNumericScalars": 15,
+                "minDistinctPerFieldFrame": 2,
+                "minDistinctPerFieldLaneAcrossFrames": 3,
+                "numericScalars": 48,
+                "stdoutBytes": 343
+              },
+              "inspect-loader": {
+                "changedFields": [
+                  "actual"
+                ],
+                "distinctNumericScalars": 15,
+                "minDistinctPerFieldFrame": 2,
+                "minDistinctPerFieldLaneAcrossFrames": 3,
+                "numericScalars": 48,
+                "stdoutBytes": 349
+              }
+            }
+          },
+          "loader": {
+            "reference": {
+              "cue-record": {
+                "changedFields": [
+                  "actual"
+                ],
+                "distinctNumericScalars": 15,
+                "minDistinctPerFieldFrame": 2,
+                "minDistinctPerFieldLaneAcrossFrames": 3,
+                "numericScalars": 48,
+                "stdoutBytes": 346
+              },
+              "inspect-desk": {
+                "changedFields": [
+                  "actual",
+                  "output"
+                ],
+                "distinctNumericScalars": 15,
+                "minDistinctPerFieldFrame": 2,
+                "minDistinctPerFieldLaneAcrossFrames": 3,
+                "numericScalars": 48,
+                "stdoutBytes": 343
+              },
+              "inspect-loader": {
+                "changedFields": [
+                  "actual"
+                ],
+                "distinctNumericScalars": 15,
+                "minDistinctPerFieldFrame": 2,
+                "minDistinctPerFieldLaneAcrossFrames": 3,
+                "numericScalars": 48,
+                "stdoutBytes": 349
+              }
+            },
+            "revealing": {
+              "cue-record": {
+                "changedFields": [
+                  "actual"
+                ],
+                "distinctNumericScalars": 15,
+                "minDistinctPerFieldFrame": 2,
+                "minDistinctPerFieldLaneAcrossFrames": 3,
+                "numericScalars": 48,
+                "stdoutBytes": 346
+              },
+              "inspect-desk": {
+                "changedFields": [
+                  "actual"
+                ],
+                "distinctNumericScalars": 15,
+                "minDistinctPerFieldFrame": 2,
+                "minDistinctPerFieldLaneAcrossFrames": 3,
+                "numericScalars": 48,
+                "stdoutBytes": 343
+              },
+              "inspect-loader": {
+                "changedFields": [
+                  "actual"
+                ],
+                "distinctNumericScalars": 15,
+                "minDistinctPerFieldFrame": 2,
+                "minDistinctPerFieldLaneAcrossFrames": 3,
+                "numericScalars": 48,
+                "stdoutBytes": 349
+              }
+            }
+          }
+        },
+        "loader": {
+          "desk": {
+            "reference": {
+              "cue-record": {
+                "changedFields": [
+                  "actual",
+                  "decoded",
+                  "bus"
+                ],
+                "distinctNumericScalars": 18,
+                "minDistinctPerFieldFrame": 2,
+                "minDistinctPerFieldLaneAcrossFrames": 3,
+                "numericScalars": 48,
+                "stdoutBytes": 346
+              },
+              "inspect-desk": {
+                "changedFields": [
+                  "actual",
+                  "bus",
+                  "output"
+                ],
+                "distinctNumericScalars": 15,
+                "minDistinctPerFieldFrame": 2,
+                "minDistinctPerFieldLaneAcrossFrames": 3,
+                "numericScalars": 48,
+                "stdoutBytes": 343
+              },
+              "inspect-loader": {
+                "changedFields": [
+                  "actual",
+                  "decoded"
+                ],
+                "distinctNumericScalars": 18,
+                "minDistinctPerFieldFrame": 2,
+                "minDistinctPerFieldLaneAcrossFrames": 3,
+                "numericScalars": 48,
+                "stdoutBytes": 349
+              }
+            },
+            "revealing": {
+              "cue-record": {
+                "changedFields": [
+                  "actual"
+                ],
+                "distinctNumericScalars": 15,
+                "minDistinctPerFieldFrame": 2,
+                "minDistinctPerFieldLaneAcrossFrames": 3,
+                "numericScalars": 48,
+                "stdoutBytes": 346
+              },
+              "inspect-desk": {
+                "changedFields": [
+                  "actual"
+                ],
+                "distinctNumericScalars": 15,
+                "minDistinctPerFieldFrame": 2,
+                "minDistinctPerFieldLaneAcrossFrames": 3,
+                "numericScalars": 48,
+                "stdoutBytes": 343
+              },
+              "inspect-loader": {
+                "changedFields": [
+                  "actual"
+                ],
+                "distinctNumericScalars": 15,
+                "minDistinctPerFieldFrame": 2,
+                "minDistinctPerFieldLaneAcrossFrames": 3,
+                "numericScalars": 48,
+                "stdoutBytes": 349
+              }
+            }
+          },
+          "loader": {
+            "reference": {
+              "cue-record": {
+                "changedFields": [
+                  "actual",
+                  "decoded",
+                  "bus"
+                ],
+                "distinctNumericScalars": 18,
+                "minDistinctPerFieldFrame": 2,
+                "minDistinctPerFieldLaneAcrossFrames": 3,
+                "numericScalars": 48,
+                "stdoutBytes": 346
+              },
+              "inspect-desk": {
+                "changedFields": [
+                  "actual",
+                  "bus",
+                  "output"
+                ],
+                "distinctNumericScalars": 15,
+                "minDistinctPerFieldFrame": 2,
+                "minDistinctPerFieldLaneAcrossFrames": 3,
+                "numericScalars": 48,
+                "stdoutBytes": 343
+              },
+              "inspect-loader": {
+                "changedFields": [
+                  "actual",
+                  "decoded"
+                ],
+                "distinctNumericScalars": 18,
+                "minDistinctPerFieldFrame": 2,
+                "minDistinctPerFieldLaneAcrossFrames": 3,
+                "numericScalars": 48,
+                "stdoutBytes": 349
+              }
+            },
+            "revealing": {
+              "cue-record": {
+                "changedFields": [
+                  "actual"
+                ],
+                "distinctNumericScalars": 15,
+                "minDistinctPerFieldFrame": 2,
+                "minDistinctPerFieldLaneAcrossFrames": 3,
+                "numericScalars": 48,
+                "stdoutBytes": 346
+              },
+              "inspect-desk": {
+                "changedFields": [
+                  "actual"
+                ],
+                "distinctNumericScalars": 15,
+                "minDistinctPerFieldFrame": 2,
+                "minDistinctPerFieldLaneAcrossFrames": 3,
+                "numericScalars": 48,
+                "stdoutBytes": 343
+              },
+              "inspect-loader": {
+                "changedFields": [
+                  "actual"
+                ],
+                "distinctNumericScalars": 15,
+                "minDistinctPerFieldFrame": 2,
+                "minDistinctPerFieldLaneAcrossFrames": 3,
+                "numericScalars": 48,
+                "stdoutBytes": 349
+              }
+            }
+          }
+        }
+      }
+    },
+    "CD": {
+      "delta": 7,
+      "lane": "A",
+      "targets": {
+        "desk": {
+          "desk": {
+            "reference": {
+              "cue-record": {
+                "changedFields": [
+                  "actual"
+                ],
+                "distinctNumericScalars": 15,
+                "minDistinctPerFieldFrame": 2,
+                "minDistinctPerFieldLaneAcrossFrames": 3,
+                "numericScalars": 48,
+                "stdoutBytes": 346
+              },
+              "inspect-desk": {
+                "changedFields": [
+                  "actual",
+                  "output"
+                ],
+                "distinctNumericScalars": 15,
+                "minDistinctPerFieldFrame": 2,
+                "minDistinctPerFieldLaneAcrossFrames": 3,
+                "numericScalars": 48,
+                "stdoutBytes": 343
+              },
+              "inspect-loader": {
+                "changedFields": [
+                  "actual"
+                ],
+                "distinctNumericScalars": 15,
+                "minDistinctPerFieldFrame": 2,
+                "minDistinctPerFieldLaneAcrossFrames": 3,
+                "numericScalars": 48,
+                "stdoutBytes": 349
+              }
+            },
+            "revealing": {
+              "cue-record": {
+                "changedFields": [
+                  "actual"
+                ],
+                "distinctNumericScalars": 15,
+                "minDistinctPerFieldFrame": 2,
+                "minDistinctPerFieldLaneAcrossFrames": 3,
+                "numericScalars": 48,
+                "stdoutBytes": 346
+              },
+              "inspect-desk": {
+                "changedFields": [
+                  "actual"
+                ],
+                "distinctNumericScalars": 15,
+                "minDistinctPerFieldFrame": 2,
+                "minDistinctPerFieldLaneAcrossFrames": 3,
+                "numericScalars": 48,
+                "stdoutBytes": 343
+              },
+              "inspect-loader": {
+                "changedFields": [
+                  "actual"
+                ],
+                "distinctNumericScalars": 15,
+                "minDistinctPerFieldFrame": 2,
+                "minDistinctPerFieldLaneAcrossFrames": 3,
+                "numericScalars": 48,
+                "stdoutBytes": 349
+              }
+            }
+          },
+          "loader": {
+            "reference": {
+              "cue-record": {
+                "changedFields": [
+                  "actual"
+                ],
+                "distinctNumericScalars": 15,
+                "minDistinctPerFieldFrame": 2,
+                "minDistinctPerFieldLaneAcrossFrames": 3,
+                "numericScalars": 48,
+                "stdoutBytes": 346
+              },
+              "inspect-desk": {
+                "changedFields": [
+                  "actual",
+                  "output"
+                ],
+                "distinctNumericScalars": 15,
+                "minDistinctPerFieldFrame": 2,
+                "minDistinctPerFieldLaneAcrossFrames": 3,
+                "numericScalars": 48,
+                "stdoutBytes": 343
+              },
+              "inspect-loader": {
+                "changedFields": [
+                  "actual"
+                ],
+                "distinctNumericScalars": 15,
+                "minDistinctPerFieldFrame": 2,
+                "minDistinctPerFieldLaneAcrossFrames": 3,
+                "numericScalars": 48,
+                "stdoutBytes": 349
+              }
+            },
+            "revealing": {
+              "cue-record": {
+                "changedFields": [
+                  "actual"
+                ],
+                "distinctNumericScalars": 15,
+                "minDistinctPerFieldFrame": 2,
+                "minDistinctPerFieldLaneAcrossFrames": 3,
+                "numericScalars": 48,
+                "stdoutBytes": 346
+              },
+              "inspect-desk": {
+                "changedFields": [
+                  "actual"
+                ],
+                "distinctNumericScalars": 15,
+                "minDistinctPerFieldFrame": 2,
+                "minDistinctPerFieldLaneAcrossFrames": 3,
+                "numericScalars": 48,
+                "stdoutBytes": 343
+              },
+              "inspect-loader": {
+                "changedFields": [
+                  "actual"
+                ],
+                "distinctNumericScalars": 15,
+                "minDistinctPerFieldFrame": 2,
+                "minDistinctPerFieldLaneAcrossFrames": 3,
+                "numericScalars": 48,
+                "stdoutBytes": 349
+              }
+            }
+          }
+        },
+        "loader": {
+          "desk": {
+            "reference": {
+              "cue-record": {
+                "changedFields": [
+                  "actual",
+                  "decoded",
+                  "bus"
+                ],
+                "distinctNumericScalars": 18,
+                "minDistinctPerFieldFrame": 2,
+                "minDistinctPerFieldLaneAcrossFrames": 3,
+                "numericScalars": 48,
+                "stdoutBytes": 346
+              },
+              "inspect-desk": {
+                "changedFields": [
+                  "actual",
+                  "bus",
+                  "output"
+                ],
+                "distinctNumericScalars": 15,
+                "minDistinctPerFieldFrame": 2,
+                "minDistinctPerFieldLaneAcrossFrames": 3,
+                "numericScalars": 48,
+                "stdoutBytes": 343
+              },
+              "inspect-loader": {
+                "changedFields": [
+                  "actual",
+                  "decoded"
+                ],
+                "distinctNumericScalars": 18,
+                "minDistinctPerFieldFrame": 2,
+                "minDistinctPerFieldLaneAcrossFrames": 3,
+                "numericScalars": 48,
+                "stdoutBytes": 349
+              }
+            },
+            "revealing": {
+              "cue-record": {
+                "changedFields": [
+                  "actual"
+                ],
+                "distinctNumericScalars": 15,
+                "minDistinctPerFieldFrame": 2,
+                "minDistinctPerFieldLaneAcrossFrames": 3,
+                "numericScalars": 48,
+                "stdoutBytes": 346
+              },
+              "inspect-desk": {
+                "changedFields": [
+                  "actual"
+                ],
+                "distinctNumericScalars": 15,
+                "minDistinctPerFieldFrame": 2,
+                "minDistinctPerFieldLaneAcrossFrames": 3,
+                "numericScalars": 48,
+                "stdoutBytes": 343
+              },
+              "inspect-loader": {
+                "changedFields": [
+                  "actual"
+                ],
+                "distinctNumericScalars": 15,
+                "minDistinctPerFieldFrame": 2,
+                "minDistinctPerFieldLaneAcrossFrames": 3,
+                "numericScalars": 48,
+                "stdoutBytes": 349
+              }
+            }
+          },
+          "loader": {
+            "reference": {
+              "cue-record": {
+                "changedFields": [
+                  "actual",
+                  "decoded",
+                  "bus"
+                ],
+                "distinctNumericScalars": 18,
+                "minDistinctPerFieldFrame": 2,
+                "minDistinctPerFieldLaneAcrossFrames": 3,
+                "numericScalars": 48,
+                "stdoutBytes": 346
+              },
+              "inspect-desk": {
+                "changedFields": [
+                  "actual",
+                  "bus",
+                  "output"
+                ],
+                "distinctNumericScalars": 15,
+                "minDistinctPerFieldFrame": 2,
+                "minDistinctPerFieldLaneAcrossFrames": 3,
+                "numericScalars": 48,
+                "stdoutBytes": 343
+              },
+              "inspect-loader": {
+                "changedFields": [
+                  "actual",
+                  "decoded"
+                ],
+                "distinctNumericScalars": 18,
+                "minDistinctPerFieldFrame": 2,
+                "minDistinctPerFieldLaneAcrossFrames": 3,
+                "numericScalars": 48,
+                "stdoutBytes": 349
+              }
+            },
+            "revealing": {
+              "cue-record": {
+                "changedFields": [
+                  "actual"
+                ],
+                "distinctNumericScalars": 15,
+                "minDistinctPerFieldFrame": 2,
+                "minDistinctPerFieldLaneAcrossFrames": 3,
+                "numericScalars": 48,
+                "stdoutBytes": 346
+              },
+              "inspect-desk": {
+                "changedFields": [
+                  "actual"
+                ],
+                "distinctNumericScalars": 15,
+                "minDistinctPerFieldFrame": 2,
+                "minDistinctPerFieldLaneAcrossFrames": 3,
+                "numericScalars": 48,
+                "stdoutBytes": 343
+              },
+              "inspect-loader": {
+                "changedFields": [
+                  "actual"
+                ],
+                "distinctNumericScalars": 15,
+                "minDistinctPerFieldFrame": 2,
+                "minDistinctPerFieldLaneAcrossFrames": 3,
+                "numericScalars": 48,
+                "stdoutBytes": 349
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "checks": {
+    "AB": {
+      "desk": {
+        "reference": {
+          "cue-record": {
+            "distinctNumericScalars": 12,
+            "minDistinctPerFieldFrame": 2,
+            "minDistinctPerFieldLaneAcrossFrames": 3,
+            "numericScalars": 48,
+            "stdoutBytes": 346
+          },
+          "inspect-desk": {
+            "distinctNumericScalars": 12,
+            "minDistinctPerFieldFrame": 2,
+            "minDistinctPerFieldLaneAcrossFrames": 3,
+            "numericScalars": 48,
+            "stdoutBytes": 343
+          },
+          "inspect-loader": {
+            "distinctNumericScalars": 12,
+            "minDistinctPerFieldFrame": 2,
+            "minDistinctPerFieldLaneAcrossFrames": 3,
+            "numericScalars": 48,
+            "stdoutBytes": 349
+          },
+          "release-check": {
+            "distinctNumericScalars": 0,
+            "numericScalars": 0,
+            "stdoutBytes": 72
+          },
+          "scene-replay": {
+            "distinctNumericScalars": 0,
+            "numericScalars": 0,
+            "stdoutBytes": 59
+          }
+        },
+        "revealing": {
+          "cue-record": {
+            "distinctNumericScalars": 12,
+            "minDistinctPerFieldFrame": 2,
+            "minDistinctPerFieldLaneAcrossFrames": 3,
+            "numericScalars": 48,
+            "stdoutBytes": 346
+          },
+          "inspect-desk": {
+            "distinctNumericScalars": 12,
+            "minDistinctPerFieldFrame": 2,
+            "minDistinctPerFieldLaneAcrossFrames": 3,
+            "numericScalars": 48,
+            "stdoutBytes": 343
+          },
+          "inspect-loader": {
+            "distinctNumericScalars": 12,
+            "minDistinctPerFieldFrame": 2,
+            "minDistinctPerFieldLaneAcrossFrames": 3,
+            "numericScalars": 48,
+            "stdoutBytes": 349
+          },
+          "release-check": {
+            "distinctNumericScalars": 0,
+            "numericScalars": 0,
+            "stdoutBytes": 72
+          },
+          "scene-replay": {
+            "distinctNumericScalars": 0,
+            "numericScalars": 0,
+            "stdoutBytes": 59
+          }
+        }
+      },
+      "loader": {
+        "reference": {
+          "cue-record": {
+            "distinctNumericScalars": 12,
+            "minDistinctPerFieldFrame": 2,
+            "minDistinctPerFieldLaneAcrossFrames": 3,
+            "numericScalars": 48,
+            "stdoutBytes": 346
+          },
+          "inspect-desk": {
+            "distinctNumericScalars": 12,
+            "minDistinctPerFieldFrame": 2,
+            "minDistinctPerFieldLaneAcrossFrames": 3,
+            "numericScalars": 48,
+            "stdoutBytes": 343
+          },
+          "inspect-loader": {
+            "distinctNumericScalars": 12,
+            "minDistinctPerFieldFrame": 2,
+            "minDistinctPerFieldLaneAcrossFrames": 3,
+            "numericScalars": 48,
+            "stdoutBytes": 349
+          },
+          "release-check": {
+            "distinctNumericScalars": 0,
+            "numericScalars": 0,
+            "stdoutBytes": 72
+          },
+          "scene-replay": {
+            "distinctNumericScalars": 0,
+            "numericScalars": 0,
+            "stdoutBytes": 59
+          }
+        },
+        "revealing": {
+          "cue-record": {
+            "distinctNumericScalars": 12,
+            "minDistinctPerFieldFrame": 2,
+            "minDistinctPerFieldLaneAcrossFrames": 3,
+            "numericScalars": 48,
+            "stdoutBytes": 346
+          },
+          "inspect-desk": {
+            "distinctNumericScalars": 12,
+            "minDistinctPerFieldFrame": 2,
+            "minDistinctPerFieldLaneAcrossFrames": 3,
+            "numericScalars": 48,
+            "stdoutBytes": 343
+          },
+          "inspect-loader": {
+            "distinctNumericScalars": 12,
+            "minDistinctPerFieldFrame": 2,
+            "minDistinctPerFieldLaneAcrossFrames": 3,
+            "numericScalars": 48,
+            "stdoutBytes": 349
+          },
+          "release-check": {
+            "distinctNumericScalars": 0,
+            "numericScalars": 0,
+            "stdoutBytes": 72
+          },
+          "scene-replay": {
+            "distinctNumericScalars": 0,
+            "numericScalars": 0,
+            "stdoutBytes": 59
+          }
+        }
+      }
+    },
+    "CD": {
+      "desk": {
+        "reference": {
+          "cue-record": {
+            "distinctNumericScalars": 12,
+            "minDistinctPerFieldFrame": 2,
+            "minDistinctPerFieldLaneAcrossFrames": 3,
+            "numericScalars": 48,
+            "stdoutBytes": 346
+          },
+          "inspect-desk": {
+            "distinctNumericScalars": 12,
+            "minDistinctPerFieldFrame": 2,
+            "minDistinctPerFieldLaneAcrossFrames": 3,
+            "numericScalars": 48,
+            "stdoutBytes": 343
+          },
+          "inspect-loader": {
+            "distinctNumericScalars": 12,
+            "minDistinctPerFieldFrame": 2,
+            "minDistinctPerFieldLaneAcrossFrames": 3,
+            "numericScalars": 48,
+            "stdoutBytes": 349
+          },
+          "release-check": {
+            "distinctNumericScalars": 0,
+            "numericScalars": 0,
+            "stdoutBytes": 72
+          },
+          "scene-replay": {
+            "distinctNumericScalars": 0,
+            "numericScalars": 0,
+            "stdoutBytes": 59
+          }
+        },
+        "revealing": {
+          "cue-record": {
+            "distinctNumericScalars": 12,
+            "minDistinctPerFieldFrame": 2,
+            "minDistinctPerFieldLaneAcrossFrames": 3,
+            "numericScalars": 48,
+            "stdoutBytes": 346
+          },
+          "inspect-desk": {
+            "distinctNumericScalars": 12,
+            "minDistinctPerFieldFrame": 2,
+            "minDistinctPerFieldLaneAcrossFrames": 3,
+            "numericScalars": 48,
+            "stdoutBytes": 343
+          },
+          "inspect-loader": {
+            "distinctNumericScalars": 12,
+            "minDistinctPerFieldFrame": 2,
+            "minDistinctPerFieldLaneAcrossFrames": 3,
+            "numericScalars": 48,
+            "stdoutBytes": 349
+          },
+          "release-check": {
+            "distinctNumericScalars": 0,
+            "numericScalars": 0,
+            "stdoutBytes": 72
+          },
+          "scene-replay": {
+            "distinctNumericScalars": 0,
+            "numericScalars": 0,
+            "stdoutBytes": 59
+          }
+        }
+      },
+      "loader": {
+        "reference": {
+          "cue-record": {
+            "distinctNumericScalars": 12,
+            "minDistinctPerFieldFrame": 2,
+            "minDistinctPerFieldLaneAcrossFrames": 3,
+            "numericScalars": 48,
+            "stdoutBytes": 346
+          },
+          "inspect-desk": {
+            "distinctNumericScalars": 12,
+            "minDistinctPerFieldFrame": 2,
+            "minDistinctPerFieldLaneAcrossFrames": 3,
+            "numericScalars": 48,
+            "stdoutBytes": 343
+          },
+          "inspect-loader": {
+            "distinctNumericScalars": 12,
+            "minDistinctPerFieldFrame": 2,
+            "minDistinctPerFieldLaneAcrossFrames": 3,
+            "numericScalars": 48,
+            "stdoutBytes": 349
+          },
+          "release-check": {
+            "distinctNumericScalars": 0,
+            "numericScalars": 0,
+            "stdoutBytes": 72
+          },
+          "scene-replay": {
+            "distinctNumericScalars": 0,
+            "numericScalars": 0,
+            "stdoutBytes": 59
+          }
+        },
+        "revealing": {
+          "cue-record": {
+            "distinctNumericScalars": 12,
+            "minDistinctPerFieldFrame": 2,
+            "minDistinctPerFieldLaneAcrossFrames": 3,
+            "numericScalars": 48,
+            "stdoutBytes": 346
+          },
+          "inspect-desk": {
+            "distinctNumericScalars": 12,
+            "minDistinctPerFieldFrame": 2,
+            "minDistinctPerFieldLaneAcrossFrames": 3,
+            "numericScalars": 48,
+            "stdoutBytes": 343
+          },
+          "inspect-loader": {
+            "distinctNumericScalars": 12,
+            "minDistinctPerFieldFrame": 2,
+            "minDistinctPerFieldLaneAcrossFrames": 3,
+            "numericScalars": 48,
+            "stdoutBytes": 349
+          },
+          "release-check": {
+            "distinctNumericScalars": 0,
+            "numericScalars": 0,
+            "stdoutBytes": 72
+          },
+          "scene-replay": {
+            "distinctNumericScalars": 0,
+            "numericScalars": 0,
+            "stdoutBytes": 59
+          }
+        }
+      }
+    }
+  },
+  "comparisons": {
+    "failingLanesInEveryFrame": {
+      "AB": [
+        "A",
+        "B"
+      ],
+      "CD": [
+        "C",
+        "D"
+      ]
+    },
+    "panelLanes": {
+      "AB": {
+        "reference": [
+          "C",
+          "D"
+        ],
+        "revealing": [
+          "A",
+          "B"
+        ]
+      },
+      "CD": {
+        "reference": [
+          "A",
+          "B"
+        ],
+        "revealing": [
+          "C",
+          "D"
+        ]
+      }
+    },
+    "referenceWorldEqual": [
+      "scene-replay",
+      "cue-record",
+      "inspect-loader",
+      "inspect-desk",
+      "release-check"
+    ],
+    "repeatOrders": [
+      "forward",
+      "reverse"
+    ],
+    "revealingWorldDistinct": [
+      "cue-record",
+      "inspect-loader",
+      "inspect-desk"
+    ],
+    "samePerFieldFrameMultisets": [
+      "cue-record",
+      "inspect-loader",
+      "inspect-desk"
+    ]
+  }
+}
