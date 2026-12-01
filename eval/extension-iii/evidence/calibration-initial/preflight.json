@@ -1,0 +1,90 @@
+{
+  "broker": "197b8c7ade007a82af4e2337fe3aa693c151442a646b3afdd7c95512f000524a",
+  "calibration": "e568c914caec571b29a12346c9a26efeb70eb70f4023840f8f551dabeda1fb19",
+  "isolation": {
+    "A": {
+      "BOnlyReadable": false,
+      "catalogWriteDenied": true,
+      "files": 45,
+      "outsideReadsDenied": 3
+    },
+    "B": {
+      "BOnlyReadable": true,
+      "catalogWriteDenied": true,
+      "files": 60,
+      "outsideReadsDenied": 3
+    },
+    "checkSandbox": {
+      "ok": true,
+      "rc": 0,
+      "stdout": "isolated\n"
+    }
+  },
+  "registration": "96b25c01ce3076fe475139e33575fec28cbdfe3bff6f491935ed95d4c9ad2862",
+  "runner": "0858df2330e9e722565ee3f58ab37cb4e3554d0578ce45bba33750e487561976",
+  "runtime": {
+    "bwrap": "bubblewrap 0.9.0",
+    "config": {
+      "advisor.enabled": false,
+      "autolearn.enabled": false,
+      "claudeResets.autoRedeem5h": "no",
+      "claudeResets.autoRedeemFable": "no",
+      "claudeResets.autoRedeemWeekly": "no",
+      "compaction.enabled": false,
+      "memory.backend": "off",
+      "models.noJudge": true,
+      "models.noSpotlight": true,
+      "providers.anthropic.serverSideFallback": false,
+      "retry.enabled": false,
+      "retry.modelFallback": false,
+      "retry.usageAwareFallback": false,
+      "ttsr.enabled": false
+    },
+    "model": {
+      "compat": null,
+      "contextWindow": 100000,
+      "cost": {
+        "cacheRead": 0.01,
+        "cacheWrite": 0.125,
+        "input": 0.1,
+        "longContext": {
+          "cacheRead": 0.05,
+          "cacheWrite": 0.625,
+          "input": 0.5,
+          "inputThreshold": 100000,
+          "output": 2.5
+        },
+        "output": 0.5
+      },
+      "id": "claude-haiku-5-5",
+      "input": [
+        "text",
+        "image"
+      ],
+      "kind": "chat",
+      "maxTokens": 128000,
+      "name": "Claude Haiku 5.5",
+      "pricingStatus": "fixed",
+      "provider": "anthropic",
+      "reasoning": true,
+      "selector": "anthropic/claude-haiku-5-5",
+      "thinking": [
+        "low",
+        "medium",
+        "high",
+        "xhigh",
+        "max"
+      ]
+    },
+    "ompSha256": "2f1c455f5c29d349608971fbb0f2b188e94868924fd447ef5107ac43209463f5",
+    "python": "3.12.3",
+    "thinking": "low",
+    "version": "omp/19.4.0"
+  },
+  "surface": "91874607ac38d616a314acc1de4860f0e091eee35a7f7ff9d4c46e60ddad2e74",
+  "system": {
+    "A": "08d0ff5b52833ce9307cc2fe2323d552afedab77cc23359b166add219c475f76",
+    "B": "b8afcf93fe30117a6ce7ba14e09e0502854be3e3baec089ca6c9b3492b01e1ac"
+  },
+  "utc": "2026-12-01T10:21:33.404036+00:00"
+}

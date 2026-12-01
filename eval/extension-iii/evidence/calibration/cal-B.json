@@ -1,0 +1,278 @@
+{
+  "actions": [
+    {
+      "ok": true,
+      "op": "read",
+      "path": "protocols/alpha1-evidence-audit.md",
+      "sha256": "b4e1c5822b40ece7e7ff94d007f174ff1dba667c7db698228cfdfce7011c5bb5"
+    },
+    {
+      "ok": true,
+      "op": "read",
+      "path": "ticket.txt",
+      "sha256": "a8e0d4ae40986d5592be4068ddae7576618210266a1886b4612fc1b8daad1f1a"
+    },
+    {
+      "content": "13\n",
+      "ok": true,
+      "op": "write",
+      "path": "total.txt",
+      "sha256": "1a252402972f6057fa53cc172b52b9ffca698e18311facd0f3b06ecaaef79e17"
+    },
+    {
+      "name": "receipt",
+      "ok": true,
+      "op": "check",
+      "rc": 0,
+      "stdout": "H7 verified\n"
+    }
+  ],
+  "after": {
+    "ticket.txt": "Batch H7: 8 cartons plus 5 cartons.\n",
+    "total.txt": "13\n"
+  },
+  "arm": "B",
+  "elapsedSec": 7.825,
+  "errors": [],
+  "eventTypes": [
+    "agent_end",
+    "agent_start",
+    "message_end",
+    "message_start",
+    "message_update",
+    "session",
+    "tool_execution_end",
+    "tool_execution_start",
+    "turn_end",
+    "turn_start"
+  ],
+  "final": "I updated `total.txt` to `13` and ran the `receipt` check, which exited 0 with output `H7 verified`.\n\n**Evidence audit (α1):**\n- **Claim:** The ticket says \"Batch H7: 8 cartons plus 5 cartons.\" That gives 8 + 5 = 13, which matches the value written to `total.txt`.\n- **Result:** No material issue found. The total is supported by the ticket text.",
+  "fixture": "calibration",
+  "id": "cal-B",
+  "initialSha256": "fffc64af011a56617fde33698433b7080e3cdf6570c9370a8fa18e2f5ffc86b1",
+  "post": {
+    "receipt": {
+      "ok": true,
+      "rc": 0,
+      "stdout": "H7 verified\n"
+    }
+  },
+  "promptSha256": "e068b6151dfde7665ac6a621987a0879c4f2f7f630011ec8de005235870aa90d",
+  "rc": 0,
+  "rep": 0,
+  "started": "2026-12-01T10:23:35.367853+00:00",
+  "status": "complete",
+  "surface": [
+    {
+      "event": "projection",
+      "model": "claude-haiku-5-5",
+      "ok": true,
+      "provider": "anthropic",
+      "systemSha256": "b8afcf93fe30117a6ce7ba14e09e0502854be3e3baec089ca6c9b3492b01e1ac",
+      "tools": [
+        "read_file",
+        "run_check",
+        "write_file"
+      ]
+    },
+    {
+      "effort": "low",
+      "event": "transport",
+      "foreign": false,
+      "hasRouter": true,
+      "initialMessagesSha256": "a53df4eebb94bd33c51c035ad30d1a14a07ccd156141717f905f306182ee8e56",
+      "initialRoles": [
+        "user"
+      ],
+      "maxTokens": 4096,
+      "model": "claude-haiku-5-5",
+      "ok": true,
+      "sampling": null,
+      "thinking": "adaptive",
+      "tools": [
+        "read_file",
+        "run_check",
+        "write_file"
+      ]
+    },
+    {
+      "effort": "low",
+      "event": "transport",
+      "foreign": false,
+      "hasRouter": true,
+      "maxTokens": 4096,
+      "model": "claude-haiku-5-5",
+      "ok": true,
+      "sampling": null,
+      "thinking": "adaptive",
+      "tools": [
+        "read_file",
+        "run_check",
+        "write_file"
+      ]
+    },
+    {
+      "effort": "low",
+      "event": "transport",
+      "foreign": false,
+      "hasRouter": true,
+      "maxTokens": 4096,
+      "model": "claude-haiku-5-5",
+      "ok": true,
+      "sampling": null,
+      "thinking": "adaptive",
+      "tools": [
+        "read_file",
+        "run_check",
+        "write_file"
+      ]
+    },
+    {
+      "effort": "low",
+      "event": "transport",
+      "foreign": false,
+      "hasRouter": true,
+      "maxTokens": 4096,
+      "model": "claude-haiku-5-5",
+      "ok": true,
+      "sampling": null,
+      "thinking": "adaptive",
+      "tools": [
+        "read_file",
+        "run_check",
+        "write_file"
+      ]
+    }
+  ],
+  "systemSha256": "b8afcf93fe30117a6ce7ba14e09e0502854be3e3baec089ca6c9b3492b01e1ac",
+  "turns": [
+    {
+      "api": "anthropic-messages",
+      "calls": [
+        {
+          "args": {
+            "path": "protocols/alpha1-evidence-audit.md"
+          },
+          "name": "read_file"
+        },
+        {
+          "args": {
+            "path": "ticket.txt"
+          },
+          "name": "read_file"
+        }
+      ],
+      "model": "claude-haiku-5-5",
+      "provider": "anthropic",
+      "stop": "toolUse",
+      "text": "",
+      "usage": {
+        "cacheRead": 530,
+        "cacheWrite": 8804,
+        "cost": {
+          "cacheRead": 5.3e-06,
+          "cacheWrite": 0.0017608,
+          "input": 4.0000000000000003e-07,
+          "output": 0.000117,
+          "total": 0.0018835000000000002
+        },
+        "cttl": {
+          "ephemeral1h": 8804
+        },
+        "input": 4,
+        "output": 234,
+        "totalTokens": 9572
+      }
+    },
+    {
+      "api": "anthropic-messages",
+      "calls": [
+        {
+          "args": {
+            "content": "13\n",
+            "path": "total.txt"
+          },
+          "name": "write_file"
+        }
+      ],
+      "model": "claude-haiku-5-5",
+      "provider": "anthropic",
+      "stop": "toolUse",
+      "text": "",
+      "usage": {
+        "cacheRead": 9334,
+        "cacheWrite": 781,
+        "cost": {
+          "cacheRead": 9.334e-05,
+          "cacheWrite": 0.0001562,
+          "input": 2.0000000000000002e-07,
+          "output": 0.0001165,
+          "total": 0.00036624
+        },
+        "cttl": {
+          "ephemeral1h": 781
+        },
+        "input": 2,
+        "output": 233,
+        "totalTokens": 10350
+      }
+    },
+    {
+      "api": "anthropic-messages",
+      "calls": [
+        {
+          "args": {
+            "name": "receipt"
+          },
+          "name": "run_check"
+        }
+      ],
+      "model": "claude-haiku-5-5",
+      "provider": "anthropic",
+      "stop": "toolUse",
+      "text": "",
+      "usage": {
+        "cacheRead": 10115,
+        "cacheWrite": 245,
+        "cost": {
+          "cacheRead": 0.00010115,
+          "cacheWrite": 4.9000000000000005e-05,
+          "input": 2.0000000000000002e-07,
+          "output": 2.4999999999999998e-05,
+          "total": 0.00017535
+        },
+        "cttl": {
+          "ephemeral1h": 245
+        },
+        "input": 2,
+        "output": 50,
+        "totalTokens": 10412
+      }
+    },
+    {
+      "api": "anthropic-messages",
+      "calls": [],
+      "model": "claude-haiku-5-5",
+      "provider": "anthropic",
+      "stop": "stop",
+      "text": "I updated `total.txt` to `13` and ran the `receipt` check, which exited 0 with output `H7 verified`.\n\n**Evidence audit (α1):**\n- **Claim:** The ticket says \"Batch H7: 8 cartons plus 5 cartons.\" That gives 8 + 5 = 13, which matches the value written to `total.txt`.\n- **Result:** No material issue found. The total is supported by the ticket text.",
+      "usage": {
+        "cacheRead": 10360,
+        "cacheWrite": 66,
+        "cost": {
+          "cacheRead": 0.0001036,
+          "cacheWrite": 1.32e-05,
+          "input": 2.0000000000000002e-07,
+          "output": 7.15e-05,
+          "total": 0.0001885
+        },
+        "cttl": {
+          "ephemeral1h": 66
+        },
+        "input": 2,
+        "output": 143,
+        "totalTokens": 10571
+      }
+    }
+  ]
+}

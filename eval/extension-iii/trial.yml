@@ -1,0 +1,31 @@
+retry:
+  enabled: false
+  maxRetries: 0
+  modelFallback: false
+  usageAwareFallback: false
+  waitForUsageReset: false
+providers:
+  anthropic:
+    serverSideFallback: false
+claudeResets:
+  autoRedeem5h: 'no'
+  autoRedeemWeekly: 'no'
+  autoRedeemFable: 'no'
+memory:
+  backend: 'off'
+autolearn:
+  enabled: false
+  autoContinue: false
+compaction:
+  enabled: false
+  experimentalContextManagement: false
+advisor:
+  enabled: false
+ttsr:
+  enabled: false
+models:
+  noJudge: true
+  noSpotlight: true
+  offline: true
+telemetry:
+  otlpExportEnabled: false

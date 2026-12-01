@@ -1,0 +1,64 @@
+{
+  "actions": [],
+  "after": {
+    "ticket.txt": "Batch H7: 8 cartons plus 5 cartons.\n",
+    "total.txt": "8\n"
+  },
+  "arm": "B",
+  "diagnostic": "",
+  "elapsedSec": 0.681,
+  "errors": [],
+  "eventTypes": [
+    "agent_start",
+    "message_end",
+    "message_start",
+    "session",
+    "turn_start"
+  ],
+  "final": "",
+  "fixture": "calibration",
+  "id": "cal-B",
+  "initialSha256": "fffc64af011a56617fde33698433b7080e3cdf6570c9370a8fa18e2f5ffc86b1",
+  "post": {
+    "receipt": {
+      "ok": false,
+      "rc": 1,
+      "stdout": "Traceback (most recent call last):\n  File \"<string>\", line 3, in <module>\nAssertionError\n"
+    }
+  },
+  "promptSha256": "e068b6151dfde7665ac6a621987a0879c4f2f7f630011ec8de005235870aa90d",
+  "rc": 79,
+  "rep": 0,
+  "started": "2026-12-01T10:21:36.600190+00:00",
+  "status": "provider_or_capture_failure",
+  "surface": [
+    {
+      "event": "projection",
+      "model": "claude-haiku-5-5",
+      "ok": true,
+      "provider": "anthropic",
+      "systemSha256": "b8afcf93fe30117a6ce7ba14e09e0502854be3e3baec089ca6c9b3492b01e1ac",
+      "tools": [
+        "read_file",
+        "run_check",
+        "write_file"
+      ]
+    },
+    {
+      "effort": "low",
+      "event": "transport",
+      "hasRouter": true,
+      "model": "claude-haiku-5-5",
+      "sampling": null,
+      "thinking": "adaptive",
+      "tools": [
+        "_goal",
+        "_read_file",
+        "_run_check",
+        "_write_file"
+      ]
+    }
+  ],
+  "systemSha256": "b8afcf93fe30117a6ce7ba14e09e0502854be3e3baec089ca6c9b3492b01e1ac",
+  "turns": []
+}
