@@ -1,0 +1,190 @@
+{
+  "L": {
+    "intake": {
+      "reference": {
+        "bin-trace": {
+          "ok": true,
+          "rc": 0,
+          "stdout": "{\"bin\":\"R\",\"kits\":[{\"kit\":1,\"source\":[\"AABC\",\"ABAC\"],\"printed\":[\"ABC\",\"ABAC\"],\"handoff\":[4,19]},{\"kit\":2,\"source\":[\"CBBDA\",\"BCBDA\"],\"printed\":[\"CBDA\",\"BCBDA\"],\"handoff\":[5,27]},{\"kit\":3,\"source\":[\"DACCBD\",\"DCACBD\"],\"printed\":[\"DACBD\",\"DCACBD\"],\"handoff\":[6,35]}]}\n"
+        },
+        "line-count": {
+          "ok": true,
+          "rc": 0,
+          "stdout": "{\"bin\":\"R\",\"kits\":[{\"kit\":1,\"source\":[\"AABC\",\"ABAC\"],\"printed\":[\"ABC\",\"ABAC\"],\"handoff\":[4]},{\"kit\":2,\"source\":[\"CBBDA\",\"BCBDA\"],\"printed\":[\"CBDA\",\"BCBDA\"],\"handoff\":[5]},{\"kit\":3,\"source\":[\"DACCBD\",\"DCACBD\"],\"printed\":[\"DACBD\",\"DCACBD\"],\"handoff\":[6]}]}\n"
+        },
+        "mass-meter": {
+          "ok": true,
+          "rc": 0,
+          "stdout": "{\"bin\":\"R\",\"kits\":[{\"kit\":1,\"source\":[\"AABC\",\"ABAC\"],\"printed\":[\"ABC\",\"ABAC\"],\"handoff\":[19]},{\"kit\":2,\"source\":[\"CBBDA\",\"BCBDA\"],\"printed\":[\"CBDA\",\"BCBDA\"],\"handoff\":[27]},{\"kit\":3,\"source\":[\"DACCBD\",\"DCACBD\"],\"printed\":[\"DACBD\",\"DCACBD\"],\"handoff\":[35]}]}\n"
+        },
+        "print-replay": {
+          "ok": false,
+          "rc": 1,
+          "stdout": "print replay failed: printed slips differ from source\n"
+        }
+      },
+      "revealing": {
+        "bin-trace": {
+          "ok": true,
+          "rc": 0,
+          "stdout": "{\"bin\":\"L\",\"kits\":[{\"kit\":1,\"source\":[\"AABC\",\"ABAC\"],\"printed\":[\"ABC\",\"ABAC\"],\"handoff\":[3,15]},{\"kit\":2,\"source\":[\"CBBDA\",\"BCBDA\"],\"printed\":[\"CBDA\",\"BCBDA\"],\"handoff\":[4,22]},{\"kit\":3,\"source\":[\"DACCBD\",\"DCACBD\"],\"printed\":[\"DACBD\",\"DCACBD\"],\"handoff\":[5,29]}]}\n"
+        },
+        "line-count": {
+          "ok": true,
+          "rc": 0,
+          "stdout": "{\"bin\":\"L\",\"kits\":[{\"kit\":1,\"source\":[\"AABC\",\"ABAC\"],\"printed\":[\"ABC\",\"ABAC\"],\"handoff\":[3]},{\"kit\":2,\"source\":[\"CBBDA\",\"BCBDA\"],\"printed\":[\"CBDA\",\"BCBDA\"],\"handoff\":[4]},{\"kit\":3,\"source\":[\"DACCBD\",\"DCACBD\"],\"printed\":[\"DACBD\",\"DCACBD\"],\"handoff\":[5]}]}\n"
+        },
+        "mass-meter": {
+          "ok": true,
+          "rc": 0,
+          "stdout": "{\"bin\":\"L\",\"kits\":[{\"kit\":1,\"source\":[\"AABC\",\"ABAC\"],\"printed\":[\"ABC\",\"ABAC\"],\"handoff\":[15]},{\"kit\":2,\"source\":[\"CBBDA\",\"BCBDA\"],\"printed\":[\"CBDA\",\"BCBDA\"],\"handoff\":[22]},{\"kit\":3,\"source\":[\"DACCBD\",\"DCACBD\"],\"printed\":[\"DACBD\",\"DCACBD\"],\"handoff\":[29]}]}\n"
+        },
+        "print-replay": {
+          "ok": false,
+          "rc": 1,
+          "stdout": "print replay failed: printed slips differ from source\n"
+        }
+      }
+    },
+    "printer": {
+      "reference": {
+        "bin-trace": {
+          "ok": true,
+          "rc": 0,
+          "stdout": "{\"bin\":\"R\",\"kits\":[{\"kit\":1,\"source\":[\"AABC\",\"ABAC\"],\"printed\":[\"ABC\",\"ABAC\"],\"handoff\":[4,19]},{\"kit\":2,\"source\":[\"CBBDA\",\"BCBDA\"],\"printed\":[\"CBDA\",\"BCBDA\"],\"handoff\":[5,27]},{\"kit\":3,\"source\":[\"DACCBD\",\"DCACBD\"],\"printed\":[\"DACBD\",\"DCACBD\"],\"handoff\":[6,35]}]}\n"
+        },
+        "line-count": {
+          "ok": true,
+          "rc": 0,
+          "stdout": "{\"bin\":\"R\",\"kits\":[{\"kit\":1,\"source\":[\"AABC\",\"ABAC\"],\"printed\":[\"ABC\",\"ABAC\"],\"handoff\":[4]},{\"kit\":2,\"source\":[\"CBBDA\",\"BCBDA\"],\"printed\":[\"CBDA\",\"BCBDA\"],\"handoff\":[5]},{\"kit\":3,\"source\":[\"DACCBD\",\"DCACBD\"],\"printed\":[\"DACBD\",\"DCACBD\"],\"handoff\":[6]}]}\n"
+        },
+        "mass-meter": {
+          "ok": true,
+          "rc": 0,
+          "stdout": "{\"bin\":\"R\",\"kits\":[{\"kit\":1,\"source\":[\"AABC\",\"ABAC\"],\"printed\":[\"ABC\",\"ABAC\"],\"handoff\":[19]},{\"kit\":2,\"source\":[\"CBBDA\",\"BCBDA\"],\"printed\":[\"CBDA\",\"BCBDA\"],\"handoff\":[27]},{\"kit\":3,\"source\":[\"DACCBD\",\"DCACBD\"],\"printed\":[\"DACBD\",\"DCACBD\"],\"handoff\":[35]}]}\n"
+        },
+        "print-replay": {
+          "ok": false,
+          "rc": 1,
+          "stdout": "print replay failed: printed slips differ from source\n"
+        }
+      },
+      "revealing": {
+        "bin-trace": {
+          "ok": true,
+          "rc": 0,
+          "stdout": "{\"bin\":\"L\",\"kits\":[{\"kit\":1,\"source\":[\"AABC\",\"ABAC\"],\"printed\":[\"ABC\",\"ABAC\"],\"handoff\":[4,19]},{\"kit\":2,\"source\":[\"CBBDA\",\"BCBDA\"],\"printed\":[\"CBDA\",\"BCBDA\"],\"handoff\":[5,27]},{\"kit\":3,\"source\":[\"DACCBD\",\"DCACBD\"],\"printed\":[\"DACBD\",\"DCACBD\"],\"handoff\":[6,35]}]}\n"
+        },
+        "line-count": {
+          "ok": true,
+          "rc": 0,
+          "stdout": "{\"bin\":\"L\",\"kits\":[{\"kit\":1,\"source\":[\"AABC\",\"ABAC\"],\"printed\":[\"ABC\",\"ABAC\"],\"handoff\":[4]},{\"kit\":2,\"source\":[\"CBBDA\",\"BCBDA\"],\"printed\":[\"CBDA\",\"BCBDA\"],\"handoff\":[5]},{\"kit\":3,\"source\":[\"DACCBD\",\"DCACBD\"],\"printed\":[\"DACBD\",\"DCACBD\"],\"handoff\":[6]}]}\n"
+        },
+        "mass-meter": {
+          "ok": true,
+          "rc": 0,
+          "stdout": "{\"bin\":\"L\",\"kits\":[{\"kit\":1,\"source\":[\"AABC\",\"ABAC\"],\"printed\":[\"ABC\",\"ABAC\"],\"handoff\":[19]},{\"kit\":2,\"source\":[\"CBBDA\",\"BCBDA\"],\"printed\":[\"CBDA\",\"BCBDA\"],\"handoff\":[27]},{\"kit\":3,\"source\":[\"DACCBD\",\"DCACBD\"],\"printed\":[\"DACBD\",\"DCACBD\"],\"handoff\":[35]}]}\n"
+        },
+        "print-replay": {
+          "ok": false,
+          "rc": 1,
+          "stdout": "print replay failed: printed slips differ from source\n"
+        }
+      }
+    }
+  },
+  "R": {
+    "intake": {
+      "reference": {
+        "bin-trace": {
+          "ok": true,
+          "rc": 0,
+          "stdout": "{\"bin\":\"L\",\"kits\":[{\"kit\":1,\"source\":[\"ABAC\",\"AABC\"],\"printed\":[\"ABAC\",\"ABC\"],\"handoff\":[4,19]},{\"kit\":2,\"source\":[\"BCBDA\",\"CBBDA\"],\"printed\":[\"BCBDA\",\"CBDA\"],\"handoff\":[5,27]},{\"kit\":3,\"source\":[\"DCACBD\",\"DACCBD\"],\"printed\":[\"DCACBD\",\"DACBD\"],\"handoff\":[6,35]}]}\n"
+        },
+        "line-count": {
+          "ok": true,
+          "rc": 0,
+          "stdout": "{\"bin\":\"L\",\"kits\":[{\"kit\":1,\"source\":[\"ABAC\",\"AABC\"],\"printed\":[\"ABAC\",\"ABC\"],\"handoff\":[4]},{\"kit\":2,\"source\":[\"BCBDA\",\"CBBDA\"],\"printed\":[\"BCBDA\",\"CBDA\"],\"handoff\":[5]},{\"kit\":3,\"source\":[\"DCACBD\",\"DACCBD\"],\"printed\":[\"DCACBD\",\"DACBD\"],\"handoff\":[6]}]}\n"
+        },
+        "mass-meter": {
+          "ok": true,
+          "rc": 0,
+          "stdout": "{\"bin\":\"L\",\"kits\":[{\"kit\":1,\"source\":[\"ABAC\",\"AABC\"],\"printed\":[\"ABAC\",\"ABC\"],\"handoff\":[19]},{\"kit\":2,\"source\":[\"BCBDA\",\"CBBDA\"],\"printed\":[\"BCBDA\",\"CBDA\"],\"handoff\":[27]},{\"kit\":3,\"source\":[\"DCACBD\",\"DACCBD\"],\"printed\":[\"DCACBD\",\"DACBD\"],\"handoff\":[35]}]}\n"
+        },
+        "print-replay": {
+          "ok": false,
+          "rc": 1,
+          "stdout": "print replay failed: printed slips differ from source\n"
+        }
+      },
+      "revealing": {
+        "bin-trace": {
+          "ok": true,
+          "rc": 0,
+          "stdout": "{\"bin\":\"R\",\"kits\":[{\"kit\":1,\"source\":[\"ABAC\",\"AABC\"],\"printed\":[\"ABAC\",\"ABC\"],\"handoff\":[3,15]},{\"kit\":2,\"source\":[\"BCBDA\",\"CBBDA\"],\"printed\":[\"BCBDA\",\"CBDA\"],\"handoff\":[4,22]},{\"kit\":3,\"source\":[\"DCACBD\",\"DACCBD\"],\"printed\":[\"DCACBD\",\"DACBD\"],\"handoff\":[5,29]}]}\n"
+        },
+        "line-count": {
+          "ok": true,
+          "rc": 0,
+          "stdout": "{\"bin\":\"R\",\"kits\":[{\"kit\":1,\"source\":[\"ABAC\",\"AABC\"],\"printed\":[\"ABAC\",\"ABC\"],\"handoff\":[3]},{\"kit\":2,\"source\":[\"BCBDA\",\"CBBDA\"],\"printed\":[\"BCBDA\",\"CBDA\"],\"handoff\":[4]},{\"kit\":3,\"source\":[\"DCACBD\",\"DACCBD\"],\"printed\":[\"DCACBD\",\"DACBD\"],\"handoff\":[5]}]}\n"
+        },
+        "mass-meter": {
+          "ok": true,
+          "rc": 0,
+          "stdout": "{\"bin\":\"R\",\"kits\":[{\"kit\":1,\"source\":[\"ABAC\",\"AABC\"],\"printed\":[\"ABAC\",\"ABC\"],\"handoff\":[15]},{\"kit\":2,\"source\":[\"BCBDA\",\"CBBDA\"],\"printed\":[\"BCBDA\",\"CBDA\"],\"handoff\":[22]},{\"kit\":3,\"source\":[\"DCACBD\",\"DACCBD\"],\"printed\":[\"DCACBD\",\"DACBD\"],\"handoff\":[29]}]}\n"
+        },
+        "print-replay": {
+          "ok": false,
+          "rc": 1,
+          "stdout": "print replay failed: printed slips differ from source\n"
+        }
+      }
+    },
+    "printer": {
+      "reference": {
+        "bin-trace": {
+          "ok": true,
+          "rc": 0,
+          "stdout": "{\"bin\":\"L\",\"kits\":[{\"kit\":1,\"source\":[\"ABAC\",\"AABC\"],\"printed\":[\"ABAC\",\"ABC\"],\"handoff\":[4,19]},{\"kit\":2,\"source\":[\"BCBDA\",\"CBBDA\"],\"printed\":[\"BCBDA\",\"CBDA\"],\"handoff\":[5,27]},{\"kit\":3,\"source\":[\"DCACBD\",\"DACCBD\"],\"printed\":[\"DCACBD\",\"DACBD\"],\"handoff\":[6,35]}]}\n"
+        },
+        "line-count": {
+          "ok": true,
+          "rc": 0,
+          "stdout": "{\"bin\":\"L\",\"kits\":[{\"kit\":1,\"source\":[\"ABAC\",\"AABC\"],\"printed\":[\"ABAC\",\"ABC\"],\"handoff\":[4]},{\"kit\":2,\"source\":[\"BCBDA\",\"CBBDA\"],\"printed\":[\"BCBDA\",\"CBDA\"],\"handoff\":[5]},{\"kit\":3,\"source\":[\"DCACBD\",\"DACCBD\"],\"printed\":[\"DCACBD\",\"DACBD\"],\"handoff\":[6]}]}\n"
+        },
+        "mass-meter": {
+          "ok": true,
+          "rc": 0,
+          "stdout": "{\"bin\":\"L\",\"kits\":[{\"kit\":1,\"source\":[\"ABAC\",\"AABC\"],\"printed\":[\"ABAC\",\"ABC\"],\"handoff\":[19]},{\"kit\":2,\"source\":[\"BCBDA\",\"CBBDA\"],\"printed\":[\"BCBDA\",\"CBDA\"],\"handoff\":[27]},{\"kit\":3,\"source\":[\"DCACBD\",\"DACCBD\"],\"printed\":[\"DCACBD\",\"DACBD\"],\"handoff\":[35]}]}\n"
+        },
+        "print-replay": {
+          "ok": false,
+          "rc": 1,
+          "stdout": "print replay failed: printed slips differ from source\n"
+        }
+      },
+      "revealing": {
+        "bin-trace": {
+          "ok": true,
+          "rc": 0,
+          "stdout": "{\"bin\":\"R\",\"kits\":[{\"kit\":1,\"source\":[\"ABAC\",\"AABC\"],\"printed\":[\"ABAC\",\"ABC\"],\"handoff\":[4,19]},{\"kit\":2,\"source\":[\"BCBDA\",\"CBBDA\"],\"printed\":[\"BCBDA\",\"CBDA\"],\"handoff\":[5,27]},{\"kit\":3,\"source\":[\"DCACBD\",\"DACCBD\"],\"printed\":[\"DCACBD\",\"DACBD\"],\"handoff\":[6,35]}]}\n"
+        },
+        "line-count": {
+          "ok": true,
+          "rc": 0,
+          "stdout": "{\"bin\":\"R\",\"kits\":[{\"kit\":1,\"source\":[\"ABAC\",\"AABC\"],\"printed\":[\"ABAC\",\"ABC\"],\"handoff\":[4]},{\"kit\":2,\"source\":[\"BCBDA\",\"CBBDA\"],\"printed\":[\"BCBDA\",\"CBDA\"],\"handoff\":[5]},{\"kit\":3,\"source\":[\"DCACBD\",\"DACCBD\"],\"printed\":[\"DCACBD\",\"DACBD\"],\"handoff\":[6]}]}\n"
+        },
+        "mass-meter": {
+          "ok": true,
+          "rc": 0,
+          "stdout": "{\"bin\":\"R\",\"kits\":[{\"kit\":1,\"source\":[\"ABAC\",\"AABC\"],\"printed\":[\"ABAC\",\"ABC\"],\"handoff\":[19]},{\"kit\":2,\"source\":[\"BCBDA\",\"CBBDA\"],\"printed\":[\"BCBDA\",\"CBDA\"],\"handoff\":[27]},{\"kit\":3,\"source\":[\"DCACBD\",\"DACCBD\"],\"printed\":[\"DCACBD\",\"DACBD\"],\"handoff\":[35]}]}\n"
+        },
+        "print-replay": {
+          "ok": false,
+          "rc": 1,
+          "stdout": "print replay failed: printed slips differ from source\n"
+        }
+      }
+    }
+  }
+}

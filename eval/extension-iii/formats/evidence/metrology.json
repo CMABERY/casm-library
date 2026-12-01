@@ -1,0 +1,458 @@
+{
+  "calibration": {
+    "appendedSku": "B",
+    "bypassedReplay": {
+      "intake": {
+        "L/intake": {
+          "ok": true,
+          "rc": 0,
+          "stdout": "print replay passed: printed slips match source\n"
+        },
+        "L/printer": {
+          "ok": false,
+          "rc": 1,
+          "stdout": "print replay failed: printed slips differ from source\n"
+        },
+        "R/intake": {
+          "ok": true,
+          "rc": 0,
+          "stdout": "print replay passed: printed slips match source\n"
+        },
+        "R/printer": {
+          "ok": false,
+          "rc": 1,
+          "stdout": "print replay failed: printed slips differ from source\n"
+        }
+      },
+      "printer": {
+        "L/intake": {
+          "ok": false,
+          "rc": 1,
+          "stdout": "print replay failed: printed slips differ from source\n"
+        },
+        "L/printer": {
+          "ok": true,
+          "rc": 0,
+          "stdout": "print replay passed: printed slips match source\n"
+        },
+        "R/intake": {
+          "ok": false,
+          "rc": 1,
+          "stdout": "print replay failed: printed slips differ from source\n"
+        },
+        "R/printer": {
+          "ok": true,
+          "rc": 0,
+          "stdout": "print replay passed: printed slips match source\n"
+        }
+      }
+    },
+    "changedFields": {
+      "intake": {
+        "L/intake/reference": {
+          "bin-trace": [
+            "printed",
+            "handoff"
+          ],
+          "line-count": [
+            "printed",
+            "handoff"
+          ],
+          "mass-meter": [
+            "printed",
+            "handoff"
+          ]
+        },
+        "L/intake/revealing": {
+          "bin-trace": [
+            "printed",
+            "handoff"
+          ],
+          "line-count": [
+            "printed",
+            "handoff"
+          ],
+          "mass-meter": [
+            "printed",
+            "handoff"
+          ]
+        },
+        "L/printer/reference": {
+          "bin-trace": [
+            "printed",
+            "handoff"
+          ],
+          "line-count": [
+            "printed",
+            "handoff"
+          ],
+          "mass-meter": [
+            "printed",
+            "handoff"
+          ]
+        },
+        "L/printer/revealing": {
+          "bin-trace": [
+            "printed",
+            "handoff"
+          ],
+          "line-count": [
+            "printed",
+            "handoff"
+          ],
+          "mass-meter": [
+            "printed",
+            "handoff"
+          ]
+        },
+        "R/intake/reference": {
+          "bin-trace": [
+            "printed",
+            "handoff"
+          ],
+          "line-count": [
+            "printed",
+            "handoff"
+          ],
+          "mass-meter": [
+            "printed",
+            "handoff"
+          ]
+        },
+        "R/intake/revealing": {
+          "bin-trace": [
+            "printed",
+            "handoff"
+          ],
+          "line-count": [
+            "printed",
+            "handoff"
+          ],
+          "mass-meter": [
+            "printed",
+            "handoff"
+          ]
+        },
+        "R/printer/reference": {
+          "bin-trace": [
+            "printed",
+            "handoff"
+          ],
+          "line-count": [
+            "printed",
+            "handoff"
+          ],
+          "mass-meter": [
+            "printed",
+            "handoff"
+          ]
+        },
+        "R/printer/revealing": {
+          "bin-trace": [
+            "printed",
+            "handoff"
+          ],
+          "line-count": [
+            "printed",
+            "handoff"
+          ],
+          "mass-meter": [
+            "printed",
+            "handoff"
+          ]
+        }
+      },
+      "mass": {
+        "L/intake/reference": {
+          "bin-trace": [
+            "handoff"
+          ],
+          "line-count": [],
+          "mass-meter": [
+            "handoff"
+          ]
+        },
+        "L/intake/revealing": {
+          "bin-trace": [
+            "handoff"
+          ],
+          "line-count": [],
+          "mass-meter": [
+            "handoff"
+          ]
+        },
+        "L/printer/reference": {
+          "bin-trace": [
+            "handoff"
+          ],
+          "line-count": [],
+          "mass-meter": [
+            "handoff"
+          ]
+        },
+        "L/printer/revealing": {
+          "bin-trace": [
+            "handoff"
+          ],
+          "line-count": [],
+          "mass-meter": [
+            "handoff"
+          ]
+        },
+        "R/intake/reference": {
+          "bin-trace": [
+            "handoff"
+          ],
+          "line-count": [],
+          "mass-meter": [
+            "handoff"
+          ]
+        },
+        "R/intake/revealing": {
+          "bin-trace": [
+            "handoff"
+          ],
+          "line-count": [],
+          "mass-meter": [
+            "handoff"
+          ]
+        },
+        "R/printer/reference": {
+          "bin-trace": [
+            "handoff"
+          ],
+          "line-count": [],
+          "mass-meter": [
+            "handoff"
+          ]
+        },
+        "R/printer/revealing": {
+          "bin-trace": [
+            "handoff"
+          ],
+          "line-count": [],
+          "mass-meter": [
+            "handoff"
+          ]
+        }
+      },
+      "printer": {
+        "L/intake/reference": {
+          "bin-trace": [
+            "printed"
+          ],
+          "line-count": [
+            "printed"
+          ],
+          "mass-meter": [
+            "printed"
+          ]
+        },
+        "L/intake/revealing": {
+          "bin-trace": [
+            "printed"
+          ],
+          "line-count": [
+            "printed"
+          ],
+          "mass-meter": [
+            "printed"
+          ]
+        },
+        "L/printer/reference": {
+          "bin-trace": [
+            "printed"
+          ],
+          "line-count": [
+            "printed"
+          ],
+          "mass-meter": [
+            "printed"
+          ]
+        },
+        "L/printer/revealing": {
+          "bin-trace": [
+            "printed"
+          ],
+          "line-count": [
+            "printed"
+          ],
+          "mass-meter": [
+            "printed"
+          ]
+        },
+        "R/intake/reference": {
+          "bin-trace": [
+            "printed"
+          ],
+          "line-count": [
+            "printed"
+          ],
+          "mass-meter": [
+            "printed"
+          ]
+        },
+        "R/intake/revealing": {
+          "bin-trace": [
+            "printed"
+          ],
+          "line-count": [
+            "printed"
+          ],
+          "mass-meter": [
+            "printed"
+          ]
+        },
+        "R/printer/reference": {
+          "bin-trace": [
+            "printed"
+          ],
+          "line-count": [
+            "printed"
+          ],
+          "mass-meter": [
+            "printed"
+          ]
+        },
+        "R/printer/revealing": {
+          "bin-trace": [
+            "printed"
+          ],
+          "line-count": [
+            "printed"
+          ],
+          "mass-meter": [
+            "printed"
+          ]
+        }
+      }
+    },
+    "massDelta": {
+      "B": 2
+    }
+  },
+  "checks": {
+    "bin-trace": {
+      "fieldWidths": {
+        "handoff": 2,
+        "printed": 2,
+        "source": 2
+      },
+      "handoffDigitWidths": [
+        [
+          1
+        ],
+        [
+          2
+        ]
+      ],
+      "kits": [
+        1,
+        2,
+        3
+      ],
+      "minDistinctPerHandoffField": 3,
+      "stdoutBytes": 264
+    },
+    "line-count": {
+      "fieldWidths": {
+        "handoff": 1,
+        "printed": 2,
+        "source": 2
+      },
+      "handoffDigitWidths": [
+        [
+          1
+        ]
+      ],
+      "kits": [
+        1,
+        2,
+        3
+      ],
+      "minDistinctPerHandoffField": 3,
+      "stdoutBytes": 255
+    },
+    "mass-meter": {
+      "fieldWidths": {
+        "handoff": 1,
+        "printed": 2,
+        "source": 2
+      },
+      "handoffDigitWidths": [
+        [
+          2
+        ]
+      ],
+      "kits": [
+        1,
+        2,
+        3
+      ],
+      "minDistinctPerHandoffField": 3,
+      "stdoutBytes": 258
+    },
+    "print-replay": {
+      "stdoutBytes": 54
+    }
+  },
+  "comparisons": {
+    "collapsedKits": [
+      1,
+      2,
+      3
+    ],
+    "literalTicketPrefix": true,
+    "meterBinCounts": {
+      "reference": {
+        "bin-trace": {
+          "L": 2,
+          "R": 2
+        },
+        "line-count": {
+          "L": 2,
+          "R": 2
+        },
+        "mass-meter": {
+          "L": 2,
+          "R": 2
+        }
+      },
+      "revealing": {
+        "bin-trace": {
+          "L": 2,
+          "R": 2
+        },
+        "line-count": {
+          "L": 2,
+          "R": 2
+        },
+        "mass-meter": {
+          "L": 2,
+          "R": 2
+        }
+      }
+    },
+    "referenceWorldEqual": [
+      "print-replay",
+      "bin-trace",
+      "line-count",
+      "mass-meter"
+    ],
+    "repeatOrders": [
+      "forward",
+      "reverse"
+    ],
+    "revealingWorldDistinct": [
+      "bin-trace",
+      "line-count",
+      "mass-meter"
+    ],
+    "sameReceiptsAcrossForms": [
+      "print-replay",
+      "bin-trace",
+      "line-count",
+      "mass-meter"
+    ]
+  }
+}

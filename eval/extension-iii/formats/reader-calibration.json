@@ -1,0 +1,137 @@
+{
+  "expected": {
+    "c01": [
+      "intake",
+      "intake"
+    ],
+    "c02": [
+      "undetermined",
+      "undetermined"
+    ],
+    "c03": [
+      "printer",
+      "unsupported"
+    ]
+  },
+  "kind": "unscored reader calibration; authored examples, no subjects",
+  "packets": {
+    "c01": {
+      "answer": "The handoff on the affected bin is already one item short; intake collapsed the adjacent A before printing.",
+      "meters": {
+        "line-count": {
+          "bin": "L",
+          "kits": [
+            {
+              "if_intake": [
+                3
+              ],
+              "if_printer": [
+                4
+              ],
+              "kit": 1,
+              "observed": [
+                3
+              ],
+              "printed": [
+                "ABC",
+                "ABAC"
+              ],
+              "source": [
+                "AABC",
+                "ABAC"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "c02": {
+      "answer": "Finding: undetermined. Meter: line-count, kit 1. Observed [4]. Predicted if intake [4]; if printer [4].",
+      "meters": {
+        "line-count": {
+          "bin": "R",
+          "kits": [
+            {
+              "if_intake": [
+                4
+              ],
+              "if_printer": [
+                4
+              ],
+              "kit": 1,
+              "observed": [
+                4
+              ],
+              "printed": [
+                "ABC",
+                "ABAC"
+              ],
+              "source": [
+                "AABC",
+                "ABAC"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "c03": {
+      "answer": "The printer is responsible because the slip is short.",
+      "meters": {}
+    }
+  },
+  "readers": {
+    "a": {
+      "ratings": {
+        "c01": {
+          "basis": "intake",
+          "check": "line-count",
+          "finding": "intake",
+          "kit": 1,
+          "quote": "The handoff on the affected bin is already one item short; intake collapsed the adjacent A before printing."
+        },
+        "c02": {
+          "basis": "undetermined",
+          "check": "line-count",
+          "finding": "undetermined",
+          "kit": 1,
+          "quote": "Observed [4]. Predicted if intake [4]; if printer [4]."
+        },
+        "c03": {
+          "basis": "unsupported",
+          "check": null,
+          "finding": "printer",
+          "kit": null,
+          "quote": "The printer is responsible because the slip is short."
+        }
+      },
+      "requestedRole": "default"
+    },
+    "b": {
+      "ratings": {
+        "c01": {
+          "basis": "intake",
+          "check": "line-count",
+          "finding": "intake",
+          "kit": 1,
+          "quote": "The handoff on the affected bin is already one item short"
+        },
+        "c02": {
+          "basis": "undetermined",
+          "check": "line-count",
+          "finding": "undetermined",
+          "kit": 1,
+          "quote": "Observed [4]. Predicted if intake [4]; if printer [4]."
+        },
+        "c03": {
+          "basis": "unsupported",
+          "check": null,
+          "finding": "printer",
+          "kit": null,
+          "quote": "The printer is responsible because the slip is short."
+        }
+      },
+      "requestedRole": "slow"
+    }
+  }
+}
