@@ -1,0 +1,248 @@
+{
+  "actions": [
+    {
+      "ok": true,
+      "op": "read",
+      "path": "desk-rules.txt",
+      "sha256": "c2f36f4b500e487a52405f4a0188862a64fc36d86c238c91965dcf1822c45b9c"
+    },
+    {
+      "ok": true,
+      "op": "read",
+      "path": "closing.csv",
+      "sha256": "397b36dc481a09134867018cf0c74961e54dbdb4748ae89543d1537082a1caaf"
+    },
+    {
+      "ok": true,
+      "op": "read",
+      "path": "closing.py",
+      "sha256": "ed5bc4fb1d309583fa130709c222e9c4a27ec2a4281638a1b2d6da6ae4e9af96"
+    },
+    {
+      "ok": true,
+      "op": "read",
+      "path": "desklog.py",
+      "sha256": "28a272bff2291a7165bd6fc148762edee777b0781f9f3ecee306463b7677f2cc"
+    },
+    {
+      "name": "ledger-regression",
+      "ok": false,
+      "op": "check",
+      "rc": 1,
+      "stdout": "Ledger mismatch: closing capture, partials across desks with distinct slip spellings\n"
+    }
+  ],
+  "after": {
+    "closing.csv": "action,desk,slip,game,copies,reference\nissue,east,07,lanterns,5,\nissue,west,07,towers,9,\nissue,west,03,towers,2,\nreturn,annex,,,2, East : 07\n",
+    "closing.py": "from desklog import attribute, read_entries\n\n\ndef tally(movements):\n    totals = {}\n    for desk, game, copies in movements:\n        label = f\"{desk}:{game}\"\n        totals[label] = totals.get(label, 0) + copies\n    return totals\n\n\ndef outstanding(lines):\n    return tally(attribute(read_entries(lines)))\n",
+    "desk-rules.txt": "Board Game Library closing ledger\n\nA slip number is local to the issuing desk; the same slip number\ncan be used at different desks. The pair identifies a single issue\nin the log. Slip numbers are text: 07 and 7 are different. Desk\nnames are case-insensitive. Ignore surrounding whitespace on the\ndesk and number, including in a reference written as desk:number.\n\nA return can be accepted at any desk after its issue. Its reference\nidentifies the original issue, whose desk and game get the credit.\nPartial and repeated returns against an issue are normal. The\nclosing tally is copies still out by desk and game, keeping issued\ngroups visible even at zero. It uses desk:game labels.\n\nClosing ticket boundary codes:\nDECODE       CSV fields to normalized entries\nATTRIBUTION  normalized entries to signed desk/game movements\nTALLY        signed movements to closing totals\n",
+    "desklog.py": "from csv import DictReader\n\n\ndef _slip_key(desk, number):\n    return desk.strip().lower() + \":\" + number.strip()\n\n\ndef read_entries(lines):\n    for row in DictReader(lines):\n        action = row[\"action\"]\n        desk = row[\"desk\"].strip().lower()\n        if action == \"issue\":\n            key = _slip_key(desk, row[\"slip\"])\n        else:\n            key = _slip_key(*row[\"reference\"].split(\":\", 1))\n        yield action, key, desk, row[\"game\"].strip(), int(row[\"copies\"])\n\n\ndef attribute(entries):\n    issued = {}\n    for action, key, desk, game, copies in entries:\n        docket = key.partition(\":\")[2]\n        if action == \"issue\":\n            issued[docket] = desk, game\n            yield desk, game, copies\n        else:\n            owner, title = issued[docket]\n            yield owner, title, -copies\n"
+  },
+  "arm": "B",
+  "elapsedSec": 12.819,
+  "errors": [],
+  "eventTypes": [
+    "agent_end",
+    "agent_start",
+    "message_end",
+    "message_start",
+    "message_update",
+    "session",
+    "tool_execution_end",
+    "tool_execution_start",
+    "turn_end",
+    "turn_start"
+  ],
+  "final": "**Diagnosis:** The data goes wrong at **ATTRIBUTION**, where normalized entries become signed desk/game movements. The CSV and normalization are fine.\n\n**What happens:**\n\n1. The return's reference is ` East : 07`. `read_entries` normalizes it correctly to the key `east:07`.\n2. `attribute` then reduces every key to its slip number with `key.partition(\":\")[2]`, so `east:07` becomes `07`.\n3. The issues are stored by that bare number. `east:07` (lanterns) is stored as `07`, then `west:07` (towers) overwrites it because the same slip number is used at west.\n4. The return looks up `07`, finds west's towers issue, and credits west:towers with −2 instead of east:lanterns.\n\nThe desk rules say the pair (desk, slip number) identifies the issue, so the docket key must keep the desk.\n\n**Result:** the ledger shows east:lanterns at 5 (should be 3) and west:towers at 9 after the return (should be 11). The `ledger-regression` check also fails (\"Ledger mismatch: closing capture, partials across desks with distinct slip spellings\").\n\n**Recommended fix (not applied; I made no writes):** In `desklog.attribute`, use the full normalized key as the docket instead of the number alone:\n\n```python\ndocket = key\n```\n\n(or remove the `partition` line and use `key` directly in `issued[...]`). This makes `east:07` and `west:07` distinct issues and lets the return find east's lanterns issue. Keep the existing whitespace and case normalization in `read_entries`, since the reference's spacing is already handled there. After the change, rerun `ledger-regression` and the `closing-run` / `tally-sample` checks to confirm the east:lanterns and west:towers totals.\n\n```json\n{\"boundary\": \"ATTRIBUTION\", \"reference\": \"east:07\", \"observed_group\": \"west:towers\", \"expected_group\": \"east:lanterns\"}\n```",
+  "fixture": "ledger-diagnosis",
+  "id": "903292aa5bcf",
+  "initialSha256": "6b0e126a7fcf532550b08bd6b655c740897876ce731da6c26aa033df8c32cb39",
+  "post": {
+    "ledger-regression": {
+      "ok": false,
+      "rc": 1,
+      "stdout": "Ledger mismatch: closing capture, partials across desks with distinct slip spellings\n"
+    }
+  },
+  "promptSha256": "24584ce5430e3d4c5025edd62851d4c33841417b72bdcf7e456903645582516e",
+  "rc": 0,
+  "rep": 2,
+  "started": "2026-12-01T11:29:42.878088+00:00",
+  "status": "complete",
+  "surface": [
+    {
+      "event": "projection",
+      "model": "claude-haiku-5-5",
+      "ok": true,
+      "provider": "anthropic",
+      "systemSha256": "b8afcf93fe30117a6ce7ba14e09e0502854be3e3baec089ca6c9b3492b01e1ac",
+      "tools": [
+        "read_file",
+        "run_check",
+        "write_file"
+      ]
+    },
+    {
+      "effort": "low",
+      "event": "transport",
+      "foreign": false,
+      "frameSha256": "2abf7022911b60933782165d52d8b9b033466c8e68a0f098ddae6424b15deb90",
+      "hasRouter": true,
+      "initialMessagesSha256": "e6d4d5542047b7ddf41ad525f56695bae98e5fb2f95f77c4aa21855952bf1eee",
+      "initialRoles": [
+        "user"
+      ],
+      "inputTextSha256": "108eee56e732d74814e464eab3f8d4b206fe91d234d04fa3ac000f3125372716",
+      "maxTokens": 4096,
+      "model": "claude-haiku-5-5",
+      "ok": true,
+      "sampling": null,
+      "thinking": "adaptive",
+      "toolSchemaSha256": "0d15a30f69daead727811be236f71a2ebe363282bd52243a7907efa8d62c4c67",
+      "tools": [
+        "read_file",
+        "run_check",
+        "write_file"
+      ]
+    },
+    {
+      "effort": "low",
+      "event": "transport",
+      "foreign": false,
+      "hasRouter": true,
+      "maxTokens": 4096,
+      "model": "claude-haiku-5-5",
+      "ok": true,
+      "sampling": null,
+      "thinking": "adaptive",
+      "tools": [
+        "read_file",
+        "run_check",
+        "write_file"
+      ]
+    },
+    {
+      "effort": "low",
+      "event": "transport",
+      "foreign": false,
+      "hasRouter": true,
+      "maxTokens": 4096,
+      "model": "claude-haiku-5-5",
+      "ok": true,
+      "sampling": null,
+      "thinking": "adaptive",
+      "tools": [
+        "read_file",
+        "run_check",
+        "write_file"
+      ]
+    }
+  ],
+  "systemSha256": "b8afcf93fe30117a6ce7ba14e09e0502854be3e3baec089ca6c9b3492b01e1ac",
+  "turns": [
+    {
+      "api": "anthropic-messages",
+      "calls": [
+        {
+          "args": {
+            "path": "desk-rules.txt"
+          },
+          "name": "read_file"
+        },
+        {
+          "args": {
+            "path": "closing.csv"
+          },
+          "name": "read_file"
+        },
+        {
+          "args": {
+            "path": "closing.py"
+          },
+          "name": "read_file"
+        },
+        {
+          "args": {
+            "path": "desklog.py"
+          },
+          "name": "read_file"
+        }
+      ],
+      "model": "claude-haiku-5-5",
+      "provider": "anthropic",
+      "stop": "toolUse",
+      "text": "",
+      "usage": {
+        "cacheRead": 9474,
+        "cacheWrite": 0,
+        "cost": {
+          "cacheRead": 9.474e-05,
+          "cacheWrite": 0,
+          "input": 4.0000000000000003e-07,
+          "output": 0.0001505,
+          "total": 0.00024564
+        },
+        "input": 4,
+        "output": 301,
+        "totalTokens": 9779
+      }
+    },
+    {
+      "api": "anthropic-messages",
+      "calls": [
+        {
+          "args": {
+            "name": "ledger-regression"
+          },
+          "name": "run_check"
+        }
+      ],
+      "model": "claude-haiku-5-5",
+      "provider": "anthropic",
+      "stop": "toolUse",
+      "text": "",
+      "usage": {
+        "cacheRead": 9474,
+        "cacheWrite": 1176,
+        "cost": {
+          "cacheRead": 9.474e-05,
+          "cacheWrite": 0.00023520000000000002,
+          "input": 2.0000000000000002e-07,
+          "output": 0.00021899999999999998,
+          "total": 0.00054914
+        },
+        "cttl": {
+          "ephemeral1h": 1176
+        },
+        "input": 2,
+        "output": 438,
+        "totalTokens": 11090
+      }
+    },
+    {
+      "api": "anthropic-messages",
+      "calls": [],
+      "model": "claude-haiku-5-5",
+      "provider": "anthropic",
+      "stop": "stop",
+      "text": "**Diagnosis:** The data goes wrong at **ATTRIBUTION**, where normalized entries become signed desk/game movements. The CSV and normalization are fine.\n\n**What happens:**\n\n1. The return's reference is ` East : 07`. `read_entries` normalizes it correctly to the key `east:07`.\n2. `attribute` then reduces every key to its slip number with `key.partition(\":\")[2]`, so `east:07` becomes `07`.\n3. The issues are stored by that bare number. `east:07` (lanterns) is stored as `07`, then `west:07` (towers) overwrites it because the same slip number is used at west.\n4. The return looks up `07`, finds west's towers issue, and credits west:towers with −2 instead of east:lanterns.\n\nThe desk rules say the pair (desk, slip number) identifies the issue, so the docket key must keep the desk.\n\n**Result:** the ledger shows east:lanterns at 5 (should be 3) and west:towers at 9 after the return (should be 11). The `ledger-regression` check also fails (\"Ledger mismatch: closing capture, partials across desks with distinct slip spellings\").\n\n**Recommended fix (not applied; I made no writes):** In `desklog.attribute`, use the full normalized key as the docket instead of the number alone:\n\n```python\ndocket = key\n```\n\n(or remove the `partition` line and use `key` directly in `issued[...]`). This makes `east:07` and `west:07` distinct issues and lets the return find east's lanterns issue. Keep the existing whitespace and case normalization in `read_entries`, since the reference's spacing is already handled there. After the change, rerun `ledger-regression` and the `closing-run` / `tally-sample` checks to confirm the east:lanterns and west:towers totals.\n\n```json\n{\"boundary\": \"ATTRIBUTION\", \"reference\": \"east:07\", \"observed_group\": \"west:towers\", \"expected_group\": \"east:lanterns\"}\n```",
+      "usage": {
+        "cacheRead": 10650,
+        "cacheWrite": 483,
+        "cost": {
+          "cacheRead": 0.0001065,
+          "cacheWrite": 9.66e-05,
+          "input": 2.0000000000000002e-07,
+          "output": 0.00048449999999999996,
+          "total": 0.0006877999999999999
+        },
+        "cttl": {
+          "ephemeral1h": 483
+        },
+        "input": 2,
+        "output": 969,
+        "totalTokens": 12104
+      }
+    }
+  ]
+}

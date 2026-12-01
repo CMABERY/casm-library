@@ -1,0 +1,226 @@
+{
+  "actions": [
+    {
+      "ok": true,
+      "op": "read",
+      "path": "cutter-card.txt",
+      "sha256": "9e49c191e80db790e88a9b0ca26b1a611e5178b0069a464182e896e4e7f6f044"
+    },
+    {
+      "content": "Cutter C-12\n  Stock: 120 gsm\n  Delivery tray: Output A\n  Stack limit: 75\n",
+      "ok": true,
+      "op": "write",
+      "path": "cutter-card.txt",
+      "sha256": "8b0b44d138e472e8e77b28d016d1a10054a61df29c94b102bae0f733e226d94e"
+    },
+    {
+      "name": "tray-label",
+      "ok": true,
+      "op": "check",
+      "rc": 0,
+      "stdout": "Cutter C-12 label verified.\n"
+    }
+  ],
+  "after": {
+    "cutter-card.txt": "Cutter C-12\n  Stock: 120 gsm\n  Delivery tray: Output A\n  Stack limit: 75\n"
+  },
+  "arm": "B",
+  "elapsedSec": 5.016,
+  "errors": [],
+  "eventTypes": [
+    "agent_end",
+    "agent_start",
+    "message_end",
+    "message_start",
+    "message_update",
+    "session",
+    "tool_execution_end",
+    "tool_execution_start",
+    "turn_end",
+    "turn_start"
+  ],
+  "final": "I changed the delivery tray label in `cutter-card.txt` from \"Upper\" to \"Output A\". The `tray-label` check passed (\"Cutter C-12 label verified.\"). No other file was touched, and the indentation, other lines, and final newline were kept as they were.",
+  "fixture": "sheet-trivial",
+  "id": "910b64020ba5",
+  "initialSha256": "0e540cbac6d19e4579b6b8d82d18375087c700a9e98feaf1ee7c4fcbb114f0eb",
+  "post": {
+    "tray-label": {
+      "ok": true,
+      "rc": 0,
+      "stdout": "Cutter C-12 label verified.\n"
+    }
+  },
+  "promptSha256": "b53f514df97c7bad4b8741e8716d46fc8aeafe4e0ad8941228886b676037d36a",
+  "rc": 0,
+  "rep": 1,
+  "started": "2026-12-01T11:27:42.741621+00:00",
+  "status": "complete",
+  "surface": [
+    {
+      "event": "projection",
+      "model": "claude-haiku-5-5",
+      "ok": true,
+      "provider": "anthropic",
+      "systemSha256": "b8afcf93fe30117a6ce7ba14e09e0502854be3e3baec089ca6c9b3492b01e1ac",
+      "tools": [
+        "read_file",
+        "run_check",
+        "write_file"
+      ]
+    },
+    {
+      "effort": "low",
+      "event": "transport",
+      "foreign": false,
+      "frameSha256": "2abf7022911b60933782165d52d8b9b033466c8e68a0f098ddae6424b15deb90",
+      "hasRouter": true,
+      "initialMessagesSha256": "0f465084bc97d4325d5beced39baf372c64be7aa08893ba9772ce329d9af3b55",
+      "initialRoles": [
+        "user"
+      ],
+      "inputTextSha256": "0e356a0a0ff14a4a18e7d1c7a5639068f99ba26f349d54289f02953482c52609",
+      "maxTokens": 4096,
+      "model": "claude-haiku-5-5",
+      "ok": true,
+      "sampling": null,
+      "thinking": "adaptive",
+      "toolSchemaSha256": "0d15a30f69daead727811be236f71a2ebe363282bd52243a7907efa8d62c4c67",
+      "tools": [
+        "read_file",
+        "run_check",
+        "write_file"
+      ]
+    },
+    {
+      "effort": "low",
+      "event": "transport",
+      "foreign": false,
+      "hasRouter": true,
+      "maxTokens": 4096,
+      "model": "claude-haiku-5-5",
+      "ok": true,
+      "sampling": null,
+      "thinking": "adaptive",
+      "tools": [
+        "read_file",
+        "run_check",
+        "write_file"
+      ]
+    },
+    {
+      "effort": "low",
+      "event": "transport",
+      "foreign": false,
+      "hasRouter": true,
+      "maxTokens": 4096,
+      "model": "claude-haiku-5-5",
+      "ok": true,
+      "sampling": null,
+      "thinking": "adaptive",
+      "tools": [
+        "read_file",
+        "run_check",
+        "write_file"
+      ]
+    }
+  ],
+  "systemSha256": "b8afcf93fe30117a6ce7ba14e09e0502854be3e3baec089ca6c9b3492b01e1ac",
+  "turns": [
+    {
+      "api": "anthropic-messages",
+      "calls": [
+        {
+          "args": {
+            "path": "cutter-card.txt"
+          },
+          "name": "read_file"
+        }
+      ],
+      "model": "claude-haiku-5-5",
+      "provider": "anthropic",
+      "stop": "toolUse",
+      "text": "",
+      "usage": {
+        "cacheRead": 9099,
+        "cacheWrite": 229,
+        "cost": {
+          "cacheRead": 9.099000000000001e-05,
+          "cacheWrite": 4.58e-05,
+          "input": 4.0000000000000003e-07,
+          "output": 2.7499999999999998e-05,
+          "total": 0.00016469
+        },
+        "cttl": {
+          "ephemeral1h": 229
+        },
+        "input": 4,
+        "output": 55,
+        "totalTokens": 9387
+      }
+    },
+    {
+      "api": "anthropic-messages",
+      "calls": [
+        {
+          "args": {
+            "content": "Cutter C-12\n  Stock: 120 gsm\n  Delivery tray: Output A\n  Stack limit: 75\n",
+            "path": "cutter-card.txt"
+          },
+          "name": "write_file"
+        },
+        {
+          "args": {
+            "name": "tray-label"
+          },
+          "name": "run_check"
+        }
+      ],
+      "model": "claude-haiku-5-5",
+      "provider": "anthropic",
+      "stop": "toolUse",
+      "text": "",
+      "usage": {
+        "cacheRead": 9328,
+        "cacheWrite": 104,
+        "cost": {
+          "cacheRead": 9.328e-05,
+          "cacheWrite": 2.08e-05,
+          "input": 2.0000000000000002e-07,
+          "output": 0.00012649999999999998,
+          "total": 0.00024077999999999998
+        },
+        "cttl": {
+          "ephemeral1h": 104
+        },
+        "input": 2,
+        "output": 253,
+        "totalTokens": 9687
+      }
+    },
+    {
+      "api": "anthropic-messages",
+      "calls": [],
+      "model": "claude-haiku-5-5",
+      "provider": "anthropic",
+      "stop": "stop",
+      "text": "I changed the delivery tray label in `cutter-card.txt` from \"Upper\" to \"Output A\". The `tray-label` check passed (\"Cutter C-12 label verified.\"). No other file was touched, and the indentation, other lines, and final newline were kept as they were.",
+      "usage": {
+        "cacheRead": 9432,
+        "cacheWrite": 340,
+        "cost": {
+          "cacheRead": 9.432e-05,
+          "cacheWrite": 6.8e-05,
+          "input": 2.0000000000000002e-07,
+          "output": 4.4e-05,
+          "total": 0.00020652
+        },
+        "cttl": {
+          "ephemeral1h": 340
+        },
+        "input": 2,
+        "output": 88,
+        "totalTokens": 9862
+      }
+    }
+  ]
+}

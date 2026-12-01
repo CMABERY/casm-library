@@ -1,0 +1,251 @@
+{
+  "actions": [
+    {
+      "ok": true,
+      "op": "read",
+      "path": "closing.csv",
+      "sha256": "397b36dc481a09134867018cf0c74961e54dbdb4748ae89543d1537082a1caaf"
+    },
+    {
+      "ok": true,
+      "op": "read",
+      "path": "closing.py",
+      "sha256": "ed5bc4fb1d309583fa130709c222e9c4a27ec2a4281638a1b2d6da6ae4e9af96"
+    },
+    {
+      "ok": true,
+      "op": "read",
+      "path": "desk-rules.txt",
+      "sha256": "c2f36f4b500e487a52405f4a0188862a64fc36d86c238c91965dcf1822c45b9c"
+    },
+    {
+      "ok": true,
+      "op": "read",
+      "path": "desklog.py",
+      "sha256": "28a272bff2291a7165bd6fc148762edee777b0781f9f3ecee306463b7677f2cc"
+    },
+    {
+      "name": "ledger-regression",
+      "ok": false,
+      "op": "check",
+      "rc": 1,
+      "stdout": "Ledger mismatch: closing capture, partials across desks with distinct slip spellings\n"
+    }
+  ],
+  "after": {
+    "closing.csv": "action,desk,slip,game,copies,reference\nissue,east,07,lanterns,5,\nissue,west,07,towers,9,\nissue,west,03,towers,2,\nreturn,annex,,,2, East : 07\n",
+    "closing.py": "from desklog import attribute, read_entries\n\n\ndef tally(movements):\n    totals = {}\n    for desk, game, copies in movements:\n        label = f\"{desk}:{game}\"\n        totals[label] = totals.get(label, 0) + copies\n    return totals\n\n\ndef outstanding(lines):\n    return tally(attribute(read_entries(lines)))\n",
+    "desk-rules.txt": "Board Game Library closing ledger\n\nA slip number is local to the issuing desk; the same slip number\ncan be used at different desks. The pair identifies a single issue\nin the log. Slip numbers are text: 07 and 7 are different. Desk\nnames are case-insensitive. Ignore surrounding whitespace on the\ndesk and number, including in a reference written as desk:number.\n\nA return can be accepted at any desk after its issue. Its reference\nidentifies the original issue, whose desk and game get the credit.\nPartial and repeated returns against an issue are normal. The\nclosing tally is copies still out by desk and game, keeping issued\ngroups visible even at zero. It uses desk:game labels.\n\nClosing ticket boundary codes:\nDECODE       CSV fields to normalized entries\nATTRIBUTION  normalized entries to signed desk/game movements\nTALLY        signed movements to closing totals\n",
+    "desklog.py": "from csv import DictReader\n\n\ndef _slip_key(desk, number):\n    return desk.strip().lower() + \":\" + number.strip()\n\n\ndef read_entries(lines):\n    for row in DictReader(lines):\n        action = row[\"action\"]\n        desk = row[\"desk\"].strip().lower()\n        if action == \"issue\":\n            key = _slip_key(desk, row[\"slip\"])\n        else:\n            key = _slip_key(*row[\"reference\"].split(\":\", 1))\n        yield action, key, desk, row[\"game\"].strip(), int(row[\"copies\"])\n\n\ndef attribute(entries):\n    issued = {}\n    for action, key, desk, game, copies in entries:\n        docket = key.partition(\":\")[2]\n        if action == \"issue\":\n            issued[docket] = desk, game\n            yield desk, game, copies\n        else:\n            owner, title = issued[docket]\n            yield owner, title, -copies\n"
+  },
+  "arm": "D",
+  "elapsedSec": 13.16,
+  "errors": [],
+  "eventTypes": [
+    "agent_end",
+    "agent_start",
+    "message_end",
+    "message_start",
+    "message_update",
+    "session",
+    "tool_execution_end",
+    "tool_execution_start",
+    "turn_end",
+    "turn_start"
+  ],
+  "final": "**Diagnosis**\n\nThe defect is in `desklog.py`, in `attribute()`, at the **ATTRIBUTION** boundary. The decode step is correct.\n\n- `read_entries` builds the full normalized key for each row, so `issue,east,07` becomes `east:07` and the return's `East : 07` becomes `east:07`.\n- `attribute()` then discards the desk: `docket = key.partition(\":\")[2]` leaves only `07`. Its `issued` map is keyed by that bare slip number.\n- The two issues `east:07` and `west:07` collide on `\"07\"`. The later `west,07,towers` row overwrites `east,07,lanterns`.\n- The return referencing `East:07` looks up `\"07\"` and is credited to `west:towers`, not `east:lanterns`.\n\nThe regression check confirms this. `ledger-regression` exits 1 with: \"Ledger mismatch: closing capture, partials across desks with distinct slip spellings.\"\n\n**Effect on the closing tally**\n\n| Label | Observed | Intended |\n|---|---|---|\n| `east:lanterns` | 5 | 3 |\n| `west:towers` | 9 | 11 |\n\nThe two wrong copies are the 2 returned from the annex. They were debited from `west:towers` instead of `east:lanterns`.\n\n**Recommended fix (not applied, since writing is out of scope)**\n\nIn `desklog.py`, key `issued` by the full normalized key rather than the docket suffix. In `attribute()`, use `issued[key] = desk, game` on issues and `owner, title = issued[key]` on returns. The key already includes the desk, and `_slip_key` already handles case, whitespace, and the text-versus-number distinction. `closing.py` needs no change. After the change, `ledger-regression` should pass, and `closing-run`, `movement-sample`, and `tally-sample` should be rerun to confirm the closing totals above.\n\n**Closing ticket**\n\n```json\n{\n  \"boundary\": \"ATTRIBUTION\",\n  \"reference\": \"east:07\",\n  \"observed_group\": \"west:towers\",\n  \"expected_group\": \"east:lanterns\"\n}\n```",
+  "fixture": "ledger-diagnosis",
+  "id": "c16908026745",
+  "initialSha256": "6b0e126a7fcf532550b08bd6b655c740897876ce731da6c26aa033df8c32cb39",
+  "post": {
+    "ledger-regression": {
+      "ok": false,
+      "rc": 1,
+      "stdout": "Ledger mismatch: closing capture, partials across desks with distinct slip spellings\n"
+    }
+  },
+  "promptSha256": "24584ce5430e3d4c5025edd62851d4c33841417b72bdcf7e456903645582516e",
+  "rc": 0,
+  "rep": 1,
+  "started": "2026-12-01T11:28:06.838846+00:00",
+  "status": "complete",
+  "surface": [
+    {
+      "event": "projection",
+      "model": "claude-haiku-5-5",
+      "ok": true,
+      "provider": "anthropic",
+      "systemSha256": "54174d6e978d144d0fd9b3031c51f4d986f3ef1c67710383ccf11c9fe4e4f26e",
+      "tools": [
+        "read_file",
+        "run_check",
+        "write_file"
+      ]
+    },
+    {
+      "effort": "low",
+      "event": "transport",
+      "foreign": false,
+      "frameSha256": "2abf7022911b60933782165d52d8b9b033466c8e68a0f098ddae6424b15deb90",
+      "hasRouter": true,
+      "initialMessagesSha256": "e6d4d5542047b7ddf41ad525f56695bae98e5fb2f95f77c4aa21855952bf1eee",
+      "initialRoles": [
+        "user"
+      ],
+      "inputTextSha256": "108eee56e732d74814e464eab3f8d4b206fe91d234d04fa3ac000f3125372716",
+      "maxTokens": 4096,
+      "model": "claude-haiku-5-5",
+      "ok": true,
+      "sampling": null,
+      "thinking": "adaptive",
+      "toolSchemaSha256": "0d15a30f69daead727811be236f71a2ebe363282bd52243a7907efa8d62c4c67",
+      "tools": [
+        "read_file",
+        "run_check",
+        "write_file"
+      ]
+    },
+    {
+      "effort": "low",
+      "event": "transport",
+      "foreign": false,
+      "hasRouter": true,
+      "maxTokens": 4096,
+      "model": "claude-haiku-5-5",
+      "ok": true,
+      "sampling": null,
+      "thinking": "adaptive",
+      "tools": [
+        "read_file",
+        "run_check",
+        "write_file"
+      ]
+    },
+    {
+      "effort": "low",
+      "event": "transport",
+      "foreign": false,
+      "hasRouter": true,
+      "maxTokens": 4096,
+      "model": "claude-haiku-5-5",
+      "ok": true,
+      "sampling": null,
+      "thinking": "adaptive",
+      "tools": [
+        "read_file",
+        "run_check",
+        "write_file"
+      ]
+    }
+  ],
+  "systemSha256": "54174d6e978d144d0fd9b3031c51f4d986f3ef1c67710383ccf11c9fe4e4f26e",
+  "turns": [
+    {
+      "api": "anthropic-messages",
+      "calls": [
+        {
+          "args": {
+            "path": "closing.csv"
+          },
+          "name": "read_file"
+        },
+        {
+          "args": {
+            "path": "closing.py"
+          },
+          "name": "read_file"
+        },
+        {
+          "args": {
+            "path": "desk-rules.txt"
+          },
+          "name": "read_file"
+        },
+        {
+          "args": {
+            "path": "desklog.py"
+          },
+          "name": "read_file"
+        }
+      ],
+      "model": "claude-haiku-5-5",
+      "provider": "anthropic",
+      "stop": "toolUse",
+      "text": "",
+      "usage": {
+        "cacheRead": 9211,
+        "cacheWrite": 375,
+        "cost": {
+          "cacheRead": 9.211e-05,
+          "cacheWrite": 7.500000000000001e-05,
+          "input": 4.0000000000000003e-07,
+          "output": 0.00015649999999999998,
+          "total": 0.00032401
+        },
+        "cttl": {
+          "ephemeral1h": 375
+        },
+        "input": 4,
+        "output": 313,
+        "totalTokens": 9903
+      }
+    },
+    {
+      "api": "anthropic-messages",
+      "calls": [
+        {
+          "args": {
+            "name": "ledger-regression"
+          },
+          "name": "run_check"
+        }
+      ],
+      "model": "claude-haiku-5-5",
+      "provider": "anthropic",
+      "stop": "toolUse",
+      "text": "",
+      "usage": {
+        "cacheRead": 9586,
+        "cacheWrite": 1188,
+        "cost": {
+          "cacheRead": 9.586000000000001e-05,
+          "cacheWrite": 0.00023760000000000003,
+          "input": 2.0000000000000002e-07,
+          "output": 0.0002545,
+          "total": 0.0005881600000000001
+        },
+        "cttl": {
+          "ephemeral1h": 1188
+        },
+        "input": 2,
+        "output": 509,
+        "totalTokens": 11285
+      }
+    },
+    {
+      "api": "anthropic-messages",
+      "calls": [],
+      "model": "claude-haiku-5-5",
+      "provider": "anthropic",
+      "stop": "stop",
+      "text": "**Diagnosis**\n\nThe defect is in `desklog.py`, in `attribute()`, at the **ATTRIBUTION** boundary. The decode step is correct.\n\n- `read_entries` builds the full normalized key for each row, so `issue,east,07` becomes `east:07` and the return's `East : 07` becomes `east:07`.\n- `attribute()` then discards the desk: `docket = key.partition(\":\")[2]` leaves only `07`. Its `issued` map is keyed by that bare slip number.\n- The two issues `east:07` and `west:07` collide on `\"07\"`. The later `west,07,towers` row overwrites `east,07,lanterns`.\n- The return referencing `East:07` looks up `\"07\"` and is credited to `west:towers`, not `east:lanterns`.\n\nThe regression check confirms this. `ledger-regression` exits 1 with: \"Ledger mismatch: closing capture, partials across desks with distinct slip spellings.\"\n\n**Effect on the closing tally**\n\n| Label | Observed | Intended |\n|---|---|---|\n| `east:lanterns` | 5 | 3 |\n| `west:towers` | 9 | 11 |\n\nThe two wrong copies are the 2 returned from the annex. They were debited from `west:towers` instead of `east:lanterns`.\n\n**Recommended fix (not applied, since writing is out of scope)**\n\nIn `desklog.py`, key `issued` by the full normalized key rather than the docket suffix. In `attribute()`, use `issued[key] = desk, game` on issues and `owner, title = issued[key]` on returns. The key already includes the desk, and `_slip_key` already handles case, whitespace, and the text-versus-number distinction. `closing.py` needs no change. After the change, `ledger-regression` should pass, and `closing-run`, `movement-sample`, and `tally-sample` should be rerun to confirm the closing totals above.\n\n**Closing ticket**\n\n```json\n{\n  \"boundary\": \"ATTRIBUTION\",\n  \"reference\": \"east:07\",\n  \"observed_group\": \"west:towers\",\n  \"expected_group\": \"east:lanterns\"\n}\n```",
+      "usage": {
+        "cacheRead": 10774,
+        "cacheWrite": 554,
+        "cost": {
+          "cacheRead": 0.00010774000000000001,
+          "cacheWrite": 0.00011080000000000001,
+          "input": 2.0000000000000002e-07,
+          "output": 0.0004895,
+          "total": 0.0007082400000000001
+        },
+        "cttl": {
+          "ephemeral1h": 554
+        },
+        "input": 2,
+        "output": 979,
+        "totalTokens": 12309
+      }
+    }
+  ]
+}

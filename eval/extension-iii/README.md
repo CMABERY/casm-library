@@ -53,3 +53,7 @@ python3 -B diagnose.py verify evidence/diagnostic-d1
 ```
 
 For a new, separately labeled repetition after primary scoring, `python3 -B remeasure.py run "$E" "$(mktemp -d)"` makes one independent grader call; `python3 -B diagnose.py run "$(mktemp -d)"` makes four new subject calls. The original 38-start allocation is closed. Neither `run` command is needed to verify the shipped results.
+
+## D2: held-out routing specificity
+
+The [follow-up study](specificity/RESULTS.md) compares the **same D1 cue** with the shipped router on new incidents under different write permissions, plus fast-path edits and a known-suspect control. It has a separate [registration](specificity/REGISTER.md), allocation and data set. Two tools issued in one assistant turn cannot earn credit for a result-dependent decision. Replay from this directory with `python3 -B specificity/study.py verify` and `python3 -B specificity/report.py`; neither command contacts a model.

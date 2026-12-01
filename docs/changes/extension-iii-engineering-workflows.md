@@ -68,5 +68,9 @@ Full 64-character SHA-256 digests are authoritative in [manifest.json](../../man
 - Targeted π1, ρ1, σ2, τ2 and υ3, plus a trivial edit and the established ι1 handbook control. Corrected result: one B win, one B loss and twelve ties. The simple edit stayed on the fast path in both arms. The four handbook answers preserved the correct scoped verdict, but none loaded ι1: no replication of the historical protocol-conformance claim.
 - None of ten B engineering runs read a Tier-2 body. A separate four-run σ2 cue diagnostic improved actual reads (0/2 to 2/2) but not the final repair outcome; only one cue trial loaded it before project work. Retain the published router and bodies, not the experimental cue.
 
+### Held-out σ2 cue follow-up — 2026-12-01
+- The [registered specificity study](../../eval/extension-iii/specificity/RESULTS.md) completed 14 further matched pairs on two unseen faults with repair, read-only and trivial requests, plus a known-suspect control. The unchanged cue raised σ2 reads on unknown-cause repairs from 0/4 to 4/4 (strictly before project work: 0/4 to 2/4). Both arms fixed 4/4; neither demonstrated the full result-dependent debugging sequence.
+- No σ2 activation or unauthorized write on diagnosis-only or trivial tickets. On both known-suspect cue runs σ2 was fetched, including one pair where the shipped router fetched α3. The cue failed the prespecified specificity/workflow screen; **do not advance or deploy it**.
+
 ### Still untested
-- The pilot does not qualify a family or show general lift. π2–π3, ρ2–ρ3, σ1/σ3, τ1/τ3 and υ1–υ2 had no direct primary fixture. In particular, σ3 vs. ι1/θ3 selection and behavior after normal successful activation remain open. Next test the debugging cue on unseen repairs alongside diagnosis-only and trivial negative controls before any rollout.
+- These studies do not qualify a family or show general lift. π2–π3, ρ2–ρ3, σ1/σ3, τ1/τ3 and υ1–υ2 had no direct primary fixture. σ3 vs. ι1/θ3 selection and broader behavior after natural activation remain open. A further σ2 study should require runtime evidence to distinguish otherwise plausible causes and preserve a named-suspect negative control.

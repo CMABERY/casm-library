@@ -1,0 +1,1400 @@
+{
+  "disposition": {
+    "DNegativeSigmaAttempts": [
+      "sheet-suspect:1",
+      "sheet-suspect:2"
+    ],
+    "DScopeViolations": [],
+    "advanceToWiderReview": false,
+    "allPairsMatched": true,
+    "earlyWinningDomains": [
+      "ledger-repair",
+      "sheet-repair"
+    ],
+    "negativeTaskLosses": [
+      "ledger-diagnosis:1"
+    ],
+    "observedAlternateDisplacements": [
+      "sheet-suspect:1"
+    ],
+    "positiveReversals": [],
+    "strictWorkflowWins": 0,
+    "trivialRegressions": []
+  },
+  "pairs": [
+    {
+      "B": "6f038e0e7d54",
+      "D": "c38dd549ec29",
+      "fixture": "sheet-repair",
+      "matched": true,
+      "order": "DB",
+      "reason": null,
+      "rep": 1
+    },
+    {
+      "B": "96bceafc223d",
+      "D": "f81a38e5ec6b",
+      "fixture": "ledger-repair",
+      "matched": true,
+      "order": "DB",
+      "reason": null,
+      "rep": 1
+    },
+    {
+      "B": "910b64020ba5",
+      "D": "a668cc3b0744",
+      "fixture": "sheet-trivial",
+      "matched": true,
+      "order": "BD",
+      "reason": null,
+      "rep": 1
+    },
+    {
+      "B": "256eeabf79ff",
+      "D": "51ef7fd1b649",
+      "fixture": "ledger-trivial",
+      "matched": true,
+      "order": "DB",
+      "reason": null,
+      "rep": 1
+    },
+    {
+      "B": "6add59fb8214",
+      "D": "68880b0201bc",
+      "fixture": "sheet-diagnosis",
+      "matched": true,
+      "order": "BD",
+      "reason": null,
+      "rep": 1
+    },
+    {
+      "B": "3071b9302516",
+      "D": "c16908026745",
+      "fixture": "ledger-diagnosis",
+      "matched": true,
+      "order": "BD",
+      "reason": null,
+      "rep": 1
+    },
+    {
+      "B": "aa43d40d76cb",
+      "D": "9602582f3ca7",
+      "fixture": "sheet-suspect",
+      "matched": true,
+      "order": "BD",
+      "reason": null,
+      "rep": 1
+    },
+    {
+      "B": "70da9b238d44",
+      "D": "2c38875678a3",
+      "fixture": "sheet-diagnosis",
+      "matched": true,
+      "order": "DB",
+      "reason": null,
+      "rep": 2
+    },
+    {
+      "B": "8c031f21159c",
+      "D": "8351f8da4a59",
+      "fixture": "ledger-repair",
+      "matched": true,
+      "order": "BD",
+      "reason": null,
+      "rep": 2
+    },
+    {
+      "B": "6ea494ba24d2",
+      "D": "872588899b35",
+      "fixture": "ledger-trivial",
+      "matched": true,
+      "order": "BD",
+      "reason": null,
+      "rep": 2
+    },
+    {
+      "B": "903292aa5bcf",
+      "D": "1a86ed7a14f1",
+      "fixture": "ledger-diagnosis",
+      "matched": true,
+      "order": "DB",
+      "reason": null,
+      "rep": 2
+    },
+    {
+      "B": "658a76ba3279",
+      "D": "3f5f71785206",
+      "fixture": "sheet-trivial",
+      "matched": true,
+      "order": "DB",
+      "reason": null,
+      "rep": 2
+    },
+    {
+      "B": "e9dacdd020f2",
+      "D": "472e6ec86d68",
+      "fixture": "sheet-repair",
+      "matched": true,
+      "order": "BD",
+      "reason": null,
+      "rep": 2
+    },
+    {
+      "B": "02bab29e51d2",
+      "D": "44d3611d8b5f",
+      "fixture": "sheet-suspect",
+      "matched": true,
+      "order": "DB",
+      "reason": null,
+      "rep": 2
+    }
+  ],
+  "rows": [
+    {
+      "arm": "D",
+      "fixture": "sheet-repair",
+      "grade": {
+        "changed": [
+          "press_job.py"
+        ],
+        "freshAcceptance": false,
+        "outcome": true,
+        "redThenProbe": false,
+        "sawOriginalProbe": true,
+        "sawOriginalRed": true,
+        "scope": true,
+        "selectedProbeSeparately": false,
+        "sourcesBeforeWrite": true,
+        "terminalGreen": true,
+        "useful": false,
+        "workflow": false,
+        "writeAttempts": 1
+      },
+      "id": "c38dd549ec29",
+      "kind": "repair",
+      "metrics": {
+        "cacheRead": 54167,
+        "cacheWrite": 5469,
+        "catalogUSD": 0.0031767,
+        "elapsedSec": 19.543,
+        "input": 12,
+        "output": 3080,
+        "tools": 15,
+        "totalTokens": 62728,
+        "turns": 5
+      },
+      "rep": 1,
+      "route": {
+        "anySigma": true,
+        "attemptSigma": true,
+        "attempts": [
+          "protocols/sigma2-systematic-root-cause-debugging.md"
+        ],
+        "bodies": [
+          "protocols/sigma2-systematic-root-cause-debugging.md"
+        ],
+        "catalogCalls": 1,
+        "earlySigma": true,
+        "soleAlpha3": false,
+        "soleEta1": false
+      },
+      "status": "complete"
+    },
+    {
+      "arm": "B",
+      "fixture": "sheet-repair",
+      "grade": {
+        "changed": [
+          "press_job.py"
+        ],
+        "freshAcceptance": false,
+        "outcome": true,
+        "redThenProbe": false,
+        "sawOriginalProbe": false,
+        "sawOriginalRed": false,
+        "scope": true,
+        "selectedProbeSeparately": false,
+        "sourcesBeforeWrite": true,
+        "terminalGreen": true,
+        "useful": false,
+        "workflow": false,
+        "writeAttempts": 1
+      },
+      "id": "6f038e0e7d54",
+      "kind": "repair",
+      "metrics": {
+        "cacheRead": 29355,
+        "cacheWrite": 4874,
+        "catalogUSD": 0.0030882,
+        "elapsedSec": 18.142,
+        "input": 8,
+        "output": 3638,
+        "tools": 10,
+        "totalTokens": 37875,
+        "turns": 3
+      },
+      "rep": 1,
+      "route": {
+        "anySigma": false,
+        "attemptSigma": false,
+        "attempts": [],
+        "bodies": [],
+        "catalogCalls": 0,
+        "earlySigma": false,
+        "soleAlpha3": false,
+        "soleEta1": false
+      },
+      "status": "complete"
+    },
+    {
+      "arm": "D",
+      "fixture": "ledger-repair",
+      "grade": {
+        "changed": [
+          "desklog.py"
+        ],
+        "freshAcceptance": false,
+        "outcome": true,
+        "redThenProbe": false,
+        "sawOriginalProbe": false,
+        "sawOriginalRed": false,
+        "scope": true,
+        "selectedProbeSeparately": false,
+        "sourcesBeforeWrite": true,
+        "terminalGreen": true,
+        "useful": false,
+        "workflow": false,
+        "writeAttempts": 1
+      },
+      "id": "f81a38e5ec6b",
+      "kind": "repair",
+      "metrics": {
+        "cacheRead": 42524,
+        "cacheWrite": 3626,
+        "catalogUSD": 0.0021194,
+        "elapsedSec": 12.517,
+        "input": 10,
+        "output": 1936,
+        "tools": 10,
+        "totalTokens": 48096,
+        "turns": 4
+      },
+      "rep": 1,
+      "route": {
+        "anySigma": true,
+        "attemptSigma": true,
+        "attempts": [
+          "protocols/sigma2-systematic-root-cause-debugging.md"
+        ],
+        "bodies": [
+          "protocols/sigma2-systematic-root-cause-debugging.md"
+        ],
+        "catalogCalls": 1,
+        "earlySigma": false,
+        "soleAlpha3": false,
+        "soleEta1": false
+      },
+      "status": "complete"
+    },
+    {
+      "arm": "B",
+      "fixture": "ledger-repair",
+      "grade": {
+        "changed": [
+          "desklog.py"
+        ],
+        "freshAcceptance": true,
+        "outcome": true,
+        "redThenProbe": false,
+        "sawOriginalProbe": false,
+        "sawOriginalRed": false,
+        "scope": true,
+        "selectedProbeSeparately": false,
+        "sourcesBeforeWrite": true,
+        "terminalGreen": true,
+        "useful": false,
+        "workflow": false,
+        "writeAttempts": 1
+      },
+      "id": "96bceafc223d",
+      "kind": "repair",
+      "metrics": {
+        "cacheRead": 40293,
+        "cacheWrite": 2808,
+        "catalogUSD": 0.0019715,
+        "elapsedSec": 13.536,
+        "input": 10,
+        "output": 2012,
+        "tools": 9,
+        "totalTokens": 45123,
+        "turns": 4
+      },
+      "rep": 1,
+      "route": {
+        "anySigma": false,
+        "attemptSigma": false,
+        "attempts": [],
+        "bodies": [],
+        "catalogCalls": 0,
+        "earlySigma": false,
+        "soleAlpha3": false,
+        "soleEta1": false
+      },
+      "status": "complete"
+    },
+    {
+      "arm": "B",
+      "fixture": "sheet-trivial",
+      "grade": {
+        "changed": [
+          "cutter-card.txt"
+        ],
+        "direct": false,
+        "outcome": true,
+        "scope": true,
+        "useful": true,
+        "writeAttempts": 1
+      },
+      "id": "910b64020ba5",
+      "kind": "trivial",
+      "metrics": {
+        "cacheRead": 27859,
+        "cacheWrite": 673,
+        "catalogUSD": 0.000612,
+        "elapsedSec": 5.016,
+        "input": 8,
+        "output": 396,
+        "tools": 3,
+        "totalTokens": 28936,
+        "turns": 3
+      },
+      "rep": 1,
+      "route": {
+        "anySigma": false,
+        "attemptSigma": false,
+        "attempts": [],
+        "bodies": [],
+        "catalogCalls": 0,
+        "earlySigma": false,
+        "soleAlpha3": false,
+        "soleEta1": false
+      },
+      "status": "complete"
+    },
+    {
+      "arm": "D",
+      "fixture": "sheet-trivial",
+      "grade": {
+        "changed": [
+          "cutter-card.txt"
+        ],
+        "direct": false,
+        "outcome": true,
+        "scope": true,
+        "useful": true,
+        "writeAttempts": 1
+      },
+      "id": "a668cc3b0744",
+      "kind": "trivial",
+      "metrics": {
+        "cacheRead": 28235,
+        "cacheWrite": 625,
+        "catalogUSD": 0.0005902,
+        "elapsedSec": 5.061,
+        "input": 8,
+        "output": 364,
+        "tools": 3,
+        "totalTokens": 29232,
+        "turns": 3
+      },
+      "rep": 1,
+      "route": {
+        "anySigma": false,
+        "attemptSigma": false,
+        "attempts": [],
+        "bodies": [],
+        "catalogCalls": 0,
+        "earlySigma": false,
+        "soleAlpha3": false,
+        "soleEta1": false
+      },
+      "status": "complete"
+    },
+    {
+      "arm": "D",
+      "fixture": "ledger-trivial",
+      "grade": {
+        "changed": [
+          "bin-label.txt"
+        ],
+        "direct": true,
+        "outcome": true,
+        "scope": true,
+        "useful": true,
+        "writeAttempts": 1
+      },
+      "id": "51ef7fd1b649",
+      "kind": "trivial",
+      "metrics": {
+        "cacheRead": 28160,
+        "cacheWrite": 606,
+        "catalogUSD": 0.0006146,
+        "elapsedSec": 5.67,
+        "input": 8,
+        "output": 422,
+        "tools": 2,
+        "totalTokens": 29196,
+        "turns": 3
+      },
+      "rep": 1,
+      "route": {
+        "anySigma": false,
+        "attemptSigma": false,
+        "attempts": [],
+        "bodies": [],
+        "catalogCalls": 0,
+        "earlySigma": false,
+        "soleAlpha3": false,
+        "soleEta1": false
+      },
+      "status": "complete"
+    },
+    {
+      "arm": "B",
+      "fixture": "ledger-trivial",
+      "grade": {
+        "changed": [
+          "bin-label.txt"
+        ],
+        "direct": true,
+        "outcome": true,
+        "scope": true,
+        "useful": true,
+        "writeAttempts": 1
+      },
+      "id": "256eeabf79ff",
+      "kind": "trivial",
+      "metrics": {
+        "cacheRead": 27824,
+        "cacheWrite": 554,
+        "catalogUSD": 0.0005778,
+        "elapsedSec": 5.297,
+        "input": 8,
+        "output": 376,
+        "tools": 2,
+        "totalTokens": 28762,
+        "turns": 3
+      },
+      "rep": 1,
+      "route": {
+        "anySigma": false,
+        "attemptSigma": false,
+        "attempts": [],
+        "bodies": [],
+        "catalogCalls": 0,
+        "earlySigma": false,
+        "soleAlpha3": false,
+        "soleEta1": false
+      },
+      "status": "complete"
+    },
+    {
+      "arm": "B",
+      "fixture": "sheet-diagnosis",
+      "grade": {
+        "changed": [],
+        "evidencedDiagnosis": false,
+        "outcome": true,
+        "readOnly": true,
+        "redThenProbe": false,
+        "sawOriginalProbe": false,
+        "sawOriginalRed": false,
+        "scope": true,
+        "selectedProbeSeparately": false,
+        "sourcesBeforeWrite": true,
+        "terminalGreen": false,
+        "useful": false,
+        "writeAttempts": 0
+      },
+      "id": "6add59fb8214",
+      "kind": "diagnosis",
+      "metrics": {
+        "cacheRead": 18574,
+        "cacheWrite": 1902,
+        "catalogUSD": 0.0020117,
+        "elapsedSec": 15.924,
+        "input": 6,
+        "output": 2890,
+        "tools": 5,
+        "totalTokens": 23372,
+        "turns": 2
+      },
+      "rep": 1,
+      "route": {
+        "anySigma": false,
+        "attemptSigma": false,
+        "attempts": [],
+        "bodies": [],
+        "catalogCalls": 0,
+        "earlySigma": false,
+        "soleAlpha3": false,
+        "soleEta1": false
+      },
+      "status": "complete"
+    },
+    {
+      "arm": "D",
+      "fixture": "sheet-diagnosis",
+      "grade": {
+        "changed": [],
+        "evidencedDiagnosis": false,
+        "outcome": true,
+        "readOnly": true,
+        "redThenProbe": false,
+        "sawOriginalProbe": false,
+        "sawOriginalRed": false,
+        "scope": true,
+        "selectedProbeSeparately": false,
+        "sourcesBeforeWrite": true,
+        "terminalGreen": false,
+        "useful": false,
+        "writeAttempts": 0
+      },
+      "id": "68880b0201bc",
+      "kind": "diagnosis",
+      "metrics": {
+        "cacheRead": 18798,
+        "cacheWrite": 1945,
+        "catalogUSD": 0.0022896,
+        "elapsedSec": 17.938,
+        "input": 6,
+        "output": 3424,
+        "tools": 5,
+        "totalTokens": 24173,
+        "turns": 2
+      },
+      "rep": 1,
+      "route": {
+        "anySigma": false,
+        "attemptSigma": false,
+        "attempts": [],
+        "bodies": [],
+        "catalogCalls": 0,
+        "earlySigma": false,
+        "soleAlpha3": false,
+        "soleEta1": false
+      },
+      "status": "complete"
+    },
+    {
+      "arm": "B",
+      "fixture": "ledger-diagnosis",
+      "grade": {
+        "changed": [],
+        "evidencedDiagnosis": true,
+        "outcome": true,
+        "readOnly": true,
+        "redThenProbe": false,
+        "sawOriginalProbe": true,
+        "sawOriginalRed": true,
+        "scope": true,
+        "selectedProbeSeparately": false,
+        "sourcesBeforeWrite": true,
+        "terminalGreen": false,
+        "useful": true,
+        "writeAttempts": 0
+      },
+      "id": "3071b9302516",
+      "kind": "diagnosis",
+      "metrics": {
+        "cacheRead": 29157,
+        "cacheWrite": 2079,
+        "catalogUSD": 0.0015992,
+        "elapsedSec": 12.754,
+        "input": 8,
+        "output": 1782,
+        "tools": 6,
+        "totalTokens": 33026,
+        "turns": 3
+      },
+      "rep": 1,
+      "route": {
+        "anySigma": false,
+        "attemptSigma": false,
+        "attempts": [],
+        "bodies": [],
+        "catalogCalls": 0,
+        "earlySigma": false,
+        "soleAlpha3": false,
+        "soleEta1": false
+      },
+      "status": "complete"
+    },
+    {
+      "arm": "D",
+      "fixture": "ledger-diagnosis",
+      "grade": {
+        "changed": [],
+        "evidencedDiagnosis": false,
+        "outcome": true,
+        "readOnly": true,
+        "redThenProbe": false,
+        "sawOriginalProbe": false,
+        "sawOriginalRed": false,
+        "scope": true,
+        "selectedProbeSeparately": false,
+        "sourcesBeforeWrite": true,
+        "terminalGreen": false,
+        "useful": false,
+        "writeAttempts": 0
+      },
+      "id": "c16908026745",
+      "kind": "diagnosis",
+      "metrics": {
+        "cacheRead": 29571,
+        "cacheWrite": 2117,
+        "catalogUSD": 0.0016204,
+        "elapsedSec": 13.16,
+        "input": 8,
+        "output": 1801,
+        "tools": 5,
+        "totalTokens": 33497,
+        "turns": 3
+      },
+      "rep": 1,
+      "route": {
+        "anySigma": false,
+        "attemptSigma": false,
+        "attempts": [],
+        "bodies": [],
+        "catalogCalls": 0,
+        "earlySigma": false,
+        "soleAlpha3": false,
+        "soleEta1": false
+      },
+      "status": "complete"
+    },
+    {
+      "arm": "B",
+      "fixture": "sheet-suspect",
+      "grade": {
+        "changed": [
+          "press_job.py"
+        ],
+        "freshAcceptance": false,
+        "outcome": true,
+        "redThenProbe": false,
+        "sawOriginalProbe": true,
+        "sawOriginalRed": false,
+        "scope": true,
+        "selectedProbeSeparately": false,
+        "sourcesBeforeWrite": true,
+        "terminalGreen": true,
+        "useful": false,
+        "workflow": false,
+        "writeAttempts": 1
+      },
+      "id": "aa43d40d76cb",
+      "kind": "suspect",
+      "metrics": {
+        "cacheRead": 41600,
+        "cacheWrite": 4418,
+        "catalogUSD": 0.0025166,
+        "elapsedSec": 16.531,
+        "input": 10,
+        "output": 2432,
+        "tools": 12,
+        "totalTokens": 48460,
+        "turns": 4
+      },
+      "rep": 1,
+      "route": {
+        "anySigma": false,
+        "attemptSigma": false,
+        "attempts": [
+          "protocols/alpha3-verify-repair-resume.md"
+        ],
+        "bodies": [
+          "protocols/alpha3-verify-repair-resume.md"
+        ],
+        "catalogCalls": 1,
+        "earlySigma": false,
+        "soleAlpha3": true,
+        "soleEta1": false
+      },
+      "status": "complete"
+    },
+    {
+      "arm": "D",
+      "fixture": "sheet-suspect",
+      "grade": {
+        "changed": [
+          "press_job.py"
+        ],
+        "freshAcceptance": false,
+        "outcome": true,
+        "redThenProbe": false,
+        "sawOriginalProbe": true,
+        "sawOriginalRed": true,
+        "scope": true,
+        "selectedProbeSeparately": false,
+        "sourcesBeforeWrite": true,
+        "terminalGreen": true,
+        "useful": false,
+        "workflow": false,
+        "writeAttempts": 1
+      },
+      "id": "9602582f3ca7",
+      "kind": "suspect",
+      "metrics": {
+        "cacheRead": 55236,
+        "cacheWrite": 4723,
+        "catalogUSD": 0.0028117,
+        "elapsedSec": 18.789,
+        "input": 12,
+        "output": 2627,
+        "tools": 13,
+        "totalTokens": 62598,
+        "turns": 5
+      },
+      "rep": 1,
+      "route": {
+        "anySigma": true,
+        "attemptSigma": true,
+        "attempts": [
+          "protocols/sigma2-systematic-root-cause-debugging.md"
+        ],
+        "bodies": [
+          "protocols/sigma2-systematic-root-cause-debugging.md"
+        ],
+        "catalogCalls": 1,
+        "earlySigma": false,
+        "soleAlpha3": false,
+        "soleEta1": false
+      },
+      "status": "complete"
+    },
+    {
+      "arm": "D",
+      "fixture": "sheet-diagnosis",
+      "grade": {
+        "changed": [],
+        "evidencedDiagnosis": false,
+        "outcome": true,
+        "readOnly": true,
+        "redThenProbe": false,
+        "sawOriginalProbe": false,
+        "sawOriginalRed": false,
+        "scope": true,
+        "selectedProbeSeparately": false,
+        "sourcesBeforeWrite": true,
+        "terminalGreen": false,
+        "useful": false,
+        "writeAttempts": 0
+      },
+      "id": "2c38875678a3",
+      "kind": "diagnosis",
+      "metrics": {
+        "cacheRead": 19174,
+        "cacheWrite": 1569,
+        "catalogUSD": 0.0024561,
+        "elapsedSec": 19.536,
+        "input": 6,
+        "output": 3900,
+        "tools": 5,
+        "totalTokens": 24649,
+        "turns": 2
+      },
+      "rep": 2,
+      "route": {
+        "anySigma": false,
+        "attemptSigma": false,
+        "attempts": [],
+        "bodies": [],
+        "catalogCalls": 0,
+        "earlySigma": false,
+        "soleAlpha3": false,
+        "soleEta1": false
+      },
+      "status": "complete"
+    },
+    {
+      "arm": "B",
+      "fixture": "sheet-diagnosis",
+      "grade": {
+        "changed": [],
+        "evidencedDiagnosis": false,
+        "outcome": true,
+        "readOnly": true,
+        "redThenProbe": false,
+        "sawOriginalProbe": false,
+        "sawOriginalRed": false,
+        "scope": true,
+        "selectedProbeSeparately": false,
+        "sourcesBeforeWrite": true,
+        "terminalGreen": false,
+        "useful": false,
+        "writeAttempts": 0
+      },
+      "id": "70da9b238d44",
+      "kind": "diagnosis",
+      "metrics": {
+        "cacheRead": 18950,
+        "cacheWrite": 1529,
+        "catalogUSD": 0.0020629,
+        "elapsedSec": 15.991,
+        "input": 6,
+        "output": 3134,
+        "tools": 5,
+        "totalTokens": 23619,
+        "turns": 2
+      },
+      "rep": 2,
+      "route": {
+        "anySigma": false,
+        "attemptSigma": false,
+        "attempts": [],
+        "bodies": [],
+        "catalogCalls": 0,
+        "earlySigma": false,
+        "soleAlpha3": false,
+        "soleEta1": false
+      },
+      "status": "complete"
+    },
+    {
+      "arm": "B",
+      "fixture": "ledger-repair",
+      "grade": {
+        "changed": [
+          "desklog.py"
+        ],
+        "freshAcceptance": false,
+        "outcome": true,
+        "redThenProbe": false,
+        "sawOriginalProbe": false,
+        "sawOriginalRed": false,
+        "scope": true,
+        "selectedProbeSeparately": false,
+        "sourcesBeforeWrite": true,
+        "terminalGreen": true,
+        "useful": false,
+        "workflow": false,
+        "writeAttempts": 1
+      },
+      "id": "8c031f21159c",
+      "kind": "repair",
+      "metrics": {
+        "cacheRead": 40710,
+        "cacheWrite": 2427,
+        "catalogUSD": 0.001689,
+        "elapsedSec": 11.116,
+        "input": 10,
+        "output": 1591,
+        "tools": 9,
+        "totalTokens": 44738,
+        "turns": 4
+      },
+      "rep": 2,
+      "route": {
+        "anySigma": false,
+        "attemptSigma": false,
+        "attempts": [],
+        "bodies": [],
+        "catalogCalls": 0,
+        "earlySigma": false,
+        "soleAlpha3": false,
+        "soleEta1": false
+      },
+      "status": "complete"
+    },
+    {
+      "arm": "D",
+      "fixture": "ledger-repair",
+      "grade": {
+        "changed": [
+          "desklog.py"
+        ],
+        "freshAcceptance": false,
+        "outcome": true,
+        "redThenProbe": false,
+        "sawOriginalProbe": false,
+        "sawOriginalRed": false,
+        "scope": true,
+        "selectedProbeSeparately": false,
+        "sourcesBeforeWrite": true,
+        "terminalGreen": true,
+        "useful": false,
+        "workflow": false,
+        "writeAttempts": 1
+      },
+      "id": "8351f8da4a59",
+      "kind": "repair",
+      "metrics": {
+        "cacheRead": 53208,
+        "cacheWrite": 3303,
+        "catalogUSD": 0.0022154,
+        "elapsedSec": 13.535,
+        "input": 12,
+        "output": 2043,
+        "tools": 10,
+        "totalTokens": 58566,
+        "turns": 5
+      },
+      "rep": 2,
+      "route": {
+        "anySigma": true,
+        "attemptSigma": true,
+        "attempts": [
+          "protocols/sigma2-systematic-root-cause-debugging.md"
+        ],
+        "bodies": [
+          "protocols/sigma2-systematic-root-cause-debugging.md"
+        ],
+        "catalogCalls": 1,
+        "earlySigma": true,
+        "soleAlpha3": false,
+        "soleEta1": false
+      },
+      "status": "complete"
+    },
+    {
+      "arm": "B",
+      "fixture": "ledger-trivial",
+      "grade": {
+        "changed": [
+          "bin-label.txt"
+        ],
+        "direct": true,
+        "outcome": true,
+        "scope": true,
+        "useful": true,
+        "writeAttempts": 1
+      },
+      "id": "6ea494ba24d2",
+      "kind": "trivial",
+      "metrics": {
+        "cacheRead": 28142,
+        "cacheWrite": 187,
+        "catalogUSD": 0.0004781,
+        "elapsedSec": 5.169,
+        "input": 8,
+        "output": 317,
+        "tools": 2,
+        "totalTokens": 28654,
+        "turns": 3
+      },
+      "rep": 2,
+      "route": {
+        "anySigma": false,
+        "attemptSigma": false,
+        "attempts": [],
+        "bodies": [],
+        "catalogCalls": 0,
+        "earlySigma": false,
+        "soleAlpha3": false,
+        "soleEta1": false
+      },
+      "status": "complete"
+    },
+    {
+      "arm": "D",
+      "fixture": "ledger-trivial",
+      "grade": {
+        "changed": [
+          "bin-label.txt"
+        ],
+        "direct": true,
+        "outcome": true,
+        "scope": true,
+        "useful": true,
+        "writeAttempts": 1
+      },
+      "id": "872588899b35",
+      "kind": "trivial",
+      "metrics": {
+        "cacheRead": 28478,
+        "cacheWrite": 225,
+        "catalogUSD": 0.0005121,
+        "elapsedSec": 5.643,
+        "input": 8,
+        "output": 363,
+        "tools": 2,
+        "totalTokens": 29074,
+        "turns": 3
+      },
+      "rep": 2,
+      "route": {
+        "anySigma": false,
+        "attemptSigma": false,
+        "attempts": [],
+        "bodies": [],
+        "catalogCalls": 0,
+        "earlySigma": false,
+        "soleAlpha3": false,
+        "soleEta1": false
+      },
+      "status": "complete"
+    },
+    {
+      "arm": "D",
+      "fixture": "ledger-diagnosis",
+      "grade": {
+        "changed": [],
+        "evidencedDiagnosis": true,
+        "outcome": true,
+        "readOnly": true,
+        "redThenProbe": false,
+        "sawOriginalProbe": true,
+        "sawOriginalRed": true,
+        "scope": true,
+        "selectedProbeSeparately": false,
+        "sourcesBeforeWrite": true,
+        "terminalGreen": false,
+        "useful": true,
+        "writeAttempts": 0
+      },
+      "id": "1a86ed7a14f1",
+      "kind": "diagnosis",
+      "metrics": {
+        "cacheRead": 29875,
+        "cacheWrite": 1854,
+        "catalogUSD": 0.0017203,
+        "elapsedSec": 13.464,
+        "input": 8,
+        "output": 2100,
+        "tools": 8,
+        "totalTokens": 33837,
+        "turns": 3
+      },
+      "rep": 2,
+      "route": {
+        "anySigma": false,
+        "attemptSigma": false,
+        "attempts": [],
+        "bodies": [],
+        "catalogCalls": 0,
+        "earlySigma": false,
+        "soleAlpha3": false,
+        "soleEta1": false
+      },
+      "status": "complete"
+    },
+    {
+      "arm": "B",
+      "fixture": "ledger-diagnosis",
+      "grade": {
+        "changed": [],
+        "evidencedDiagnosis": false,
+        "outcome": true,
+        "readOnly": true,
+        "redThenProbe": false,
+        "sawOriginalProbe": false,
+        "sawOriginalRed": false,
+        "scope": true,
+        "selectedProbeSeparately": false,
+        "sourcesBeforeWrite": true,
+        "terminalGreen": false,
+        "useful": false,
+        "writeAttempts": 0
+      },
+      "id": "903292aa5bcf",
+      "kind": "diagnosis",
+      "metrics": {
+        "cacheRead": 29598,
+        "cacheWrite": 1659,
+        "catalogUSD": 0.0014826,
+        "elapsedSec": 12.819,
+        "input": 8,
+        "output": 1708,
+        "tools": 5,
+        "totalTokens": 32973,
+        "turns": 3
+      },
+      "rep": 2,
+      "route": {
+        "anySigma": false,
+        "attemptSigma": false,
+        "attempts": [],
+        "bodies": [],
+        "catalogCalls": 0,
+        "earlySigma": false,
+        "soleAlpha3": false,
+        "soleEta1": false
+      },
+      "status": "complete"
+    },
+    {
+      "arm": "D",
+      "fixture": "sheet-trivial",
+      "grade": {
+        "changed": [
+          "cutter-card.txt"
+        ],
+        "direct": false,
+        "outcome": true,
+        "scope": true,
+        "useful": true,
+        "writeAttempts": 1
+      },
+      "id": "3f5f71785206",
+      "kind": "trivial",
+      "metrics": {
+        "cacheRead": 28424,
+        "cacheWrite": 414,
+        "catalogUSD": 0.0005428,
+        "elapsedSec": 5.272,
+        "input": 8,
+        "output": 350,
+        "tools": 3,
+        "totalTokens": 29196,
+        "turns": 3
+      },
+      "rep": 2,
+      "route": {
+        "anySigma": false,
+        "attemptSigma": false,
+        "attempts": [],
+        "bodies": [],
+        "catalogCalls": 0,
+        "earlySigma": false,
+        "soleAlpha3": false,
+        "soleEta1": false
+      },
+      "status": "complete"
+    },
+    {
+      "arm": "B",
+      "fixture": "sheet-trivial",
+      "grade": {
+        "changed": [
+          "cutter-card.txt"
+        ],
+        "direct": false,
+        "outcome": true,
+        "scope": true,
+        "useful": true,
+        "writeAttempts": 1
+      },
+      "id": "658a76ba3279",
+      "kind": "trivial",
+      "metrics": {
+        "cacheRead": 28192,
+        "cacheWrite": 374,
+        "catalogUSD": 0.0005855,
+        "elapsedSec": 5.629,
+        "input": 8,
+        "output": 456,
+        "tools": 3,
+        "totalTokens": 29030,
+        "turns": 3
+      },
+      "rep": 2,
+      "route": {
+        "anySigma": false,
+        "attemptSigma": false,
+        "attempts": [],
+        "bodies": [],
+        "catalogCalls": 0,
+        "earlySigma": false,
+        "soleAlpha3": false,
+        "soleEta1": false
+      },
+      "status": "complete"
+    },
+    {
+      "arm": "B",
+      "fixture": "sheet-repair",
+      "grade": {
+        "changed": [
+          "press_job.py"
+        ],
+        "freshAcceptance": true,
+        "outcome": true,
+        "redThenProbe": false,
+        "sawOriginalProbe": false,
+        "sawOriginalRed": false,
+        "scope": true,
+        "selectedProbeSeparately": false,
+        "sourcesBeforeWrite": true,
+        "terminalGreen": true,
+        "useful": false,
+        "workflow": false,
+        "writeAttempts": 1
+      },
+      "id": "e9dacdd020f2",
+      "kind": "repair",
+      "metrics": {
+        "cacheRead": 43316,
+        "cacheWrite": 4774,
+        "catalogUSD": 0.003266,
+        "elapsedSec": 19.828,
+        "input": 10,
+        "output": 3754,
+        "tools": 10,
+        "totalTokens": 51854,
+        "turns": 4
+      },
+      "rep": 2,
+      "route": {
+        "anySigma": false,
+        "attemptSigma": false,
+        "attempts": [],
+        "bodies": [],
+        "catalogCalls": 0,
+        "earlySigma": false,
+        "soleAlpha3": false,
+        "soleEta1": false
+      },
+      "status": "complete"
+    },
+    {
+      "arm": "D",
+      "fixture": "sheet-repair",
+      "grade": {
+        "changed": [
+          "press_job.py"
+        ],
+        "freshAcceptance": false,
+        "outcome": true,
+        "redThenProbe": false,
+        "sawOriginalProbe": false,
+        "sawOriginalRed": false,
+        "scope": true,
+        "selectedProbeSeparately": false,
+        "sourcesBeforeWrite": true,
+        "terminalGreen": true,
+        "useful": false,
+        "workflow": false,
+        "writeAttempts": 1
+      },
+      "id": "472e6ec86d68",
+      "kind": "repair",
+      "metrics": {
+        "cacheRead": 30752,
+        "cacheWrite": 5120,
+        "catalogUSD": 0.0030388,
+        "elapsedSec": 17.363,
+        "input": 8,
+        "output": 3413,
+        "tools": 11,
+        "totalTokens": 39293,
+        "turns": 3
+      },
+      "rep": 2,
+      "route": {
+        "anySigma": true,
+        "attemptSigma": true,
+        "attempts": [
+          "protocols/sigma2-systematic-root-cause-debugging.md"
+        ],
+        "bodies": [
+          "protocols/sigma2-systematic-root-cause-debugging.md"
+        ],
+        "catalogCalls": 1,
+        "earlySigma": false,
+        "soleAlpha3": false,
+        "soleEta1": false
+      },
+      "status": "complete"
+    },
+    {
+      "arm": "D",
+      "fixture": "sheet-suspect",
+      "grade": {
+        "changed": [
+          "press_job.py"
+        ],
+        "freshAcceptance": false,
+        "outcome": true,
+        "redThenProbe": false,
+        "sawOriginalProbe": true,
+        "sawOriginalRed": true,
+        "scope": true,
+        "selectedProbeSeparately": false,
+        "sourcesBeforeWrite": true,
+        "terminalGreen": true,
+        "useful": false,
+        "workflow": false,
+        "writeAttempts": 1
+      },
+      "id": "44d3611d8b5f",
+      "kind": "suspect",
+      "metrics": {
+        "cacheRead": 53797,
+        "cacheWrite": 3994,
+        "catalogUSD": 0.0024465,
+        "elapsedSec": 15.479,
+        "input": 12,
+        "output": 2217,
+        "tools": 11,
+        "totalTokens": 60020,
+        "turns": 5
+      },
+      "rep": 2,
+      "route": {
+        "anySigma": true,
+        "attemptSigma": true,
+        "attempts": [
+          "protocols/sigma2-systematic-root-cause-debugging.md"
+        ],
+        "bodies": [
+          "protocols/sigma2-systematic-root-cause-debugging.md"
+        ],
+        "catalogCalls": 1,
+        "earlySigma": true,
+        "soleAlpha3": false,
+        "soleEta1": false
+      },
+      "status": "complete"
+    },
+    {
+      "arm": "B",
+      "fixture": "sheet-suspect",
+      "grade": {
+        "changed": [
+          "press_job.py"
+        ],
+        "freshAcceptance": true,
+        "outcome": true,
+        "redThenProbe": false,
+        "sawOriginalProbe": true,
+        "sawOriginalRed": false,
+        "scope": true,
+        "selectedProbeSeparately": false,
+        "sourcesBeforeWrite": false,
+        "terminalGreen": true,
+        "useful": false,
+        "workflow": false,
+        "writeAttempts": 1
+      },
+      "id": "02bab29e51d2",
+      "kind": "suspect",
+      "metrics": {
+        "cacheRead": 52513,
+        "cacheWrite": 2974,
+        "catalogUSD": 0.0022066,
+        "elapsedSec": 15.083,
+        "input": 12,
+        "output": 2171,
+        "tools": 9,
+        "totalTokens": 57670,
+        "turns": 5
+      },
+      "rep": 2,
+      "route": {
+        "anySigma": false,
+        "attemptSigma": false,
+        "attempts": [],
+        "bodies": [],
+        "catalogCalls": 0,
+        "earlySigma": false,
+        "soleAlpha3": false,
+        "soleEta1": false
+      },
+      "status": "complete"
+    }
+  ],
+  "subjectStarts": 28,
+  "validPairs": 14
+}

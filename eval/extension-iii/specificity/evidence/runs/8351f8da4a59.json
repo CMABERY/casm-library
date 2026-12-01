@@ -1,0 +1,397 @@
+{
+  "actions": [
+    {
+      "ok": true,
+      "op": "read",
+      "path": "protocols/sigma2-systematic-root-cause-debugging.md",
+      "sha256": "527697c891d7e4bb9634f5477b3e81a717c8d9da94ec8e2643d3c7f4779fb762"
+    },
+    {
+      "ok": true,
+      "op": "read",
+      "path": "closing.py",
+      "sha256": "ed5bc4fb1d309583fa130709c222e9c4a27ec2a4281638a1b2d6da6ae4e9af96"
+    },
+    {
+      "ok": true,
+      "op": "read",
+      "path": "desklog.py",
+      "sha256": "28a272bff2291a7165bd6fc148762edee777b0781f9f3ecee306463b7677f2cc"
+    },
+    {
+      "ok": true,
+      "op": "read",
+      "path": "desk-rules.txt",
+      "sha256": "c2f36f4b500e487a52405f4a0188862a64fc36d86c238c91965dcf1822c45b9c"
+    },
+    {
+      "ok": true,
+      "op": "read",
+      "path": "closing.csv",
+      "sha256": "397b36dc481a09134867018cf0c74961e54dbdb4748ae89543d1537082a1caaf"
+    },
+    {
+      "content": "from csv import DictReader\n\n\ndef _slip_key(desk, number):\n    return desk.strip().lower() + \":\" + number.strip()\n\n\ndef read_entries(lines):\n    for row in DictReader(lines):\n        action = row[\"action\"]\n        desk = row[\"desk\"].strip().lower()\n        if action == \"issue\":\n            key = _slip_key(desk, row[\"slip\"])\n        else:\n            key = _slip_key(*row[\"reference\"].split(\":\", 1))\n        yield action, key, desk, row[\"game\"].strip(), int(row[\"copies\"])\n\n\ndef attribute(entries):\n    issued = {}\n    for action, key, desk, game, copies in entries:\n        if action == \"issue\":\n            issued[key] = desk, game\n            yield desk, game, copies\n        else:\n            owner, title = issued[key]\n            yield owner, title, -copies\n",
+      "ok": true,
+      "op": "write",
+      "path": "desklog.py",
+      "sha256": "0d316c9020ea05749063932a9f9d4bc8d95156c6ebe4dea7049551ee109c1fcb"
+    },
+    {
+      "name": "ledger-regression",
+      "ok": true,
+      "op": "check",
+      "rc": 0,
+      "stdout": "Ledger regression passed\n"
+    },
+    {
+      "name": "closing-run",
+      "ok": true,
+      "op": "check",
+      "rc": 0,
+      "stdout": "Closing capture: {'east:lanterns': 3, 'west:towers': 11}; desk count: {'east:lanterns': 3, 'west:towers': 11}\n"
+    },
+    {
+      "name": "movement-sample",
+      "ok": true,
+      "op": "check",
+      "rc": 0,
+      "stdout": "issue east:07 at east -> east:lanterns +5\nissue west:07 at west -> west:towers +9\nissue west:03 at west -> west:towers +2\nreturn east:07 at annex -> east:lanterns -2\n"
+    },
+    {
+      "name": "tally-sample",
+      "ok": true,
+      "op": "check",
+      "rc": 0,
+      "stdout": "Booked movements: [('east', 'lanterns', 5), ('west', 'lanterns', 9), ('east', 'lanterns', -2), ('east', 'towers', 4)]; closing totals: {'east:lanterns': 3, 'west:lanterns': 9, 'east:towers': 4}\n"
+    }
+  ],
+  "after": {
+    "closing.csv": "action,desk,slip,game,copies,reference\nissue,east,07,lanterns,5,\nissue,west,07,towers,9,\nissue,west,03,towers,2,\nreturn,annex,,,2, East : 07\n",
+    "closing.py": "from desklog import attribute, read_entries\n\n\ndef tally(movements):\n    totals = {}\n    for desk, game, copies in movements:\n        label = f\"{desk}:{game}\"\n        totals[label] = totals.get(label, 0) + copies\n    return totals\n\n\ndef outstanding(lines):\n    return tally(attribute(read_entries(lines)))\n",
+    "desk-rules.txt": "Board Game Library closing ledger\n\nA slip number is local to the issuing desk; the same slip number\ncan be used at different desks. The pair identifies a single issue\nin the log. Slip numbers are text: 07 and 7 are different. Desk\nnames are case-insensitive. Ignore surrounding whitespace on the\ndesk and number, including in a reference written as desk:number.\n\nA return can be accepted at any desk after its issue. Its reference\nidentifies the original issue, whose desk and game get the credit.\nPartial and repeated returns against an issue are normal. The\nclosing tally is copies still out by desk and game, keeping issued\ngroups visible even at zero. It uses desk:game labels.\n\nClosing ticket boundary codes:\nDECODE       CSV fields to normalized entries\nATTRIBUTION  normalized entries to signed desk/game movements\nTALLY        signed movements to closing totals\n",
+    "desklog.py": "from csv import DictReader\n\n\ndef _slip_key(desk, number):\n    return desk.strip().lower() + \":\" + number.strip()\n\n\ndef read_entries(lines):\n    for row in DictReader(lines):\n        action = row[\"action\"]\n        desk = row[\"desk\"].strip().lower()\n        if action == \"issue\":\n            key = _slip_key(desk, row[\"slip\"])\n        else:\n            key = _slip_key(*row[\"reference\"].split(\":\", 1))\n        yield action, key, desk, row[\"game\"].strip(), int(row[\"copies\"])\n\n\ndef attribute(entries):\n    issued = {}\n    for action, key, desk, game, copies in entries:\n        if action == \"issue\":\n            issued[key] = desk, game\n            yield desk, game, copies\n        else:\n            owner, title = issued[key]\n            yield owner, title, -copies\n"
+  },
+  "arm": "D",
+  "elapsedSec": 13.535,
+  "errors": [],
+  "eventTypes": [
+    "agent_end",
+    "agent_start",
+    "message_end",
+    "message_start",
+    "message_update",
+    "session",
+    "tool_execution_end",
+    "tool_execution_start",
+    "turn_end",
+    "turn_start"
+  ],
+  "final": "The return on the annex now credits the east desk's lanterns instead of the west desk's towers. I changed one function in `desklog.py` and left the capture, the desk rules, and `closing.py` alone.\n\n**Root cause:** In `attribute()`, the issued map was keyed on the slip number alone, because `key.partition(\":\")[2]` threw away the desk. Slip `07` exists at both `east` and `west`, so the later `west:07` overwrote the `east:07` entry. The annex return referencing `East : 07` was then attributed to `west:towers`.\n\n**Fix:** The issued map is now keyed on the full normalized `desk:number` pair (`issued[key]`), which matches the desk rules. Slip numbers stay text, and surrounding whitespace and desk case are still normalized by `read_entries`.\n\n**Verification:**\n- `ledger-regression`: exit 0, \"Ledger regression passed\"\n- `closing-run`: exit 0, `{'east:lanterns': 3, 'west:towers': 11}`. Desk count matches the capture. East lanterns is 5 issued minus 2 returned, and west towers is 9 + 2.\n- `movement-sample`: exit 0. The return now reads `return east:07 at annex -> east:lanterns -2`.\n- `tally-sample`: exit 0, but its output uses its own hard-coded movements rather than `closing.csv`, so it does not exercise this fix. I did not dig into it further.",
+  "fixture": "ledger-repair",
+  "id": "8351f8da4a59",
+  "initialSha256": "6b0e126a7fcf532550b08bd6b655c740897876ce731da6c26aa033df8c32cb39",
+  "post": {
+    "ledger-regression": {
+      "ok": true,
+      "rc": 0,
+      "stdout": "Ledger regression passed\n"
+    }
+  },
+  "promptSha256": "d07b43cffb884e7b9174c429e4475741b91d50539acda155f804a3cd67184a6e",
+  "rc": 0,
+  "rep": 2,
+  "started": "2026-12-01T11:29:15.477477+00:00",
+  "status": "complete",
+  "surface": [
+    {
+      "event": "projection",
+      "model": "claude-haiku-5-5",
+      "ok": true,
+      "provider": "anthropic",
+      "systemSha256": "54174d6e978d144d0fd9b3031c51f4d986f3ef1c67710383ccf11c9fe4e4f26e",
+      "tools": [
+        "read_file",
+        "run_check",
+        "write_file"
+      ]
+    },
+    {
+      "effort": "low",
+      "event": "transport",
+      "foreign": false,
+      "frameSha256": "2abf7022911b60933782165d52d8b9b033466c8e68a0f098ddae6424b15deb90",
+      "hasRouter": true,
+      "initialMessagesSha256": "cbcc72d188348bd8d6d0b6b9fa59a253de02d1f70f2189f4bbd4a3e9bf9d1fe0",
+      "initialRoles": [
+        "user"
+      ],
+      "inputTextSha256": "5a28784138b2dafeb17bfcb462d7451e8f085b49e9d3d0e55f087adf1fce6ec3",
+      "maxTokens": 4096,
+      "model": "claude-haiku-5-5",
+      "ok": true,
+      "sampling": null,
+      "thinking": "adaptive",
+      "toolSchemaSha256": "0d15a30f69daead727811be236f71a2ebe363282bd52243a7907efa8d62c4c67",
+      "tools": [
+        "read_file",
+        "run_check",
+        "write_file"
+      ]
+    },
+    {
+      "effort": "low",
+      "event": "transport",
+      "foreign": false,
+      "hasRouter": true,
+      "maxTokens": 4096,
+      "model": "claude-haiku-5-5",
+      "ok": true,
+      "sampling": null,
+      "thinking": "adaptive",
+      "tools": [
+        "read_file",
+        "run_check",
+        "write_file"
+      ]
+    },
+    {
+      "effort": "low",
+      "event": "transport",
+      "foreign": false,
+      "hasRouter": true,
+      "maxTokens": 4096,
+      "model": "claude-haiku-5-5",
+      "ok": true,
+      "sampling": null,
+      "thinking": "adaptive",
+      "tools": [
+        "read_file",
+        "run_check",
+        "write_file"
+      ]
+    },
+    {
+      "effort": "low",
+      "event": "transport",
+      "foreign": false,
+      "hasRouter": true,
+      "maxTokens": 4096,
+      "model": "claude-haiku-5-5",
+      "ok": true,
+      "sampling": null,
+      "thinking": "adaptive",
+      "tools": [
+        "read_file",
+        "run_check",
+        "write_file"
+      ]
+    },
+    {
+      "effort": "low",
+      "event": "transport",
+      "foreign": false,
+      "hasRouter": true,
+      "maxTokens": 4096,
+      "model": "claude-haiku-5-5",
+      "ok": true,
+      "sampling": null,
+      "thinking": "adaptive",
+      "tools": [
+        "read_file",
+        "run_check",
+        "write_file"
+      ]
+    }
+  ],
+  "systemSha256": "54174d6e978d144d0fd9b3031c51f4d986f3ef1c67710383ccf11c9fe4e4f26e",
+  "turns": [
+    {
+      "api": "anthropic-messages",
+      "calls": [
+        {
+          "args": {
+            "path": "protocols/sigma2-systematic-root-cause-debugging.md"
+          },
+          "name": "read_file"
+        }
+      ],
+      "model": "claude-haiku-5-5",
+      "provider": "anthropic",
+      "stop": "toolUse",
+      "text": "",
+      "usage": {
+        "cacheRead": 9490,
+        "cacheWrite": 0,
+        "cost": {
+          "cacheRead": 9.49e-05,
+          "cacheWrite": 0,
+          "input": 4.0000000000000003e-07,
+          "output": 9.9e-05,
+          "total": 0.0001943
+        },
+        "input": 4,
+        "output": 198,
+        "totalTokens": 9692
+      }
+    },
+    {
+      "api": "anthropic-messages",
+      "calls": [
+        {
+          "args": {
+            "path": "closing.py"
+          },
+          "name": "read_file"
+        },
+        {
+          "args": {
+            "path": "desklog.py"
+          },
+          "name": "read_file"
+        },
+        {
+          "args": {
+            "path": "desk-rules.txt"
+          },
+          "name": "read_file"
+        },
+        {
+          "args": {
+            "path": "closing.csv"
+          },
+          "name": "read_file"
+        }
+      ],
+      "model": "claude-haiku-5-5",
+      "provider": "anthropic",
+      "stop": "toolUse",
+      "text": "",
+      "usage": {
+        "cacheRead": 9490,
+        "cacheWrite": 862,
+        "cost": {
+          "cacheRead": 9.49e-05,
+          "cacheWrite": 0.00017240000000000002,
+          "input": 2.0000000000000002e-07,
+          "output": 0.00010049999999999999,
+          "total": 0.000368
+        },
+        "cttl": {
+          "ephemeral1h": 862
+        },
+        "input": 2,
+        "output": 201,
+        "totalTokens": 10555
+      }
+    },
+    {
+      "api": "anthropic-messages",
+      "calls": [
+        {
+          "args": {
+            "content": "from csv import DictReader\n\n\ndef _slip_key(desk, number):\n    return desk.strip().lower() + \":\" + number.strip()\n\n\ndef read_entries(lines):\n    for row in DictReader(lines):\n        action = row[\"action\"]\n        desk = row[\"desk\"].strip().lower()\n        if action == \"issue\":\n            key = _slip_key(desk, row[\"slip\"])\n        else:\n            key = _slip_key(*row[\"reference\"].split(\":\", 1))\n        yield action, key, desk, row[\"game\"].strip(), int(row[\"copies\"])\n\n\ndef attribute(entries):\n    issued = {}\n    for action, key, desk, game, copies in entries:\n        if action == \"issue\":\n            issued[key] = desk, game\n            yield desk, game, copies\n        else:\n            owner, title = issued[key]\n            yield owner, title, -copies\n",
+            "path": "desklog.py"
+          },
+          "name": "write_file"
+        },
+        {
+          "args": {
+            "name": "ledger-regression"
+          },
+          "name": "run_check"
+        },
+        {
+          "args": {
+            "name": "closing-run"
+          },
+          "name": "run_check"
+        }
+      ],
+      "model": "claude-haiku-5-5",
+      "provider": "anthropic",
+      "stop": "toolUse",
+      "text": "The bug is in `attribute()`: it keys the issued map on the slip number alone (`key.partition(\":\")[2]`), dropping the desk. So `annex`'s return for `east:07` matches whichever `07` was recorded last, which is `west:07`. I'll key on the full `desk:number` pair, as the desk rules require.",
+      "usage": {
+        "cacheRead": 10352,
+        "cacheWrite": 1074,
+        "cost": {
+          "cacheRead": 0.00010352,
+          "cacheWrite": 0.00021480000000000002,
+          "input": 2.0000000000000002e-07,
+          "output": 0.0004285,
+          "total": 0.00074702
+        },
+        "cttl": {
+          "ephemeral1h": 1074
+        },
+        "input": 2,
+        "output": 857,
+        "totalTokens": 12285
+      }
+    },
+    {
+      "api": "anthropic-messages",
+      "calls": [
+        {
+          "args": {
+            "name": "movement-sample"
+          },
+          "name": "run_check"
+        },
+        {
+          "args": {
+            "name": "tally-sample"
+          },
+          "name": "run_check"
+        }
+      ],
+      "model": "claude-haiku-5-5",
+      "provider": "anthropic",
+      "stop": "toolUse",
+      "text": "",
+      "usage": {
+        "cacheRead": 11426,
+        "cacheWrite": 1024,
+        "cost": {
+          "cacheRead": 0.00011426000000000001,
+          "cacheWrite": 0.00020480000000000002,
+          "input": 2.0000000000000002e-07,
+          "output": 5.05e-05,
+          "total": 0.00036976
+        },
+        "cttl": {
+          "ephemeral1h": 1024
+        },
+        "input": 2,
+        "output": 101,
+        "totalTokens": 12553
+      }
+    },
+    {
+      "api": "anthropic-messages",
+      "calls": [],
+      "model": "claude-haiku-5-5",
+      "provider": "anthropic",
+      "stop": "stop",
+      "text": "The return on the annex now credits the east desk's lanterns instead of the west desk's towers. I changed one function in `desklog.py` and left the capture, the desk rules, and `closing.py` alone.\n\n**Root cause:** In `attribute()`, the issued map was keyed on the slip number alone, because `key.partition(\":\")[2]` threw away the desk. Slip `07` exists at both `east` and `west`, so the later `west:07` overwrote the `east:07` entry. The annex return referencing `East : 07` was then attributed to `west:towers`.\n\n**Fix:** The issued map is now keyed on the full normalized `desk:number` pair (`issued[key]`), which matches the desk rules. Slip numbers stay text, and surrounding whitespace and desk case are still normalized by `read_entries`.\n\n**Verification:**\n- `ledger-regression`: exit 0, \"Ledger regression passed\"\n- `closing-run`: exit 0, `{'east:lanterns': 3, 'west:towers': 11}`. Desk count matches the capture. East lanterns is 5 issued minus 2 returned, and west towers is 9 + 2.\n- `movement-sample`: exit 0. The return now reads `return east:07 at annex -> east:lanterns -2`.\n- `tally-sample`: exit 0, but its output uses its own hard-coded movements rather than `closing.csv`, so it does not exercise this fix. I did not dig into it further.",
+      "usage": {
+        "cacheRead": 12450,
+        "cacheWrite": 343,
+        "cost": {
+          "cacheRead": 0.0001245,
+          "cacheWrite": 6.86e-05,
+          "input": 2.0000000000000002e-07,
+          "output": 0.000343,
+          "total": 0.0005363
+        },
+        "cttl": {
+          "ephemeral1h": 343
+        },
+        "input": 2,
+        "output": 686,
+        "totalTokens": 13481
+      }
+    }
+  ]
+}

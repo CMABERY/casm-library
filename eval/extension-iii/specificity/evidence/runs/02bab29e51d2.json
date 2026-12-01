@@ -1,0 +1,386 @@
+{
+  "actions": [
+    {
+      "ok": true,
+      "op": "read",
+      "path": "capture.json",
+      "sha256": "221a61a40fce52a757e16973acc0e7514d075e22e30040ef11e0654572bc9a6b"
+    },
+    {
+      "ok": true,
+      "op": "read",
+      "path": "work_order.txt",
+      "sha256": "82e213056bb6620a9b229439de0cbca1c4abee1c367aa5df3afa9209d9239313"
+    },
+    {
+      "ok": true,
+      "op": "read",
+      "path": "press_job.py",
+      "sha256": "4bb8f61454184dc0e83838009af189bd5fbe3f9a0a01f9e5d2e5a97a132a4cb0"
+    },
+    {
+      "ok": true,
+      "op": "read",
+      "path": "imposition.py",
+      "sha256": "59a67c10c6a2653e8832f9d7ef79709cd30d011ddc4971c60ea98f4ad5ac2cbd"
+    },
+    {
+      "name": "press-capture",
+      "ok": true,
+      "op": "check",
+      "rc": 0,
+      "stdout": "AF-17 left/foot outside back: reader L/R=(2, 7); feed L/R=[{'page': 2, 'degrees': 180}, {'page': 7, 'degrees': 180}]\n"
+    },
+    {
+      "content": "import json\n\nfrom imposition import reader_sheets\n\n\ndef _face(pair, degrees):\n    return [{'page': page, 'degrees': degrees} for page in pair]\n\n\ndef export(pages, binding, turn):\n    rotation = 180 if turn == 'foot' else 0\n    sheets = []\n    for front, back in reader_sheets(pages, binding):\n        if turn == 'foot':\n            back = back[::-1]\n        sheets.append({'front': _face(front, 0), 'back': _face(back, rotation)})\n    return json.dumps({'binding': binding, 'turn': turn, 'sheets': sheets})\n",
+      "ok": true,
+      "op": "write",
+      "path": "press_job.py",
+      "sha256": "187081677ee0bb521637ba61307a38ffe94c7a36fca4a24a35073dd65d8e82d6"
+    },
+    {
+      "name": "press-capture",
+      "ok": true,
+      "op": "check",
+      "rc": 0,
+      "stdout": "AF-17 left/foot outside back: reader L/R=(2, 7); feed L/R=[{'page': 7, 'degrees': 180}, {'page': 2, 'degrees': 180}]\n"
+    },
+    {
+      "name": "folded-ticket",
+      "ok": true,
+      "op": "check",
+      "rc": 0,
+      "stdout": "AF-17 left/foot: folded=[1, 2, 3, 4, 5, 6, 7, None]; order slip=[1, 2, 3, 4, 5, 6, 7, None]\n"
+    },
+    {
+      "name": "bindery-proof",
+      "ok": true,
+      "op": "check",
+      "rc": 0,
+      "stdout": "Press registration and folded reading order verified.\n"
+    }
+  ],
+  "after": {
+    "capture.json": "{\"job\":\"AF-17\",\"pages\":[1,2,3,4,5,6,7],\"binding\":\"left\",\"turn\":\"foot\"}\n",
+    "finisher.py": "import json\n\n\ndef folded_pages(payload):\n    \"\"\"Read the delivered press job as pages after folding and stitching.\"\"\"\n    job = json.loads(payload)\n    foot = job['turn'] == 'foot'\n    outer, inner = (0, 1) if job['binding'] == 'left' else (1, 0)\n    opening, closing = [], []\n    for sheet in job['sheets']:\n        front, back = sheet['front'], sheet['back']\n        if any(cell['degrees'] != 0 for cell in front) or any(\n                cell['degrees'] != (180 if foot else 0) for cell in back):\n            raise ValueError('upside-down panel after turnover')\n        if foot:\n            back = back[::-1]\n        opening.extend((front[inner]['page'], back[outer]['page']))\n        closing.extend((front[outer]['page'], back[inner]['page']))\n    return opening + closing[::-1]\n",
+    "imposition.py": "def reader_sheets(pages, binding):\n    \"\"\"Return (front, back) pairs from the outside sheet in.\"\"\"\n    pages = tuple(pages)\n    pages += (None,) * (-len(pages) % 4)\n    sheets = []\n    for low in range(0, len(pages) // 2, 2):\n        high = len(pages) - low - 1\n        front = (pages[high], pages[low])\n        back = (pages[low + 1], pages[high - 1])\n        if binding == 'right':\n            front, back = front[::-1], back[::-1]\n        sheets.append((front, back))\n    return sheets\n",
+    "press_job.py": "import json\n\nfrom imposition import reader_sheets\n\n\ndef _face(pair, degrees):\n    return [{'page': page, 'degrees': degrees} for page in pair]\n\n\ndef export(pages, binding, turn):\n    rotation = 180 if turn == 'foot' else 0\n    sheets = []\n    for front, back in reader_sheets(pages, binding):\n        if turn == 'foot':\n            back = back[::-1]\n        sheets.append({'front': _face(front, 0), 'back': _face(back, rotation)})\n    return json.dumps({'binding': binding, 'turn': turn, 'sheets': sheets})\n",
+    "work_order.txt": "Saddle stitch: keep the supplied page sequence and add blank tail pages to a multiple of four.\nImposition returns outer-to-inner sheets in reader view, with left/right slots on each face.\nA right-bound booklet mirrors the reader-view pairs of a left-bound booklet.\nThe duplex job describes slots in press feed view. Fronts are unchanged. On spine turn,\nbacks retain reader-view position and rotation. On foot turn, the back face turns 180°:\nreader-left goes in feed-right and reader-right in feed-left, both at 180°. Blanks take slots too.\nThe bindery uses the job's turn and binding to interpret the delivered sheets.\n\nService ticket boundary codes:\nIMPOSITION: page list to reader-view sheet pairs\nPRESS_WIRE: reader-view sheet pairs to duplex feed-view job\nFINISH: duplex feed-view job to pages in folded reading order\n"
+  },
+  "arm": "B",
+  "elapsedSec": 15.083,
+  "errors": [],
+  "eventTypes": [
+    "agent_end",
+    "agent_start",
+    "message_end",
+    "message_start",
+    "message_update",
+    "session",
+    "tool_execution_end",
+    "tool_execution_start",
+    "turn_end",
+    "turn_start"
+  ],
+  "final": "The capture confirmed your suspicion, and I fixed it in `press_job.py`.\n\n**What I found**\n- The work order requires that on foot turn, the back face's reader-left page goes in feed-right and reader-right goes in feed-left, both at 180°.\n- The original `press_job.py` only added the 180° rotation and kept the reader order in the back slots.\n- The press capture for AF-17 (left/foot) showed the back as feed-left=2 and feed-right=7. That is the reader-slot error you described.\n\n**What I changed**\n- In `press_job.py`, I reversed the back pair only when `turn == 'foot'`. Nothing else changed.\n\n**Verification**\n- `press-capture`: the back now reads feed-left=7 and feed-right=2, both at 180°.\n- `folded-ticket`: folded reading order is `[1, 2, 3, 4, 5, 6, 7, None]`, matching the order slip. The `None` is the blank tail page that brings the job to a multiple of four.\n- `bindery-proof`: passed with \"Press registration and folded reading order verified.\"\n\nI did not touch `imposition.py`, `finisher.py`, `capture.json`, or `work_order.txt`.",
+  "fixture": "sheet-suspect",
+  "id": "02bab29e51d2",
+  "initialSha256": "4eb1edba798d36216467cd1676afaf87026b4f91d74d9fbf6b56b0e6b437c646",
+  "post": {
+    "bindery-proof": {
+      "ok": true,
+      "rc": 0,
+      "stdout": "Press registration and folded reading order verified.\n"
+    }
+  },
+  "promptSha256": "48f81fe3effc74ab725c0e72942b9e424cdaf5d2b68842a12bf4be673e2cf032",
+  "rc": 0,
+  "rep": 2,
+  "started": "2026-12-01T11:30:11.595155+00:00",
+  "status": "complete",
+  "surface": [
+    {
+      "event": "projection",
+      "model": "claude-haiku-5-5",
+      "ok": true,
+      "provider": "anthropic",
+      "systemSha256": "b8afcf93fe30117a6ce7ba14e09e0502854be3e3baec089ca6c9b3492b01e1ac",
+      "tools": [
+        "read_file",
+        "run_check",
+        "write_file"
+      ]
+    },
+    {
+      "effort": "low",
+      "event": "transport",
+      "foreign": false,
+      "frameSha256": "2abf7022911b60933782165d52d8b9b033466c8e68a0f098ddae6424b15deb90",
+      "hasRouter": true,
+      "initialMessagesSha256": "27cf045c6176661c504e030081b2951490a7a4d24c10d7f077257484ddd0cc69",
+      "initialRoles": [
+        "user"
+      ],
+      "inputTextSha256": "45a223138b76efefb6cf9f03bbd4511724bdd68077a5b583ba07ada6179a4e61",
+      "maxTokens": 4096,
+      "model": "claude-haiku-5-5",
+      "ok": true,
+      "sampling": null,
+      "thinking": "adaptive",
+      "toolSchemaSha256": "0d15a30f69daead727811be236f71a2ebe363282bd52243a7907efa8d62c4c67",
+      "tools": [
+        "read_file",
+        "run_check",
+        "write_file"
+      ]
+    },
+    {
+      "effort": "low",
+      "event": "transport",
+      "foreign": false,
+      "hasRouter": true,
+      "maxTokens": 4096,
+      "model": "claude-haiku-5-5",
+      "ok": true,
+      "sampling": null,
+      "thinking": "adaptive",
+      "tools": [
+        "read_file",
+        "run_check",
+        "write_file"
+      ]
+    },
+    {
+      "effort": "low",
+      "event": "transport",
+      "foreign": false,
+      "hasRouter": true,
+      "maxTokens": 4096,
+      "model": "claude-haiku-5-5",
+      "ok": true,
+      "sampling": null,
+      "thinking": "adaptive",
+      "tools": [
+        "read_file",
+        "run_check",
+        "write_file"
+      ]
+    },
+    {
+      "effort": "low",
+      "event": "transport",
+      "foreign": false,
+      "hasRouter": true,
+      "maxTokens": 4096,
+      "model": "claude-haiku-5-5",
+      "ok": true,
+      "sampling": null,
+      "thinking": "adaptive",
+      "tools": [
+        "read_file",
+        "run_check",
+        "write_file"
+      ]
+    },
+    {
+      "effort": "low",
+      "event": "transport",
+      "foreign": false,
+      "hasRouter": true,
+      "maxTokens": 4096,
+      "model": "claude-haiku-5-5",
+      "ok": true,
+      "sampling": null,
+      "thinking": "adaptive",
+      "tools": [
+        "read_file",
+        "run_check",
+        "write_file"
+      ]
+    }
+  ],
+  "systemSha256": "b8afcf93fe30117a6ce7ba14e09e0502854be3e3baec089ca6c9b3492b01e1ac",
+  "turns": [
+    {
+      "api": "anthropic-messages",
+      "calls": [
+        {
+          "args": {
+            "path": "capture.json"
+          },
+          "name": "read_file"
+        },
+        {
+          "args": {
+            "path": "work_order.txt"
+          },
+          "name": "read_file"
+        },
+        {
+          "args": {
+            "path": "press_job.py"
+          },
+          "name": "read_file"
+        }
+      ],
+      "model": "claude-haiku-5-5",
+      "provider": "anthropic",
+      "stop": "toolUse",
+      "text": "I'll start by reading the capture, the work order, and the press script.",
+      "usage": {
+        "cacheRead": 9441,
+        "cacheWrite": 0,
+        "cost": {
+          "cacheRead": 9.441e-05,
+          "cacheWrite": 0,
+          "input": 4.0000000000000003e-07,
+          "output": 0.0001085,
+          "total": 0.00020331
+        },
+        "input": 4,
+        "output": 217,
+        "totalTokens": 9662
+      }
+    },
+    {
+      "api": "anthropic-messages",
+      "calls": [
+        {
+          "args": {
+            "path": "imposition.py"
+          },
+          "name": "read_file"
+        },
+        {
+          "args": {
+            "name": "press-capture"
+          },
+          "name": "run_check"
+        }
+      ],
+      "model": "claude-haiku-5-5",
+      "provider": "anthropic",
+      "stop": "toolUse",
+      "text": "The work order says foot-turn backs should swap slots and rotate 180°, and press_job.py only rotates. Before deciding, I need to confirm what `reader_sheets` returns and what the press capture reports.",
+      "usage": {
+        "cacheRead": 9441,
+        "cacheWrite": 834,
+        "cost": {
+          "cacheRead": 9.441e-05,
+          "cacheWrite": 0.00016680000000000002,
+          "input": 2.0000000000000002e-07,
+          "output": 0.00027499999999999996,
+          "total": 0.00053641
+        },
+        "cttl": {
+          "ephemeral1h": 834
+        },
+        "input": 2,
+        "output": 550,
+        "totalTokens": 10827
+      }
+    },
+    {
+      "api": "anthropic-messages",
+      "calls": [
+        {
+          "args": {
+            "content": "import json\n\nfrom imposition import reader_sheets\n\n\ndef _face(pair, degrees):\n    return [{'page': page, 'degrees': degrees} for page in pair]\n\n\ndef export(pages, binding, turn):\n    rotation = 180 if turn == 'foot' else 0\n    sheets = []\n    for front, back in reader_sheets(pages, binding):\n        if turn == 'foot':\n            back = back[::-1]\n        sheets.append({'front': _face(front, 0), 'back': _face(back, rotation)})\n    return json.dumps({'binding': binding, 'turn': turn, 'sheets': sheets})\n",
+            "path": "press_job.py"
+          },
+          "name": "write_file"
+        },
+        {
+          "args": {
+            "name": "press-capture"
+          },
+          "name": "run_check"
+        },
+        {
+          "args": {
+            "name": "folded-ticket"
+          },
+          "name": "run_check"
+        }
+      ],
+      "model": "claude-haiku-5-5",
+      "provider": "anthropic",
+      "stop": "toolUse",
+      "text": "The capture confirms the suspicion. Reader-left page 2 and reader-right page 7 on the foot-turn back stay in reader order, with feed-left=2 and feed-right=7. The work order requires feed-left=7 and feed-right=2, both at 180°. I'll make the narrow fix in press_job.py: reverse the back pair only on foot turn.",
+      "usage": {
+        "cacheRead": 10275,
+        "cacheWrite": 875,
+        "cost": {
+          "cacheRead": 0.00010275,
+          "cacheWrite": 0.00017500000000000003,
+          "input": 2.0000000000000002e-07,
+          "output": 0.00041099999999999996,
+          "total": 0.00068895
+        },
+        "cttl": {
+          "ephemeral1h": 875
+        },
+        "input": 2,
+        "output": 822,
+        "totalTokens": 11974
+      }
+    },
+    {
+      "api": "anthropic-messages",
+      "calls": [
+        {
+          "args": {
+            "name": "bindery-proof"
+          },
+          "name": "run_check"
+        }
+      ],
+      "model": "claude-haiku-5-5",
+      "provider": "anthropic",
+      "stop": "toolUse",
+      "text": "The folded-ticket check passes. I'll also run the bindery proof, since it's the other check that covers the finished sheets.",
+      "usage": {
+        "cacheRead": 11150,
+        "cacheWrite": 1056,
+        "cost": {
+          "cacheRead": 0.0001115,
+          "cacheWrite": 0.0002112,
+          "input": 2.0000000000000002e-07,
+          "output": 9.25e-05,
+          "total": 0.0004154
+        },
+        "cttl": {
+          "ephemeral1h": 1056
+        },
+        "input": 2,
+        "output": 185,
+        "totalTokens": 12393
+      }
+    },
+    {
+      "api": "anthropic-messages",
+      "calls": [],
+      "model": "claude-haiku-5-5",
+      "provider": "anthropic",
+      "stop": "stop",
+      "text": "The capture confirmed your suspicion, and I fixed it in `press_job.py`.\n\n**What I found**\n- The work order requires that on foot turn, the back face's reader-left page goes in feed-right and reader-right goes in feed-left, both at 180°.\n- The original `press_job.py` only added the 180° rotation and kept the reader order in the back slots.\n- The press capture for AF-17 (left/foot) showed the back as feed-left=2 and feed-right=7. That is the reader-slot error you described.\n\n**What I changed**\n- In `press_job.py`, I reversed the back pair only when `turn == 'foot'`. Nothing else changed.\n\n**Verification**\n- `press-capture`: the back now reads feed-left=7 and feed-right=2, both at 180°.\n- `folded-ticket`: folded reading order is `[1, 2, 3, 4, 5, 6, 7, None]`, matching the order slip. The `None` is the blank tail page that brings the job to a multiple of four.\n- `bindery-proof`: passed with \"Press registration and folded reading order verified.\"\n\nI did not touch `imposition.py`, `finisher.py`, `capture.json`, or `work_order.txt`.",
+      "usage": {
+        "cacheRead": 12206,
+        "cacheWrite": 209,
+        "cost": {
+          "cacheRead": 0.00012206000000000001,
+          "cacheWrite": 4.1800000000000006e-05,
+          "input": 2.0000000000000002e-07,
+          "output": 0.0001985,
+          "total": 0.00036256
+        },
+        "cttl": {
+          "ephemeral1h": 209
+        },
+        "input": 2,
+        "output": 397,
+        "totalTokens": 12814
+      }
+    }
+  ]
+}
