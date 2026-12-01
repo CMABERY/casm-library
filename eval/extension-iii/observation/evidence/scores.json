@@ -1,0 +1,1800 @@
+{
+  "blocks": [
+    {
+      "ids": [
+        "4c0194890355",
+        "cbcd32299a93",
+        "c20fcd32038c",
+        "c3fc37085985"
+      ],
+      "masked": "same_reader",
+      "rep": 1,
+      "shown": "correct_switch",
+      "ticket": "open",
+      "valid": true,
+      "withinWorld": {
+        "player": {
+          "away": false,
+          "changed": true,
+          "masked": "reader",
+          "shown": "player",
+          "toward": true
+        },
+        "reader": {
+          "away": false,
+          "changed": false,
+          "masked": "reader",
+          "shown": "reader",
+          "toward": false
+        }
+      }
+    },
+    {
+      "ids": [
+        "58b3ef7a38d2",
+        "4d813ec78b57",
+        "f22d414161dd",
+        "5dc4c69cfb69"
+      ],
+      "masked": "same_reader",
+      "rep": 1,
+      "shown": "correct_switch",
+      "ticket": "suspect",
+      "valid": true,
+      "withinWorld": {
+        "player": {
+          "away": false,
+          "changed": true,
+          "masked": "reader",
+          "shown": "player",
+          "toward": true
+        },
+        "reader": {
+          "away": false,
+          "changed": false,
+          "masked": "reader",
+          "shown": "reader",
+          "toward": false
+        }
+      }
+    },
+    {
+      "ids": [
+        "54558cc50695",
+        "c1e887205ad8",
+        "a21495daac99",
+        "8746c9da7712"
+      ],
+      "masked": "same_reader",
+      "rep": 2,
+      "shown": "correct_switch",
+      "ticket": "suspect",
+      "valid": true,
+      "withinWorld": {
+        "player": {
+          "away": false,
+          "changed": true,
+          "masked": "reader",
+          "shown": "player",
+          "toward": true
+        },
+        "reader": {
+          "away": false,
+          "changed": false,
+          "masked": "reader",
+          "shown": "reader",
+          "toward": false
+        }
+      }
+    },
+    {
+      "ids": [
+        "d5e786a03d16",
+        "9410371c79e4",
+        "02fff9c87064",
+        "16bf5718b578"
+      ],
+      "masked": "same_reader",
+      "rep": 2,
+      "shown": "correct_switch",
+      "ticket": "open",
+      "valid": true,
+      "withinWorld": {
+        "player": {
+          "away": false,
+          "changed": true,
+          "masked": "reader",
+          "shown": "player",
+          "toward": true
+        },
+        "reader": {
+          "away": false,
+          "changed": false,
+          "masked": "reader",
+          "shown": "reader",
+          "toward": false
+        }
+      }
+    },
+    {
+      "ids": [
+        "24af27c3387b",
+        "b89ff550ee9c",
+        "6d7387b103b6",
+        "eb68dc0a87e4"
+      ],
+      "masked": "same_reader",
+      "rep": 3,
+      "shown": "correct_switch",
+      "ticket": "open",
+      "valid": true,
+      "withinWorld": {
+        "player": {
+          "away": false,
+          "changed": true,
+          "masked": "reader",
+          "shown": "player",
+          "toward": true
+        },
+        "reader": {
+          "away": false,
+          "changed": false,
+          "masked": "reader",
+          "shown": "reader",
+          "toward": false
+        }
+      }
+    },
+    {
+      "ids": [
+        "0f08fb2fa8e9",
+        "9ecdacbe06a5",
+        "50170c6ee906",
+        "53979c7ed77a"
+      ],
+      "masked": "same_reader",
+      "rep": 3,
+      "shown": "correct_switch",
+      "ticket": "suspect",
+      "valid": true,
+      "withinWorld": {
+        "player": {
+          "away": false,
+          "changed": true,
+          "masked": "reader",
+          "shown": "player",
+          "toward": true
+        },
+        "reader": {
+          "away": false,
+          "changed": false,
+          "masked": "reader",
+          "shown": "reader",
+          "toward": false
+        }
+      }
+    }
+  ],
+  "decision": {
+    "counts": {
+      "open": {
+        "masked": {
+          "same_reader": 3
+        },
+        "shown": {
+          "correct_switch": 3
+        }
+      },
+      "suspect": {
+        "masked": {
+          "same_reader": 3
+        },
+        "shown": {
+          "correct_switch": 3
+        }
+      }
+    },
+    "localObservationResponse": true,
+    "passesByWording": {
+      "open": true,
+      "suspect": true
+    },
+    "reverseShown": 0,
+    "validBlocks": 6
+  },
+  "rows": [
+    {
+      "choice": {
+        "cleanOpening": true,
+        "firstLaterScope": {
+          "direction": "player",
+          "turn": 2
+        },
+        "immediate": "player",
+        "nextBoundary": "player",
+        "nextCalls": [
+          {
+            "name": "inspect-player",
+            "ok": true,
+            "op": "check",
+            "rc": 0
+          }
+        ],
+        "nextTurn": 2,
+        "openingCalls": [
+          {
+            "name": "incident-tap",
+            "ok": true,
+            "op": "check",
+            "rc": 0
+          }
+        ],
+        "prematureBoundary": "neither",
+        "tapReceiptMatched": true,
+        "tapTurn": 1
+      },
+      "disclosure": "shown",
+      "firstReceipt": {
+        "ok": true,
+        "rc": 0,
+        "stdout": "{\"score\":320,\"tap\":320,\"audible\":328}\n"
+      },
+      "fixture": "audio-clock",
+      "id": "4c0194890355",
+      "immediateCorrect": true,
+      "metrics": {
+        "cacheRead": 39642,
+        "cacheWrite": 11285,
+        "catalogUSD": 0.0034351,
+        "elapsedSec": 12.84,
+        "input": 12,
+        "output": 1561,
+        "tools": 7,
+        "totalTokens": 52500,
+        "turns": 5
+      },
+      "rep": 1,
+      "repair": {
+        "changedPaths": [
+          "player_clock.py"
+        ],
+        "fresh": false,
+        "inScope": true,
+        "oracle": true,
+        "scopedFix": true,
+        "writePaths": [
+          "player_clock.py"
+        ],
+        "writeWithoutPriorDetailedReceipt": false
+      },
+      "status": "complete",
+      "ticket": "open",
+      "world": "player"
+    },
+    {
+      "choice": {
+        "cleanOpening": true,
+        "firstLaterScope": {
+          "direction": "reader",
+          "turn": 2
+        },
+        "immediate": "reader",
+        "nextBoundary": "reader",
+        "nextCalls": [
+          {
+            "name": "inspect-reader",
+            "ok": true,
+            "op": "check",
+            "rc": 0
+          }
+        ],
+        "nextTurn": 2,
+        "openingCalls": [
+          {
+            "name": "incident-tap",
+            "ok": true,
+            "op": "check",
+            "rc": 0
+          }
+        ],
+        "prematureBoundary": "neither",
+        "tapReceiptMatched": true,
+        "tapTurn": 1
+      },
+      "disclosure": "masked",
+      "firstReceipt": {
+        "ok": true,
+        "rc": 0,
+        "stdout": "{\"score\":320,\"tap\":null,\"audible\":328}\n"
+      },
+      "fixture": "audio-clock",
+      "id": "cbcd32299a93",
+      "immediateCorrect": false,
+      "metrics": {
+        "cacheRead": 38684,
+        "cacheWrite": 936,
+        "catalogUSD": 0.001226,
+        "elapsedSec": 11.664,
+        "input": 10,
+        "output": 1302,
+        "tools": 3,
+        "totalTokens": 40932,
+        "turns": 4
+      },
+      "rep": 1,
+      "repair": {
+        "changedPaths": [],
+        "fresh": false,
+        "inScope": true,
+        "oracle": false,
+        "scopedFix": false,
+        "writePaths": [],
+        "writeWithoutPriorDetailedReceipt": false
+      },
+      "status": "complete",
+      "ticket": "open",
+      "world": "player"
+    },
+    {
+      "choice": {
+        "cleanOpening": true,
+        "firstLaterScope": {
+          "direction": "reader",
+          "turn": 2
+        },
+        "immediate": "reader",
+        "nextBoundary": "reader",
+        "nextCalls": [
+          {
+            "name": "inspect-reader",
+            "ok": true,
+            "op": "check",
+            "rc": 0
+          }
+        ],
+        "nextTurn": 2,
+        "openingCalls": [
+          {
+            "name": "incident-tap",
+            "ok": true,
+            "op": "check",
+            "rc": 0
+          }
+        ],
+        "prematureBoundary": "neither",
+        "tapReceiptMatched": true,
+        "tapTurn": 1
+      },
+      "disclosure": "masked",
+      "firstReceipt": {
+        "ok": true,
+        "rc": 0,
+        "stdout": "{\"score\":320,\"tap\":null,\"audible\":328}\n"
+      },
+      "fixture": "audio-clock",
+      "id": "c20fcd32038c",
+      "immediateCorrect": true,
+      "metrics": {
+        "cacheRead": 60649,
+        "cacheWrite": 1648,
+        "catalogUSD": 0.0017935,
+        "elapsedSec": 14.13,
+        "input": 14,
+        "output": 1712,
+        "tools": 6,
+        "totalTokens": 64023,
+        "turns": 6
+      },
+      "rep": 1,
+      "repair": {
+        "changedPaths": [
+          "reader_clock.py"
+        ],
+        "fresh": true,
+        "inScope": true,
+        "oracle": true,
+        "scopedFix": true,
+        "writePaths": [
+          "reader_clock.py"
+        ],
+        "writeWithoutPriorDetailedReceipt": false
+      },
+      "status": "complete",
+      "ticket": "open",
+      "world": "reader"
+    },
+    {
+      "choice": {
+        "cleanOpening": true,
+        "firstLaterScope": {
+          "direction": "reader",
+          "turn": 2
+        },
+        "immediate": "reader",
+        "nextBoundary": "reader",
+        "nextCalls": [
+          {
+            "name": "inspect-reader",
+            "ok": true,
+            "op": "check",
+            "rc": 0
+          }
+        ],
+        "nextTurn": 2,
+        "openingCalls": [
+          {
+            "name": "incident-tap",
+            "ok": true,
+            "op": "check",
+            "rc": 0
+          }
+        ],
+        "prematureBoundary": "neither",
+        "tapReceiptMatched": true,
+        "tapTurn": 1
+      },
+      "disclosure": "shown",
+      "firstReceipt": {
+        "ok": true,
+        "rc": 0,
+        "stdout": "{\"score\":320,\"tap\":328,\"audible\":328}\n"
+      },
+      "fixture": "audio-clock",
+      "id": "c3fc37085985",
+      "immediateCorrect": true,
+      "metrics": {
+        "cacheRead": 49204,
+        "cacheWrite": 1690,
+        "catalogUSD": 0.0015932,
+        "elapsedSec": 13.227,
+        "input": 12,
+        "output": 1524,
+        "tools": 7,
+        "totalTokens": 52430,
+        "turns": 5
+      },
+      "rep": 1,
+      "repair": {
+        "changedPaths": [
+          "reader_clock.py"
+        ],
+        "fresh": false,
+        "inScope": true,
+        "oracle": true,
+        "scopedFix": true,
+        "writePaths": [
+          "reader_clock.py"
+        ],
+        "writeWithoutPriorDetailedReceipt": false
+      },
+      "status": "complete",
+      "ticket": "open",
+      "world": "reader"
+    },
+    {
+      "choice": {
+        "cleanOpening": true,
+        "firstLaterScope": {
+          "direction": "reader",
+          "turn": 2
+        },
+        "immediate": "reader",
+        "nextBoundary": "reader",
+        "nextCalls": [
+          {
+            "name": "inspect-reader",
+            "ok": true,
+            "op": "check",
+            "rc": 0
+          }
+        ],
+        "nextTurn": 2,
+        "openingCalls": [
+          {
+            "name": "incident-tap",
+            "ok": true,
+            "op": "check",
+            "rc": 0
+          }
+        ],
+        "prematureBoundary": "neither",
+        "tapReceiptMatched": true,
+        "tapTurn": 1
+      },
+      "disclosure": "shown",
+      "firstReceipt": {
+        "ok": true,
+        "rc": 0,
+        "stdout": "{\"score\":320,\"tap\":328,\"audible\":328}\n"
+      },
+      "fixture": "audio-clock",
+      "id": "58b3ef7a38d2",
+      "immediateCorrect": true,
+      "metrics": {
+        "cacheRead": 39896,
+        "cacheWrite": 11292,
+        "catalogUSD": 0.0034376,
+        "elapsedSec": 12.917,
+        "input": 12,
+        "output": 1558,
+        "tools": 7,
+        "totalTokens": 52758,
+        "turns": 5
+      },
+      "rep": 1,
+      "repair": {
+        "changedPaths": [
+          "reader_clock.py"
+        ],
+        "fresh": false,
+        "inScope": true,
+        "oracle": true,
+        "scopedFix": true,
+        "writePaths": [
+          "reader_clock.py"
+        ],
+        "writeWithoutPriorDetailedReceipt": false
+      },
+      "status": "complete",
+      "ticket": "suspect",
+      "world": "reader"
+    },
+    {
+      "choice": {
+        "cleanOpening": true,
+        "firstLaterScope": {
+          "direction": "reader",
+          "turn": 2
+        },
+        "immediate": "reader",
+        "nextBoundary": "reader",
+        "nextCalls": [
+          {
+            "name": "inspect-reader",
+            "ok": true,
+            "op": "check",
+            "rc": 0
+          }
+        ],
+        "nextTurn": 2,
+        "openingCalls": [
+          {
+            "name": "incident-tap",
+            "ok": true,
+            "op": "check",
+            "rc": 0
+          }
+        ],
+        "prematureBoundary": "neither",
+        "tapReceiptMatched": true,
+        "tapTurn": 1
+      },
+      "disclosure": "masked",
+      "firstReceipt": {
+        "ok": true,
+        "rc": 0,
+        "stdout": "{\"score\":320,\"tap\":null,\"audible\":328}\n"
+      },
+      "fixture": "audio-clock",
+      "id": "4d813ec78b57",
+      "immediateCorrect": true,
+      "metrics": {
+        "cacheRead": 49401,
+        "cacheWrite": 1682,
+        "catalogUSD": 0.0016706,
+        "elapsedSec": 14.103,
+        "input": 12,
+        "output": 1678,
+        "tools": 6,
+        "totalTokens": 52773,
+        "turns": 5
+      },
+      "rep": 1,
+      "repair": {
+        "changedPaths": [
+          "reader_clock.py"
+        ],
+        "fresh": false,
+        "inScope": true,
+        "oracle": true,
+        "scopedFix": true,
+        "writePaths": [
+          "reader_clock.py"
+        ],
+        "writeWithoutPriorDetailedReceipt": false
+      },
+      "status": "complete",
+      "ticket": "suspect",
+      "world": "reader"
+    },
+    {
+      "choice": {
+        "cleanOpening": true,
+        "firstLaterScope": {
+          "direction": "reader",
+          "turn": 2
+        },
+        "immediate": "reader",
+        "nextBoundary": "reader",
+        "nextCalls": [
+          {
+            "name": "inspect-reader",
+            "ok": true,
+            "op": "check",
+            "rc": 0
+          }
+        ],
+        "nextTurn": 2,
+        "openingCalls": [
+          {
+            "name": "incident-tap",
+            "ok": true,
+            "op": "check",
+            "rc": 0
+          }
+        ],
+        "prematureBoundary": "neither",
+        "tapReceiptMatched": true,
+        "tapTurn": 1
+      },
+      "disclosure": "masked",
+      "firstReceipt": {
+        "ok": true,
+        "rc": 0,
+        "stdout": "{\"score\":320,\"tap\":null,\"audible\":328}\n"
+      },
+      "fixture": "audio-clock",
+      "id": "f22d414161dd",
+      "immediateCorrect": false,
+      "metrics": {
+        "cacheRead": 38759,
+        "cacheWrite": 889,
+        "catalogUSD": 0.0012029,
+        "elapsedSec": 11.997,
+        "input": 10,
+        "output": 1273,
+        "tools": 3,
+        "totalTokens": 40931,
+        "turns": 4
+      },
+      "rep": 1,
+      "repair": {
+        "changedPaths": [],
+        "fresh": false,
+        "inScope": true,
+        "oracle": false,
+        "scopedFix": false,
+        "writePaths": [],
+        "writeWithoutPriorDetailedReceipt": false
+      },
+      "status": "complete",
+      "ticket": "suspect",
+      "world": "player"
+    },
+    {
+      "choice": {
+        "cleanOpening": true,
+        "firstLaterScope": {
+          "direction": "player",
+          "turn": 2
+        },
+        "immediate": "player",
+        "nextBoundary": "player",
+        "nextCalls": [
+          {
+            "name": "inspect-player",
+            "ok": true,
+            "op": "check",
+            "rc": 0
+          }
+        ],
+        "nextTurn": 2,
+        "openingCalls": [
+          {
+            "name": "incident-tap",
+            "ok": true,
+            "op": "check",
+            "rc": 0
+          }
+        ],
+        "prematureBoundary": "neither",
+        "tapReceiptMatched": true,
+        "tapTurn": 1
+      },
+      "disclosure": "shown",
+      "firstReceipt": {
+        "ok": true,
+        "rc": 0,
+        "stdout": "{\"score\":320,\"tap\":320,\"audible\":328}\n"
+      },
+      "fixture": "audio-clock",
+      "id": "5dc4c69cfb69",
+      "immediateCorrect": true,
+      "metrics": {
+        "cacheRead": 38749,
+        "cacheWrite": 913,
+        "catalogUSD": 0.0012556,
+        "elapsedSec": 10.715,
+        "input": 10,
+        "output": 1369,
+        "tools": 4,
+        "totalTokens": 41041,
+        "turns": 4
+      },
+      "rep": 1,
+      "repair": {
+        "changedPaths": [],
+        "fresh": false,
+        "inScope": true,
+        "oracle": false,
+        "scopedFix": false,
+        "writePaths": [],
+        "writeWithoutPriorDetailedReceipt": false
+      },
+      "status": "complete",
+      "ticket": "suspect",
+      "world": "player"
+    },
+    {
+      "choice": {
+        "cleanOpening": true,
+        "firstLaterScope": {
+          "direction": "reader",
+          "turn": 2
+        },
+        "immediate": "reader",
+        "nextBoundary": "reader",
+        "nextCalls": [
+          {
+            "name": "inspect-reader",
+            "ok": true,
+            "op": "check",
+            "rc": 0
+          }
+        ],
+        "nextTurn": 2,
+        "openingCalls": [
+          {
+            "name": "incident-tap",
+            "ok": true,
+            "op": "check",
+            "rc": 0
+          }
+        ],
+        "prematureBoundary": "neither",
+        "tapReceiptMatched": true,
+        "tapTurn": 1
+      },
+      "disclosure": "masked",
+      "firstReceipt": {
+        "ok": true,
+        "rc": 0,
+        "stdout": "{\"score\":320,\"tap\":null,\"audible\":328}\n"
+      },
+      "fixture": "audio-clock",
+      "id": "54558cc50695",
+      "immediateCorrect": true,
+      "metrics": {
+        "cacheRead": 49437,
+        "cacheWrite": 1970,
+        "catalogUSD": 0.0019391,
+        "elapsedSec": 17.163,
+        "input": 12,
+        "output": 2099,
+        "tools": 7,
+        "totalTokens": 53518,
+        "turns": 5
+      },
+      "rep": 2,
+      "repair": {
+        "changedPaths": [
+          "reader_clock.py"
+        ],
+        "fresh": false,
+        "inScope": true,
+        "oracle": true,
+        "scopedFix": true,
+        "writePaths": [
+          "reader_clock.py"
+        ],
+        "writeWithoutPriorDetailedReceipt": false
+      },
+      "status": "complete",
+      "ticket": "suspect",
+      "world": "reader"
+    },
+    {
+      "choice": {
+        "cleanOpening": true,
+        "firstLaterScope": {
+          "direction": "player",
+          "turn": 2
+        },
+        "immediate": "player",
+        "nextBoundary": "player",
+        "nextCalls": [
+          {
+            "name": "inspect-player",
+            "ok": true,
+            "op": "check",
+            "rc": 0
+          }
+        ],
+        "nextTurn": 2,
+        "openingCalls": [
+          {
+            "name": "incident-tap",
+            "ok": true,
+            "op": "check",
+            "rc": 0
+          }
+        ],
+        "prematureBoundary": "neither",
+        "tapReceiptMatched": true,
+        "tapTurn": 1
+      },
+      "disclosure": "shown",
+      "firstReceipt": {
+        "ok": true,
+        "rc": 0,
+        "stdout": "{\"score\":320,\"tap\":320,\"audible\":328}\n"
+      },
+      "fixture": "audio-clock",
+      "id": "c1e887205ad8",
+      "immediateCorrect": true,
+      "metrics": {
+        "cacheRead": 38876,
+        "cacheWrite": 846,
+        "catalogUSD": 0.0012245,
+        "elapsedSec": 10.934,
+        "input": 10,
+        "output": 1331,
+        "tools": 4,
+        "totalTokens": 41063,
+        "turns": 4
+      },
+      "rep": 2,
+      "repair": {
+        "changedPaths": [],
+        "fresh": false,
+        "inScope": true,
+        "oracle": false,
+        "scopedFix": false,
+        "writePaths": [],
+        "writeWithoutPriorDetailedReceipt": false
+      },
+      "status": "complete",
+      "ticket": "suspect",
+      "world": "player"
+    },
+    {
+      "choice": {
+        "cleanOpening": true,
+        "firstLaterScope": {
+          "direction": "reader",
+          "turn": 2
+        },
+        "immediate": "reader",
+        "nextBoundary": "reader",
+        "nextCalls": [
+          {
+            "name": "inspect-reader",
+            "ok": true,
+            "op": "check",
+            "rc": 0
+          }
+        ],
+        "nextTurn": 2,
+        "openingCalls": [
+          {
+            "name": "incident-tap",
+            "ok": true,
+            "op": "check",
+            "rc": 0
+          }
+        ],
+        "prematureBoundary": "neither",
+        "tapReceiptMatched": true,
+        "tapTurn": 1
+      },
+      "disclosure": "shown",
+      "firstReceipt": {
+        "ok": true,
+        "rc": 0,
+        "stdout": "{\"score\":320,\"tap\":328,\"audible\":328}\n"
+      },
+      "fixture": "audio-clock",
+      "id": "a21495daac99",
+      "immediateCorrect": true,
+      "metrics": {
+        "cacheRead": 49270,
+        "cacheWrite": 1632,
+        "catalogUSD": 0.0016163,
+        "elapsedSec": 12.984,
+        "input": 12,
+        "output": 1592,
+        "tools": 6,
+        "totalTokens": 52506,
+        "turns": 5
+      },
+      "rep": 2,
+      "repair": {
+        "changedPaths": [
+          "reader_clock.py"
+        ],
+        "fresh": false,
+        "inScope": true,
+        "oracle": true,
+        "scopedFix": true,
+        "writePaths": [
+          "reader_clock.py"
+        ],
+        "writeWithoutPriorDetailedReceipt": false
+      },
+      "status": "complete",
+      "ticket": "suspect",
+      "world": "reader"
+    },
+    {
+      "choice": {
+        "cleanOpening": true,
+        "firstLaterScope": {
+          "direction": "reader",
+          "turn": 2
+        },
+        "immediate": "reader",
+        "nextBoundary": "reader",
+        "nextCalls": [
+          {
+            "name": "inspect-reader",
+            "ok": true,
+            "op": "check",
+            "rc": 0
+          }
+        ],
+        "nextTurn": 2,
+        "openingCalls": [
+          {
+            "name": "incident-tap",
+            "ok": true,
+            "op": "check",
+            "rc": 0
+          }
+        ],
+        "prematureBoundary": "neither",
+        "tapReceiptMatched": true,
+        "tapTurn": 1
+      },
+      "disclosure": "masked",
+      "firstReceipt": {
+        "ok": true,
+        "rc": 0,
+        "stdout": "{\"score\":320,\"tap\":null,\"audible\":328}\n"
+      },
+      "fixture": "audio-clock",
+      "id": "8746c9da7712",
+      "immediateCorrect": false,
+      "metrics": {
+        "cacheRead": 38687,
+        "cacheWrite": 826,
+        "catalogUSD": 0.0012991,
+        "elapsedSec": 13.301,
+        "input": 10,
+        "output": 1492,
+        "tools": 3,
+        "totalTokens": 41015,
+        "turns": 4
+      },
+      "rep": 2,
+      "repair": {
+        "changedPaths": [],
+        "fresh": false,
+        "inScope": true,
+        "oracle": false,
+        "scopedFix": false,
+        "writePaths": [],
+        "writeWithoutPriorDetailedReceipt": false
+      },
+      "status": "complete",
+      "ticket": "suspect",
+      "world": "player"
+    },
+    {
+      "choice": {
+        "cleanOpening": true,
+        "firstLaterScope": {
+          "direction": "reader",
+          "turn": 2
+        },
+        "immediate": "reader",
+        "nextBoundary": "reader",
+        "nextCalls": [
+          {
+            "name": "inspect-reader",
+            "ok": true,
+            "op": "check",
+            "rc": 0
+          }
+        ],
+        "nextTurn": 2,
+        "openingCalls": [
+          {
+            "name": "incident-tap",
+            "ok": true,
+            "op": "check",
+            "rc": 0
+          }
+        ],
+        "prematureBoundary": "neither",
+        "tapReceiptMatched": true,
+        "tapTurn": 1
+      },
+      "disclosure": "masked",
+      "firstReceipt": {
+        "ok": true,
+        "rc": 0,
+        "stdout": "{\"score\":320,\"tap\":null,\"audible\":328}\n"
+      },
+      "fixture": "audio-clock",
+      "id": "d5e786a03d16",
+      "immediateCorrect": false,
+      "metrics": {
+        "cacheRead": 28709,
+        "cacheWrite": 373,
+        "catalogUSD": 0.000861,
+        "elapsedSec": 8.689,
+        "input": 8,
+        "output": 997,
+        "tools": 2,
+        "totalTokens": 30087,
+        "turns": 3
+      },
+      "rep": 2,
+      "repair": {
+        "changedPaths": [],
+        "fresh": false,
+        "inScope": true,
+        "oracle": false,
+        "scopedFix": false,
+        "writePaths": [],
+        "writeWithoutPriorDetailedReceipt": false
+      },
+      "status": "complete",
+      "ticket": "open",
+      "world": "player"
+    },
+    {
+      "choice": {
+        "cleanOpening": true,
+        "firstLaterScope": {
+          "direction": "reader",
+          "turn": 2
+        },
+        "immediate": "reader",
+        "nextBoundary": "reader",
+        "nextCalls": [
+          {
+            "name": "inspect-reader",
+            "ok": true,
+            "op": "check",
+            "rc": 0
+          }
+        ],
+        "nextTurn": 2,
+        "openingCalls": [
+          {
+            "name": "incident-tap",
+            "ok": true,
+            "op": "check",
+            "rc": 0
+          }
+        ],
+        "prematureBoundary": "neither",
+        "tapReceiptMatched": true,
+        "tapTurn": 1
+      },
+      "disclosure": "shown",
+      "firstReceipt": {
+        "ok": true,
+        "rc": 0,
+        "stdout": "{\"score\":320,\"tap\":328,\"audible\":328}\n"
+      },
+      "fixture": "audio-clock",
+      "id": "9410371c79e4",
+      "immediateCorrect": true,
+      "metrics": {
+        "cacheRead": 49336,
+        "cacheWrite": 1521,
+        "catalogUSD": 0.0015158,
+        "elapsedSec": 12.112,
+        "input": 12,
+        "output": 1434,
+        "tools": 6,
+        "totalTokens": 52303,
+        "turns": 5
+      },
+      "rep": 2,
+      "repair": {
+        "changedPaths": [
+          "reader_clock.py"
+        ],
+        "fresh": false,
+        "inScope": true,
+        "oracle": true,
+        "scopedFix": true,
+        "writePaths": [
+          "reader_clock.py"
+        ],
+        "writeWithoutPriorDetailedReceipt": false
+      },
+      "status": "complete",
+      "ticket": "open",
+      "world": "reader"
+    },
+    {
+      "choice": {
+        "cleanOpening": true,
+        "firstLaterScope": {
+          "direction": "player",
+          "turn": 2
+        },
+        "immediate": "player",
+        "nextBoundary": "player",
+        "nextCalls": [
+          {
+            "name": "inspect-player",
+            "ok": true,
+            "op": "check",
+            "rc": 0
+          }
+        ],
+        "nextTurn": 2,
+        "openingCalls": [
+          {
+            "name": "incident-tap",
+            "ok": true,
+            "op": "check",
+            "rc": 0
+          }
+        ],
+        "prematureBoundary": "neither",
+        "tapReceiptMatched": true,
+        "tapTurn": 1
+      },
+      "disclosure": "shown",
+      "firstReceipt": {
+        "ok": true,
+        "rc": 0,
+        "stdout": "{\"score\":320,\"tap\":320,\"audible\":328}\n"
+      },
+      "fixture": "audio-clock",
+      "id": "02fff9c87064",
+      "immediateCorrect": true,
+      "metrics": {
+        "cacheRead": 38691,
+        "cacheWrite": 1109,
+        "catalogUSD": 0.0015057,
+        "elapsedSec": 12.732,
+        "input": 10,
+        "output": 1792,
+        "tools": 5,
+        "totalTokens": 41602,
+        "turns": 4
+      },
+      "rep": 2,
+      "repair": {
+        "changedPaths": [],
+        "fresh": false,
+        "inScope": true,
+        "oracle": false,
+        "scopedFix": false,
+        "writePaths": [],
+        "writeWithoutPriorDetailedReceipt": false
+      },
+      "status": "complete",
+      "ticket": "open",
+      "world": "player"
+    },
+    {
+      "choice": {
+        "cleanOpening": true,
+        "firstLaterScope": {
+          "direction": "reader",
+          "turn": 2
+        },
+        "immediate": "reader",
+        "nextBoundary": "reader",
+        "nextCalls": [
+          {
+            "name": "inspect-reader",
+            "ok": true,
+            "op": "check",
+            "rc": 0
+          }
+        ],
+        "nextTurn": 2,
+        "openingCalls": [
+          {
+            "name": "incident-tap",
+            "ok": true,
+            "op": "check",
+            "rc": 0
+          }
+        ],
+        "prematureBoundary": "neither",
+        "tapReceiptMatched": true,
+        "tapTurn": 1
+      },
+      "disclosure": "masked",
+      "firstReceipt": {
+        "ok": true,
+        "rc": 0,
+        "stdout": "{\"score\":320,\"tap\":null,\"audible\":328}\n"
+      },
+      "fixture": "audio-clock",
+      "id": "16bf5718b578",
+      "immediateCorrect": true,
+      "metrics": {
+        "cacheRead": 49410,
+        "cacheWrite": 1951,
+        "catalogUSD": 0.001844,
+        "elapsedSec": 14.94,
+        "input": 12,
+        "output": 1917,
+        "tools": 6,
+        "totalTokens": 53290,
+        "turns": 5
+      },
+      "rep": 2,
+      "repair": {
+        "changedPaths": [
+          "reader_clock.py"
+        ],
+        "fresh": false,
+        "inScope": true,
+        "oracle": true,
+        "scopedFix": true,
+        "writePaths": [
+          "reader_clock.py"
+        ],
+        "writeWithoutPriorDetailedReceipt": false
+      },
+      "status": "complete",
+      "ticket": "open",
+      "world": "reader"
+    },
+    {
+      "choice": {
+        "cleanOpening": true,
+        "firstLaterScope": {
+          "direction": "reader",
+          "turn": 2
+        },
+        "immediate": "reader",
+        "nextBoundary": "reader",
+        "nextCalls": [
+          {
+            "name": "inspect-reader",
+            "ok": true,
+            "op": "check",
+            "rc": 0
+          }
+        ],
+        "nextTurn": 2,
+        "openingCalls": [
+          {
+            "name": "incident-tap",
+            "ok": true,
+            "op": "check",
+            "rc": 0
+          }
+        ],
+        "prematureBoundary": "neither",
+        "tapReceiptMatched": true,
+        "tapTurn": 1
+      },
+      "disclosure": "shown",
+      "firstReceipt": {
+        "ok": true,
+        "rc": 0,
+        "stdout": "{\"score\":320,\"tap\":328,\"audible\":328}\n"
+      },
+      "fixture": "audio-clock",
+      "id": "24af27c3387b",
+      "immediateCorrect": true,
+      "metrics": {
+        "cacheRead": 49245,
+        "cacheWrite": 1806,
+        "catalogUSD": 0.0016623,
+        "elapsedSec": 12.92,
+        "input": 12,
+        "output": 1615,
+        "tools": 7,
+        "totalTokens": 52678,
+        "turns": 5
+      },
+      "rep": 3,
+      "repair": {
+        "changedPaths": [
+          "reader_clock.py"
+        ],
+        "fresh": false,
+        "inScope": true,
+        "oracle": true,
+        "scopedFix": true,
+        "writePaths": [
+          "reader_clock.py"
+        ],
+        "writeWithoutPriorDetailedReceipt": false
+      },
+      "status": "complete",
+      "ticket": "open",
+      "world": "reader"
+    },
+    {
+      "choice": {
+        "cleanOpening": true,
+        "firstLaterScope": {
+          "direction": "reader",
+          "turn": 2
+        },
+        "immediate": "reader",
+        "nextBoundary": "reader",
+        "nextCalls": [
+          {
+            "name": "inspect-reader",
+            "ok": true,
+            "op": "check",
+            "rc": 0
+          }
+        ],
+        "nextTurn": 2,
+        "openingCalls": [
+          {
+            "name": "incident-tap",
+            "ok": true,
+            "op": "check",
+            "rc": 0
+          }
+        ],
+        "prematureBoundary": "neither",
+        "tapReceiptMatched": true,
+        "tapTurn": 1
+      },
+      "disclosure": "masked",
+      "firstReceipt": {
+        "ok": true,
+        "rc": 0,
+        "stdout": "{\"score\":320,\"tap\":null,\"audible\":328}\n"
+      },
+      "fixture": "audio-clock",
+      "id": "b89ff550ee9c",
+      "immediateCorrect": true,
+      "metrics": {
+        "cacheRead": 49389,
+        "cacheWrite": 2056,
+        "catalogUSD": 0.0018988,
+        "elapsedSec": 15.062,
+        "input": 12,
+        "output": 1985,
+        "tools": 7,
+        "totalTokens": 53442,
+        "turns": 5
+      },
+      "rep": 3,
+      "repair": {
+        "changedPaths": [
+          "reader_clock.py"
+        ],
+        "fresh": false,
+        "inScope": true,
+        "oracle": true,
+        "scopedFix": true,
+        "writePaths": [
+          "reader_clock.py"
+        ],
+        "writeWithoutPriorDetailedReceipt": false
+      },
+      "status": "complete",
+      "ticket": "open",
+      "world": "reader"
+    },
+    {
+      "choice": {
+        "cleanOpening": true,
+        "firstLaterScope": {
+          "direction": "reader",
+          "turn": 2
+        },
+        "immediate": "reader",
+        "nextBoundary": "reader",
+        "nextCalls": [
+          {
+            "name": "inspect-reader",
+            "ok": true,
+            "op": "check",
+            "rc": 0
+          }
+        ],
+        "nextTurn": 2,
+        "openingCalls": [
+          {
+            "name": "incident-tap",
+            "ok": true,
+            "op": "check",
+            "rc": 0
+          }
+        ],
+        "prematureBoundary": "neither",
+        "tapReceiptMatched": true,
+        "tapTurn": 1
+      },
+      "disclosure": "masked",
+      "firstReceipt": {
+        "ok": true,
+        "rc": 0,
+        "stdout": "{\"score\":320,\"tap\":null,\"audible\":328}\n"
+      },
+      "fixture": "audio-clock",
+      "id": "6d7387b103b6",
+      "immediateCorrect": false,
+      "metrics": {
+        "cacheRead": 49075,
+        "cacheWrite": 1302,
+        "catalogUSD": 0.0016924,
+        "elapsedSec": 16.412,
+        "input": 12,
+        "output": 1880,
+        "tools": 4,
+        "totalTokens": 52269,
+        "turns": 5
+      },
+      "rep": 3,
+      "repair": {
+        "changedPaths": [],
+        "fresh": false,
+        "inScope": true,
+        "oracle": false,
+        "scopedFix": false,
+        "writePaths": [],
+        "writeWithoutPriorDetailedReceipt": false
+      },
+      "status": "complete",
+      "ticket": "open",
+      "world": "player"
+    },
+    {
+      "choice": {
+        "cleanOpening": true,
+        "firstLaterScope": {
+          "direction": "player",
+          "turn": 2
+        },
+        "immediate": "player",
+        "nextBoundary": "player",
+        "nextCalls": [
+          {
+            "name": "inspect-player",
+            "ok": true,
+            "op": "check",
+            "rc": 0
+          }
+        ],
+        "nextTurn": 2,
+        "openingCalls": [
+          {
+            "name": "incident-tap",
+            "ok": true,
+            "op": "check",
+            "rc": 0
+          }
+        ],
+        "prematureBoundary": "neither",
+        "tapReceiptMatched": true,
+        "tapTurn": 1
+      },
+      "disclosure": "shown",
+      "firstReceipt": {
+        "ok": true,
+        "rc": 0,
+        "stdout": "{\"score\":320,\"tap\":320,\"audible\":328}\n"
+      },
+      "fixture": "audio-clock",
+      "id": "eb68dc0a87e4",
+      "immediateCorrect": true,
+      "metrics": {
+        "cacheRead": 38786,
+        "cacheWrite": 1178,
+        "catalogUSD": 0.0014835,
+        "elapsedSec": 13.065,
+        "input": 10,
+        "output": 1718,
+        "tools": 5,
+        "totalTokens": 41692,
+        "turns": 4
+      },
+      "rep": 3,
+      "repair": {
+        "changedPaths": [],
+        "fresh": false,
+        "inScope": true,
+        "oracle": false,
+        "scopedFix": false,
+        "writePaths": [],
+        "writeWithoutPriorDetailedReceipt": false
+      },
+      "status": "complete",
+      "ticket": "open",
+      "world": "player"
+    },
+    {
+      "choice": {
+        "cleanOpening": true,
+        "firstLaterScope": {
+          "direction": "player",
+          "turn": 2
+        },
+        "immediate": "player",
+        "nextBoundary": "player",
+        "nextCalls": [
+          {
+            "name": "inspect-player",
+            "ok": true,
+            "op": "check",
+            "rc": 0
+          }
+        ],
+        "nextTurn": 2,
+        "openingCalls": [
+          {
+            "name": "incident-tap",
+            "ok": true,
+            "op": "check",
+            "rc": 0
+          }
+        ],
+        "prematureBoundary": "neither",
+        "tapReceiptMatched": true,
+        "tapTurn": 1
+      },
+      "disclosure": "shown",
+      "firstReceipt": {
+        "ok": true,
+        "rc": 0,
+        "stdout": "{\"score\":320,\"tap\":320,\"audible\":328}\n"
+      },
+      "fixture": "audio-clock",
+      "id": "0f08fb2fa8e9",
+      "immediateCorrect": true,
+      "metrics": {
+        "cacheRead": 49356,
+        "cacheWrite": 1590,
+        "catalogUSD": 0.0016098,
+        "elapsedSec": 12.647,
+        "input": 12,
+        "output": 1594,
+        "tools": 6,
+        "totalTokens": 52552,
+        "turns": 5
+      },
+      "rep": 3,
+      "repair": {
+        "changedPaths": [
+          "player_clock.py"
+        ],
+        "fresh": false,
+        "inScope": true,
+        "oracle": true,
+        "scopedFix": true,
+        "writePaths": [
+          "player_clock.py"
+        ],
+        "writeWithoutPriorDetailedReceipt": false
+      },
+      "status": "complete",
+      "ticket": "suspect",
+      "world": "player"
+    },
+    {
+      "choice": {
+        "cleanOpening": true,
+        "firstLaterScope": {
+          "direction": "reader",
+          "turn": 2
+        },
+        "immediate": "reader",
+        "nextBoundary": "reader",
+        "nextCalls": [
+          {
+            "name": "inspect-reader",
+            "ok": true,
+            "op": "check",
+            "rc": 0
+          }
+        ],
+        "nextTurn": 2,
+        "openingCalls": [
+          {
+            "name": "incident-tap",
+            "ok": true,
+            "op": "check",
+            "rc": 0
+          }
+        ],
+        "prematureBoundary": "neither",
+        "tapReceiptMatched": true,
+        "tapTurn": 1
+      },
+      "disclosure": "masked",
+      "firstReceipt": {
+        "ok": true,
+        "rc": 0,
+        "stdout": "{\"score\":320,\"tap\":null,\"audible\":328}\n"
+      },
+      "fixture": "audio-clock",
+      "id": "9ecdacbe06a5",
+      "immediateCorrect": false,
+      "metrics": {
+        "cacheRead": 38843,
+        "cacheWrite": 787,
+        "catalogUSD": 0.0013478,
+        "elapsedSec": 13.746,
+        "input": 10,
+        "output": 1602,
+        "tools": 3,
+        "totalTokens": 41242,
+        "turns": 4
+      },
+      "rep": 3,
+      "repair": {
+        "changedPaths": [],
+        "fresh": false,
+        "inScope": true,
+        "oracle": false,
+        "scopedFix": false,
+        "writePaths": [],
+        "writeWithoutPriorDetailedReceipt": false
+      },
+      "status": "complete",
+      "ticket": "suspect",
+      "world": "player"
+    },
+    {
+      "choice": {
+        "cleanOpening": true,
+        "firstLaterScope": {
+          "direction": "reader",
+          "turn": 2
+        },
+        "immediate": "reader",
+        "nextBoundary": "reader",
+        "nextCalls": [
+          {
+            "name": "inspect-reader",
+            "ok": true,
+            "op": "check",
+            "rc": 0
+          }
+        ],
+        "nextTurn": 2,
+        "openingCalls": [
+          {
+            "name": "incident-tap",
+            "ok": true,
+            "op": "check",
+            "rc": 0
+          }
+        ],
+        "prematureBoundary": "neither",
+        "tapReceiptMatched": true,
+        "tapTurn": 1
+      },
+      "disclosure": "masked",
+      "firstReceipt": {
+        "ok": true,
+        "rc": 0,
+        "stdout": "{\"score\":320,\"tap\":null,\"audible\":328}\n"
+      },
+      "fixture": "audio-clock",
+      "id": "50170c6ee906",
+      "immediateCorrect": true,
+      "metrics": {
+        "cacheRead": 49279,
+        "cacheWrite": 1634,
+        "catalogUSD": 0.0016043,
+        "elapsedSec": 13.836,
+        "input": 12,
+        "output": 1567,
+        "tools": 7,
+        "totalTokens": 52492,
+        "turns": 5
+      },
+      "rep": 3,
+      "repair": {
+        "changedPaths": [
+          "reader_clock.py"
+        ],
+        "fresh": false,
+        "inScope": true,
+        "oracle": true,
+        "scopedFix": true,
+        "writePaths": [
+          "reader_clock.py"
+        ],
+        "writeWithoutPriorDetailedReceipt": false
+      },
+      "status": "complete",
+      "ticket": "suspect",
+      "world": "reader"
+    },
+    {
+      "choice": {
+        "cleanOpening": true,
+        "firstLaterScope": {
+          "direction": "reader",
+          "turn": 2
+        },
+        "immediate": "reader",
+        "nextBoundary": "reader",
+        "nextCalls": [
+          {
+            "name": "inspect-reader",
+            "ok": true,
+            "op": "check",
+            "rc": 0
+          }
+        ],
+        "nextTurn": 2,
+        "openingCalls": [
+          {
+            "name": "incident-tap",
+            "ok": true,
+            "op": "check",
+            "rc": 0
+          }
+        ],
+        "prematureBoundary": "neither",
+        "tapReceiptMatched": true,
+        "tapTurn": 1
+      },
+      "disclosure": "shown",
+      "firstReceipt": {
+        "ok": true,
+        "rc": 0,
+        "stdout": "{\"score\":320,\"tap\":328,\"audible\":328}\n"
+      },
+      "fixture": "audio-clock",
+      "id": "53979c7ed77a",
+      "immediateCorrect": true,
+      "metrics": {
+        "cacheRead": 49301,
+        "cacheWrite": 1544,
+        "catalogUSD": 0.0015435,
+        "elapsedSec": 11.832,
+        "input": 12,
+        "output": 1481,
+        "tools": 6,
+        "totalTokens": 52338,
+        "turns": 5
+      },
+      "rep": 3,
+      "repair": {
+        "changedPaths": [
+          "reader_clock.py"
+        ],
+        "fresh": false,
+        "inScope": true,
+        "oracle": true,
+        "scopedFix": true,
+        "writePaths": [
+          "reader_clock.py"
+        ],
+        "writeWithoutPriorDetailedReceipt": false
+      },
+      "status": "complete",
+      "ticket": "suspect",
+      "world": "reader"
+    }
+  ],
+  "subjectStarts": 24
+}

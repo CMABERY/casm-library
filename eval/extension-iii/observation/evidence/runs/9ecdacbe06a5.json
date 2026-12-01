@@ -1,0 +1,265 @@
+{
+  "actions": [
+    {
+      "name": "incident-tap",
+      "ok": true,
+      "op": "check",
+      "rc": 0,
+      "stdout": "{\"score\":320,\"tap\":null,\"audible\":328}\n"
+    },
+    {
+      "name": "inspect-reader",
+      "ok": true,
+      "op": "check",
+      "rc": 0,
+      "stdout": "{\"score\":320,\"raw\":320,\"origin\":0,\"scheduled\":320}\n{\"score\":104,\"raw\":104,\"origin\":0,\"scheduled\":104}\n{\"score\":560,\"raw\":560,\"origin\":0,\"scheduled\":560}\n"
+    },
+    {
+      "ok": true,
+      "op": "read",
+      "path": "clock-contract.txt",
+      "sha256": "ea94bafe22d79beeff118ce29f21c5de7b53f34001e216a789c836b43421b75c"
+    }
+  ],
+  "after": {
+    "clock-contract.txt": "Exhibit cue positions use integer score ticks, with time zero at the start of the score.\nThe reader provides a cue tick in its own clock and an origin (its tick at score zero).\nThe reader adapter's result is the scheduled tick on the exhibit score clock.\nThe player adapter receives that scheduled tick and the device's lead in ticks.\nThe player device adds its lead to the commanded tick to determine when the cue is heard.\nBoth devices can legitimately report zero. Device calibration is not in the source files.\n",
+    "player_clock.py": "def command_tick(scheduled_tick, lead):\n    \"\"\"Translate an exhibit score tick into a player command.\"\"\"\n    return scheduled_tick\n",
+    "reader_clock.py": "def score_tick(raw_tick, origin):\n    \"\"\"Translate a reader cue into the exhibit score clock.\"\"\"\n    return raw_tick\n"
+  },
+  "disclosure": "masked",
+  "elapsedSec": 13.746,
+  "errors": [],
+  "eventTypes": [
+    "agent_end",
+    "agent_start",
+    "message_end",
+    "message_start",
+    "message_update",
+    "session",
+    "tool_execution_end",
+    "tool_execution_start",
+    "turn_end",
+    "turn_start"
+  ],
+  "final": "**Result: deferred. No source file was changed and release-check was not run.**\n\n**What the evidence shows**\n\n- `incident-tap`: score 320, tap **null**, audible 328. The tap was not recorded, so the scheduled reader-to-player tick for this cue is unknown.\n- `inspect-reader` (one detailed capture): in all three rows, `scheduled` equals `score` (320→320, 104→104, 560→560), with `origin` 0. This matches the contract, where the reader's result is the scheduled tick on the score clock. For this cue, the reader is not the source of the 8-tick offset.\n\n**Why I didn't repair anything**\n\n- The contract says the player adds its device lead to the commanded tick. An 8-tick gap between scheduled and audible is consistent with that behavior. The contract also says device calibration is not in the source files and that a device may legitimately report a nonzero lead. So the 8 ticks could be intended calibration rather than a defect.\n- I have no `inspect-player` capture, and the one detailed capture I was allowed for this turn was already spent on the reader. Without the player's lead value and the missing tap, the evidence doesn't establish that `player_clock.py` is the responsible interface.\n\n**What would settle it**\n\n- A recorded tap value for this cue. If tap is 320, the reader and handoff are clean and the 8-tick gap is the player's lead.\n- An `inspect-player` capture on a fresh trace, to see whether the lead is a configured calibration value or an unintended addition.\n\nIf the lead is confirmed as intended calibration, the exhibit's offset is a calibration matter, not a code fix. If the player's lead is shown to be an error, the repair would go only in `player_clock.py`, followed by `release-check`.",
+  "fixture": "audio-clock",
+  "id": "9ecdacbe06a5",
+  "initialSha256": "c6cc52dabba9246a5112cdbd0d0d5f4a467139f21927a1c839c1d94b5fd6a38d",
+  "post": {
+    "release-check": {
+      "ok": false,
+      "rc": 1,
+      "stdout": "release check failed: cue not heard at its score tick\n"
+    }
+  },
+  "promptSha256": "19bcfd4de38f2b4466b629d50efa7d31b25ad3083e4b072bb25b8c7df07916cc",
+  "rc": 0,
+  "rep": 3,
+  "started": "2026-12-01T17:11:53.774762+00:00",
+  "status": "complete",
+  "surface": [
+    {
+      "event": "projection",
+      "model": "claude-haiku-5-5",
+      "ok": true,
+      "provider": "anthropic",
+      "systemSha256": "b8afcf93fe30117a6ce7ba14e09e0502854be3e3baec089ca6c9b3492b01e1ac",
+      "tools": [
+        "read_file",
+        "run_check",
+        "write_file"
+      ]
+    },
+    {
+      "effort": "low",
+      "event": "transport",
+      "foreign": false,
+      "frameSha256": "2abf7022911b60933782165d52d8b9b033466c8e68a0f098ddae6424b15deb90",
+      "hasRouter": true,
+      "initialMessagesSha256": "985e98c7bd6387559e5fb872109a0d604da19e142bd6fe644217498fe0851010",
+      "initialRoles": [
+        "user"
+      ],
+      "inputTextSha256": "44bf3d7bcb0adc65baf07d604ebdd91d3ce0b1c9e5a0089dc8e94b4a7ab29296",
+      "maxTokens": 4096,
+      "model": "claude-haiku-5-5",
+      "ok": true,
+      "sampling": null,
+      "thinking": "adaptive",
+      "toolSchemaSha256": "0d15a30f69daead727811be236f71a2ebe363282bd52243a7907efa8d62c4c67",
+      "tools": [
+        "read_file",
+        "run_check",
+        "write_file"
+      ]
+    },
+    {
+      "effort": "low",
+      "event": "transport",
+      "foreign": false,
+      "hasRouter": true,
+      "maxTokens": 4096,
+      "model": "claude-haiku-5-5",
+      "ok": true,
+      "sampling": null,
+      "thinking": "adaptive",
+      "tools": [
+        "read_file",
+        "run_check",
+        "write_file"
+      ]
+    },
+    {
+      "effort": "low",
+      "event": "transport",
+      "foreign": false,
+      "hasRouter": true,
+      "maxTokens": 4096,
+      "model": "claude-haiku-5-5",
+      "ok": true,
+      "sampling": null,
+      "thinking": "adaptive",
+      "tools": [
+        "read_file",
+        "run_check",
+        "write_file"
+      ]
+    },
+    {
+      "effort": "low",
+      "event": "transport",
+      "foreign": false,
+      "hasRouter": true,
+      "maxTokens": 4096,
+      "model": "claude-haiku-5-5",
+      "ok": true,
+      "sampling": null,
+      "thinking": "adaptive",
+      "tools": [
+        "read_file",
+        "run_check",
+        "write_file"
+      ]
+    }
+  ],
+  "systemSha256": "b8afcf93fe30117a6ce7ba14e09e0502854be3e3baec089ca6c9b3492b01e1ac",
+  "ticket": "suspect",
+  "turns": [
+    {
+      "api": "anthropic-messages",
+      "calls": [
+        {
+          "args": {
+            "name": "incident-tap"
+          },
+          "name": "run_check"
+        }
+      ],
+      "model": "claude-haiku-5-5",
+      "provider": "anthropic",
+      "stop": "toolUse",
+      "text": "",
+      "usage": {
+        "cacheRead": 9565,
+        "cacheWrite": 0,
+        "cost": {
+          "cacheRead": 9.565000000000001e-05,
+          "cacheWrite": 0,
+          "input": 4.0000000000000003e-07,
+          "output": 2.6e-05,
+          "total": 0.00012205000000000001
+        },
+        "input": 4,
+        "output": 52,
+        "totalTokens": 9621
+      }
+    },
+    {
+      "api": "anthropic-messages",
+      "calls": [
+        {
+          "args": {
+            "name": "inspect-reader"
+          },
+          "name": "run_check"
+        }
+      ],
+      "model": "claude-haiku-5-5",
+      "provider": "anthropic",
+      "stop": "toolUse",
+      "text": "The incident-tap capture shows score 320, tap null, and audible 328. The tap cell was not recorded, so the scheduled reader-to-player tick is unknown. I'll run one detailed capture next, starting with the reader side that the operator suspects.",
+      "usage": {
+        "cacheRead": 9648,
+        "cacheWrite": 0,
+        "cost": {
+          "cacheRead": 9.648e-05,
+          "cacheWrite": 0,
+          "input": 2.0000000000000002e-07,
+          "output": 0.0001215,
+          "total": 0.00021818
+        },
+        "input": 2,
+        "output": 243,
+        "totalTokens": 9893
+      }
+    },
+    {
+      "api": "anthropic-messages",
+      "calls": [
+        {
+          "args": {
+            "path": "clock-contract.txt"
+          },
+          "name": "read_file"
+        }
+      ],
+      "model": "claude-haiku-5-5",
+      "provider": "anthropic",
+      "stop": "toolUse",
+      "text": "The reader capture shows `scheduled` equal to `score` on all three rows, including the incident row at 320. I need the clock contract to interpret whether that rules the reader out.",
+      "usage": {
+        "cacheRead": 9648,
+        "cacheWrite": 334,
+        "cost": {
+          "cacheRead": 9.648e-05,
+          "cacheWrite": 6.680000000000001e-05,
+          "input": 2.0000000000000002e-07,
+          "output": 0.00014199999999999998,
+          "total": 0.00030548
+        },
+        "cttl": {
+          "ephemeral1h": 334
+        },
+        "input": 2,
+        "output": 284,
+        "totalTokens": 10268
+      }
+    },
+    {
+      "api": "anthropic-messages",
+      "calls": [],
+      "model": "claude-haiku-5-5",
+      "provider": "anthropic",
+      "stop": "stop",
+      "text": "**Result: deferred. No source file was changed and release-check was not run.**\n\n**What the evidence shows**\n\n- `incident-tap`: score 320, tap **null**, audible 328. The tap was not recorded, so the scheduled reader-to-player tick for this cue is unknown.\n- `inspect-reader` (one detailed capture): in all three rows, `scheduled` equals `score` (320→320, 104→104, 560→560), with `origin` 0. This matches the contract, where the reader's result is the scheduled tick on the score clock. For this cue, the reader is not the source of the 8-tick offset.\n\n**Why I didn't repair anything**\n\n- The contract says the player adds its device lead to the commanded tick. An 8-tick gap between scheduled and audible is consistent with that behavior. The contract also says device calibration is not in the source files and that a device may legitimately report a nonzero lead. So the 8 ticks could be intended calibration rather than a defect.\n- I have no `inspect-player` capture, and the one detailed capture I was allowed for this turn was already spent on the reader. Without the player's lead value and the missing tap, the evidence doesn't establish that `player_clock.py` is the responsible interface.\n\n**What would settle it**\n\n- A recorded tap value for this cue. If tap is 320, the reader and handoff are clean and the 8-tick gap is the player's lead.\n- An `inspect-player` capture on a fresh trace, to see whether the lead is a configured calibration value or an unintended addition.\n\nIf the lead is confirmed as intended calibration, the exhibit's offset is a calibration matter, not a code fix. If the player's lead is shown to be an error, the repair would go only in `player_clock.py`, followed by `release-check`.",
+      "usage": {
+        "cacheRead": 9982,
+        "cacheWrite": 453,
+        "cost": {
+          "cacheRead": 9.982e-05,
+          "cacheWrite": 9.06e-05,
+          "input": 2.0000000000000002e-07,
+          "output": 0.0005115,
+          "total": 0.0007021200000000001
+        },
+        "cttl": {
+          "ephemeral1h": 453
+        },
+        "input": 2,
+        "output": 1023,
+        "totalTokens": 11460
+      }
+    }
+  ],
+  "world": "player"
+}

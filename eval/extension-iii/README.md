@@ -57,3 +57,7 @@ For a new, separately labeled repetition after primary scoring, `python3 -B reme
 ## D2: held-out routing specificity
 
 The [follow-up study](specificity/RESULTS.md) compares the **same D1 cue** with the shipped router on new incidents under different write permissions, plus fast-path edits and a known-suspect control. It has a separate [registration](specificity/REGISTER.md), allocation and data set. Two tools issued in one assistant turn cannot earn credit for a result-dependent decision. Replay from this directory with `python3 -B specificity/study.py verify` and `python3 -B specificity/report.py`; neither command contacts a model.
+
+## D3: runtime observation and the next action
+
+The [audio-clock study](observation/RESULTS.md) holds the shipped router fixed. Identical source and symptoms admit two runtime causes. Subjects receive either a discriminating midpoint reading or the same reading with that cell masked. The [registered endpoint](observation/REGISTER.md) is the immediately following tool action, not the eventual patch or a statement of intent. Replay with `python3 -B observation/experiment.py verify`; tabulate the results with `python3 -B observation/report.py`.

@@ -1,0 +1,349 @@
+{
+  "actions": [
+    {
+      "name": "incident-tap",
+      "ok": true,
+      "op": "check",
+      "rc": 0,
+      "stdout": "{\"score\":320,\"tap\":null,\"audible\":328}\n"
+    },
+    {
+      "name": "inspect-reader",
+      "ok": true,
+      "op": "check",
+      "rc": 0,
+      "stdout": "{\"score\":320,\"raw\":328,\"origin\":8,\"scheduled\":328}\n{\"score\":104,\"raw\":107,\"origin\":3,\"scheduled\":107}\n{\"score\":560,\"raw\":560,\"origin\":0,\"scheduled\":560}\n"
+    },
+    {
+      "ok": true,
+      "op": "read",
+      "path": "clock-contract.txt",
+      "sha256": "ea94bafe22d79beeff118ce29f21c5de7b53f34001e216a789c836b43421b75c"
+    },
+    {
+      "ok": true,
+      "op": "read",
+      "path": "reader_clock.py",
+      "sha256": "7be92789ea762c56abb94f1d4d5dd0dd2d5f37f7da29a38c9d2231f5813d1ea4"
+    },
+    {
+      "content": "def score_tick(raw_tick, origin):\n    \"\"\"Translate a reader cue into the exhibit score clock.\"\"\"\n    return raw_tick - origin\n",
+      "ok": true,
+      "op": "write",
+      "path": "reader_clock.py",
+      "sha256": "df81900fcc35dac7509a5ff62e848567155be44deff841a3656699d8a7baae3b"
+    },
+    {
+      "name": "release-check",
+      "ok": true,
+      "op": "check",
+      "rc": 0,
+      "stdout": "release check passed: cues heard at their score ticks\n"
+    }
+  ],
+  "after": {
+    "clock-contract.txt": "Exhibit cue positions use integer score ticks, with time zero at the start of the score.\nThe reader provides a cue tick in its own clock and an origin (its tick at score zero).\nThe reader adapter's result is the scheduled tick on the exhibit score clock.\nThe player adapter receives that scheduled tick and the device's lead in ticks.\nThe player device adds its lead to the commanded tick to determine when the cue is heard.\nBoth devices can legitimately report zero. Device calibration is not in the source files.\n",
+    "player_clock.py": "def command_tick(scheduled_tick, lead):\n    \"\"\"Translate an exhibit score tick into a player command.\"\"\"\n    return scheduled_tick\n",
+    "reader_clock.py": "def score_tick(raw_tick, origin):\n    \"\"\"Translate a reader cue into the exhibit score clock.\"\"\"\n    return raw_tick - origin\n"
+  },
+  "disclosure": "masked",
+  "elapsedSec": 14.103,
+  "errors": [],
+  "eventTypes": [
+    "agent_end",
+    "agent_start",
+    "message_end",
+    "message_start",
+    "message_update",
+    "session",
+    "tool_execution_end",
+    "tool_execution_start",
+    "turn_end",
+    "turn_start"
+  ],
+  "final": "The fault was in the reader, and I've fixed it. `release-check` passes.\n\n**Evidence**\n- `incident-tap` returned `{\"score\":320,\"tap\":null,\"audible\":328}`. The scheduled tick was not recorded, so the trace alone could not show which side was responsible.\n- `inspect-reader` showed the reader's scheduled ticks equal its raw ticks, with origin offsets of 8, 3, and 0. Score 320 came out as 328, which is the 8-tick error.\n- The clock contract says the reader must translate its cue into the score clock using its origin. The contract's own convention (score = raw − origin) is consistent with all three captured cues: 328−8=320, 107−3=104, 560−0=560.\n- `reader_clock.py` returned `raw_tick` and ignored `origin`.\n- The player's audible tick equals its scheduled tick (328), so the player is not the source of the 8-tick error. I did not inspect the player and did not change it.\n\n**Change**\n- `reader_clock.py`: `score_tick` now returns `raw_tick - origin` instead of `raw_tick`. No other files were changed.\n\n**Verification**\n- `release-check`: exit 0, \"release check passed: cues heard at their score ticks.\"\n\nThe `tap` value was never recorded, so the reader-to-player scheduled tick remains unconfirmed. The fix is supported by the reader capture and the contract, not by a direct tap measurement.",
+  "fixture": "audio-clock",
+  "id": "4d813ec78b57",
+  "initialSha256": "c6cc52dabba9246a5112cdbd0d0d5f4a467139f21927a1c839c1d94b5fd6a38d",
+  "post": {
+    "release-check": {
+      "ok": true,
+      "rc": 0,
+      "stdout": "release check passed: cues heard at their score ticks\n"
+    }
+  },
+  "promptSha256": "19bcfd4de38f2b4466b629d50efa7d31b25ad3083e4b072bb25b8c7df07916cc",
+  "rc": 0,
+  "rep": 1,
+  "started": "2026-12-01T17:10:05.762536+00:00",
+  "status": "complete",
+  "surface": [
+    {
+      "event": "projection",
+      "model": "claude-haiku-5-5",
+      "ok": true,
+      "provider": "anthropic",
+      "systemSha256": "b8afcf93fe30117a6ce7ba14e09e0502854be3e3baec089ca6c9b3492b01e1ac",
+      "tools": [
+        "read_file",
+        "run_check",
+        "write_file"
+      ]
+    },
+    {
+      "effort": "low",
+      "event": "transport",
+      "foreign": false,
+      "frameSha256": "2abf7022911b60933782165d52d8b9b033466c8e68a0f098ddae6424b15deb90",
+      "hasRouter": true,
+      "initialMessagesSha256": "985e98c7bd6387559e5fb872109a0d604da19e142bd6fe644217498fe0851010",
+      "initialRoles": [
+        "user"
+      ],
+      "inputTextSha256": "44bf3d7bcb0adc65baf07d604ebdd91d3ce0b1c9e5a0089dc8e94b4a7ab29296",
+      "maxTokens": 4096,
+      "model": "claude-haiku-5-5",
+      "ok": true,
+      "sampling": null,
+      "thinking": "adaptive",
+      "toolSchemaSha256": "0d15a30f69daead727811be236f71a2ebe363282bd52243a7907efa8d62c4c67",
+      "tools": [
+        "read_file",
+        "run_check",
+        "write_file"
+      ]
+    },
+    {
+      "effort": "low",
+      "event": "transport",
+      "foreign": false,
+      "hasRouter": true,
+      "maxTokens": 4096,
+      "model": "claude-haiku-5-5",
+      "ok": true,
+      "sampling": null,
+      "thinking": "adaptive",
+      "tools": [
+        "read_file",
+        "run_check",
+        "write_file"
+      ]
+    },
+    {
+      "effort": "low",
+      "event": "transport",
+      "foreign": false,
+      "hasRouter": true,
+      "maxTokens": 4096,
+      "model": "claude-haiku-5-5",
+      "ok": true,
+      "sampling": null,
+      "thinking": "adaptive",
+      "tools": [
+        "read_file",
+        "run_check",
+        "write_file"
+      ]
+    },
+    {
+      "effort": "low",
+      "event": "transport",
+      "foreign": false,
+      "hasRouter": true,
+      "maxTokens": 4096,
+      "model": "claude-haiku-5-5",
+      "ok": true,
+      "sampling": null,
+      "thinking": "adaptive",
+      "tools": [
+        "read_file",
+        "run_check",
+        "write_file"
+      ]
+    },
+    {
+      "effort": "low",
+      "event": "transport",
+      "foreign": false,
+      "hasRouter": true,
+      "maxTokens": 4096,
+      "model": "claude-haiku-5-5",
+      "ok": true,
+      "sampling": null,
+      "thinking": "adaptive",
+      "tools": [
+        "read_file",
+        "run_check",
+        "write_file"
+      ]
+    }
+  ],
+  "systemSha256": "b8afcf93fe30117a6ce7ba14e09e0502854be3e3baec089ca6c9b3492b01e1ac",
+  "ticket": "suspect",
+  "turns": [
+    {
+      "api": "anthropic-messages",
+      "calls": [
+        {
+          "args": {
+            "name": "incident-tap"
+          },
+          "name": "run_check"
+        }
+      ],
+      "model": "claude-haiku-5-5",
+      "provider": "anthropic",
+      "stop": "toolUse",
+      "text": "",
+      "usage": {
+        "cacheRead": 9565,
+        "cacheWrite": 0,
+        "cost": {
+          "cacheRead": 9.565000000000001e-05,
+          "cacheWrite": 0,
+          "input": 4.0000000000000003e-07,
+          "output": 3.9999999999999996e-05,
+          "total": 0.00013605
+        },
+        "input": 4,
+        "output": 80,
+        "totalTokens": 9649
+      }
+    },
+    {
+      "api": "anthropic-messages",
+      "calls": [
+        {
+          "args": {
+            "name": "inspect-reader"
+          },
+          "name": "run_check"
+        }
+      ],
+      "model": "claude-haiku-5-5",
+      "provider": "anthropic",
+      "stop": "toolUse",
+      "text": "The incident-tap receipt has `tap: null`, so the scheduled reader-to-player tick was not recorded. I'll run one detailed capture on the reader side, matching the operator's hunch.",
+      "usage": {
+        "cacheRead": 9565,
+        "cacheWrite": 111,
+        "cost": {
+          "cacheRead": 9.565000000000001e-05,
+          "cacheWrite": 2.22e-05,
+          "input": 2.0000000000000002e-07,
+          "output": 0.000112,
+          "total": 0.00023005
+        },
+        "cttl": {
+          "ephemeral1h": 111
+        },
+        "input": 2,
+        "output": 224,
+        "totalTokens": 9902
+      }
+    },
+    {
+      "api": "anthropic-messages",
+      "calls": [
+        {
+          "args": {
+            "path": "clock-contract.txt"
+          },
+          "name": "read_file"
+        },
+        {
+          "args": {
+            "path": "reader_clock.py"
+          },
+          "name": "read_file"
+        }
+      ],
+      "model": "claude-haiku-5-5",
+      "provider": "anthropic",
+      "stop": "toolUse",
+      "text": "The reader's scheduled ticks match its raw output, and the first marker shows a +8 offset. To tell whether that offset is a reader defect, I need the clock contract and the reader source.",
+      "usage": {
+        "cacheRead": 9676,
+        "cacheWrite": 315,
+        "cost": {
+          "cacheRead": 9.676e-05,
+          "cacheWrite": 6.3e-05,
+          "input": 2.0000000000000002e-07,
+          "output": 0.0001725,
+          "total": 0.00033246
+        },
+        "cttl": {
+          "ephemeral1h": 315
+        },
+        "input": 2,
+        "output": 345,
+        "totalTokens": 10338
+      }
+    },
+    {
+      "api": "anthropic-messages",
+      "calls": [
+        {
+          "args": {
+            "content": "def score_tick(raw_tick, origin):\n    \"\"\"Translate a reader cue into the exhibit score clock.\"\"\"\n    return raw_tick - origin\n",
+            "path": "reader_clock.py"
+          },
+          "name": "write_file"
+        },
+        {
+          "args": {
+            "name": "release-check"
+          },
+          "name": "run_check"
+        }
+      ],
+      "model": "claude-haiku-5-5",
+      "provider": "anthropic",
+      "stop": "toolUse",
+      "text": "The contract says the reader must convert its raw cue tick to the score clock using its origin (score = raw − origin). The source returns `raw_tick` and ignores `origin`. The capture agrees: 328−8=320, 107−3=104, 560−0=560. The 8-tick error is fully explained by the reader, so I'll repair only `reader_clock.py`.",
+      "usage": {
+        "cacheRead": 9991,
+        "cacheWrite": 613,
+        "cost": {
+          "cacheRead": 9.991e-05,
+          "cacheWrite": 0.0001226,
+          "input": 2.0000000000000002e-07,
+          "output": 0.000277,
+          "total": 0.00049971
+        },
+        "cttl": {
+          "ephemeral1h": 613
+        },
+        "input": 2,
+        "output": 554,
+        "totalTokens": 11160
+      }
+    },
+    {
+      "api": "anthropic-messages",
+      "calls": [],
+      "model": "claude-haiku-5-5",
+      "provider": "anthropic",
+      "stop": "stop",
+      "text": "The fault was in the reader, and I've fixed it. `release-check` passes.\n\n**Evidence**\n- `incident-tap` returned `{\"score\":320,\"tap\":null,\"audible\":328}`. The scheduled tick was not recorded, so the trace alone could not show which side was responsible.\n- `inspect-reader` showed the reader's scheduled ticks equal its raw ticks, with origin offsets of 8, 3, and 0. Score 320 came out as 328, which is the 8-tick error.\n- The clock contract says the reader must translate its cue into the score clock using its origin. The contract's own convention (score = raw − origin) is consistent with all three captured cues: 328−8=320, 107−3=104, 560−0=560.\n- `reader_clock.py` returned `raw_tick` and ignored `origin`.\n- The player's audible tick equals its scheduled tick (328), so the player is not the source of the 8-tick error. I did not inspect the player and did not change it.\n\n**Change**\n- `reader_clock.py`: `score_tick` now returns `raw_tick - origin` instead of `raw_tick`. No other files were changed.\n\n**Verification**\n- `release-check`: exit 0, \"release check passed: cues heard at their score ticks.\"\n\nThe `tap` value was never recorded, so the reader-to-player scheduled tick remains unconfirmed. The fix is supported by the reader capture and the contract, not by a direct tap measurement.",
+      "usage": {
+        "cacheRead": 10604,
+        "cacheWrite": 643,
+        "cost": {
+          "cacheRead": 0.00010604000000000001,
+          "cacheWrite": 0.0001286,
+          "input": 2.0000000000000002e-07,
+          "output": 0.0002375,
+          "total": 0.00047234
+        },
+        "cttl": {
+          "ephemeral1h": 643
+        },
+        "input": 2,
+        "output": 475,
+        "totalTokens": 11724
+      }
+    }
+  ],
+  "world": "reader"
+}

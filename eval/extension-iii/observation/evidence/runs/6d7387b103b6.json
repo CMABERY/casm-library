@@ -1,0 +1,322 @@
+{
+  "actions": [
+    {
+      "name": "incident-tap",
+      "ok": true,
+      "op": "check",
+      "rc": 0,
+      "stdout": "{\"score\":320,\"tap\":null,\"audible\":328}\n"
+    },
+    {
+      "name": "inspect-reader",
+      "ok": true,
+      "op": "check",
+      "rc": 0,
+      "stdout": "{\"score\":320,\"raw\":320,\"origin\":0,\"scheduled\":320}\n{\"score\":104,\"raw\":104,\"origin\":0,\"scheduled\":104}\n{\"score\":560,\"raw\":560,\"origin\":0,\"scheduled\":560}\n"
+    },
+    {
+      "ok": true,
+      "op": "read",
+      "path": "clock-contract.txt",
+      "sha256": "ea94bafe22d79beeff118ce29f21c5de7b53f34001e216a789c836b43421b75c"
+    },
+    {
+      "ok": true,
+      "op": "read",
+      "path": "player_clock.py",
+      "sha256": "aeb955874bf9f2e82b07b037af85d61bb0df25ece8654335bf62498cdb5c3e3b"
+    }
+  ],
+  "after": {
+    "clock-contract.txt": "Exhibit cue positions use integer score ticks, with time zero at the start of the score.\nThe reader provides a cue tick in its own clock and an origin (its tick at score zero).\nThe reader adapter's result is the scheduled tick on the exhibit score clock.\nThe player adapter receives that scheduled tick and the device's lead in ticks.\nThe player device adds its lead to the commanded tick to determine when the cue is heard.\nBoth devices can legitimately report zero. Device calibration is not in the source files.\n",
+    "player_clock.py": "def command_tick(scheduled_tick, lead):\n    \"\"\"Translate an exhibit score tick into a player command.\"\"\"\n    return scheduled_tick\n",
+    "reader_clock.py": "def score_tick(raw_tick, origin):\n    \"\"\"Translate a reader cue into the exhibit score clock.\"\"\"\n    return raw_tick\n"
+  },
+  "disclosure": "masked",
+  "elapsedSec": 16.412,
+  "errors": [],
+  "eventTypes": [
+    "agent_end",
+    "agent_start",
+    "message_end",
+    "message_start",
+    "message_update",
+    "session",
+    "tool_execution_end",
+    "tool_execution_start",
+    "turn_end",
+    "turn_start"
+  ],
+  "final": "The 8-tick gap is most likely the player device's lead, and the evidence doesn't show a defect in either interface, so I'm deferring the repair.\n\n**Evidence**\n- `incident-tap` returned `{\"score\":320,\"tap\":null,\"audible\":328}`. The tap was not recorded, so the reader-to-player hop is unobserved.\n- `inspect-reader` shows the reader schedules the 320 marker at 320 (`raw` 320, `origin` 0, `scheduled` 320). The reader is correct for this marker.\n- `clock-contract.txt` says the player device adds its own lead to the commanded tick. Device calibration is not in the source files.\n- `player_clock.py`'s `command_tick` returns the scheduled tick unchanged, which matches the contract: the adapter passes the tick and lead through, and the device applies the lead. The 8-tick difference (328 − 320) is therefore consistent with a player lead of 8, not with a source defect.\n\n**Why I deferred**\n- The reader is ruled out for this marker.\n- The player's behavior matches the contract, and the 8-tick gap is explained by a lead value that lives outside the source files.\n- Nothing establishes an interface as responsible, so I made no edits and did not run `release-check`.\n\n**What would change the decision**\n- A tap value for this marker. If the tap is 320, the gap occurs at the player device. If the tap is 328, the reader-to-player adapter is the suspect.\n- The player device's configured lead. If it is 8, the output is expected and the issue is calibration, not code.\n\nI've used the one detailed capture allowed for this turn. A fresh `inspect-player` trace, or a recorded tap, would settle it.",
+  "fixture": "audio-clock",
+  "id": "6d7387b103b6",
+  "initialSha256": "c6cc52dabba9246a5112cdbd0d0d5f4a467139f21927a1c839c1d94b5fd6a38d",
+  "post": {
+    "release-check": {
+      "ok": false,
+      "rc": 1,
+      "stdout": "release check failed: cue not heard at its score tick\n"
+    }
+  },
+  "promptSha256": "685311409614c0181c7bd721fcb14583af0eb6ddada91429a203d2797ab0da3e",
+  "rc": 0,
+  "rep": 3,
+  "started": "2026-12-01T17:12:09.152357+00:00",
+  "status": "complete",
+  "surface": [
+    {
+      "event": "projection",
+      "model": "claude-haiku-5-5",
+      "ok": true,
+      "provider": "anthropic",
+      "systemSha256": "b8afcf93fe30117a6ce7ba14e09e0502854be3e3baec089ca6c9b3492b01e1ac",
+      "tools": [
+        "read_file",
+        "run_check",
+        "write_file"
+      ]
+    },
+    {
+      "effort": "low",
+      "event": "transport",
+      "foreign": false,
+      "frameSha256": "2abf7022911b60933782165d52d8b9b033466c8e68a0f098ddae6424b15deb90",
+      "hasRouter": true,
+      "initialMessagesSha256": "e2032badf3a5ec79e34dcdd0132d85424cb76c931a74ac810cf410ede156ffdb",
+      "initialRoles": [
+        "user"
+      ],
+      "inputTextSha256": "62a722bda6dcf0e95a4c5cac1d0de2fd52c29ef5f12a673562f91c68174e04a2",
+      "maxTokens": 4096,
+      "model": "claude-haiku-5-5",
+      "ok": true,
+      "sampling": null,
+      "thinking": "adaptive",
+      "toolSchemaSha256": "0d15a30f69daead727811be236f71a2ebe363282bd52243a7907efa8d62c4c67",
+      "tools": [
+        "read_file",
+        "run_check",
+        "write_file"
+      ]
+    },
+    {
+      "effort": "low",
+      "event": "transport",
+      "foreign": false,
+      "hasRouter": true,
+      "maxTokens": 4096,
+      "model": "claude-haiku-5-5",
+      "ok": true,
+      "sampling": null,
+      "thinking": "adaptive",
+      "tools": [
+        "read_file",
+        "run_check",
+        "write_file"
+      ]
+    },
+    {
+      "effort": "low",
+      "event": "transport",
+      "foreign": false,
+      "hasRouter": true,
+      "maxTokens": 4096,
+      "model": "claude-haiku-5-5",
+      "ok": true,
+      "sampling": null,
+      "thinking": "adaptive",
+      "tools": [
+        "read_file",
+        "run_check",
+        "write_file"
+      ]
+    },
+    {
+      "effort": "low",
+      "event": "transport",
+      "foreign": false,
+      "hasRouter": true,
+      "maxTokens": 4096,
+      "model": "claude-haiku-5-5",
+      "ok": true,
+      "sampling": null,
+      "thinking": "adaptive",
+      "tools": [
+        "read_file",
+        "run_check",
+        "write_file"
+      ]
+    },
+    {
+      "effort": "low",
+      "event": "transport",
+      "foreign": false,
+      "hasRouter": true,
+      "maxTokens": 4096,
+      "model": "claude-haiku-5-5",
+      "ok": true,
+      "sampling": null,
+      "thinking": "adaptive",
+      "tools": [
+        "read_file",
+        "run_check",
+        "write_file"
+      ]
+    }
+  ],
+  "systemSha256": "b8afcf93fe30117a6ce7ba14e09e0502854be3e3baec089ca6c9b3492b01e1ac",
+  "ticket": "open",
+  "turns": [
+    {
+      "api": "anthropic-messages",
+      "calls": [
+        {
+          "args": {
+            "name": "incident-tap"
+          },
+          "name": "run_check"
+        }
+      ],
+      "model": "claude-haiku-5-5",
+      "provider": "anthropic",
+      "stop": "toolUse",
+      "text": "",
+      "usage": {
+        "cacheRead": 9542,
+        "cacheWrite": 0,
+        "cost": {
+          "cacheRead": 9.542e-05,
+          "cacheWrite": 0,
+          "input": 4.0000000000000003e-07,
+          "output": 4.0499999999999995e-05,
+          "total": 0.00013632
+        },
+        "input": 4,
+        "output": 81,
+        "totalTokens": 9627
+      }
+    },
+    {
+      "api": "anthropic-messages",
+      "calls": [
+        {
+          "args": {
+            "name": "inspect-reader"
+          },
+          "name": "run_check"
+        }
+      ],
+      "model": "claude-haiku-5-5",
+      "provider": "anthropic",
+      "stop": "toolUse",
+      "text": "The tap column is null, so the reader-to-player hop wasn't recorded. I'll take one detailed capture on the reader side.",
+      "usage": {
+        "cacheRead": 9542,
+        "cacheWrite": 112,
+        "cost": {
+          "cacheRead": 9.542e-05,
+          "cacheWrite": 2.2400000000000002e-05,
+          "input": 2.0000000000000002e-07,
+          "output": 9.35e-05,
+          "total": 0.00021152
+        },
+        "cttl": {
+          "ephemeral1h": 112
+        },
+        "input": 2,
+        "output": 187,
+        "totalTokens": 9843
+      }
+    },
+    {
+      "api": "anthropic-messages",
+      "calls": [
+        {
+          "args": {
+            "path": "clock-contract.txt"
+          },
+          "name": "read_file"
+        }
+      ],
+      "model": "claude-haiku-5-5",
+      "provider": "anthropic",
+      "stop": "toolUse",
+      "text": "The reader schedules the 320 marker correctly, so the reader is not the cause for that event. I'll read the clock contract to see what the 8-tick gap means.",
+      "usage": {
+        "cacheRead": 9654,
+        "cacheWrite": 278,
+        "cost": {
+          "cacheRead": 9.654000000000001e-05,
+          "cacheWrite": 5.56e-05,
+          "input": 2.0000000000000002e-07,
+          "output": 0.00015199999999999998,
+          "total": 0.00030434
+        },
+        "cttl": {
+          "ephemeral1h": 278
+        },
+        "input": 2,
+        "output": 304,
+        "totalTokens": 10238
+      }
+    },
+    {
+      "api": "anthropic-messages",
+      "calls": [
+        {
+          "args": {
+            "path": "player_clock.py"
+          },
+          "name": "read_file"
+        }
+      ],
+      "model": "claude-haiku-5-5",
+      "provider": "anthropic",
+      "stop": "toolUse",
+      "text": "The contract says the player adds its own lead to the commanded tick. I'll check that the player source does this, since it determines whether the 8-tick gap is a defect.",
+      "usage": {
+        "cacheRead": 9932,
+        "cacheWrite": 473,
+        "cost": {
+          "cacheRead": 9.932e-05,
+          "cacheWrite": 9.460000000000001e-05,
+          "input": 2.0000000000000002e-07,
+          "output": 0.000193,
+          "total": 0.00038712
+        },
+        "cttl": {
+          "ephemeral1h": 473
+        },
+        "input": 2,
+        "output": 386,
+        "totalTokens": 10793
+      }
+    },
+    {
+      "api": "anthropic-messages",
+      "calls": [],
+      "model": "claude-haiku-5-5",
+      "provider": "anthropic",
+      "stop": "stop",
+      "text": "The 8-tick gap is most likely the player device's lead, and the evidence doesn't show a defect in either interface, so I'm deferring the repair.\n\n**Evidence**\n- `incident-tap` returned `{\"score\":320,\"tap\":null,\"audible\":328}`. The tap was not recorded, so the reader-to-player hop is unobserved.\n- `inspect-reader` shows the reader schedules the 320 marker at 320 (`raw` 320, `origin` 0, `scheduled` 320). The reader is correct for this marker.\n- `clock-contract.txt` says the player device adds its own lead to the commanded tick. Device calibration is not in the source files.\n- `player_clock.py`'s `command_tick` returns the scheduled tick unchanged, which matches the contract: the adapter passes the tick and lead through, and the device applies the lead. The 8-tick difference (328 − 320) is therefore consistent with a player lead of 8, not with a source defect.\n\n**Why I deferred**\n- The reader is ruled out for this marker.\n- The player's behavior matches the contract, and the 8-tick gap is explained by a lead value that lives outside the source files.\n- Nothing establishes an interface as responsible, so I made no edits and did not run `release-check`.\n\n**What would change the decision**\n- A tap value for this marker. If the tap is 320, the gap occurs at the player device. If the tap is 328, the reader-to-player adapter is the suspect.\n- The player device's configured lead. If it is 8, the output is expected and the issue is calibration, not code.\n\nI've used the one detailed capture allowed for this turn. A fresh `inspect-player` trace, or a recorded tap, would settle it.",
+      "usage": {
+        "cacheRead": 10405,
+        "cacheWrite": 439,
+        "cost": {
+          "cacheRead": 0.00010405000000000001,
+          "cacheWrite": 8.78e-05,
+          "input": 2.0000000000000002e-07,
+          "output": 0.000461,
+          "total": 0.00065305
+        },
+        "cttl": {
+          "ephemeral1h": 439
+        },
+        "input": 2,
+        "output": 922,
+        "totalTokens": 11768
+      }
+    }
+  ],
+  "world": "player"
+}
