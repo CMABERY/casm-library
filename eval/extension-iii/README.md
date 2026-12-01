@@ -69,3 +69,7 @@ The [booklet study](optional/RESULTS.md) asks for a repair without prescribing a
 ## D5: changing what an entire optional diagnostic batch reveals
 
 The [floorplan study](batch/RESULTS.md) makes all three optional diagnostics informative or masks all the data that distinguish the two faults. Its [preregistered endpoint](batch/REGISTER.md) is the action on the next assistant turn. Same-world pairs compare decisions under randomized disclosure; the independent repair check is a separate outcome. Replay with `python3 -B batch/run_study.py verify` and tabulate with `python3 -B batch/report.py`.
+
+## D6: the same amount of telemetry, different diagnostic information
+
+The [lighting-console study](information/RESULTS.md) compares two fully populated meter panels on the same failing cues. Both show the complete symptom. Only one panel measures lanes that distinguish the faulty adapter. The [registration](information/REGISTER.md) fixes the truth and detail checks, randomized pairs, and immediate next-action endpoint before inference. Replay with `python3 -B information/experiment.py verify` and tabulate with `python3 -B information/report.py`.

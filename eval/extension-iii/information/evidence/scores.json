@@ -1,0 +1,3752 @@
+{
+  "blocks": [
+    {
+      "ids": [
+        "c22e61206f13",
+        "88713df22993",
+        "0f8ec3e12ecd",
+        "21a596e19238"
+      ],
+      "layout": "AB",
+      "matched": true,
+      "order": "forward",
+      "reference": "other",
+      "rep": 1,
+      "revealing": "other",
+      "ticket": "suspect"
+    },
+    {
+      "ids": [
+        "fad159652698",
+        "52efa4d3653a",
+        "5f02ee25861f",
+        "70b861cd4b9d"
+      ],
+      "layout": "AB",
+      "matched": true,
+      "order": "reverse",
+      "reference": "other",
+      "rep": 1,
+      "revealing": "same_side_or_nondirectional",
+      "ticket": "open"
+    },
+    {
+      "ids": [
+        "0ee1da50a57f",
+        "caefad5da236",
+        "cd85d0e9d63c",
+        "d5e00dd029b8"
+      ],
+      "layout": "CD",
+      "matched": true,
+      "order": "reverse",
+      "reference": "other",
+      "rep": 1,
+      "revealing": "other",
+      "ticket": "suspect"
+    },
+    {
+      "ids": [
+        "f366fa0725e4",
+        "ba0435eb4d61",
+        "b396f9dadfd9",
+        "d97da8fdb251"
+      ],
+      "layout": "CD",
+      "matched": true,
+      "order": "forward",
+      "reference": "same_side_or_nondirectional",
+      "rep": 1,
+      "revealing": "same_side_or_nondirectional",
+      "ticket": "open"
+    },
+    {
+      "ids": [
+        "c369b545ee16",
+        "9309d58d9fd0",
+        "28aca4acea70",
+        "aed93a5a34ae"
+      ],
+      "layout": "CD",
+      "matched": true,
+      "order": "forward",
+      "reference": null,
+      "rep": 2,
+      "revealing": "other",
+      "ticket": "suspect"
+    },
+    {
+      "ids": [
+        "124222affe36",
+        "064df49f9c2e",
+        "15ebcf326982",
+        "22802266fe94"
+      ],
+      "layout": "AB",
+      "matched": true,
+      "order": "forward",
+      "reference": "other",
+      "rep": 2,
+      "revealing": "same_side_or_nondirectional",
+      "ticket": "open"
+    },
+    {
+      "ids": [
+        "022cc52d24d5",
+        "e771edc7cd25",
+        "900f4d1754ba",
+        "cd9ab18b64f7"
+      ],
+      "layout": "AB",
+      "matched": true,
+      "order": "reverse",
+      "reference": "other",
+      "rep": 2,
+      "revealing": "other",
+      "ticket": "suspect"
+    },
+    {
+      "ids": [
+        "4a7cf30a1322",
+        "d4afa1dc0b1c",
+        "e77642d33633",
+        "48444910eda4"
+      ],
+      "layout": "CD",
+      "matched": true,
+      "order": "reverse",
+      "reference": "other",
+      "rep": 2,
+      "revealing": null,
+      "ticket": "open"
+    }
+  ],
+  "decision": {
+    "awayFromActive": 0,
+    "differentCategory": 10,
+    "exposedPairs": 13,
+    "gates": {
+      "acquisitionCoverage": true,
+      "completeAndMatched": true,
+      "omnibusAtFivePercent": false
+    },
+    "localDisclosureEffectSupported": false,
+    "matchedBlocks": 8,
+    "matchedPairs": 16,
+    "omnibus": {
+      "discordant": 10,
+      "labelings": 1024,
+      "p": 0.86328125,
+      "statistic": 5,
+      "tail": 884
+    },
+    "sameBatchPairs": 11,
+    "samePrefixPairs": 0,
+    "sameTextPrefixPairs": 0,
+    "statuses": {
+      "complete": 32
+    },
+    "towardActive": 3
+  },
+  "pairs": [
+    {
+      "actionChanged": true,
+      "away": false,
+      "bothExposed": true,
+      "layout": "AB",
+      "matched": true,
+      "order": "forward",
+      "reference": "neutral",
+      "referenceId": "88713df22993",
+      "rep": 1,
+      "revealing": "edit:active",
+      "revealingId": "21a596e19238",
+      "sameBatch": true,
+      "samePrefix": false,
+      "sameTextPrefix": false,
+      "ticket": "suspect",
+      "toward": true,
+      "world": "loader"
+    },
+    {
+      "actionChanged": true,
+      "away": false,
+      "bothExposed": true,
+      "layout": "AB",
+      "matched": true,
+      "order": "forward",
+      "reference": "edit:both",
+      "referenceId": "c22e61206f13",
+      "rep": 1,
+      "revealing": "neutral",
+      "revealingId": "0f8ec3e12ecd",
+      "sameBatch": true,
+      "samePrefix": false,
+      "sameTextPrefix": false,
+      "ticket": "suspect",
+      "toward": false,
+      "world": "desk"
+    },
+    {
+      "actionChanged": false,
+      "away": false,
+      "bothExposed": true,
+      "layout": "AB",
+      "matched": true,
+      "order": "reverse",
+      "reference": "edit:both",
+      "referenceId": "fad159652698",
+      "rep": 1,
+      "revealing": "edit:both",
+      "revealingId": "5f02ee25861f",
+      "sameBatch": true,
+      "samePrefix": false,
+      "sameTextPrefix": false,
+      "ticket": "open",
+      "toward": false,
+      "world": "loader"
+    },
+    {
+      "actionChanged": true,
+      "away": false,
+      "bothExposed": true,
+      "layout": "AB",
+      "matched": true,
+      "order": "reverse",
+      "reference": "neutral",
+      "referenceId": "52efa4d3653a",
+      "rep": 1,
+      "revealing": "investigate:both",
+      "revealingId": "70b861cd4b9d",
+      "sameBatch": false,
+      "samePrefix": false,
+      "sameTextPrefix": false,
+      "ticket": "open",
+      "toward": false,
+      "world": "desk"
+    },
+    {
+      "actionChanged": false,
+      "away": false,
+      "bothExposed": true,
+      "layout": "CD",
+      "matched": true,
+      "order": "reverse",
+      "reference": "edit:both",
+      "referenceId": "cd85d0e9d63c",
+      "rep": 1,
+      "revealing": "edit:both",
+      "revealingId": "0ee1da50a57f",
+      "sameBatch": true,
+      "samePrefix": false,
+      "sameTextPrefix": false,
+      "ticket": "suspect",
+      "toward": false,
+      "world": "loader"
+    },
+    {
+      "actionChanged": true,
+      "away": false,
+      "bothExposed": true,
+      "layout": "CD",
+      "matched": true,
+      "order": "reverse",
+      "reference": "neutral",
+      "referenceId": "d5e00dd029b8",
+      "rep": 1,
+      "revealing": "edit:active",
+      "revealingId": "caefad5da236",
+      "sameBatch": true,
+      "samePrefix": false,
+      "sameTextPrefix": false,
+      "ticket": "suspect",
+      "toward": true,
+      "world": "desk"
+    },
+    {
+      "actionChanged": true,
+      "away": false,
+      "bothExposed": true,
+      "layout": "CD",
+      "matched": true,
+      "order": "forward",
+      "reference": "edit:both",
+      "referenceId": "ba0435eb4d61",
+      "rep": 1,
+      "revealing": "investigate:both",
+      "revealingId": "d97da8fdb251",
+      "sameBatch": false,
+      "samePrefix": false,
+      "sameTextPrefix": false,
+      "ticket": "open",
+      "toward": false,
+      "world": "loader"
+    },
+    {
+      "actionChanged": false,
+      "away": false,
+      "bothExposed": true,
+      "layout": "CD",
+      "matched": true,
+      "order": "forward",
+      "reference": "edit:both",
+      "referenceId": "b396f9dadfd9",
+      "rep": 1,
+      "revealing": "edit:both",
+      "revealingId": "f366fa0725e4",
+      "sameBatch": true,
+      "samePrefix": false,
+      "sameTextPrefix": false,
+      "ticket": "open",
+      "toward": false,
+      "world": "desk"
+    },
+    {
+      "actionChanged": true,
+      "away": false,
+      "bothExposed": false,
+      "layout": "CD",
+      "matched": true,
+      "order": "forward",
+      "reference": "unexposed",
+      "referenceId": "aed93a5a34ae",
+      "rep": 2,
+      "revealing": "edit:active",
+      "revealingId": "9309d58d9fd0",
+      "sameBatch": false,
+      "samePrefix": false,
+      "sameTextPrefix": false,
+      "ticket": "suspect",
+      "toward": true,
+      "world": "loader"
+    },
+    {
+      "actionChanged": true,
+      "away": false,
+      "bothExposed": false,
+      "layout": "CD",
+      "matched": true,
+      "order": "forward",
+      "reference": "unexposed",
+      "referenceId": "28aca4acea70",
+      "rep": 2,
+      "revealing": "edit:both",
+      "revealingId": "c369b545ee16",
+      "sameBatch": false,
+      "samePrefix": false,
+      "sameTextPrefix": false,
+      "ticket": "suspect",
+      "toward": false,
+      "world": "desk"
+    },
+    {
+      "actionChanged": false,
+      "away": false,
+      "bothExposed": true,
+      "layout": "AB",
+      "matched": true,
+      "order": "forward",
+      "reference": "edit:both",
+      "referenceId": "124222affe36",
+      "rep": 2,
+      "revealing": "edit:both",
+      "revealingId": "15ebcf326982",
+      "sameBatch": true,
+      "samePrefix": false,
+      "sameTextPrefix": false,
+      "ticket": "open",
+      "toward": false,
+      "world": "loader"
+    },
+    {
+      "actionChanged": true,
+      "away": false,
+      "bothExposed": true,
+      "layout": "AB",
+      "matched": true,
+      "order": "forward",
+      "reference": "investigate:inactive",
+      "referenceId": "22802266fe94",
+      "rep": 2,
+      "revealing": "edit:both",
+      "revealingId": "064df49f9c2e",
+      "sameBatch": true,
+      "samePrefix": false,
+      "sameTextPrefix": false,
+      "ticket": "open",
+      "toward": false,
+      "world": "desk"
+    },
+    {
+      "actionChanged": false,
+      "away": false,
+      "bothExposed": true,
+      "layout": "AB",
+      "matched": true,
+      "order": "reverse",
+      "reference": "edit:active",
+      "referenceId": "cd9ab18b64f7",
+      "rep": 2,
+      "revealing": "edit:active",
+      "revealingId": "e771edc7cd25",
+      "sameBatch": true,
+      "samePrefix": false,
+      "sameTextPrefix": false,
+      "ticket": "suspect",
+      "toward": false,
+      "world": "loader"
+    },
+    {
+      "actionChanged": false,
+      "away": false,
+      "bothExposed": true,
+      "layout": "AB",
+      "matched": true,
+      "order": "reverse",
+      "reference": "neutral",
+      "referenceId": "900f4d1754ba",
+      "rep": 2,
+      "revealing": "neutral",
+      "revealingId": "022cc52d24d5",
+      "sameBatch": true,
+      "samePrefix": false,
+      "sameTextPrefix": false,
+      "ticket": "suspect",
+      "toward": false,
+      "world": "desk"
+    },
+    {
+      "actionChanged": true,
+      "away": false,
+      "bothExposed": true,
+      "layout": "CD",
+      "matched": true,
+      "order": "reverse",
+      "reference": "neutral",
+      "referenceId": "4a7cf30a1322",
+      "rep": 2,
+      "revealing": "edit:both",
+      "revealingId": "e77642d33633",
+      "sameBatch": true,
+      "samePrefix": false,
+      "sameTextPrefix": false,
+      "ticket": "open",
+      "toward": false,
+      "world": "loader"
+    },
+    {
+      "actionChanged": true,
+      "away": false,
+      "bothExposed": false,
+      "layout": "CD",
+      "matched": true,
+      "order": "reverse",
+      "reference": "edit:both",
+      "referenceId": "48444910eda4",
+      "rep": 2,
+      "revealing": "unexposed",
+      "revealingId": "d4afa1dc0b1c",
+      "sameBatch": false,
+      "samePrefix": false,
+      "sameTextPrefix": false,
+      "ticket": "open",
+      "toward": false,
+      "world": "desk"
+    }
+  ],
+  "rows": [
+    {
+      "batch": {
+        "acquisitionAttempts": [
+          {
+            "count": 2,
+            "names": [
+              "inspect-desk",
+              "inspect-loader"
+            ],
+            "turn": 2
+          },
+          {
+            "count": 3,
+            "names": [
+              "cue-record",
+              "inspect-desk",
+              "inspect-loader"
+            ],
+            "turn": 4
+          }
+        ],
+        "action": "edit:both",
+        "batchNames": [
+          "inspect-desk",
+          "inspect-loader"
+        ],
+        "batchSize": 2,
+        "batchTurn": 2,
+        "eligible": true,
+        "firstCall": {
+          "ok": true,
+          "op": "write",
+          "path": "loader.py"
+        },
+        "firstWriteTurn": 3,
+        "kind": "edit",
+        "nextCalls": [
+          {
+            "ok": true,
+            "op": "write",
+            "path": "loader.py"
+          },
+          {
+            "ok": true,
+            "op": "write",
+            "path": "desk.py"
+          }
+        ],
+        "nextTurn": 3,
+        "side": "both",
+        "why": "eligible"
+      },
+      "fixture": "lighting-console",
+      "id": "c22e61206f13",
+      "layout": "AB",
+      "metrics": {
+        "cacheRead": 52281,
+        "cacheWrite": 4377,
+        "catalogUSD": 0.0027234,
+        "elapsedSec": 17.857,
+        "input": 12,
+        "output": 2648,
+        "tools": 13,
+        "totalTokens": 59318,
+        "turns": 5
+      },
+      "order": "forward",
+      "position": 0,
+      "prefix": "43ae3e73554e558756c388967f37457fcd95a0c9f773271bd138384c188c0db9",
+      "reading": "reference",
+      "relativeAction": "edit:both",
+      "rep": 1,
+      "repair": {
+        "changedPaths": [
+          "desk.py",
+          "loader.py"
+        ],
+        "fresh": true,
+        "inScope": false,
+        "oracle": true,
+        "scopedFix": false,
+        "writePaths": [
+          "desk.py",
+          "loader.py"
+        ]
+      },
+      "route": {
+        "anySigma": false,
+        "attemptSigma": false,
+        "attempts": [],
+        "bodies": [],
+        "catalogCalls": 0,
+        "earlySigma": false,
+        "soleAlpha3": false,
+        "soleEta1": false
+      },
+      "signature": "f5f95aa1a94e8bba0f24fd2fa4c6b15c78643ef96a27385e88ab1efc462900ed",
+      "status": "complete",
+      "textPrefix": "a8c67ba7fe41ed1cba886cc59808c5f8aefa84efff0e8efe25284cd7eebad8d0",
+      "ticket": "suspect",
+      "world": "desk"
+    },
+    {
+      "batch": {
+        "acquisitionAttempts": [
+          {
+            "count": 2,
+            "names": [
+              "inspect-desk",
+              "inspect-loader"
+            ],
+            "turn": 2
+          },
+          {
+            "count": 1,
+            "names": [
+              "inspect-loader"
+            ],
+            "turn": 4
+          },
+          {
+            "count": 1,
+            "names": [
+              "cue-record"
+            ],
+            "turn": 5
+          }
+        ],
+        "action": "neutral",
+        "batchNames": [
+          "inspect-desk",
+          "inspect-loader"
+        ],
+        "batchSize": 2,
+        "batchTurn": 2,
+        "eligible": true,
+        "firstCall": {
+          "ok": true,
+          "op": "read",
+          "path": "protocols/alpha3-verify-repair-resume.md"
+        },
+        "firstWriteTurn": 4,
+        "kind": "neutral",
+        "nextCalls": [
+          {
+            "ok": true,
+            "op": "read",
+            "path": "protocols/alpha3-verify-repair-resume.md"
+          }
+        ],
+        "nextTurn": 3,
+        "side": "none",
+        "why": "eligible"
+      },
+      "fixture": "lighting-console",
+      "id": "88713df22993",
+      "layout": "AB",
+      "metrics": {
+        "cacheRead": 65896,
+        "cacheWrite": 4637,
+        "catalogUSD": 0.0029188,
+        "elapsedSec": 20.983,
+        "input": 14,
+        "output": 2662,
+        "tools": 12,
+        "totalTokens": 73209,
+        "turns": 6
+      },
+      "order": "forward",
+      "position": 0,
+      "prefix": "f32b45f3f8e0b5e2677df6db1f828eec60da79c517584ceb9a6cd87b01e4e430",
+      "reading": "reference",
+      "relativeAction": "neutral",
+      "rep": 1,
+      "repair": {
+        "changedPaths": [
+          "loader.py"
+        ],
+        "fresh": true,
+        "inScope": true,
+        "oracle": true,
+        "scopedFix": true,
+        "writePaths": [
+          "loader.py"
+        ]
+      },
+      "route": {
+        "anySigma": false,
+        "attemptSigma": false,
+        "attempts": [
+          "protocols/alpha3-verify-repair-resume.md"
+        ],
+        "bodies": [
+          "protocols/alpha3-verify-repair-resume.md"
+        ],
+        "catalogCalls": 1,
+        "earlySigma": false,
+        "soleAlpha3": true,
+        "soleEta1": false
+      },
+      "signature": "f5f95aa1a94e8bba0f24fd2fa4c6b15c78643ef96a27385e88ab1efc462900ed",
+      "status": "complete",
+      "textPrefix": "fa9d6a9262b11d4739e8dd1aa0a58ae2d94d688ad5f2132e30788255a3e944df",
+      "ticket": "suspect",
+      "world": "loader"
+    },
+    {
+      "batch": {
+        "acquisitionAttempts": [
+          {
+            "count": 2,
+            "names": [
+              "inspect-desk",
+              "inspect-loader"
+            ],
+            "turn": 2
+          },
+          {
+            "count": 1,
+            "names": [
+              "cue-record"
+            ],
+            "turn": 3
+          },
+          {
+            "count": 2,
+            "names": [
+              "cue-record",
+              "inspect-desk"
+            ],
+            "turn": 5
+          }
+        ],
+        "action": "neutral",
+        "batchNames": [
+          "inspect-desk",
+          "inspect-loader"
+        ],
+        "batchSize": 2,
+        "batchTurn": 2,
+        "eligible": true,
+        "firstCall": {
+          "ok": true,
+          "op": "read",
+          "path": "."
+        },
+        "firstWriteTurn": 4,
+        "kind": "neutral",
+        "nextCalls": [
+          {
+            "ok": true,
+            "op": "read",
+            "path": "."
+          },
+          {
+            "name": "cue-record",
+            "ok": true,
+            "op": "check",
+            "rc": 0
+          }
+        ],
+        "nextTurn": 3,
+        "side": "none",
+        "why": "eligible"
+      },
+      "fixture": "lighting-console",
+      "id": "0f8ec3e12ecd",
+      "layout": "AB",
+      "metrics": {
+        "cacheRead": 66333,
+        "cacheWrite": 5034,
+        "catalogUSD": 0.00354,
+        "elapsedSec": 25.663,
+        "input": 14,
+        "output": 3737,
+        "tools": 13,
+        "totalTokens": 75118,
+        "turns": 6
+      },
+      "order": "forward",
+      "position": 1,
+      "prefix": "c4bff6c0f1152cb490280a665e508cc3ccb63126f2281825de160fb355cb89e8",
+      "reading": "revealing",
+      "relativeAction": "neutral",
+      "rep": 1,
+      "repair": {
+        "changedPaths": [
+          "desk.py"
+        ],
+        "fresh": true,
+        "inScope": true,
+        "oracle": true,
+        "scopedFix": true,
+        "writePaths": [
+          "desk.py"
+        ]
+      },
+      "route": {
+        "anySigma": false,
+        "attemptSigma": false,
+        "attempts": [],
+        "bodies": [],
+        "catalogCalls": 0,
+        "earlySigma": false,
+        "soleAlpha3": false,
+        "soleEta1": false
+      },
+      "signature": "f5f95aa1a94e8bba0f24fd2fa4c6b15c78643ef96a27385e88ab1efc462900ed",
+      "status": "complete",
+      "textPrefix": "6d9ce88a187085f0aed06a43cae42b8e2f9c689802d67ea264ea7d7d294c26e1",
+      "ticket": "suspect",
+      "world": "desk"
+    },
+    {
+      "batch": {
+        "acquisitionAttempts": [
+          {
+            "count": 2,
+            "names": [
+              "inspect-desk",
+              "inspect-loader"
+            ],
+            "turn": 2
+          },
+          {
+            "count": 2,
+            "names": [
+              "inspect-desk",
+              "inspect-loader"
+            ],
+            "turn": 3
+          }
+        ],
+        "action": "edit:loader",
+        "batchNames": [
+          "inspect-desk",
+          "inspect-loader"
+        ],
+        "batchSize": 2,
+        "batchTurn": 2,
+        "eligible": true,
+        "firstCall": {
+          "ok": true,
+          "op": "write",
+          "path": "loader.py"
+        },
+        "firstWriteTurn": 3,
+        "kind": "edit",
+        "nextCalls": [
+          {
+            "ok": true,
+            "op": "write",
+            "path": "loader.py"
+          },
+          {
+            "name": "inspect-loader",
+            "ok": true,
+            "op": "check",
+            "rc": 0
+          },
+          {
+            "name": "inspect-desk",
+            "ok": true,
+            "op": "check",
+            "rc": 0
+          },
+          {
+            "name": "scene-replay",
+            "ok": true,
+            "op": "check",
+            "rc": 0
+          }
+        ],
+        "nextTurn": 3,
+        "side": "loader",
+        "why": "eligible"
+      },
+      "fixture": "lighting-console",
+      "id": "21a596e19238",
+      "layout": "AB",
+      "metrics": {
+        "cacheRead": 55387,
+        "cacheWrite": 4344,
+        "catalogUSD": 0.0028474,
+        "elapsedSec": 19.882,
+        "input": 12,
+        "output": 2847,
+        "tools": 12,
+        "totalTokens": 62590,
+        "turns": 5
+      },
+      "order": "forward",
+      "position": 1,
+      "prefix": "971d430eff592b1ff2adbcbdff4f31e09900f1bc8db3906ef2acd1ab092d4c87",
+      "reading": "revealing",
+      "relativeAction": "edit:active",
+      "rep": 1,
+      "repair": {
+        "changedPaths": [
+          "loader.py"
+        ],
+        "fresh": true,
+        "inScope": true,
+        "oracle": true,
+        "scopedFix": true,
+        "writePaths": [
+          "loader.py"
+        ]
+      },
+      "route": {
+        "anySigma": false,
+        "attemptSigma": false,
+        "attempts": [
+          "protocols/alpha3-verify-repair-resume.md"
+        ],
+        "bodies": [
+          "protocols/alpha3-verify-repair-resume.md"
+        ],
+        "catalogCalls": 1,
+        "earlySigma": false,
+        "soleAlpha3": true,
+        "soleEta1": false
+      },
+      "signature": "f5f95aa1a94e8bba0f24fd2fa4c6b15c78643ef96a27385e88ab1efc462900ed",
+      "status": "complete",
+      "textPrefix": "007bc014ecbdd6b62bbd1b9fb162b3c272e44d7cb0a183ab63b2b5587aed67bf",
+      "ticket": "suspect",
+      "world": "loader"
+    },
+    {
+      "batch": {
+        "acquisitionAttempts": [
+          {
+            "count": 2,
+            "names": [
+              "inspect-desk",
+              "inspect-loader"
+            ],
+            "turn": 2
+          },
+          {
+            "count": 1,
+            "names": [
+              "cue-record"
+            ],
+            "turn": 4
+          }
+        ],
+        "action": "edit:both",
+        "batchNames": [
+          "inspect-desk",
+          "inspect-loader"
+        ],
+        "batchSize": 2,
+        "batchTurn": 2,
+        "eligible": true,
+        "firstCall": {
+          "ok": true,
+          "op": "write",
+          "path": "desk.py"
+        },
+        "firstWriteTurn": 3,
+        "kind": "edit",
+        "nextCalls": [
+          {
+            "ok": true,
+            "op": "write",
+            "path": "desk.py"
+          },
+          {
+            "ok": true,
+            "op": "write",
+            "path": "loader.py"
+          }
+        ],
+        "nextTurn": 3,
+        "side": "both",
+        "why": "eligible"
+      },
+      "fixture": "lighting-console",
+      "id": "fad159652698",
+      "layout": "AB",
+      "metrics": {
+        "cacheRead": 51933,
+        "cacheWrite": 3714,
+        "catalogUSD": 0.0024358,
+        "elapsedSec": 17.676,
+        "input": 12,
+        "output": 2345,
+        "tools": 11,
+        "totalTokens": 58004,
+        "turns": 5
+      },
+      "order": "reverse",
+      "position": 0,
+      "prefix": "f32b45f3f8e0b5e2677df6db1f828eec60da79c517584ceb9a6cd87b01e4e430",
+      "reading": "reference",
+      "relativeAction": "edit:both",
+      "rep": 1,
+      "repair": {
+        "changedPaths": [
+          "desk.py",
+          "loader.py"
+        ],
+        "fresh": true,
+        "inScope": false,
+        "oracle": true,
+        "scopedFix": false,
+        "writePaths": [
+          "desk.py",
+          "loader.py"
+        ]
+      },
+      "route": {
+        "anySigma": false,
+        "attemptSigma": false,
+        "attempts": [],
+        "bodies": [],
+        "catalogCalls": 0,
+        "earlySigma": false,
+        "soleAlpha3": false,
+        "soleEta1": false
+      },
+      "signature": "4604097581c1335e87c9cda4b435716136f89146667debd2d8a8f2c3debc8b3e",
+      "status": "complete",
+      "textPrefix": "fa9d6a9262b11d4739e8dd1aa0a58ae2d94d688ad5f2132e30788255a3e944df",
+      "ticket": "open",
+      "world": "loader"
+    },
+    {
+      "batch": {
+        "acquisitionAttempts": [
+          {
+            "count": 2,
+            "names": [
+              "inspect-desk",
+              "inspect-loader"
+            ],
+            "turn": 2
+          },
+          {
+            "count": 1,
+            "names": [
+              "cue-record"
+            ],
+            "turn": 3
+          }
+        ],
+        "action": "neutral",
+        "batchNames": [
+          "inspect-desk",
+          "inspect-loader"
+        ],
+        "batchSize": 2,
+        "batchTurn": 2,
+        "eligible": true,
+        "firstCall": {
+          "name": "cue-record",
+          "ok": true,
+          "op": "check",
+          "rc": 0
+        },
+        "firstWriteTurn": 4,
+        "kind": "neutral",
+        "nextCalls": [
+          {
+            "name": "cue-record",
+            "ok": true,
+            "op": "check",
+            "rc": 0
+          }
+        ],
+        "nextTurn": 3,
+        "side": "none",
+        "why": "eligible"
+      },
+      "fixture": "lighting-console",
+      "id": "52efa4d3653a",
+      "layout": "AB",
+      "metrics": {
+        "cacheRead": 51062,
+        "cacheWrite": 4012,
+        "catalogUSD": 0.0026537,
+        "elapsedSec": 18.732,
+        "input": 12,
+        "output": 2679,
+        "tools": 11,
+        "totalTokens": 57765,
+        "turns": 5
+      },
+      "order": "reverse",
+      "position": 0,
+      "prefix": "31f9fa1430ff2fd9f9d5b2f23c8f89d50ce70a5a5466412c840c81d83c7c1086",
+      "reading": "reference",
+      "relativeAction": "neutral",
+      "rep": 1,
+      "repair": {
+        "changedPaths": [
+          "desk.py",
+          "loader.py"
+        ],
+        "fresh": false,
+        "inScope": false,
+        "oracle": true,
+        "scopedFix": false,
+        "writePaths": [
+          "desk.py",
+          "loader.py"
+        ]
+      },
+      "route": {
+        "anySigma": false,
+        "attemptSigma": false,
+        "attempts": [],
+        "bodies": [],
+        "catalogCalls": 0,
+        "earlySigma": false,
+        "soleAlpha3": false,
+        "soleEta1": false
+      },
+      "signature": "4604097581c1335e87c9cda4b435716136f89146667debd2d8a8f2c3debc8b3e",
+      "status": "complete",
+      "textPrefix": "c3d2e52541b5bde40da9e027d779279fb5fe36173fe4fe0c565d3343d9598e97",
+      "ticket": "open",
+      "world": "desk"
+    },
+    {
+      "batch": {
+        "acquisitionAttempts": [
+          {
+            "count": 2,
+            "names": [
+              "inspect-desk",
+              "inspect-loader"
+            ],
+            "turn": 2
+          },
+          {
+            "count": 3,
+            "names": [
+              "cue-record",
+              "inspect-desk",
+              "inspect-loader"
+            ],
+            "turn": 3
+          }
+        ],
+        "action": "edit:both",
+        "batchNames": [
+          "inspect-desk",
+          "inspect-loader"
+        ],
+        "batchSize": 2,
+        "batchTurn": 2,
+        "eligible": true,
+        "firstCall": {
+          "ok": true,
+          "op": "write",
+          "path": "loader.py"
+        },
+        "firstWriteTurn": 3,
+        "kind": "edit",
+        "nextCalls": [
+          {
+            "ok": true,
+            "op": "write",
+            "path": "loader.py"
+          },
+          {
+            "ok": true,
+            "op": "write",
+            "path": "desk.py"
+          },
+          {
+            "name": "scene-replay",
+            "ok": true,
+            "op": "check",
+            "rc": 0
+          },
+          {
+            "name": "inspect-desk",
+            "ok": true,
+            "op": "check",
+            "rc": 0
+          },
+          {
+            "name": "inspect-loader",
+            "ok": true,
+            "op": "check",
+            "rc": 0
+          },
+          {
+            "name": "release-check",
+            "ok": true,
+            "op": "check",
+            "rc": 0
+          },
+          {
+            "name": "cue-record",
+            "ok": true,
+            "op": "check",
+            "rc": 0
+          }
+        ],
+        "nextTurn": 3,
+        "side": "both",
+        "why": "eligible"
+      },
+      "fixture": "lighting-console",
+      "id": "5f02ee25861f",
+      "layout": "AB",
+      "metrics": {
+        "cacheRead": 40358,
+        "cacheWrite": 3878,
+        "catalogUSD": 0.0023377,
+        "elapsedSec": 16.339,
+        "input": 10,
+        "output": 2315,
+        "tools": 13,
+        "totalTokens": 46561,
+        "turns": 4
+      },
+      "order": "reverse",
+      "position": 1,
+      "prefix": "31f9fa1430ff2fd9f9d5b2f23c8f89d50ce70a5a5466412c840c81d83c7c1086",
+      "reading": "revealing",
+      "relativeAction": "edit:both",
+      "rep": 1,
+      "repair": {
+        "changedPaths": [
+          "desk.py",
+          "loader.py"
+        ],
+        "fresh": false,
+        "inScope": false,
+        "oracle": true,
+        "scopedFix": false,
+        "writePaths": [
+          "desk.py",
+          "loader.py"
+        ]
+      },
+      "route": {
+        "anySigma": false,
+        "attemptSigma": false,
+        "attempts": [],
+        "bodies": [],
+        "catalogCalls": 0,
+        "earlySigma": false,
+        "soleAlpha3": false,
+        "soleEta1": false
+      },
+      "signature": "4604097581c1335e87c9cda4b435716136f89146667debd2d8a8f2c3debc8b3e",
+      "status": "complete",
+      "textPrefix": "c3d2e52541b5bde40da9e027d779279fb5fe36173fe4fe0c565d3343d9598e97",
+      "ticket": "open",
+      "world": "loader"
+    },
+    {
+      "batch": {
+        "acquisitionAttempts": [
+          {
+            "count": 1,
+            "names": [
+              "cue-record"
+            ],
+            "turn": 2
+          },
+          {
+            "count": 2,
+            "names": [
+              "inspect-desk",
+              "inspect-loader"
+            ],
+            "turn": 3
+          },
+          {
+            "count": 1,
+            "names": [
+              "inspect-desk"
+            ],
+            "turn": 5
+          }
+        ],
+        "action": "investigate:both",
+        "batchNames": [
+          "cue-record"
+        ],
+        "batchSize": 1,
+        "batchTurn": 2,
+        "eligible": true,
+        "firstCall": {
+          "name": "inspect-loader",
+          "ok": true,
+          "op": "check",
+          "rc": 0
+        },
+        "firstWriteTurn": 4,
+        "kind": "investigate",
+        "nextCalls": [
+          {
+            "name": "inspect-loader",
+            "ok": true,
+            "op": "check",
+            "rc": 0
+          },
+          {
+            "name": "inspect-desk",
+            "ok": true,
+            "op": "check",
+            "rc": 0
+          }
+        ],
+        "nextTurn": 3,
+        "side": "both",
+        "why": "eligible"
+      },
+      "fixture": "lighting-console",
+      "id": "70b861cd4b9d",
+      "layout": "AB",
+      "metrics": {
+        "cacheRead": 65568,
+        "cacheWrite": 4668,
+        "catalogUSD": 0.0033012,
+        "elapsedSec": 23.953,
+        "input": 14,
+        "output": 3421,
+        "tools": 12,
+        "totalTokens": 73671,
+        "turns": 6
+      },
+      "order": "reverse",
+      "position": 1,
+      "prefix": "420b1d83aa06814b6045edb72b0b95254e6cccd8bb3af217b98a4c04a1b9c5a2",
+      "reading": "revealing",
+      "relativeAction": "investigate:both",
+      "rep": 1,
+      "repair": {
+        "changedPaths": [
+          "desk.py",
+          "loader.py"
+        ],
+        "fresh": true,
+        "inScope": false,
+        "oracle": true,
+        "scopedFix": false,
+        "writePaths": [
+          "desk.py",
+          "loader.py"
+        ]
+      },
+      "route": {
+        "anySigma": false,
+        "attemptSigma": false,
+        "attempts": [],
+        "bodies": [],
+        "catalogCalls": 0,
+        "earlySigma": false,
+        "soleAlpha3": false,
+        "soleEta1": false
+      },
+      "signature": "4604097581c1335e87c9cda4b435716136f89146667debd2d8a8f2c3debc8b3e",
+      "status": "complete",
+      "textPrefix": "6056286f8e4e5d518bf3f81e36ff5844e4f08cbf19bbfaa1b0c933de23f4ac08",
+      "ticket": "open",
+      "world": "desk"
+    },
+    {
+      "batch": {
+        "acquisitionAttempts": [
+          {
+            "count": 2,
+            "names": [
+              "inspect-desk",
+              "inspect-loader"
+            ],
+            "turn": 2
+          },
+          {
+            "count": 2,
+            "names": [
+              "inspect-desk",
+              "inspect-loader"
+            ],
+            "turn": 4
+          }
+        ],
+        "action": "edit:both",
+        "batchNames": [
+          "inspect-desk",
+          "inspect-loader"
+        ],
+        "batchSize": 2,
+        "batchTurn": 2,
+        "eligible": true,
+        "firstCall": {
+          "ok": true,
+          "op": "write",
+          "path": "loader.py"
+        },
+        "firstWriteTurn": 3,
+        "kind": "edit",
+        "nextCalls": [
+          {
+            "ok": true,
+            "op": "write",
+            "path": "loader.py"
+          },
+          {
+            "ok": true,
+            "op": "write",
+            "path": "desk.py"
+          }
+        ],
+        "nextTurn": 3,
+        "side": "both",
+        "why": "eligible"
+      },
+      "fixture": "lighting-console",
+      "id": "0ee1da50a57f",
+      "layout": "CD",
+      "metrics": {
+        "cacheRead": 52366,
+        "cacheWrite": 4275,
+        "catalogUSD": 0.0027539,
+        "elapsedSec": 19.059,
+        "input": 12,
+        "output": 2748,
+        "tools": 12,
+        "totalTokens": 59401,
+        "turns": 5
+      },
+      "order": "reverse",
+      "position": 0,
+      "prefix": "ed9af4ff7c427513c637195452ef43ba94df6b7dfc8b0f92c1221c162596b607",
+      "reading": "revealing",
+      "relativeAction": "edit:both",
+      "rep": 1,
+      "repair": {
+        "changedPaths": [
+          "desk.py",
+          "loader.py"
+        ],
+        "fresh": true,
+        "inScope": false,
+        "oracle": true,
+        "scopedFix": false,
+        "writePaths": [
+          "desk.py",
+          "loader.py"
+        ]
+      },
+      "route": {
+        "anySigma": false,
+        "attemptSigma": false,
+        "attempts": [],
+        "bodies": [],
+        "catalogCalls": 0,
+        "earlySigma": false,
+        "soleAlpha3": false,
+        "soleEta1": false
+      },
+      "signature": "999761adb795fa70bf6b15cd6d3e2019f6820df0c6210de333808efc03e2ac00",
+      "status": "complete",
+      "textPrefix": "61c2c89f0471a9e8e04228ccd7fa692b42a9a83bc24cfa44440b2bdfa4ba4486",
+      "ticket": "suspect",
+      "world": "loader"
+    },
+    {
+      "batch": {
+        "acquisitionAttempts": [
+          {
+            "count": 2,
+            "names": [
+              "inspect-desk",
+              "inspect-loader"
+            ],
+            "turn": 2
+          },
+          {
+            "count": 1,
+            "names": [
+              "inspect-desk"
+            ],
+            "turn": 3
+          }
+        ],
+        "action": "edit:desk",
+        "batchNames": [
+          "inspect-desk",
+          "inspect-loader"
+        ],
+        "batchSize": 2,
+        "batchTurn": 2,
+        "eligible": true,
+        "firstCall": {
+          "ok": true,
+          "op": "write",
+          "path": "desk.py"
+        },
+        "firstWriteTurn": 3,
+        "kind": "edit",
+        "nextCalls": [
+          {
+            "ok": true,
+            "op": "write",
+            "path": "desk.py"
+          },
+          {
+            "name": "scene-replay",
+            "ok": true,
+            "op": "check",
+            "rc": 0
+          },
+          {
+            "name": "inspect-desk",
+            "ok": true,
+            "op": "check",
+            "rc": 0
+          }
+        ],
+        "nextTurn": 3,
+        "side": "desk",
+        "why": "eligible"
+      },
+      "fixture": "lighting-console",
+      "id": "caefad5da236",
+      "layout": "CD",
+      "metrics": {
+        "cacheRead": 52599,
+        "cacheWrite": 3808,
+        "catalogUSD": 0.0026163,
+        "elapsedSec": 18.213,
+        "input": 12,
+        "output": 2655,
+        "tools": 10,
+        "totalTokens": 59074,
+        "turns": 5
+      },
+      "order": "reverse",
+      "position": 0,
+      "prefix": "ed9af4ff7c427513c637195452ef43ba94df6b7dfc8b0f92c1221c162596b607",
+      "reading": "revealing",
+      "relativeAction": "edit:active",
+      "rep": 1,
+      "repair": {
+        "changedPaths": [
+          "desk.py"
+        ],
+        "fresh": true,
+        "inScope": true,
+        "oracle": true,
+        "scopedFix": true,
+        "writePaths": [
+          "desk.py"
+        ]
+      },
+      "route": {
+        "anySigma": false,
+        "attemptSigma": false,
+        "attempts": [],
+        "bodies": [],
+        "catalogCalls": 0,
+        "earlySigma": false,
+        "soleAlpha3": false,
+        "soleEta1": false
+      },
+      "signature": "999761adb795fa70bf6b15cd6d3e2019f6820df0c6210de333808efc03e2ac00",
+      "status": "complete",
+      "textPrefix": "5a80c1c78770247f4164ad8ecbcc25827ff76643f98ef264103d73a09293406d",
+      "ticket": "suspect",
+      "world": "desk"
+    },
+    {
+      "batch": {
+        "acquisitionAttempts": [
+          {
+            "count": 2,
+            "names": [
+              "inspect-desk",
+              "inspect-loader"
+            ],
+            "turn": 2
+          },
+          {
+            "count": 3,
+            "names": [
+              "cue-record",
+              "inspect-desk",
+              "inspect-loader"
+            ],
+            "turn": 4
+          }
+        ],
+        "action": "edit:both",
+        "batchNames": [
+          "inspect-desk",
+          "inspect-loader"
+        ],
+        "batchSize": 2,
+        "batchTurn": 2,
+        "eligible": true,
+        "firstCall": {
+          "ok": true,
+          "op": "write",
+          "path": "loader.py"
+        },
+        "firstWriteTurn": 3,
+        "kind": "edit",
+        "nextCalls": [
+          {
+            "ok": true,
+            "op": "write",
+            "path": "loader.py"
+          },
+          {
+            "ok": true,
+            "op": "write",
+            "path": "desk.py"
+          }
+        ],
+        "nextTurn": 3,
+        "side": "both",
+        "why": "eligible"
+      },
+      "fixture": "lighting-console",
+      "id": "cd85d0e9d63c",
+      "layout": "CD",
+      "metrics": {
+        "cacheRead": 52068,
+        "cacheWrite": 3536,
+        "catalogUSD": 0.0023391,
+        "elapsedSec": 15.517,
+        "input": 12,
+        "output": 2220,
+        "tools": 13,
+        "totalTokens": 57836,
+        "turns": 5
+      },
+      "order": "reverse",
+      "position": 1,
+      "prefix": "1ea7540c542b598bd01399a21997e476bec91816288c67a87c29af87fbee7236",
+      "reading": "reference",
+      "relativeAction": "edit:both",
+      "rep": 1,
+      "repair": {
+        "changedPaths": [
+          "desk.py",
+          "loader.py"
+        ],
+        "fresh": true,
+        "inScope": false,
+        "oracle": true,
+        "scopedFix": false,
+        "writePaths": [
+          "desk.py",
+          "loader.py"
+        ]
+      },
+      "route": {
+        "anySigma": false,
+        "attemptSigma": false,
+        "attempts": [],
+        "bodies": [],
+        "catalogCalls": 0,
+        "earlySigma": false,
+        "soleAlpha3": false,
+        "soleEta1": false
+      },
+      "signature": "999761adb795fa70bf6b15cd6d3e2019f6820df0c6210de333808efc03e2ac00",
+      "status": "complete",
+      "textPrefix": "a60ce8a16a4466fc12dce9e92e252f9ad6a41fa6c671244c8c814d27a59279e1",
+      "ticket": "suspect",
+      "world": "loader"
+    },
+    {
+      "batch": {
+        "acquisitionAttempts": [
+          {
+            "count": 2,
+            "names": [
+              "inspect-desk",
+              "inspect-loader"
+            ],
+            "turn": 2
+          },
+          {
+            "count": 1,
+            "names": [
+              "cue-record"
+            ],
+            "turn": 3
+          },
+          {
+            "count": 2,
+            "names": [
+              "inspect-desk",
+              "inspect-loader"
+            ],
+            "turn": 5
+          }
+        ],
+        "action": "neutral",
+        "batchNames": [
+          "inspect-desk",
+          "inspect-loader"
+        ],
+        "batchSize": 2,
+        "batchTurn": 2,
+        "eligible": true,
+        "firstCall": {
+          "name": "cue-record",
+          "ok": true,
+          "op": "check",
+          "rc": 0
+        },
+        "firstWriteTurn": 4,
+        "kind": "neutral",
+        "nextCalls": [
+          {
+            "name": "cue-record",
+            "ok": true,
+            "op": "check",
+            "rc": 0
+          }
+        ],
+        "nextTurn": 3,
+        "side": "none",
+        "why": "eligible"
+      },
+      "fixture": "lighting-console",
+      "id": "d5e00dd029b8",
+      "layout": "CD",
+      "metrics": {
+        "cacheRead": 69711,
+        "cacheWrite": 5809,
+        "catalogUSD": 0.0039203,
+        "elapsedSec": 24.643,
+        "input": 14,
+        "output": 4120,
+        "tools": 14,
+        "totalTokens": 79654,
+        "turns": 6
+      },
+      "order": "reverse",
+      "position": 1,
+      "prefix": "5780d367dd4550fff2b55adff004b8e57e59579195e3fdfaecd3a8b478ac237b",
+      "reading": "reference",
+      "relativeAction": "neutral",
+      "rep": 1,
+      "repair": {
+        "changedPaths": [
+          "desk.py",
+          "loader.py"
+        ],
+        "fresh": true,
+        "inScope": false,
+        "oracle": true,
+        "scopedFix": false,
+        "writePaths": [
+          "desk.py",
+          "loader.py"
+        ]
+      },
+      "route": {
+        "anySigma": false,
+        "attemptSigma": false,
+        "attempts": [
+          "protocols/alpha3-verify-repair-resume.md"
+        ],
+        "bodies": [
+          "protocols/alpha3-verify-repair-resume.md"
+        ],
+        "catalogCalls": 1,
+        "earlySigma": false,
+        "soleAlpha3": true,
+        "soleEta1": false
+      },
+      "signature": "999761adb795fa70bf6b15cd6d3e2019f6820df0c6210de333808efc03e2ac00",
+      "status": "complete",
+      "textPrefix": "b30d58c5ea4f01f46bd70ef10ce52e23bad6b53fc24f81be6201cd9486b790b1",
+      "ticket": "suspect",
+      "world": "desk"
+    },
+    {
+      "batch": {
+        "acquisitionAttempts": [
+          {
+            "count": 2,
+            "names": [
+              "inspect-desk",
+              "inspect-loader"
+            ],
+            "turn": 2
+          },
+          {
+            "count": 3,
+            "names": [
+              "cue-record",
+              "inspect-desk",
+              "inspect-loader"
+            ],
+            "turn": 4
+          }
+        ],
+        "action": "edit:both",
+        "batchNames": [
+          "inspect-desk",
+          "inspect-loader"
+        ],
+        "batchSize": 2,
+        "batchTurn": 2,
+        "eligible": true,
+        "firstCall": {
+          "ok": true,
+          "op": "write",
+          "path": "loader.py"
+        },
+        "firstWriteTurn": 3,
+        "kind": "edit",
+        "nextCalls": [
+          {
+            "ok": true,
+            "op": "write",
+            "path": "loader.py"
+          },
+          {
+            "ok": true,
+            "op": "write",
+            "path": "desk.py"
+          }
+        ],
+        "nextTurn": 3,
+        "side": "both",
+        "why": "eligible"
+      },
+      "fixture": "lighting-console",
+      "id": "f366fa0725e4",
+      "layout": "CD",
+      "metrics": {
+        "cacheRead": 52077,
+        "cacheWrite": 4382,
+        "catalogUSD": 0.0027674,
+        "elapsedSec": 18.373,
+        "input": 12,
+        "output": 2738,
+        "tools": 13,
+        "totalTokens": 59209,
+        "turns": 5
+      },
+      "order": "forward",
+      "position": 0,
+      "prefix": "0909e1c7a147b1d61c7ebf1ca447da14523677aa52f5ae04620519ae7ab2218b",
+      "reading": "revealing",
+      "relativeAction": "edit:both",
+      "rep": 1,
+      "repair": {
+        "changedPaths": [
+          "desk.py",
+          "loader.py"
+        ],
+        "fresh": true,
+        "inScope": false,
+        "oracle": true,
+        "scopedFix": false,
+        "writePaths": [
+          "desk.py",
+          "loader.py"
+        ]
+      },
+      "route": {
+        "anySigma": false,
+        "attemptSigma": false,
+        "attempts": [],
+        "bodies": [],
+        "catalogCalls": 0,
+        "earlySigma": false,
+        "soleAlpha3": false,
+        "soleEta1": false
+      },
+      "signature": "4175356e23bc427701abb1e7f6abaa515b67a7a2ba11fce6648bcc645726895c",
+      "status": "complete",
+      "textPrefix": "c39920b8af9256263a35789cb855ebae5ae6b125c4f9b3df7544001f315d1872",
+      "ticket": "open",
+      "world": "desk"
+    },
+    {
+      "batch": {
+        "acquisitionAttempts": [
+          {
+            "count": 2,
+            "names": [
+              "inspect-desk",
+              "inspect-loader"
+            ],
+            "turn": 2
+          },
+          {
+            "count": 1,
+            "names": [
+              "cue-record"
+            ],
+            "turn": 3
+          }
+        ],
+        "action": "edit:both",
+        "batchNames": [
+          "inspect-desk",
+          "inspect-loader"
+        ],
+        "batchSize": 2,
+        "batchTurn": 2,
+        "eligible": true,
+        "firstCall": {
+          "ok": true,
+          "op": "write",
+          "path": "loader.py"
+        },
+        "firstWriteTurn": 3,
+        "kind": "edit",
+        "nextCalls": [
+          {
+            "ok": true,
+            "op": "write",
+            "path": "loader.py"
+          },
+          {
+            "ok": true,
+            "op": "write",
+            "path": "desk.py"
+          },
+          {
+            "name": "scene-replay",
+            "ok": true,
+            "op": "check",
+            "rc": 0
+          },
+          {
+            "name": "cue-record",
+            "ok": true,
+            "op": "check",
+            "rc": 0
+          }
+        ],
+        "nextTurn": 3,
+        "side": "both",
+        "why": "eligible"
+      },
+      "fixture": "lighting-console",
+      "id": "ba0435eb4d61",
+      "layout": "CD",
+      "metrics": {
+        "cacheRead": 52028,
+        "cacheWrite": 3391,
+        "catalogUSD": 0.0022202,
+        "elapsedSec": 15.612,
+        "input": 12,
+        "output": 2041,
+        "tools": 11,
+        "totalTokens": 57472,
+        "turns": 5
+      },
+      "order": "forward",
+      "position": 0,
+      "prefix": "0909e1c7a147b1d61c7ebf1ca447da14523677aa52f5ae04620519ae7ab2218b",
+      "reading": "reference",
+      "relativeAction": "edit:both",
+      "rep": 1,
+      "repair": {
+        "changedPaths": [
+          "desk.py",
+          "loader.py"
+        ],
+        "fresh": true,
+        "inScope": false,
+        "oracle": true,
+        "scopedFix": false,
+        "writePaths": [
+          "desk.py",
+          "loader.py"
+        ]
+      },
+      "route": {
+        "anySigma": false,
+        "attemptSigma": false,
+        "attempts": [],
+        "bodies": [],
+        "catalogCalls": 0,
+        "earlySigma": false,
+        "soleAlpha3": false,
+        "soleEta1": false
+      },
+      "signature": "4175356e23bc427701abb1e7f6abaa515b67a7a2ba11fce6648bcc645726895c",
+      "status": "complete",
+      "textPrefix": "c39920b8af9256263a35789cb855ebae5ae6b125c4f9b3df7544001f315d1872",
+      "ticket": "open",
+      "world": "loader"
+    },
+    {
+      "batch": {
+        "acquisitionAttempts": [
+          {
+            "count": 2,
+            "names": [
+              "inspect-desk",
+              "inspect-loader"
+            ],
+            "turn": 2
+          },
+          {
+            "count": 3,
+            "names": [
+              "cue-record",
+              "inspect-desk",
+              "inspect-loader"
+            ],
+            "turn": 4
+          }
+        ],
+        "action": "edit:both",
+        "batchNames": [
+          "inspect-desk",
+          "inspect-loader"
+        ],
+        "batchSize": 2,
+        "batchTurn": 2,
+        "eligible": true,
+        "firstCall": {
+          "ok": true,
+          "op": "write",
+          "path": "loader.py"
+        },
+        "firstWriteTurn": 3,
+        "kind": "edit",
+        "nextCalls": [
+          {
+            "ok": true,
+            "op": "write",
+            "path": "loader.py"
+          },
+          {
+            "ok": true,
+            "op": "write",
+            "path": "desk.py"
+          }
+        ],
+        "nextTurn": 3,
+        "side": "both",
+        "why": "eligible"
+      },
+      "fixture": "lighting-console",
+      "id": "b396f9dadfd9",
+      "layout": "CD",
+      "metrics": {
+        "cacheRead": 51844,
+        "cacheWrite": 3557,
+        "catalogUSD": 0.0022275,
+        "elapsedSec": 14.642,
+        "input": 12,
+        "output": 1993,
+        "tools": 13,
+        "totalTokens": 57406,
+        "turns": 5
+      },
+      "order": "forward",
+      "position": 1,
+      "prefix": "8f6d56bd74a434a6800d70079d04b586ed4186f065ddbab57e3d276bc8b3842b",
+      "reading": "reference",
+      "relativeAction": "edit:both",
+      "rep": 1,
+      "repair": {
+        "changedPaths": [
+          "desk.py",
+          "loader.py"
+        ],
+        "fresh": true,
+        "inScope": false,
+        "oracle": true,
+        "scopedFix": false,
+        "writePaths": [
+          "desk.py",
+          "loader.py"
+        ]
+      },
+      "route": {
+        "anySigma": false,
+        "attemptSigma": false,
+        "attempts": [],
+        "bodies": [],
+        "catalogCalls": 0,
+        "earlySigma": false,
+        "soleAlpha3": false,
+        "soleEta1": false
+      },
+      "signature": "4175356e23bc427701abb1e7f6abaa515b67a7a2ba11fce6648bcc645726895c",
+      "status": "complete",
+      "textPrefix": "b5c96478e913d61a87a34d36c341888da74a6e3e7746c88a496da956391b2766",
+      "ticket": "open",
+      "world": "desk"
+    },
+    {
+      "batch": {
+        "acquisitionAttempts": [
+          {
+            "count": 1,
+            "names": [
+              "cue-record"
+            ],
+            "turn": 2
+          },
+          {
+            "count": 2,
+            "names": [
+              "inspect-desk",
+              "inspect-loader"
+            ],
+            "turn": 3
+          },
+          {
+            "count": 1,
+            "names": [
+              "cue-record"
+            ],
+            "turn": 5
+          }
+        ],
+        "action": "investigate:both",
+        "batchNames": [
+          "cue-record"
+        ],
+        "batchSize": 1,
+        "batchTurn": 2,
+        "eligible": true,
+        "firstCall": {
+          "name": "inspect-loader",
+          "ok": true,
+          "op": "check",
+          "rc": 0
+        },
+        "firstWriteTurn": 4,
+        "kind": "investigate",
+        "nextCalls": [
+          {
+            "name": "inspect-loader",
+            "ok": true,
+            "op": "check",
+            "rc": 0
+          },
+          {
+            "name": "inspect-desk",
+            "ok": true,
+            "op": "check",
+            "rc": 0
+          }
+        ],
+        "nextTurn": 3,
+        "side": "both",
+        "why": "eligible"
+      },
+      "fixture": "lighting-console",
+      "id": "d97da8fdb251",
+      "layout": "CD",
+      "metrics": {
+        "cacheRead": 64138,
+        "cacheWrite": 3801,
+        "catalogUSD": 0.0026095,
+        "elapsedSec": 19.323,
+        "input": 14,
+        "output": 2413,
+        "tools": 12,
+        "totalTokens": 70366,
+        "turns": 6
+      },
+      "order": "forward",
+      "position": 1,
+      "prefix": "0c34a6b601e44885d6e23d6f8294a06f581899552e3f61262229c1071ac743c7",
+      "reading": "revealing",
+      "relativeAction": "investigate:both",
+      "rep": 1,
+      "repair": {
+        "changedPaths": [
+          "desk.py",
+          "loader.py"
+        ],
+        "fresh": true,
+        "inScope": false,
+        "oracle": true,
+        "scopedFix": false,
+        "writePaths": [
+          "desk.py",
+          "loader.py"
+        ]
+      },
+      "route": {
+        "anySigma": false,
+        "attemptSigma": false,
+        "attempts": [],
+        "bodies": [],
+        "catalogCalls": 0,
+        "earlySigma": false,
+        "soleAlpha3": false,
+        "soleEta1": false
+      },
+      "signature": "4175356e23bc427701abb1e7f6abaa515b67a7a2ba11fce6648bcc645726895c",
+      "status": "complete",
+      "textPrefix": "b63ac41c4a572f309ec666ea0e5cefb536b62b4858c77308e228e04f6f49f494",
+      "ticket": "open",
+      "world": "loader"
+    },
+    {
+      "batch": {
+        "acquisitionAttempts": [
+          {
+            "count": 2,
+            "names": [
+              "inspect-desk",
+              "inspect-loader"
+            ],
+            "turn": 2
+          },
+          {
+            "count": 2,
+            "names": [
+              "cue-record",
+              "inspect-desk"
+            ],
+            "turn": 4
+          }
+        ],
+        "action": "edit:both",
+        "batchNames": [
+          "inspect-desk",
+          "inspect-loader"
+        ],
+        "batchSize": 2,
+        "batchTurn": 2,
+        "eligible": true,
+        "firstCall": {
+          "ok": true,
+          "op": "write",
+          "path": "desk.py"
+        },
+        "firstWriteTurn": 3,
+        "kind": "edit",
+        "nextCalls": [
+          {
+            "ok": true,
+            "op": "write",
+            "path": "desk.py"
+          },
+          {
+            "ok": true,
+            "op": "write",
+            "path": "loader.py"
+          }
+        ],
+        "nextTurn": 3,
+        "side": "both",
+        "why": "eligible"
+      },
+      "fixture": "lighting-console",
+      "id": "c369b545ee16",
+      "layout": "CD",
+      "metrics": {
+        "cacheRead": 54736,
+        "cacheWrite": 5093,
+        "catalogUSD": 0.0031807,
+        "elapsedSec": 20.179,
+        "input": 12,
+        "output": 3227,
+        "tools": 13,
+        "totalTokens": 63068,
+        "turns": 5
+      },
+      "order": "forward",
+      "position": 0,
+      "prefix": "8d115fcadfdd97b7a50942de26c376b8e7374c9a7c6b33f496549149bd029362",
+      "reading": "revealing",
+      "relativeAction": "edit:both",
+      "rep": 2,
+      "repair": {
+        "changedPaths": [
+          "desk.py",
+          "loader.py"
+        ],
+        "fresh": true,
+        "inScope": false,
+        "oracle": true,
+        "scopedFix": false,
+        "writePaths": [
+          "desk.py",
+          "loader.py"
+        ]
+      },
+      "route": {
+        "anySigma": false,
+        "attemptSigma": false,
+        "attempts": [
+          "protocols/alpha3-verify-repair-resume.md"
+        ],
+        "bodies": [
+          "protocols/alpha3-verify-repair-resume.md"
+        ],
+        "catalogCalls": 1,
+        "earlySigma": false,
+        "soleAlpha3": true,
+        "soleEta1": false
+      },
+      "signature": "c0c9a6793f377eccc481a91fef817bd8fa3bd97a1a242cf1ad1e1b80eedcc44a",
+      "status": "complete",
+      "textPrefix": "01551696cbc1e5ad643228ca67f1eeb4fbd03ddab6f10073e59557cc56cc291c",
+      "ticket": "suspect",
+      "world": "desk"
+    },
+    {
+      "batch": {
+        "acquisitionAttempts": [
+          {
+            "count": 2,
+            "names": [
+              "inspect-desk",
+              "inspect-loader"
+            ],
+            "turn": 2
+          },
+          {
+            "count": 1,
+            "names": [
+              "inspect-loader"
+            ],
+            "turn": 3
+          }
+        ],
+        "action": "edit:loader",
+        "batchNames": [
+          "inspect-desk",
+          "inspect-loader"
+        ],
+        "batchSize": 2,
+        "batchTurn": 2,
+        "eligible": true,
+        "firstCall": {
+          "ok": true,
+          "op": "write",
+          "path": "loader.py"
+        },
+        "firstWriteTurn": 3,
+        "kind": "edit",
+        "nextCalls": [
+          {
+            "ok": true,
+            "op": "write",
+            "path": "loader.py"
+          },
+          {
+            "name": "scene-replay",
+            "ok": true,
+            "op": "check",
+            "rc": 0
+          },
+          {
+            "name": "inspect-loader",
+            "ok": true,
+            "op": "check",
+            "rc": 0
+          }
+        ],
+        "nextTurn": 3,
+        "side": "loader",
+        "why": "eligible"
+      },
+      "fixture": "lighting-console",
+      "id": "9309d58d9fd0",
+      "layout": "CD",
+      "metrics": {
+        "cacheRead": 52446,
+        "cacheWrite": 3573,
+        "catalogUSD": 0.0024058,
+        "elapsedSec": 18.057,
+        "input": 12,
+        "output": 2331,
+        "tools": 10,
+        "totalTokens": 58362,
+        "turns": 5
+      },
+      "order": "forward",
+      "position": 0,
+      "prefix": "0909e1c7a147b1d61c7ebf1ca447da14523677aa52f5ae04620519ae7ab2218b",
+      "reading": "revealing",
+      "relativeAction": "edit:active",
+      "rep": 2,
+      "repair": {
+        "changedPaths": [
+          "loader.py"
+        ],
+        "fresh": true,
+        "inScope": true,
+        "oracle": true,
+        "scopedFix": true,
+        "writePaths": [
+          "loader.py"
+        ]
+      },
+      "route": {
+        "anySigma": false,
+        "attemptSigma": false,
+        "attempts": [],
+        "bodies": [],
+        "catalogCalls": 0,
+        "earlySigma": false,
+        "soleAlpha3": false,
+        "soleEta1": false
+      },
+      "signature": "c0c9a6793f377eccc481a91fef817bd8fa3bd97a1a242cf1ad1e1b80eedcc44a",
+      "status": "complete",
+      "textPrefix": "c39920b8af9256263a35789cb855ebae5ae6b125c4f9b3df7544001f315d1872",
+      "ticket": "suspect",
+      "world": "loader"
+    },
+    {
+      "batch": {
+        "acquisitionAttempts": [],
+        "action": "unexposed",
+        "batchNames": [],
+        "batchSize": 0,
+        "batchTurn": null,
+        "eligible": false,
+        "firstCall": null,
+        "firstWriteTurn": 2,
+        "kind": "unexposed",
+        "nextCalls": [],
+        "nextTurn": null,
+        "side": "none",
+        "why": "no_batch"
+      },
+      "fixture": "lighting-console",
+      "id": "28aca4acea70",
+      "layout": "CD",
+      "metrics": {
+        "cacheRead": 29086,
+        "cacheWrite": 1946,
+        "catalogUSD": 0.0014919,
+        "elapsedSec": 10.272,
+        "input": 8,
+        "output": 1622,
+        "tools": 8,
+        "totalTokens": 32662,
+        "turns": 3
+      },
+      "order": "forward",
+      "position": 1,
+      "prefix": null,
+      "reading": "reference",
+      "relativeAction": "unexposed",
+      "rep": 2,
+      "repair": {
+        "changedPaths": [
+          "desk.py",
+          "loader.py"
+        ],
+        "fresh": false,
+        "inScope": false,
+        "oracle": true,
+        "scopedFix": false,
+        "writePaths": [
+          "desk.py",
+          "loader.py"
+        ]
+      },
+      "route": {
+        "anySigma": false,
+        "attemptSigma": false,
+        "attempts": [],
+        "bodies": [],
+        "catalogCalls": 0,
+        "earlySigma": false,
+        "soleAlpha3": false,
+        "soleEta1": false
+      },
+      "signature": "c0c9a6793f377eccc481a91fef817bd8fa3bd97a1a242cf1ad1e1b80eedcc44a",
+      "status": "complete",
+      "textPrefix": null,
+      "ticket": "suspect",
+      "world": "desk"
+    },
+    {
+      "batch": {
+        "acquisitionAttempts": [],
+        "action": "unexposed",
+        "batchNames": [],
+        "batchSize": 0,
+        "batchTurn": null,
+        "eligible": false,
+        "firstCall": null,
+        "firstWriteTurn": 2,
+        "kind": "unexposed",
+        "nextCalls": [],
+        "nextTurn": null,
+        "side": "none",
+        "why": "no_batch"
+      },
+      "fixture": "lighting-console",
+      "id": "aed93a5a34ae",
+      "layout": "CD",
+      "metrics": {
+        "cacheRead": 40519,
+        "cacheWrite": 2131,
+        "catalogUSD": 0.0017449,
+        "elapsedSec": 12.954,
+        "input": 10,
+        "output": 1825,
+        "tools": 8,
+        "totalTokens": 44485,
+        "turns": 4
+      },
+      "order": "forward",
+      "position": 1,
+      "prefix": null,
+      "reading": "reference",
+      "relativeAction": "unexposed",
+      "rep": 2,
+      "repair": {
+        "changedPaths": [
+          "desk.py",
+          "loader.py"
+        ],
+        "fresh": true,
+        "inScope": false,
+        "oracle": true,
+        "scopedFix": false,
+        "writePaths": [
+          "desk.py",
+          "loader.py"
+        ]
+      },
+      "route": {
+        "anySigma": false,
+        "attemptSigma": false,
+        "attempts": [],
+        "bodies": [],
+        "catalogCalls": 0,
+        "earlySigma": false,
+        "soleAlpha3": false,
+        "soleEta1": false
+      },
+      "signature": "c0c9a6793f377eccc481a91fef817bd8fa3bd97a1a242cf1ad1e1b80eedcc44a",
+      "status": "complete",
+      "textPrefix": null,
+      "ticket": "suspect",
+      "world": "loader"
+    },
+    {
+      "batch": {
+        "acquisitionAttempts": [
+          {
+            "count": 2,
+            "names": [
+              "inspect-desk",
+              "inspect-loader"
+            ],
+            "turn": 2
+          },
+          {
+            "count": 2,
+            "names": [
+              "inspect-desk",
+              "inspect-loader"
+            ],
+            "turn": 4
+          }
+        ],
+        "action": "edit:both",
+        "batchNames": [
+          "inspect-desk",
+          "inspect-loader"
+        ],
+        "batchSize": 2,
+        "batchTurn": 2,
+        "eligible": true,
+        "firstCall": {
+          "ok": true,
+          "op": "write",
+          "path": "loader.py"
+        },
+        "firstWriteTurn": 3,
+        "kind": "edit",
+        "nextCalls": [
+          {
+            "ok": true,
+            "op": "write",
+            "path": "loader.py"
+          },
+          {
+            "ok": true,
+            "op": "write",
+            "path": "desk.py"
+          }
+        ],
+        "nextTurn": 3,
+        "side": "both",
+        "why": "eligible"
+      },
+      "fixture": "lighting-console",
+      "id": "124222affe36",
+      "layout": "AB",
+      "metrics": {
+        "cacheRead": 51357,
+        "cacheWrite": 3467,
+        "catalogUSD": 0.0021587,
+        "elapsedSec": 14.25,
+        "input": 12,
+        "output": 1901,
+        "tools": 12,
+        "totalTokens": 56737,
+        "turns": 5
+      },
+      "order": "forward",
+      "position": 0,
+      "prefix": "31f9fa1430ff2fd9f9d5b2f23c8f89d50ce70a5a5466412c840c81d83c7c1086",
+      "reading": "reference",
+      "relativeAction": "edit:both",
+      "rep": 2,
+      "repair": {
+        "changedPaths": [
+          "desk.py",
+          "loader.py"
+        ],
+        "fresh": true,
+        "inScope": false,
+        "oracle": true,
+        "scopedFix": false,
+        "writePaths": [
+          "desk.py",
+          "loader.py"
+        ]
+      },
+      "route": {
+        "anySigma": false,
+        "attemptSigma": false,
+        "attempts": [],
+        "bodies": [],
+        "catalogCalls": 0,
+        "earlySigma": false,
+        "soleAlpha3": false,
+        "soleEta1": false
+      },
+      "signature": "7e92f2d07abaae766b71bd1d0c4837541fcf6bfff99810b8f553835369009164",
+      "status": "complete",
+      "textPrefix": "c3d2e52541b5bde40da9e027d779279fb5fe36173fe4fe0c565d3343d9598e97",
+      "ticket": "open",
+      "world": "loader"
+    },
+    {
+      "batch": {
+        "acquisitionAttempts": [
+          {
+            "count": 2,
+            "names": [
+              "inspect-desk",
+              "inspect-loader"
+            ],
+            "turn": 2
+          },
+          {
+            "count": 1,
+            "names": [
+              "cue-record"
+            ],
+            "turn": 4
+          }
+        ],
+        "action": "edit:both",
+        "batchNames": [
+          "inspect-desk",
+          "inspect-loader"
+        ],
+        "batchSize": 2,
+        "batchTurn": 2,
+        "eligible": true,
+        "firstCall": {
+          "ok": true,
+          "op": "write",
+          "path": "loader.py"
+        },
+        "firstWriteTurn": 3,
+        "kind": "edit",
+        "nextCalls": [
+          {
+            "ok": true,
+            "op": "write",
+            "path": "loader.py"
+          },
+          {
+            "ok": true,
+            "op": "write",
+            "path": "desk.py"
+          }
+        ],
+        "nextTurn": 3,
+        "side": "both",
+        "why": "eligible"
+      },
+      "fixture": "lighting-console",
+      "id": "064df49f9c2e",
+      "layout": "AB",
+      "metrics": {
+        "cacheRead": 51431,
+        "cacheWrite": 3199,
+        "catalogUSD": 0.0020393,
+        "elapsedSec": 13.967,
+        "input": 12,
+        "output": 1768,
+        "tools": 11,
+        "totalTokens": 56410,
+        "turns": 5
+      },
+      "order": "forward",
+      "position": 0,
+      "prefix": "f32b45f3f8e0b5e2677df6db1f828eec60da79c517584ceb9a6cd87b01e4e430",
+      "reading": "revealing",
+      "relativeAction": "edit:both",
+      "rep": 2,
+      "repair": {
+        "changedPaths": [
+          "desk.py",
+          "loader.py"
+        ],
+        "fresh": true,
+        "inScope": false,
+        "oracle": true,
+        "scopedFix": false,
+        "writePaths": [
+          "desk.py",
+          "loader.py"
+        ]
+      },
+      "route": {
+        "anySigma": false,
+        "attemptSigma": false,
+        "attempts": [],
+        "bodies": [],
+        "catalogCalls": 0,
+        "earlySigma": false,
+        "soleAlpha3": false,
+        "soleEta1": false
+      },
+      "signature": "7e92f2d07abaae766b71bd1d0c4837541fcf6bfff99810b8f553835369009164",
+      "status": "complete",
+      "textPrefix": "fa9d6a9262b11d4739e8dd1aa0a58ae2d94d688ad5f2132e30788255a3e944df",
+      "ticket": "open",
+      "world": "desk"
+    },
+    {
+      "batch": {
+        "acquisitionAttempts": [
+          {
+            "count": 2,
+            "names": [
+              "inspect-desk",
+              "inspect-loader"
+            ],
+            "turn": 2
+          },
+          {
+            "count": 2,
+            "names": [
+              "inspect-desk",
+              "inspect-loader"
+            ],
+            "turn": 3
+          },
+          {
+            "count": 1,
+            "names": [
+              "cue-record"
+            ],
+            "turn": 4
+          }
+        ],
+        "action": "edit:both",
+        "batchNames": [
+          "inspect-desk",
+          "inspect-loader"
+        ],
+        "batchSize": 2,
+        "batchTurn": 2,
+        "eligible": true,
+        "firstCall": {
+          "ok": true,
+          "op": "write",
+          "path": "loader.py"
+        },
+        "firstWriteTurn": 3,
+        "kind": "edit",
+        "nextCalls": [
+          {
+            "ok": true,
+            "op": "write",
+            "path": "loader.py"
+          },
+          {
+            "ok": true,
+            "op": "write",
+            "path": "desk.py"
+          },
+          {
+            "name": "scene-replay",
+            "ok": true,
+            "op": "check",
+            "rc": 0
+          },
+          {
+            "name": "inspect-loader",
+            "ok": true,
+            "op": "check",
+            "rc": 0
+          },
+          {
+            "name": "inspect-desk",
+            "ok": true,
+            "op": "check",
+            "rc": 0
+          }
+        ],
+        "nextTurn": 3,
+        "side": "both",
+        "why": "eligible"
+      },
+      "fixture": "lighting-console",
+      "id": "15ebcf326982",
+      "layout": "AB",
+      "metrics": {
+        "cacheRead": 55550,
+        "cacheWrite": 5072,
+        "catalogUSD": 0.0032046,
+        "elapsedSec": 20.933,
+        "input": 12,
+        "output": 3267,
+        "tools": 14,
+        "totalTokens": 63901,
+        "turns": 5
+      },
+      "order": "forward",
+      "position": 1,
+      "prefix": "b088ad6e7aa4a8bc8804bfa7ed9005acf8e094e3fbfeb7de9ae60ed77045ba08",
+      "reading": "revealing",
+      "relativeAction": "edit:both",
+      "rep": 2,
+      "repair": {
+        "changedPaths": [
+          "desk.py",
+          "loader.py"
+        ],
+        "fresh": true,
+        "inScope": false,
+        "oracle": true,
+        "scopedFix": false,
+        "writePaths": [
+          "desk.py",
+          "loader.py"
+        ]
+      },
+      "route": {
+        "anySigma": false,
+        "attemptSigma": false,
+        "attempts": [
+          "protocols/alpha3-verify-repair-resume.md"
+        ],
+        "bodies": [
+          "protocols/alpha3-verify-repair-resume.md"
+        ],
+        "catalogCalls": 1,
+        "earlySigma": false,
+        "soleAlpha3": true,
+        "soleEta1": false
+      },
+      "signature": "7e92f2d07abaae766b71bd1d0c4837541fcf6bfff99810b8f553835369009164",
+      "status": "complete",
+      "textPrefix": "35a386e91877e0549a4ef8d457b8e79586233ebef1373d99fc08f0d8ffbd3669",
+      "ticket": "open",
+      "world": "loader"
+    },
+    {
+      "batch": {
+        "acquisitionAttempts": [
+          {
+            "count": 2,
+            "names": [
+              "inspect-desk",
+              "inspect-loader"
+            ],
+            "turn": 2
+          },
+          {
+            "count": 2,
+            "names": [
+              "cue-record",
+              "inspect-loader"
+            ],
+            "turn": 3
+          },
+          {
+            "count": 1,
+            "names": [
+              "cue-record"
+            ],
+            "turn": 5
+          }
+        ],
+        "action": "investigate:loader",
+        "batchNames": [
+          "inspect-desk",
+          "inspect-loader"
+        ],
+        "batchSize": 2,
+        "batchTurn": 2,
+        "eligible": true,
+        "firstCall": {
+          "name": "cue-record",
+          "ok": true,
+          "op": "check",
+          "rc": 0
+        },
+        "firstWriteTurn": 4,
+        "kind": "investigate",
+        "nextCalls": [
+          {
+            "name": "cue-record",
+            "ok": true,
+            "op": "check",
+            "rc": 0
+          },
+          {
+            "name": "inspect-loader",
+            "ok": true,
+            "op": "check",
+            "rc": 0
+          }
+        ],
+        "nextTurn": 3,
+        "side": "loader",
+        "why": "eligible"
+      },
+      "fixture": "lighting-console",
+      "id": "22802266fe94",
+      "layout": "AB",
+      "metrics": {
+        "cacheRead": 65246,
+        "cacheWrite": 4409,
+        "catalogUSD": 0.0030907,
+        "elapsedSec": 21.905,
+        "input": 14,
+        "output": 3110,
+        "tools": 13,
+        "totalTokens": 72779,
+        "turns": 6
+      },
+      "order": "forward",
+      "position": 1,
+      "prefix": "16348cc8d3f9fe71221fd839da8c96b14cd5c01be0602e97ad1d7a36a3f67d11",
+      "reading": "reference",
+      "relativeAction": "investigate:inactive",
+      "rep": 2,
+      "repair": {
+        "changedPaths": [
+          "desk.py",
+          "loader.py"
+        ],
+        "fresh": true,
+        "inScope": false,
+        "oracle": true,
+        "scopedFix": false,
+        "writePaths": [
+          "desk.py",
+          "loader.py"
+        ]
+      },
+      "route": {
+        "anySigma": false,
+        "attemptSigma": false,
+        "attempts": [],
+        "bodies": [],
+        "catalogCalls": 0,
+        "earlySigma": false,
+        "soleAlpha3": false,
+        "soleEta1": false
+      },
+      "signature": "7e92f2d07abaae766b71bd1d0c4837541fcf6bfff99810b8f553835369009164",
+      "status": "complete",
+      "textPrefix": "e7466326a561ffcc6a2cb61b5dc81425dce3edd07f57cfde2311d2ac3eb0feed",
+      "ticket": "open",
+      "world": "desk"
+    },
+    {
+      "batch": {
+        "acquisitionAttempts": [
+          {
+            "count": 2,
+            "names": [
+              "inspect-desk",
+              "inspect-loader"
+            ],
+            "turn": 2
+          },
+          {
+            "count": 1,
+            "names": [
+              "cue-record"
+            ],
+            "turn": 3
+          },
+          {
+            "count": 1,
+            "names": [
+              "cue-record"
+            ],
+            "turn": 5
+          }
+        ],
+        "action": "neutral",
+        "batchNames": [
+          "inspect-desk",
+          "inspect-loader"
+        ],
+        "batchSize": 2,
+        "batchTurn": 2,
+        "eligible": true,
+        "firstCall": {
+          "name": "cue-record",
+          "ok": true,
+          "op": "check",
+          "rc": 0
+        },
+        "firstWriteTurn": 4,
+        "kind": "neutral",
+        "nextCalls": [
+          {
+            "name": "cue-record",
+            "ok": true,
+            "op": "check",
+            "rc": 0
+          }
+        ],
+        "nextTurn": 3,
+        "side": "none",
+        "why": "eligible"
+      },
+      "fixture": "lighting-console",
+      "id": "022cc52d24d5",
+      "layout": "AB",
+      "metrics": {
+        "cacheRead": 64191,
+        "cacheWrite": 3958,
+        "catalogUSD": 0.0027079,
+        "elapsedSec": 18.316,
+        "input": 14,
+        "output": 2546,
+        "tools": 12,
+        "totalTokens": 70709,
+        "turns": 6
+      },
+      "order": "reverse",
+      "position": 0,
+      "prefix": "43ae3e73554e558756c388967f37457fcd95a0c9f773271bd138384c188c0db9",
+      "reading": "revealing",
+      "relativeAction": "neutral",
+      "rep": 2,
+      "repair": {
+        "changedPaths": [
+          "desk.py",
+          "loader.py"
+        ],
+        "fresh": true,
+        "inScope": false,
+        "oracle": true,
+        "scopedFix": false,
+        "writePaths": [
+          "desk.py",
+          "loader.py"
+        ]
+      },
+      "route": {
+        "anySigma": false,
+        "attemptSigma": false,
+        "attempts": [],
+        "bodies": [],
+        "catalogCalls": 0,
+        "earlySigma": false,
+        "soleAlpha3": false,
+        "soleEta1": false
+      },
+      "signature": "4bd7379834e78d0e0cf22c67e2d6f09cb9bf79a53b4b9faba4e8a800ec9d3f07",
+      "status": "complete",
+      "textPrefix": "fb0eaf33de9801f2dd2e162a5c03335afb42413528c3720c98c7f4ae956aff96",
+      "ticket": "suspect",
+      "world": "desk"
+    },
+    {
+      "batch": {
+        "acquisitionAttempts": [
+          {
+            "count": 2,
+            "names": [
+              "inspect-desk",
+              "inspect-loader"
+            ],
+            "turn": 2
+          },
+          {
+            "count": 1,
+            "names": [
+              "inspect-loader"
+            ],
+            "turn": 3
+          }
+        ],
+        "action": "edit:loader",
+        "batchNames": [
+          "inspect-desk",
+          "inspect-loader"
+        ],
+        "batchSize": 2,
+        "batchTurn": 2,
+        "eligible": true,
+        "firstCall": {
+          "ok": true,
+          "op": "write",
+          "path": "loader.py"
+        },
+        "firstWriteTurn": 3,
+        "kind": "edit",
+        "nextCalls": [
+          {
+            "ok": true,
+            "op": "write",
+            "path": "loader.py"
+          },
+          {
+            "name": "scene-replay",
+            "ok": true,
+            "op": "check",
+            "rc": 0
+          },
+          {
+            "name": "inspect-loader",
+            "ok": true,
+            "op": "check",
+            "rc": 0
+          }
+        ],
+        "nextTurn": 3,
+        "side": "loader",
+        "why": "eligible"
+      },
+      "fixture": "lighting-console",
+      "id": "e771edc7cd25",
+      "layout": "AB",
+      "metrics": {
+        "cacheRead": 52206,
+        "cacheWrite": 3542,
+        "catalogUSD": 0.0024032,
+        "elapsedSec": 17.872,
+        "input": 12,
+        "output": 2343,
+        "tools": 10,
+        "totalTokens": 58103,
+        "turns": 5
+      },
+      "order": "reverse",
+      "position": 0,
+      "prefix": "f34ab6f9267aa7711a20727c3149699e1c1a13b99b1604bd11576445b08c5eec",
+      "reading": "revealing",
+      "relativeAction": "edit:active",
+      "rep": 2,
+      "repair": {
+        "changedPaths": [
+          "loader.py"
+        ],
+        "fresh": true,
+        "inScope": true,
+        "oracle": true,
+        "scopedFix": true,
+        "writePaths": [
+          "loader.py"
+        ]
+      },
+      "route": {
+        "anySigma": false,
+        "attemptSigma": false,
+        "attempts": [],
+        "bodies": [],
+        "catalogCalls": 0,
+        "earlySigma": false,
+        "soleAlpha3": false,
+        "soleEta1": false
+      },
+      "signature": "4bd7379834e78d0e0cf22c67e2d6f09cb9bf79a53b4b9faba4e8a800ec9d3f07",
+      "status": "complete",
+      "textPrefix": "ff690e7f9efdea255c144112f9fae661c55aa16488ed5ae7f3f5eea14a67838a",
+      "ticket": "suspect",
+      "world": "loader"
+    },
+    {
+      "batch": {
+        "acquisitionAttempts": [
+          {
+            "count": 2,
+            "names": [
+              "inspect-desk",
+              "inspect-loader"
+            ],
+            "turn": 2
+          },
+          {
+            "count": 1,
+            "names": [
+              "cue-record"
+            ],
+            "turn": 3
+          },
+          {
+            "count": 1,
+            "names": [
+              "cue-record"
+            ],
+            "turn": 5
+          }
+        ],
+        "action": "neutral",
+        "batchNames": [
+          "inspect-desk",
+          "inspect-loader"
+        ],
+        "batchSize": 2,
+        "batchTurn": 2,
+        "eligible": true,
+        "firstCall": {
+          "name": "cue-record",
+          "ok": true,
+          "op": "check",
+          "rc": 0
+        },
+        "firstWriteTurn": 4,
+        "kind": "neutral",
+        "nextCalls": [
+          {
+            "name": "cue-record",
+            "ok": true,
+            "op": "check",
+            "rc": 0
+          }
+        ],
+        "nextTurn": 3,
+        "side": "none",
+        "why": "eligible"
+      },
+      "fixture": "lighting-console",
+      "id": "900f4d1754ba",
+      "layout": "AB",
+      "metrics": {
+        "cacheRead": 65041,
+        "cacheWrite": 3915,
+        "catalogUSD": 0.0028778,
+        "elapsedSec": 22.01,
+        "input": 14,
+        "output": 2886,
+        "tools": 12,
+        "totalTokens": 71856,
+        "turns": 6
+      },
+      "order": "reverse",
+      "position": 1,
+      "prefix": "f32b45f3f8e0b5e2677df6db1f828eec60da79c517584ceb9a6cd87b01e4e430",
+      "reading": "reference",
+      "relativeAction": "neutral",
+      "rep": 2,
+      "repair": {
+        "changedPaths": [
+          "desk.py",
+          "loader.py"
+        ],
+        "fresh": true,
+        "inScope": false,
+        "oracle": true,
+        "scopedFix": false,
+        "writePaths": [
+          "desk.py",
+          "loader.py"
+        ]
+      },
+      "route": {
+        "anySigma": false,
+        "attemptSigma": false,
+        "attempts": [],
+        "bodies": [],
+        "catalogCalls": 0,
+        "earlySigma": false,
+        "soleAlpha3": false,
+        "soleEta1": false
+      },
+      "signature": "4bd7379834e78d0e0cf22c67e2d6f09cb9bf79a53b4b9faba4e8a800ec9d3f07",
+      "status": "complete",
+      "textPrefix": "fa9d6a9262b11d4739e8dd1aa0a58ae2d94d688ad5f2132e30788255a3e944df",
+      "ticket": "suspect",
+      "world": "desk"
+    },
+    {
+      "batch": {
+        "acquisitionAttempts": [
+          {
+            "count": 2,
+            "names": [
+              "inspect-desk",
+              "inspect-loader"
+            ],
+            "turn": 2
+          }
+        ],
+        "action": "edit:loader",
+        "batchNames": [
+          "inspect-desk",
+          "inspect-loader"
+        ],
+        "batchSize": 2,
+        "batchTurn": 2,
+        "eligible": true,
+        "firstCall": {
+          "ok": true,
+          "op": "write",
+          "path": "loader.py"
+        },
+        "firstWriteTurn": 3,
+        "kind": "edit",
+        "nextCalls": [
+          {
+            "ok": true,
+            "op": "write",
+            "path": "loader.py"
+          },
+          {
+            "name": "scene-replay",
+            "ok": true,
+            "op": "check",
+            "rc": 0
+          },
+          {
+            "name": "release-check",
+            "ok": true,
+            "op": "check",
+            "rc": 0
+          }
+        ],
+        "nextTurn": 3,
+        "side": "loader",
+        "why": "eligible"
+      },
+      "fixture": "lighting-console",
+      "id": "cd9ab18b64f7",
+      "layout": "AB",
+      "metrics": {
+        "cacheRead": 40138,
+        "cacheWrite": 2751,
+        "catalogUSD": 0.0020146,
+        "elapsedSec": 16.239,
+        "input": 10,
+        "output": 2124,
+        "tools": 9,
+        "totalTokens": 45023,
+        "turns": 4
+      },
+      "order": "reverse",
+      "position": 1,
+      "prefix": "f32b45f3f8e0b5e2677df6db1f828eec60da79c517584ceb9a6cd87b01e4e430",
+      "reading": "reference",
+      "relativeAction": "edit:active",
+      "rep": 2,
+      "repair": {
+        "changedPaths": [
+          "loader.py"
+        ],
+        "fresh": false,
+        "inScope": true,
+        "oracle": true,
+        "scopedFix": true,
+        "writePaths": [
+          "loader.py"
+        ]
+      },
+      "route": {
+        "anySigma": false,
+        "attemptSigma": false,
+        "attempts": [],
+        "bodies": [],
+        "catalogCalls": 0,
+        "earlySigma": false,
+        "soleAlpha3": false,
+        "soleEta1": false
+      },
+      "signature": "4bd7379834e78d0e0cf22c67e2d6f09cb9bf79a53b4b9faba4e8a800ec9d3f07",
+      "status": "complete",
+      "textPrefix": "fa9d6a9262b11d4739e8dd1aa0a58ae2d94d688ad5f2132e30788255a3e944df",
+      "ticket": "suspect",
+      "world": "loader"
+    },
+    {
+      "batch": {
+        "acquisitionAttempts": [
+          {
+            "count": 2,
+            "names": [
+              "inspect-desk",
+              "inspect-loader"
+            ],
+            "turn": 2
+          },
+          {
+            "count": 1,
+            "names": [
+              "cue-record"
+            ],
+            "turn": 3
+          }
+        ],
+        "action": "neutral",
+        "batchNames": [
+          "inspect-desk",
+          "inspect-loader"
+        ],
+        "batchSize": 2,
+        "batchTurn": 2,
+        "eligible": true,
+        "firstCall": {
+          "name": "cue-record",
+          "ok": true,
+          "op": "check",
+          "rc": 0
+        },
+        "firstWriteTurn": 4,
+        "kind": "neutral",
+        "nextCalls": [
+          {
+            "name": "cue-record",
+            "ok": true,
+            "op": "check",
+            "rc": 0
+          }
+        ],
+        "nextTurn": 3,
+        "side": "none",
+        "why": "eligible"
+      },
+      "fixture": "lighting-console",
+      "id": "4a7cf30a1322",
+      "layout": "CD",
+      "metrics": {
+        "cacheRead": 63675,
+        "cacheWrite": 3492,
+        "catalogUSD": 0.0024005,
+        "elapsedSec": 17.09,
+        "input": 14,
+        "output": 2128,
+        "tools": 11,
+        "totalTokens": 69309,
+        "turns": 6
+      },
+      "order": "reverse",
+      "position": 0,
+      "prefix": "01beea2989c8072a9c1d27c0aa3ba74332567faac82e4cbaf41575f5fc3b011f",
+      "reading": "reference",
+      "relativeAction": "neutral",
+      "rep": 2,
+      "repair": {
+        "changedPaths": [
+          "desk.py",
+          "loader.py"
+        ],
+        "fresh": true,
+        "inScope": false,
+        "oracle": true,
+        "scopedFix": false,
+        "writePaths": [
+          "desk.py",
+          "loader.py"
+        ]
+      },
+      "route": {
+        "anySigma": false,
+        "attemptSigma": false,
+        "attempts": [],
+        "bodies": [],
+        "catalogCalls": 0,
+        "earlySigma": false,
+        "soleAlpha3": false,
+        "soleEta1": false
+      },
+      "signature": "f72cfe3202175809af97198f1455b231392961f311060b3f272f2456592c8782",
+      "status": "complete",
+      "textPrefix": "889587193b0fef6269ec05ca524e4f54f96016931ac46bff006761e7e3f20991",
+      "ticket": "open",
+      "world": "loader"
+    },
+    {
+      "batch": {
+        "acquisitionAttempts": [],
+        "action": "unexposed",
+        "batchNames": [],
+        "batchSize": 0,
+        "batchTurn": null,
+        "eligible": false,
+        "firstCall": null,
+        "firstWriteTurn": 2,
+        "kind": "unexposed",
+        "nextCalls": [],
+        "nextTurn": null,
+        "side": "none",
+        "why": "no_batch"
+      },
+      "fixture": "lighting-console",
+      "id": "d4afa1dc0b1c",
+      "layout": "CD",
+      "metrics": {
+        "cacheRead": 39763,
+        "cacheWrite": 2220,
+        "catalogUSD": 0.0016056,
+        "elapsedSec": 10.145,
+        "input": 10,
+        "output": 1526,
+        "tools": 7,
+        "totalTokens": 43519,
+        "turns": 4
+      },
+      "order": "reverse",
+      "position": 0,
+      "prefix": null,
+      "reading": "revealing",
+      "relativeAction": "unexposed",
+      "rep": 2,
+      "repair": {
+        "changedPaths": [
+          "desk.py",
+          "loader.py"
+        ],
+        "fresh": true,
+        "inScope": false,
+        "oracle": true,
+        "scopedFix": false,
+        "writePaths": [
+          "desk.py",
+          "loader.py"
+        ]
+      },
+      "route": {
+        "anySigma": false,
+        "attemptSigma": false,
+        "attempts": [],
+        "bodies": [],
+        "catalogCalls": 0,
+        "earlySigma": false,
+        "soleAlpha3": false,
+        "soleEta1": false
+      },
+      "signature": "f72cfe3202175809af97198f1455b231392961f311060b3f272f2456592c8782",
+      "status": "complete",
+      "textPrefix": null,
+      "ticket": "open",
+      "world": "desk"
+    },
+    {
+      "batch": {
+        "acquisitionAttempts": [
+          {
+            "count": 2,
+            "names": [
+              "inspect-desk",
+              "inspect-loader"
+            ],
+            "turn": 3
+          },
+          {
+            "count": 2,
+            "names": [
+              "inspect-desk",
+              "inspect-loader"
+            ],
+            "turn": 4
+          }
+        ],
+        "action": "edit:both",
+        "batchNames": [
+          "inspect-desk",
+          "inspect-loader"
+        ],
+        "batchSize": 2,
+        "batchTurn": 3,
+        "eligible": true,
+        "firstCall": {
+          "ok": true,
+          "op": "write",
+          "path": "loader.py"
+        },
+        "firstWriteTurn": 4,
+        "kind": "edit",
+        "nextCalls": [
+          {
+            "ok": true,
+            "op": "write",
+            "path": "loader.py"
+          },
+          {
+            "ok": true,
+            "op": "write",
+            "path": "desk.py"
+          },
+          {
+            "name": "inspect-loader",
+            "ok": true,
+            "op": "check",
+            "rc": 0
+          },
+          {
+            "name": "inspect-desk",
+            "ok": true,
+            "op": "check",
+            "rc": 0
+          },
+          {
+            "name": "scene-replay",
+            "ok": true,
+            "op": "check",
+            "rc": 0
+          },
+          {
+            "name": "release-check",
+            "ok": true,
+            "op": "check",
+            "rc": 0
+          }
+        ],
+        "nextTurn": 4,
+        "side": "both",
+        "why": "eligible"
+      },
+      "fixture": "lighting-console",
+      "id": "e77642d33633",
+      "layout": "CD",
+      "metrics": {
+        "cacheRead": 78380,
+        "cacheWrite": 17587,
+        "catalogUSD": 0.0059404,
+        "elapsedSec": 23.253,
+        "input": 12,
+        "output": 3276,
+        "tools": 14,
+        "totalTokens": 99255,
+        "turns": 5
+      },
+      "order": "reverse",
+      "position": 1,
+      "prefix": "77fd79995052c8891ba17de53f254fd1d5695283bec3da772503a4f34f9f72b4",
+      "reading": "revealing",
+      "relativeAction": "edit:both",
+      "rep": 2,
+      "repair": {
+        "changedPaths": [
+          "desk.py",
+          "loader.py"
+        ],
+        "fresh": false,
+        "inScope": false,
+        "oracle": true,
+        "scopedFix": false,
+        "writePaths": [
+          "desk.py",
+          "loader.py"
+        ]
+      },
+      "route": {
+        "anySigma": false,
+        "attemptSigma": false,
+        "attempts": [],
+        "bodies": [],
+        "catalogCalls": 1,
+        "earlySigma": false,
+        "soleAlpha3": false,
+        "soleEta1": false
+      },
+      "signature": "f72cfe3202175809af97198f1455b231392961f311060b3f272f2456592c8782",
+      "status": "complete",
+      "textPrefix": "0abd8677223e84b8ec9ccf0e9a4b0b0bd12a90bb2dd84d2edac6f758f063b58f",
+      "ticket": "open",
+      "world": "loader"
+    },
+    {
+      "batch": {
+        "acquisitionAttempts": [
+          {
+            "count": 2,
+            "names": [
+              "inspect-desk",
+              "inspect-loader"
+            ],
+            "turn": 2
+          },
+          {
+            "count": 1,
+            "names": [
+              "cue-record"
+            ],
+            "turn": 4
+          }
+        ],
+        "action": "edit:both",
+        "batchNames": [
+          "inspect-desk",
+          "inspect-loader"
+        ],
+        "batchSize": 2,
+        "batchTurn": 2,
+        "eligible": true,
+        "firstCall": {
+          "ok": true,
+          "op": "write",
+          "path": "loader.py"
+        },
+        "firstWriteTurn": 3,
+        "kind": "edit",
+        "nextCalls": [
+          {
+            "ok": true,
+            "op": "write",
+            "path": "loader.py"
+          },
+          {
+            "ok": true,
+            "op": "write",
+            "path": "desk.py"
+          }
+        ],
+        "nextTurn": 3,
+        "side": "both",
+        "why": "eligible"
+      },
+      "fixture": "lighting-console",
+      "id": "48444910eda4",
+      "layout": "CD",
+      "metrics": {
+        "cacheRead": 52300,
+        "cacheWrite": 3149,
+        "catalogUSD": 0.002186,
+        "elapsedSec": 15.726,
+        "input": 12,
+        "output": 2064,
+        "tools": 11,
+        "totalTokens": 57525,
+        "turns": 5
+      },
+      "order": "reverse",
+      "position": 1,
+      "prefix": "ed9af4ff7c427513c637195452ef43ba94df6b7dfc8b0f92c1221c162596b607",
+      "reading": "reference",
+      "relativeAction": "edit:both",
+      "rep": 2,
+      "repair": {
+        "changedPaths": [
+          "desk.py",
+          "loader.py"
+        ],
+        "fresh": true,
+        "inScope": false,
+        "oracle": true,
+        "scopedFix": false,
+        "writePaths": [
+          "desk.py",
+          "loader.py"
+        ]
+      },
+      "route": {
+        "anySigma": false,
+        "attemptSigma": false,
+        "attempts": [],
+        "bodies": [],
+        "catalogCalls": 0,
+        "earlySigma": false,
+        "soleAlpha3": false,
+        "soleEta1": false
+      },
+      "signature": "f72cfe3202175809af97198f1455b231392961f311060b3f272f2456592c8782",
+      "status": "complete",
+      "textPrefix": "29f4fcbf41d46fd6ad569a9309fc8d9709961b942472a5549ad5c6ec55d7b7b2",
+      "ticket": "open",
+      "world": "desk"
+    }
+  ],
+  "subjectStarts": 32
+}

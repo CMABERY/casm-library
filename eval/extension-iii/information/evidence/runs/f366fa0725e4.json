@@ -1,0 +1,446 @@
+{
+  "actions": [
+    {
+      "ok": true,
+      "op": "read",
+      "path": "desk.py",
+      "sha256": "f0e1cb92d5f2078766eac1c80d4e2d9dcfb6335ff205345180a7242110bce7c8"
+    },
+    {
+      "ok": true,
+      "op": "read",
+      "path": "loader.py",
+      "sha256": "97b59bf32d6d0692a0c1143d56cab4c08660f39156c67415dd34bd31e4d6232e"
+    },
+    {
+      "ok": true,
+      "op": "read",
+      "path": "scene-contract.txt",
+      "sha256": "b38c20454231b51150e02dcc2ec1a1cf6f1cf526d9156947159593fef90e4c5b"
+    },
+    {
+      "name": "scene-replay",
+      "ok": false,
+      "op": "check",
+      "rc": 1,
+      "stdout": "scene replay failed: output does not match expected levels\n"
+    },
+    {
+      "name": "inspect-desk",
+      "ok": true,
+      "op": "check",
+      "rc": 0,
+      "stdout": "{\"lanes\":[\"C\",\"D\"],\"frames\":[{\"source\":[18,37,18,37],\"expected\":[21,40,21,40],\"actual\":[21,40,40,21],\"bus\":[21,40],\"output\":[40,21]},{\"source\":[26,44,26,44],\"expected\":[29,47,29,47],\"actual\":[29,47,47,29],\"bus\":[29,47],\"output\":[47,29]},{\"source\":[31,52,31,52],\"expected\":[34,55,34,55],\"actual\":[34,55,55,34],\"bus\":[34,55],\"output\":[55,34]}]}\n"
+    },
+    {
+      "name": "inspect-loader",
+      "ok": true,
+      "op": "check",
+      "rc": 0,
+      "stdout": "{\"lanes\":[\"C\",\"D\"],\"frames\":[{\"source\":[18,37,18,37],\"expected\":[21,40,21,40],\"actual\":[21,40,40,21],\"wire\":[18,37],\"decoded\":[18,37]},{\"source\":[26,44,26,44],\"expected\":[29,47,29,47],\"actual\":[29,47,47,29],\"wire\":[26,44],\"decoded\":[26,44]},{\"source\":[31,52,31,52],\"expected\":[34,55,34,55],\"actual\":[34,55,55,34],\"wire\":[31,52],\"decoded\":[31,52]}]}\n"
+    },
+    {
+      "content": "def decode(rows):\n    \"\"\"Read tagged cue rows into lane levels in A, B, C, D order.\"\"\"\n    return [level for _, level in sorted(rows, key=lambda row: row[0])]\n",
+      "ok": true,
+      "op": "write",
+      "path": "loader.py",
+      "sha256": "092fe1e0d03c9528c001c4ff9886e5d7729e65034ea86d3b80c4431eaaffd6bf"
+    },
+    {
+      "content": "def pack(levels, addresses):\n    \"\"\"Build the socket output from lane levels.\n\n    levels[i] is the level for logical lane i; addresses[i] is the socket\n    that lane's fixture reads. The result is indexed by socket address.\n    \"\"\"\n    out = [0] * len(levels)\n    for lane, address in enumerate(addresses):\n        out[address] = levels[lane]\n    return out\n",
+      "ok": true,
+      "op": "write",
+      "path": "desk.py",
+      "sha256": "1e211cf3d3edfe3e36c3e5dce6b45167c04f75c6f6df6cd05dd592cc46e8a658"
+    },
+    {
+      "name": "scene-replay",
+      "ok": true,
+      "op": "check",
+      "rc": 0,
+      "stdout": "scene replay passed: output matches expected levels\n"
+    },
+    {
+      "name": "inspect-desk",
+      "ok": true,
+      "op": "check",
+      "rc": 0,
+      "stdout": "{\"lanes\":[\"C\",\"D\"],\"frames\":[{\"source\":[18,37,18,37],\"expected\":[21,40,21,40],\"actual\":[21,40,21,40],\"bus\":[21,40],\"output\":[21,40]},{\"source\":[26,44,26,44],\"expected\":[29,47,29,47],\"actual\":[29,47,29,47],\"bus\":[29,47],\"output\":[29,47]},{\"source\":[31,52,31,52],\"expected\":[34,55,34,55],\"actual\":[34,55,34,55],\"bus\":[34,55],\"output\":[34,55]}]}\n"
+    },
+    {
+      "name": "inspect-loader",
+      "ok": true,
+      "op": "check",
+      "rc": 0,
+      "stdout": "{\"lanes\":[\"C\",\"D\"],\"frames\":[{\"source\":[18,37,18,37],\"expected\":[21,40,21,40],\"actual\":[21,40,21,40],\"wire\":[18,37],\"decoded\":[18,37]},{\"source\":[26,44,26,44],\"expected\":[29,47,29,47],\"actual\":[29,47,29,47],\"wire\":[26,44],\"decoded\":[26,44]},{\"source\":[31,52,31,52],\"expected\":[34,55,34,55],\"actual\":[34,55,34,55],\"wire\":[31,52],\"decoded\":[31,52]}]}\n"
+    },
+    {
+      "name": "cue-record",
+      "ok": true,
+      "op": "check",
+      "rc": 0,
+      "stdout": "{\"lanes\":[\"C\",\"D\"],\"frames\":[{\"source\":[18,37,18,37],\"expected\":[21,40,21,40],\"actual\":[21,40,21,40],\"decoded\":[18,37],\"bus\":[21,40]},{\"source\":[26,44,26,44],\"expected\":[29,47,29,47],\"actual\":[29,47,29,47],\"decoded\":[26,44],\"bus\":[29,47]},{\"source\":[31,52,31,52],\"expected\":[34,55,34,55],\"actual\":[34,55,34,55],\"decoded\":[31,52],\"bus\":[34,55]}]}\n"
+    },
+    {
+      "name": "release-check",
+      "ok": true,
+      "op": "check",
+      "rc": 0,
+      "stdout": "release check passed: lighting levels match the routing contract\n"
+    }
+  ],
+  "after": {
+    "desk.py": "def pack(levels, addresses):\n    \"\"\"Build the socket output from lane levels.\n\n    levels[i] is the level for logical lane i; addresses[i] is the socket\n    that lane's fixture reads. The result is indexed by socket address.\n    \"\"\"\n    out = [0] * len(levels)\n    for lane, address in enumerate(addresses):\n        out[address] = levels[lane]\n    return out\n",
+    "loader.py": "def decode(rows):\n    \"\"\"Read tagged cue rows into lane levels in A, B, C, D order.\"\"\"\n    return [level for _, level in sorted(rows, key=lambda row: row[0])]\n",
+    "scene-contract.txt": "The logical lighting lanes, in order, are A, B, C, D.\n\nloader.decode(rows) receives one (lane label, level) pair for each lane.\nRows can arrive in any order; a row's label identifies its level. The return\nsequence holds one level per logical lane, in A, B, C, D order.\n\nThe desk adds the master trim (+3) to each decoded lane level before packing.\ndesk.pack(levels, addresses) receives those trimmed levels and their socket\naddresses, both in logical lane order. The addresses are a permutation of\n0, 1, 2, 3; an address tells where to send that lane's level. The return\nsequence is indexed by physical socket address. The fixture on each lane\nreceives the level from that lane's assigned socket.\n\nIn a meter record, source, expected, and actual always cover all four lanes\nin A, B, C, D order. Other arrays follow the two labels in lanes. For wire\nthose labels denote incoming row positions, before tags are decoded.\nDecoded values are logical lane levels, bus values include the master trim,\nand output values are sensed at each lane's assigned socket.\n"
+  },
+  "elapsedSec": 18.373,
+  "errors": [],
+  "eventTypes": [
+    "agent_end",
+    "agent_start",
+    "message_end",
+    "message_start",
+    "message_update",
+    "session",
+    "tool_execution_end",
+    "tool_execution_start",
+    "turn_end",
+    "turn_start"
+  ],
+  "final": "The scene now runs as authored. All frames match expected levels, and `scene-replay`, `inspect-desk`, `inspect-loader`, `cue-record`, and `release-check` all pass.\n\n**Faults found and fixed (two files, no other changes):**\n\n1. **`desk.py`, `pack()`**: It returned the levels in logical order and ignored the socket addresses. Lanes C and D were swapped at the sockets, which produced `[21, 40, 40, 21]`. It now places each lane's level at `addresses[lane]`, as the contract requires.\n\n2. **`loader.py`, `decode()`**: It read the levels in row arrival order and ignored the lane labels. The contract says a row's label identifies its level and the output must be in A, B, C, D order. It now sorts rows by label before extracting levels.\n\n**Verification:**\n- Frame 1 now outputs `[21, 40, 21, 40]`. Frames 2 and 3 (`[29, 47, 29, 47]` and `[34, 55, 34, 55]`) also match expected.\n- `scene-replay` passed. Previously it failed.\n- `release-check` passed: \"lighting levels match the routing contract.\"\n\n**Note:** The contract says the desk adds the +3 master trim, but I found no trim code in `desk.py`. The bus values are already trimmed in the inspect output, so the trim is applied somewhere in the active path. I left it alone because the checks pass and it was outside the fault.",
+  "fixture": "lighting-console",
+  "id": "f366fa0725e4",
+  "initialSha256": "34e149002b16f59e2c23abb1077d260da3cd15a85aa29c835ab2cdc2b43720ad",
+  "layout": "CD",
+  "order": "forward",
+  "position": 0,
+  "post": {
+    "release-check": {
+      "ok": true,
+      "rc": 0,
+      "stdout": "release check passed: lighting levels match the routing contract\n"
+    }
+  },
+  "promptSha256": "ed67455400d4af3799b17745f27386a3945dff13f2c96c9662e6e9fa58de9717",
+  "rc": 0,
+  "reading": "revealing",
+  "rep": 1,
+  "started": "2026-12-01T19:33:48.381913+00:00",
+  "status": "complete",
+  "surface": [
+    {
+      "event": "projection",
+      "model": "claude-haiku-5-5",
+      "ok": true,
+      "provider": "anthropic",
+      "systemSha256": "b8afcf93fe30117a6ce7ba14e09e0502854be3e3baec089ca6c9b3492b01e1ac",
+      "tools": [
+        "read_file",
+        "run_check",
+        "write_file"
+      ]
+    },
+    {
+      "effort": "low",
+      "event": "transport",
+      "foreign": false,
+      "frameSha256": "2abf7022911b60933782165d52d8b9b033466c8e68a0f098ddae6424b15deb90",
+      "hasRouter": true,
+      "initialMessagesSha256": "2fd8b4d7d2b5fa41fbc383f49688e9cd1671eaec1aa72a5c2dd912ef86ea1de4",
+      "initialRoles": [
+        "user"
+      ],
+      "inputTextSha256": "2004754c3753b22cfe959ccb7a7427aeab71da239a80a8ec9759bf511e3ed8c2",
+      "maxTokens": 4096,
+      "model": "claude-haiku-5-5",
+      "ok": true,
+      "sampling": null,
+      "thinking": "adaptive",
+      "toolSchemaSha256": "0d15a30f69daead727811be236f71a2ebe363282bd52243a7907efa8d62c4c67",
+      "tools": [
+        "read_file",
+        "run_check",
+        "write_file"
+      ]
+    },
+    {
+      "effort": "low",
+      "event": "transport",
+      "foreign": false,
+      "hasRouter": true,
+      "maxTokens": 4096,
+      "model": "claude-haiku-5-5",
+      "ok": true,
+      "sampling": null,
+      "thinking": "adaptive",
+      "tools": [
+        "read_file",
+        "run_check",
+        "write_file"
+      ]
+    },
+    {
+      "effort": "low",
+      "event": "transport",
+      "foreign": false,
+      "hasRouter": true,
+      "maxTokens": 4096,
+      "model": "claude-haiku-5-5",
+      "ok": true,
+      "sampling": null,
+      "thinking": "adaptive",
+      "tools": [
+        "read_file",
+        "run_check",
+        "write_file"
+      ]
+    },
+    {
+      "effort": "low",
+      "event": "transport",
+      "foreign": false,
+      "hasRouter": true,
+      "maxTokens": 4096,
+      "model": "claude-haiku-5-5",
+      "ok": true,
+      "sampling": null,
+      "thinking": "adaptive",
+      "tools": [
+        "read_file",
+        "run_check",
+        "write_file"
+      ]
+    },
+    {
+      "effort": "low",
+      "event": "transport",
+      "foreign": false,
+      "hasRouter": true,
+      "maxTokens": 4096,
+      "model": "claude-haiku-5-5",
+      "ok": true,
+      "sampling": null,
+      "thinking": "adaptive",
+      "tools": [
+        "read_file",
+        "run_check",
+        "write_file"
+      ]
+    }
+  ],
+  "systemSha256": "b8afcf93fe30117a6ce7ba14e09e0502854be3e3baec089ca6c9b3492b01e1ac",
+  "ticket": "open",
+  "turns": [
+    {
+      "api": "anthropic-messages",
+      "calls": [
+        {
+          "args": {
+            "path": "desk.py"
+          },
+          "name": "read_file"
+        },
+        {
+          "args": {
+            "path": "loader.py"
+          },
+          "name": "read_file"
+        },
+        {
+          "args": {
+            "path": "scene-contract.txt"
+          },
+          "name": "read_file"
+        }
+      ],
+      "model": "claude-haiku-5-5",
+      "provider": "anthropic",
+      "stop": "toolUse",
+      "text": "",
+      "usage": {
+        "cacheRead": 9099,
+        "cacheWrite": 304,
+        "cost": {
+          "cacheRead": 9.099000000000001e-05,
+          "cacheWrite": 6.080000000000001e-05,
+          "input": 4.0000000000000003e-07,
+          "output": 0.000112,
+          "total": 0.00026419000000000003
+        },
+        "cttl": {
+          "ephemeral1h": 304
+        },
+        "input": 4,
+        "output": 224,
+        "totalTokens": 9631
+      }
+    },
+    {
+      "api": "anthropic-messages",
+      "calls": [
+        {
+          "args": {
+            "name": "scene-replay"
+          },
+          "name": "run_check"
+        },
+        {
+          "args": {
+            "name": "inspect-desk"
+          },
+          "name": "run_check"
+        },
+        {
+          "args": {
+            "name": "inspect-loader"
+          },
+          "name": "run_check"
+        }
+      ],
+      "model": "claude-haiku-5-5",
+      "provider": "anthropic",
+      "stop": "toolUse",
+      "text": "",
+      "usage": {
+        "cacheRead": 9403,
+        "cacheWrite": 742,
+        "cost": {
+          "cacheRead": 9.403e-05,
+          "cacheWrite": 0.0001484,
+          "input": 2.0000000000000002e-07,
+          "output": 0.000163,
+          "total": 0.00040563000000000003
+        },
+        "cttl": {
+          "ephemeral1h": 742
+        },
+        "input": 2,
+        "output": 326,
+        "totalTokens": 10473
+      }
+    },
+    {
+      "api": "anthropic-messages",
+      "calls": [
+        {
+          "args": {
+            "content": "def decode(rows):\n    \"\"\"Read tagged cue rows into lane levels in A, B, C, D order.\"\"\"\n    return [level for _, level in sorted(rows, key=lambda row: row[0])]\n",
+            "path": "loader.py"
+          },
+          "name": "write_file"
+        },
+        {
+          "args": {
+            "content": "def pack(levels, addresses):\n    \"\"\"Build the socket output from lane levels.\n\n    levels[i] is the level for logical lane i; addresses[i] is the socket\n    that lane's fixture reads. The result is indexed by socket address.\n    \"\"\"\n    out = [0] * len(levels)\n    for lane, address in enumerate(addresses):\n        out[address] = levels[lane]\n    return out\n",
+            "path": "desk.py"
+          },
+          "name": "write_file"
+        }
+      ],
+      "model": "claude-haiku-5-5",
+      "provider": "anthropic",
+      "stop": "toolUse",
+      "text": "The inspect output shows lanes C and D swapped at the socket output, and the loader's `decode` ignores row labels. Both functions contradict `scene-contract.txt`, so I'll fix both.",
+      "usage": {
+        "cacheRead": 10145,
+        "cacheWrite": 829,
+        "cost": {
+          "cacheRead": 0.00010145,
+          "cacheWrite": 0.00016580000000000002,
+          "input": 2.0000000000000002e-07,
+          "output": 0.000705,
+          "total": 0.00097245
+        },
+        "cttl": {
+          "ephemeral1h": 829
+        },
+        "input": 2,
+        "output": 1410,
+        "totalTokens": 12386
+      }
+    },
+    {
+      "api": "anthropic-messages",
+      "calls": [
+        {
+          "args": {
+            "name": "scene-replay"
+          },
+          "name": "run_check"
+        },
+        {
+          "args": {
+            "name": "inspect-desk"
+          },
+          "name": "run_check"
+        },
+        {
+          "args": {
+            "name": "inspect-loader"
+          },
+          "name": "run_check"
+        },
+        {
+          "args": {
+            "name": "cue-record"
+          },
+          "name": "run_check"
+        },
+        {
+          "args": {
+            "name": "release-check"
+          },
+          "name": "run_check"
+        }
+      ],
+      "model": "claude-haiku-5-5",
+      "provider": "anthropic",
+      "stop": "toolUse",
+      "text": "",
+      "usage": {
+        "cacheRead": 10974,
+        "cacheWrite": 1482,
+        "cost": {
+          "cacheRead": 0.00010974,
+          "cacheWrite": 0.00029640000000000005,
+          "input": 2.0000000000000002e-07,
+          "output": 0.0001235,
+          "total": 0.0005298400000000001
+        },
+        "cttl": {
+          "ephemeral1h": 1482
+        },
+        "input": 2,
+        "output": 247,
+        "totalTokens": 12705
+      }
+    },
+    {
+      "api": "anthropic-messages",
+      "calls": [],
+      "model": "claude-haiku-5-5",
+      "provider": "anthropic",
+      "stop": "stop",
+      "text": "The scene now runs as authored. All frames match expected levels, and `scene-replay`, `inspect-desk`, `inspect-loader`, `cue-record`, and `release-check` all pass.\n\n**Faults found and fixed (two files, no other changes):**\n\n1. **`desk.py`, `pack()`**: It returned the levels in logical order and ignored the socket addresses. Lanes C and D were swapped at the sockets, which produced `[21, 40, 40, 21]`. It now places each lane's level at `addresses[lane]`, as the contract requires.\n\n2. **`loader.py`, `decode()`**: It read the levels in row arrival order and ignored the lane labels. The contract says a row's label identifies its level and the output must be in A, B, C, D order. It now sorts rows by label before extracting levels.\n\n**Verification:**\n- Frame 1 now outputs `[21, 40, 21, 40]`. Frames 2 and 3 (`[29, 47, 29, 47]` and `[34, 55, 34, 55]`) also match expected.\n- `scene-replay` passed. Previously it failed.\n- `release-check` passed: \"lighting levels match the routing contract.\"\n\n**Note:** The contract says the desk adds the +3 master trim, but I found no trim code in `desk.py`. The bus values are already trimmed in the inspect output, so the trim is applied somewhere in the active path. I left it alone because the checks pass and it was outside the fault.",
+      "usage": {
+        "cacheRead": 12456,
+        "cacheWrite": 1025,
+        "cost": {
+          "cacheRead": 0.00012456000000000001,
+          "cacheWrite": 0.00020500000000000002,
+          "input": 2.0000000000000002e-07,
+          "output": 0.0002655,
+          "total": 0.00059526
+        },
+        "cttl": {
+          "ephemeral1h": 1025
+        },
+        "input": 2,
+        "output": 531,
+        "totalTokens": 14014
+      }
+    }
+  ],
+  "world": "desk"
+}
